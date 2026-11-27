@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XXIII Jornada SLOM · Muestra</title>
+<link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n0:#000a1f;--n1:#001233;--navy:#001d52;--blue:#003087;--b2:#2d6bff;--gold:#ffcd00;--gold2:#ffe066;--red:#c8102e;--ink:#0b1630;--mut:#5b6785;--bg:#f4f6fb;--line:#e3e8f2;--gl:rgba(255,255,255,.07);--gb:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--n0);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.brand,.big,.cd b,.amt,.num{font-family:'Maven Pro','Plus Jakarta Sans',sans-serif}
+/* nav */
+.top{position:fixed;top:14px;left:0;right:0;z-index:40;color:#fff;pointer-events:none}
+.top .nbar{pointer-events:auto;max-width:1240px;margin:0 auto;padding:0 28px}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 10px 0 16px;border-radius:20px;background:rgba(0,14,40,.42);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);transition:background .3s}
+.top.sc .in{background:rgba(0,14,40,.82)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}
+.brand .seal{width:42px;height:42px;flex:0 0 42px}
+.brand small{display:block;font-weight:500;font-size:10.5px;opacity:.7;letter-spacing:.16em}
+.nav{display:flex;gap:4px;font-size:14px;font-weight:500}
+.nav a{padding:8px 13px;border-radius:10px;opacity:.85;transition:.2s}
+.nav a:hover{background:rgba(255,255,255,.1);opacity:1}
+.lang{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;font:600 12px 'Plus Jakarta Sans',sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--gold);color:var(--navy)}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--n1);font-weight:700;padding:12px 20px;border-radius:12px;font-size:14px;transition:.25s;box-shadow:0 10px 30px -10px rgba(255,205,0,.6)}
+.cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(255,205,0,.8)}
+.cta svg{transition:.25s}.cta:hover svg{transform:translateX(3px)}
+.ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);padding:12px 20px;border-radius:12px;font-weight:600;font-size:14px;color:#fff;backdrop-filter:blur(8px);background:rgba(255,255,255,.05)}
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.hero .img{position:absolute;inset:0;background:url(https://images.unsplash.com/photo-1762228015786-0aeed4008674?w=2000&q=80&auto=format&fit=crop) center 40%/cover;z-index:-2;animation:kb 26s ease-in-out infinite alternate;transform-origin:65% 45%}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1%,-1%)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,10,31,.94) 0%,rgba(0,10,31,.72) 38%,rgba(0,10,31,.15) 75%),linear-gradient(0deg,var(--n0) 0%,rgba(0,10,31,0) 38%)}
+.hero .grid{display:grid;grid-template-columns:1.5fr .62fr;gap:56px;align-items:end;padding-top:118px;padding-bottom:44px}
+.pill{display:inline-flex;gap:10px;align-items:center;font-size:13px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:8px 16px 8px 10px;border-radius:999px;backdrop-filter:blur(10px)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(255,205,0,.6);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 10px rgba(255,205,0,0)}100%{box-shadow:0 0 0 0 rgba(255,205,0,0)}}
+.ed{font:800 13px 'Maven Pro';letter-spacing:.3em;color:var(--gold);margin:26px 0 0;display:block}
+h1{font-size:clamp(40px,5vw,80px);line-height:.98;font-weight:800;letter-spacing:-.035em;margin:14px 0 24px;max-width:920px}
+h1 span{display:block;background:linear-gradient(92deg,var(--gold) 0%,#ffe9a0 45%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.35vw,19.5px);opacity:.82;max-width:600px}
+.meta{display:flex;gap:0;margin:28px 0 28px;font-size:15px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.04);backdrop-filter:blur(10px);width:max-content;max-width:100%}
+.meta>div{padding:14px 22px;border-right:1px solid rgba(255,255,255,.12)}.meta>div:last-child{border:0}
+.meta b{display:block;font-size:11px;color:var(--gold2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.count{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);border-radius:26px;padding:26px;backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.count h3{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:16px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.cd div{background:rgba(0,10,31,.45);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 2px}
+.cd b{display:block;font-size:34px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}
+.cd span{font-size:11px;opacity:.65;text-transform:uppercase;letter-spacing:.08em}
+.seats{margin-top:18px;font-size:13px;opacity:.9;display:flex;justify-content:space-between;flex-wrap:wrap}
+.bar{height:6px;background:rgba(255,255,255,.12);border-radius:9px;margin-top:10px;overflow:hidden;width:100%}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff8a1c);border-radius:9px;transition:width 1.6s cubic-bezier(.2,.8,.2,1) .4s}
+.ready .bar i{width:68%}
+.count .cta{width:100%;justify-content:center;margin-top:20px;padding:15px}
+/* marquee */
+.mq{border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);overflow:hidden;background:var(--n0);color:#fff}
+.mq .tr{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq span{font:700 clamp(18px,2vw,26px) 'Maven Pro';letter-spacing:-.01em;padding:20px 0;white-space:nowrap;display:flex;align-items:center}
+.mq span:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);margin:0 34px;display:inline-block}
+.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* generic */
+section{padding:120px 0;position:relative}
+.dark{background:var(--n0);color:#fff}
+.light{background:#fff;color:var(--ink)}
+.soft{background:var(--bg);color:var(--ink)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+.eyebrow:before{content:"";width:26px;height:2px;background:currentColor}
+.dark .eyebrow{color:var(--gold)}
+h2{font-size:clamp(34px,4.4vw,64px);line-height:1.02;letter-spacing:-.03em;margin:16px 0 18px;font-weight:800;max-width:900px}
+.sub{color:var(--mut);font-size:18px;max-width:620px}
+.dark .sub{color:rgba(255,255,255,.65)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+/* bento valor */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(210px,auto);gap:16px;margin-top:56px}
+.bx{position:relative;border-radius:26px;padding:28px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--gb);overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.bx:hover{transform:translateY(-6px);border-color:rgba(255,205,0,.45)}
+.bx:after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(255,205,0,.12),transparent 50%);opacity:0;transition:.3s;pointer-events:none}
+.bx:hover:after{opacity:1}
+.bx.ph{grid-column:span 2;grid-row:span 2;padding:0;display:flex;align-items:flex-end;min-height:440px}
+.bx.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.bx.ph:hover img{transform:scale(1.06)}
+.bx.ph .cap{position:relative;padding:32px;background:linear-gradient(0deg,rgba(0,10,31,.95),rgba(0,10,31,0));width:100%}
+.bx.ph .cap b{font:800 clamp(30px,3vw,44px)/1 'Maven Pro';display:block;letter-spacing:-.02em}
+.bx.ph .cap span{opacity:.75;font-size:15px}
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(255,205,0,.12);color:var(--gold);margin-bottom:26px;border:1px solid rgba(255,205,0,.25)}
+.bx h4{font-size:20px;margin-bottom:8px;font-family:'Maven Pro';letter-spacing:-.01em}
+.bx p{color:rgba(255,255,255,.62);font-size:14.5px}
+/* stats over photo */
+.band{position:relative;min-height:560px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;padding:0}
+.band .img{position:absolute;inset:-12% 0;background:url(https://images.unsplash.com/photo-1715503485452-89d50b42ff5d?w=2000&q=80&auto=format&fit=crop) center/cover;will-change:transform}
+.band:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,10,31,.96) 0%,rgba(0,10,31,.35) 55%,rgba(0,10,31,.55) 100%)}
+.band .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px}
+.band .q{font:800 clamp(26px,3vw,42px)/1.1 'Maven Pro';letter-spacing:-.02em;max-width:760px;margin-bottom:46px}
+.band .q em{font-style:normal;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.2)}
+.stats div{padding:26px 26px 0 0}
+.stats b{font:800 clamp(44px,5vw,76px)/1 'Maven Pro';color:#fff;display:block;letter-spacing:-.03em}
+.stats b i{font-style:normal;color:var(--gold)}
+.stats span{font-size:14px;opacity:.7}
+/* audiencia */
+.aud{margin-top:0}
+.aud h3{font-size:clamp(24px,2.4vw,34px);margin-bottom:26px;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:600;color:var(--navy);transition:.25s;cursor:default}
+.chips span:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-2px)}
+/* program */
+.tabs{display:inline-flex;gap:4px;margin:40px 0 28px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.tabs button{font-family:inherit;border:0;background:none;padding:12px 22px;border-radius:12px;font-weight:700;cursor:pointer;font-size:14.5px;color:var(--mut);transition:.25s}
+.tabs button.on{background:var(--navy);color:#fff;box-shadow:0 10px 24px -12px rgba(0,29,82,.7)}
+.agenda{display:grid;gap:0;border-top:1px solid var(--line)}
+.slot{display:grid;grid-template-columns:160px 1fr auto 40px;gap:28px;align-items:center;padding:28px 8px;border-bottom:1px solid var(--line);transition:.3s;animation:fu .5s both}
+.slot:nth-child(2){animation-delay:.05s}.slot:nth-child(3){animation-delay:.1s}.slot:nth-child(4){animation-delay:.15s}.slot:nth-child(5){animation-delay:.2s}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}}
+.slot:hover{background:#fff;padding-left:22px;border-radius:14px}
+.slot time{font:800 30px 'Maven Pro';color:var(--navy);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.slot h5{font-size:20px;font-family:'Maven Pro';letter-spacing:-.01em}
+.slot p{color:var(--mut);font-size:14.5px}
+.slot:after{content:"→";font-size:22px;color:var(--blue);opacity:0;transition:.3s;transform:translateX(-8px)}
+.slot:hover:after{opacity:1;transform:none}
+.tag{font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px;background:#fff6cc;color:#8a6500;white-space:nowrap}
+.tag.b{background:#e8efff;color:var(--blue)}
+.tag.g{background:#e6f7ee;color:#127a45}
+/* speakers */
+.spk-sec{overflow:hidden}
+.spk-sec .bgimg{position:absolute;inset:0;background:url(https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1800&q=80&auto=format&fit=crop) center/cover;opacity:.22;mask-image:linear-gradient(180deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.spk-sec .wrap{position:relative}
+.spk{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.sp{border-radius:24px;overflow:hidden;border:1px solid var(--gb);background:rgba(255,255,255,.04);backdrop-filter:blur(10px);transition:.4s cubic-bezier(.2,.8,.2,1)}
+.sp:hover{transform:translateY(-8px);border-color:rgba(255,205,0,.4)}
+.sp .phh{aspect-ratio:4/4.4;display:grid;place-items:center;font:800 64px 'Maven Pro';color:#fff;position:relative;overflow:hidden;letter-spacing:-.03em}
+.sp .phh:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.28),transparent 55%)}
+.sp div.t{padding:20px 22px 24px}
+.sp h5{font-size:18px;font-family:'Maven Pro'}
+.sp p{font-size:13.5px;color:rgba(255,255,255,.6)}
+/* sponsors */
+.tiers{display:grid;gap:12px;margin-top:48px}
+.tier{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:20px 24px;background:#fff;transition:.3s}
+.tier:hover{box-shadow:0 24px 50px -30px rgba(0,29,82,.35)}
+.tier b{font-family:'Maven Pro',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:13px;display:flex;align-items:center;gap:10px}
+.tier b:before{content:"";width:12px;height:12px;border-radius:4px;background:currentColor;transform:rotate(45deg)}
+.tier .lg{display:flex;gap:12px;flex-wrap:wrap}
+.tier .lg i{height:52px;flex:1 1 120px;max-width:210px;border-radius:12px;background:linear-gradient(110deg,#f1f4fa 30%,#fbfcfe 50%,#f1f4fa 70%) 0 0/300% 100%;border:1px dashed #c9d3ea;animation:sh 3s linear infinite}
+@keyframes sh{to{background-position:-300% 0}}
+.tier.dia{border:1px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#7fb2ff,#e9f1ff,#5b8cff) border-box}
+.tier.dia b{color:#2f6fd6}.tier.dia .lg i{height:72px;max-width:280px}
+.tier.gol b{color:#b08400}.tier.sil b{color:#6b7790}.tier.bro b{color:#9a5a2c}
+.cta.stand{margin-top:30px}
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;align-items:stretch;text-align:left}
+.price{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--gb);border-radius:28px;padding:34px;display:flex;flex-direction:column;color:#fff;transition:.4s cubic-bezier(.2,.8,.2,1)}
+.price:hover{transform:translateY(-6px)}
+.price.hot{background:linear-gradient(160deg,#0a2d78,#001a4a) padding-box,linear-gradient(140deg,var(--gold),rgba(255,205,0,.1) 50%,var(--gold)) border-box;border:1.5px solid transparent;box-shadow:0 40px 90px -40px rgba(255,205,0,.45)}
+.price .badge{position:absolute;top:-13px;left:34px;background:var(--gold);color:var(--n1);font-size:12px;font-weight:800;padding:6px 14px;border-radius:999px}
+.price h4{font-size:18px;font-family:'Maven Pro';opacity:.9}
+.amt{font-size:clamp(44px,4vw,58px);font-weight:800;margin:16px 0 2px;letter-spacing:-.03em;line-height:1}
+.amt small{font-size:16px;font-weight:600;opacity:.6;letter-spacing:0}
+.price .note{font-size:13px;opacity:.55}
+.price ul{list-style:none;margin:26px 0 30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:12px;font-size:14.5px;flex:1;align-content:start}
+.price li{display:flex;gap:12px;opacity:.88}
+.price li:before{content:"";flex:0 0 20px;height:20px;border-radius:50%;background:rgba(255,205,0,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%23ffcd00' stroke-width='2.4' fill='none'/%3E%3C/svg%3E") center/12px no-repeat;margin-top:2px}
+.price .btn{text-align:center;padding:15px;border-radius:14px;font-weight:700;border:1px solid rgba(255,255,255,.3);transition:.25s}
+.price .btn:hover{background:#fff;color:var(--n1)}
+.price.hot .btn{background:var(--gold);border-color:var(--gold);color:var(--n1)}
+.pay{display:flex;gap:10px;justify-content:center;margin-top:40px;color:rgba(255,255,255,.6);font-size:13.5px;align-items:center;flex-wrap:wrap}
+.pay span{border:1px solid var(--gb);border-radius:10px;padding:7px 14px;background:rgba(255,255,255,.04);font-weight:600;color:#fff}
+/* faq */
+.faq{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px}
+details{border-bottom:1px solid var(--line);padding:26px 0}
+summary{font:700 19px 'Maven Pro';cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:0 0 36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:22px;color:var(--blue);line-height:1;transition:.3s}
+details[open] summary:after{transform:rotate(45deg);background:var(--navy);color:#fff;border-color:var(--navy)}
+details p{color:var(--mut);margin-top:12px;font-size:16px}
+/* final */
+.final{position:relative;overflow:hidden;border-radius:36px;padding:90px 64px;color:#fff;isolation:isolate}
+.final .img{position:absolute;inset:0;background:url(https://images.unsplash.com/photo-1777915627530-fc3decb749cf?w=1800&q=80&auto=format&fit=crop) center 60%/cover;z-index:-2}
+.final:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(0,10,31,.95) 20%,rgba(0,29,82,.55))}
+.final h2{margin:0 0 12px}
+.final .fx{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.final .hash{font:800 15px 'Maven Pro';color:var(--gold);letter-spacing:.04em;margin-top:18px}
+.final .cta{padding:18px 30px;font-size:16px}
+footer{background:var(--n0);color:rgba(255,255,255,.6);padding:56px 0 46px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wa{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);z-index:30;transition:.25s}
+.wa:hover{transform:scale(1.08)}
+.demo{position:fixed;left:16px;bottom:16px;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);color:#fff;font-size:12px;padding:8px 12px;border-radius:8px;z-index:30}
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+.hero .grid>*{animation:fu 1s cubic-bezier(.2,.8,.2,1) both}.hero .grid>*:nth-child(2){animation-delay:.25s}
+@media (max-width:980px){
+ .nav{display:none}
+ .hero .grid,.faq{grid-template-columns:1fr;gap:34px}
+ .hero .grid{padding-top:120px;padding-bottom:40px}
+ .bento{grid-template-columns:1fr 1fr}
+ .spk{grid-template-columns:1fr 1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .prices{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+ .meta{font-size:13px}.meta b{font-size:10px}
+ .btns a{white-space:nowrap;padding:14px 16px}
+ .hero .grid{padding-top:104px}
+ .wrap{padding:0 18px}
+ .top{top:10px}.top .nbar{padding:0 10px}.top .in{height:58px}
+ .top .cta{display:none}
+ .brand small{display:none}
+ section{padding:80px 0}
+ .meta{width:100%;flex-wrap:wrap}.meta>div{flex:1 1 33%;padding:12px 14px;border:0}
+ .bento{grid-template-columns:1fr}
+ .bx.ph{grid-column:auto;min-height:360px}
+ .slot{grid-template-columns:1fr auto;gap:6px 14px;padding:22px 4px}
+ .slot time{font-size:22px;grid-column:1}.slot .tag{grid-column:2;grid-row:1;justify-self:end}
+ .slot>div{grid-column:1/-1}.slot:after{display:none}
+ .tier{grid-template-columns:1fr;gap:12px}
+ .final{padding:56px 26px;border-radius:26px}
+ .band{min-height:620px}
+ .cd b{font-size:28px}
+ .btns a{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="nbar"><div class="in">
+<div class="brand"><svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><circle cx="24" cy="24" r="21.5" fill="none" stroke="#ffcd00" stroke-width="3"/><circle cx="24" cy="24" r="23" fill="none" stroke="#003087" stroke-width="1.4"/><clipPath id="sc"><circle cx="24" cy="24" r="19.5"/></clipPath><g clip-path="url(#sc)"><path d="M2 27q6-3 11 0t11 0 11 0 11 0v4q-6 3-11 0t-11 0-11 0-11 0z" fill="#003087"/><path d="M2 31q6-3 11 0t11 0 11 0 11 0v4q-6 3-11 0t-11 0-11 0-11 0z" fill="#c8102e"/><path d="M2 35h44v14H2z" fill="#003087"/><path d="M11 22h24l-3 5H14z" fill="#003087"/><path d="M27 15h5v7h-5z" fill="#003087"/><path d="M28 12h2v3h-2z" fill="#c8102e"/><path d="M14 20h12v2H14z" fill="#ffcd00"/></g></svg><div>XXIII JORNADA<small>SLOM · 2027</small></div></div>
+ <nav class="nav"><a href="#valor" data-i="n1">La Jornada</a><a href="#programa" data-i="n2">Programa</a><a href="#ponentes" data-i="n3">Ponentes</a><a href="#patrocinio" data-i="n6">Patrocinio</a><a href="#tarifas" data-i="n4">Tarifas</a><a href="#faq" data-i="n5">Preguntas</a></nav>
+ <div style="display:flex;gap:10px;align-items:center">
+  <div class="lang"><button class="on" data-l="es">ES</button><button data-l="en">EN</button><button data-l="pt">PT</button></div>
+  <a class="cta" href="#tarifas" data-i="cta">Inscríbete</a>
+ </div>
+</div></div></header>
+
+<section class="hero" id="hero">
+ <div class="img"></div>
+ <div class="wrap grid">
+  <div>
+   <span class="pill"><i></i><span data-i="pill">Cartagena de Indias · Colombia</span></span>
+   <span class="ed">XXIII JORNADA SLOM</span>
+   <h1 data-i="h1">Terminales en transformación: <span>energía, tecnología y seguridad</span></h1>
+   <p class="lead" data-i="lead">El encuentro anual de terminales marítimo petroleras, químicas y de gas de Latinoamérica. Dos días de conferencias técnicas, talleres y networking con operadores, autoridades y proveedores.</p>
+   <div class="meta"><div><b data-i="m1">Fecha</b>Por confirmar · 2027</div><div><b data-i="m2">Lugar</b>Cartagena de Indias</div><div><b data-i="m3">Formato</b><span data-i="m3v">Presencial + virtual</span></div></div>
+   <div class="btns"><a class="cta" href="#tarifas"><span data-i="cta2">Asegura tu lugar</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="ghost" href="#programa" data-i="vp">Ver programa</a></div>
+  </div>
+  <div class="count">
+   <h3 data-i="cdt">La Jornada comienza en</h3>
+   <div class="cd"><div><b id="d">142</b><span data-i="d">días</span></div><div><b id="h">08</b><span data-i="h">horas</span></div><div><b id="m">36</b><span data-i="m">min</span></div><div><b id="s">12</b><span data-i="s">seg</span></div></div>
+   <div class="seats"><span data-i="seats">Cupo preventa ocupado</span><b>68%</b><div class="bar"><i></i></div></div>
+   <a class="cta" href="#tarifas" data-i="cta3">Inscribirme con tarifa preventa</a>
+  </div>
+ </div>
+</section>
+<div class="mq" aria-hidden="true"><div class="tr"><span data-i="mq0">Seguridad operacional</span><span data-i="mq1">GNL</span><span data-i="mq2">Hidrógeno</span><span data-i="mq3">Automatización de muelles</span><span data-i="mq4">Respuesta a derrames</span><span data-i="mq5">Gemelos digitales</span><span data-i="mq6">Transición energética</span><span data-i="mq7">Networking regional</span><span data-i="mq0">Seguridad operacional</span><span data-i="mq1">GNL</span><span data-i="mq2">Hidrógeno</span><span data-i="mq3">Automatización de muelles</span><span data-i="mq4">Respuesta a derrames</span><span data-i="mq5">Gemelos digitales</span><span data-i="mq6">Transición energética</span><span data-i="mq7">Networking regional</span></div></div>
+
+<section class="dark" id="valor"><div class="wrap">
+ <div class="hd rv"><div><span class="eyebrow" data-i="e1">Por qué asistir</span>
+ <h2 data-i="t1">Lo que te llevas de la Jornada</h2></div>
+ <p class="sub" data-i="s1">Contenido técnico de primer nivel, pensado para quienes operan, regulan y abastecen las terminales de la región.</p></div>
+ <div class="bento">
+  <div class="bx ph rv"><img src="https://images.unsplash.com/photo-1518527989017-5baca7a58d3c?w=1400&q=80&auto=format&fit=crop" alt="Buque tanque visto desde arriba"><div class="cap"><b data-i="bxt">Dos días frente al sector</b><span data-i="bxs">Operadores, autoridades y proveedores de toda Latinoamérica.</span></div></div>
+  <div class="bx rv d1"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div><h4 data-i="v1">Seguridad operacional</h4><p data-i="v1p">Casos reales y lecciones aprendidas de terminales de la región.</p></div>
+  <div class="bx rv d2"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h4 data-i="v2">Nuevas energías</h4><p data-i="v2p">Hidrógeno, GNL y la transición energética en puertos.</p></div>
+  <div class="bx rv d3"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></svg></div><h4 data-i="v3">Tecnología</h4><p data-i="v3p">Digitalización, sensores y automatización de muelles.</p></div>
+  <div class="bx rv d4"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1.3-4 4-4"/></svg></div><h4 data-i="v4">Networking</h4><p data-i="v4p">Operadores, autoridades y proveedores en un mismo lugar.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="sede"><div class="img" id="par"></div><div class="wrap">
+ <p class="q rv" data-i="bq">Cartagena de Indias recibe a la <em>XXIII Jornada</em>: la ciudad amurallada y su bahía petrolera, en un mismo viaje.</p>
+ <div class="stats rv"><div><b>XX<i>II</i></b><span data-i="st1">ediciones previas</span></div><div><b class="num" data-n="2">2</b><span data-i="st2">días de contenido</span></div><div><b class="num" data-n="3">3</b><span data-i="st3">idiomas</span></div><div><b>+<span class="num" data-n="20" style="font:inherit;opacity:1">20</span></b><span data-i="st4">conferencias y talleres</span></div></div>
+</div></section>
+
+<section class="light"><div class="wrap rv">
+ <div class="aud"><h3 data-i="audt">¿A quién va dirigida?</h3><div class="chips">
+  <span data-i="a_1">Operadores de terminales marítimas y costa afuera</span><span data-i="a_2">Buques petroleros</span><span data-i="a_3">Autoridades marítimas y portuarias</span><span data-i="a_4">Agencias marítimas</span><span data-i="a_5">Proveedores del sector</span><span data-i="a_6">Servicios a buques y remolcadores</span><span data-i="a_7">Compañías de ingeniería</span><span data-i="a_8">Centros de formación y universidades</span>
+ </div></div>
+</div></section>
+
+<section class="soft" id="programa"><div class="wrap">
+ <div class="rv"><span class="eyebrow" data-i="e2">Programa</span>
+ <h2 data-i="t2">Agenda de la Jornada</h2></div>
+ <div class="tabs"><button class="on" data-day="1" data-i="day1">Día 1 · Conferencias</button><button data-day="2" data-i="day2">Día 2 · Talleres</button></div>
+ <div class="agenda" id="agenda"></div>
+</div></section>
+
+<section class="dark spk-sec" id="ponentes"><div class="bgimg"></div><div class="wrap">
+ <div class="hd rv"><div><span class="eyebrow" data-i="e3">Ponentes</span>
+ <h2 data-i="t3">Voces del sector</h2></div>
+ <p class="sub" data-i="s3">Nombres y fotos ilustrativos: aquí van los ponentes confirmados por SLOM.</p></div>
+ <div class="spk">
+  <div class="sp rv d1"><div class="phh" style="background:linear-gradient(135deg,#001d52,#003087)">AR</div><div class="t"><h5>Ponente 1</h5><p data-i="r1">Gerente de operaciones · Terminal</p></div></div>
+  <div class="sp rv d2"><div class="phh" style="background:linear-gradient(135deg,#c79a00,#ffcd00);color:#001d52">MC</div><div class="t"><h5>Ponente 2</h5><p data-i="r2">Autoridad marítima</p></div></div>
+  <div class="sp rv d3"><div class="phh" style="background:linear-gradient(135deg,#8f0b21,#c8102e)">JL</div><div class="t"><h5>Ponente 3</h5><p data-i="r3">Especialista en seguridad de procesos</p></div></div>
+  <div class="sp rv d4"><div class="phh" style="background:linear-gradient(135deg,#0a3f9e,#3a66b8)">PS</div><div class="t"><h5>Ponente 4</h5><p data-i="r4">Proveedor de tecnología portuaria</p></div></div>
+ </div>
+</div></section>
+
+<section class="light" id="patrocinio"><div class="wrap">
+ <div class="hd rv"><div><span class="eyebrow" data-i="e6">Patrocinadores y expositores</span>
+ <h2 data-i="t6">Las empresas que hacen posible la Jornada</h2></div>
+ <p class="sub" data-i="s6">Cada nivel muestra los logos que SLOM cargue desde su panel. Las empresas interesadas pueden pedir su stand en línea.</p></div>
+ <div class="tiers">
+  <div class="tier dia"><b>Diamond</b><div class="lg"><i></i><i></i></div></div>
+  <div class="tier gol"><b>Gold</b><div class="lg"><i></i><i></i><i></i></div></div>
+  <div class="tier sil"><b>Silver</b><div class="lg"><i></i><i></i><i></i><i></i></div></div>
+  <div class="tier bro"><b>Bronze</b><div class="lg"><i></i><i></i><i></i><i></i><i></i></div></div>
+ </div>
+ <a class="cta stand" href="#"><span data-i="stand">Ver plano de stands y reservar</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></section>
+
+<section class="dark" id="tarifas"><div class="wrap" style="text-align:center">
+ <div class="rv"><span class="eyebrow" data-i="e4">Tarifas</span>
+ <h2 data-i="t4" style="margin-left:auto;margin-right:auto">Elige tu inscripción</h2>
+ <p class="sub" style="margin:0 auto" data-i="s4">Pago en línea seguro. Recibes tu confirmación y factura al instante.</p></div>
+ <div class="prices" style="text-align:left">
+  <div class="price"><h4 data-i="p1">Virtual</h4><div class="amt">USD 150</div><div class="note" data-i="pn">Precio ilustrativo</div><ul><li data-i="p1a">Transmisión en vivo de conferencias</li><li data-i="p1b">Grabaciones por 30 días</li><li data-i="p1c">Certificado digital</li></ul><a class="btn" href="#" data-i="buy">Inscribirme</a></div>
+  <div class="price hot"><span class="badge" data-i="pop">Más elegido</span><h4 data-i="p2">Presencial · Miembro SLOM</h4><div class="amt">USD 450</div><div class="note" data-i="pn2">Tarifa preventa hasta fecha límite</div><ul><li data-i="p2a">Acceso a conferencias y talleres</li><li data-i="p2b">Coffee breaks, almuerzos y cena de gala</li><li data-i="p2c">Material y certificado</li><li data-i="p2d">Zona de networking y exposición</li></ul><a class="btn" href="#" data-i="buy">Inscribirme</a></div>
+  <div class="price"><h4 data-i="p3">Presencial · General</h4><div class="amt">USD 590</div><div class="note" data-i="pn">Precio ilustrativo</div><ul><li data-i="p2a">Acceso a conferencias y talleres</li><li data-i="p2b">Coffee breaks, almuerzos y cena de gala</li><li data-i="p2c">Material y certificado</li></ul><a class="btn" href="#" data-i="buy">Inscribirme</a></div>
+ </div>
+ <div class="pay"><span>Visa</span><span>Mastercard</span><span>PSE</span><span>PayPal</span><span data-i="tr">Transferencia</span></div>
+</div></section>
+
+<section class="light" id="faq"><div class="wrap faq">
+ <div class="rv"><span class="eyebrow" data-i="e5">Preguntas frecuentes</span><h2 data-i="t5">Resolvemos tus dudas</h2><p class="sub" data-i="s5">¿No encuentras tu respuesta? Escríbenos por WhatsApp y te contestamos en minutos.</p></div>
+ <div class="rv d1">
+  <details open><summary data-i="q1">¿Puedo pagar con tarjeta desde otro país?</summary><p data-i="a1">Sí. Aceptamos tarjetas internacionales, PSE para Colombia y transferencia bancaria.</p></details>
+  <details><summary data-i="q2">¿Emiten factura?</summary><p data-i="a2">Sí, se genera al confirmar el pago con los datos de tu empresa.</p></details>
+  <details><summary data-i="q3">¿Hay descuento por grupo?</summary><p data-i="a3">Sí, desde 5 inscritos de la misma empresa.</p></details>
+  <details><summary data-i="q4">¿Las conferencias tienen traducción?</summary><p data-i="a4">El sitio y los materiales están en español, inglés y portugués.</p></details>
+ </div>
+</div></section>
+
+<section class="light" style="padding-top:0"><div class="wrap"><div class="final rv"><div class="img"></div><div class="fx"><div><h2 data-i="fin">¿Listo para la XXIII Jornada?</h2><p style="opacity:.8;font-size:18px" data-i="fins">La tarifa preventa tiene cupo limitado.</p><p class="hash">#IntegradosPodemosMás</p></div><a class="cta" href="#tarifas"><span data-i="cta">Inscríbete</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></section>
+
+<footer><div class="wrap"><div><b style="color:#fff">SLOM</b> · <span data-i="ft">Sociedad Latinoamericana de Operadores de Terminales Marítimo Petroleras</span></div><div>Cartagena de Indias, Colombia</div></div></footer>
+<a class="wa" href="#" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<div class="demo" data-i="demo">Muestra de diseño · textos e imágenes ilustrativos</div>
+
+<script>
+const T={
+ en:{n1:"The Event",n2:"Program",n3:"Speakers",n4:"Pricing",n5:"FAQ",cta:"Register",pill:"Cartagena de Indias · Colombia",h1:'Terminals in transformation: <span>energy, technology and safety</span>',lead:"The annual meeting of oil, chemical and gas marine terminals in Latin America. Two days of technical talks, workshops and networking with operators, authorities and suppliers.",m1:"Date",m2:"Venue",m3:"Format",m3v:"In person + online",cta2:"Save your seat",vp:"See program",cdt:"The event starts in",d:"days",h:"hours",m:"min",s:"sec",seats:"Pre-sale seats taken",cta3:"Register at pre-sale price",e1:"Why attend",t1:"What you take home",s1:"Top-level technical content for those who operate, regulate and supply the region's terminals.",v1:"Operational safety",v1p:"Real cases and lessons learned from terminals in the region.",v2:"New energies",v2p:"Hydrogen, LNG and the energy transition in ports.",v3:"Technology",v3p:"Digitalization, sensors and berth automation.",v4:"Networking",v4p:"Operators, authorities and suppliers in one place.",st1:"previous editions",st2:"days of content",st3:"languages",st4:"talks and workshops",e2:"Program",t2:"Event agenda",day1:"Day 1 · Talks",day2:"Day 2 · Workshops",e3:"Speakers",t3:"Voices of the industry",s3:"Illustrative names and photos: SLOM's confirmed speakers go here.",r1:"Operations manager · Terminal",r2:"Maritime authority",r3:"Process safety specialist",r4:"Port technology supplier",e4:"Pricing",t4:"Choose your pass",s4:"Secure online payment. You get your confirmation and invoice instantly.",p1:"Online",p1a:"Live stream of all talks",p1b:"Recordings for 30 days",p1c:"Digital certificate",pn:"Illustrative price",pop:"Most popular",p2:"In person · SLOM member",pn2:"Pre-sale price until deadline",p2a:"Access to talks and workshops",p2b:"Coffee breaks, lunches and gala dinner",p2c:"Materials and certificate",p2d:"Networking and exhibition area",p3:"In person · General",buy:"Register",tr:"Bank transfer",e5:"FAQ",t5:"Your questions, answered",s5:"Can't find your answer? Message us on WhatsApp and we reply in minutes.",q1:"Can I pay by card from another country?",a1:"Yes. We accept international cards, PSE for Colombia and bank transfer.",q2:"Do you issue invoices?",a2:"Yes, it is generated when payment is confirmed, with your company details.",q3:"Are there group discounts?",a3:"Yes, from 5 attendees of the same company.",q4:"Are talks translated?",a4:"The site and materials are available in Spanish, English and Portuguese.",fin:"Ready for the XXIII Jornada?",fins:"Pre-sale seats are limited.",ft:"Latin American Society of Oil Marine Terminal Operators",demo:"Design sample · illustrative texts and images",audt:"Who is it for?",a_1:"Marine and offshore terminal operators",a_2:"Oil tankers",a_3:"Maritime and port authorities",a_4:"Shipping agencies",a_5:"Industry suppliers",a_6:"Ship services and tug companies",a_7:"Engineering companies",a_8:"Training centers and universities",e6:"Sponsors and exhibitors",t6:"The companies that make the Jornada possible",s6:"Each tier shows the logos SLOM uploads from its dashboard. Interested companies can request their booth online.",stand:"See booth map and book",n6:"Sponsors"},
+ pt:{n1:"A Jornada",n2:"Programa",n3:"Palestrantes",n4:"Inscrições",n5:"Dúvidas",cta:"Inscreva-se",pill:"Cartagena das Índias · Colômbia",h1:'Terminais em transformação: <span>energia, tecnologia e segurança</span>',lead:"O encontro anual de terminais marítimos de petróleo, químicos e gás da América Latina. Dois dias de palestras técnicas, oficinas e networking com operadores, autoridades e fornecedores.",m1:"Data",m2:"Local",m3:"Formato",m3v:"Presencial + online",cta2:"Garanta sua vaga",vp:"Ver programa",cdt:"A Jornada começa em",d:"dias",h:"horas",m:"min",s:"seg",seats:"Vagas da pré-venda ocupadas",cta3:"Inscrever-me na pré-venda",e1:"Por que participar",t1:"O que você leva da Jornada",s1:"Conteúdo técnico de alto nível para quem opera, regula e abastece os terminais da região.",v1:"Segurança operacional",v1p:"Casos reais e lições aprendidas de terminais da região.",v2:"Novas energias",v2p:"Hidrogênio, GNL e a transição energética nos portos.",v3:"Tecnologia",v3p:"Digitalização, sensores e automação de berços.",v4:"Networking",v4p:"Operadores, autoridades e fornecedores no mesmo lugar.",st1:"edições anteriores",st2:"dias de conteúdo",st3:"idiomas",st4:"palestras e oficinas",e2:"Programa",t2:"Agenda da Jornada",day1:"Dia 1 · Palestras",day2:"Dia 2 · Oficinas",e3:"Palestrantes",t3:"Vozes do setor",s3:"Nomes e fotos ilustrativos: aqui entram os palestrantes confirmados pela SLOM.",r1:"Gerente de operações · Terminal",r2:"Autoridade marítima",r3:"Especialista em segurança de processos",r4:"Fornecedor de tecnologia portuária",e4:"Inscrições",t4:"Escolha sua inscrição",s4:"Pagamento online seguro. Você recebe a confirmação e a fatura na hora.",p1:"Online",p1a:"Transmissão ao vivo das palestras",p1b:"Gravações por 30 dias",p1c:"Certificado digital",pn:"Preço ilustrativo",pop:"Mais escolhido",p2:"Presencial · Membro SLOM",pn2:"Preço de pré-venda até a data limite",p2a:"Acesso a palestras e oficinas",p2b:"Coffee breaks, almoços e jantar de gala",p2c:"Material e certificado",p2d:"Área de networking e exposição",p3:"Presencial · Geral",buy:"Inscrever-me",tr:"Transferência",e5:"Dúvidas frequentes",t5:"Respondemos suas dúvidas",s5:"Não encontrou sua resposta? Fale conosco pelo WhatsApp.",q1:"Posso pagar com cartão de outro país?",a1:"Sim. Aceitamos cartões internacionais, PSE para a Colômbia e transferência bancária.",q2:"Vocês emitem fatura?",a2:"Sim, ela é gerada ao confirmar o pagamento com os dados da sua empresa.",q3:"Há desconto para grupos?",a3:"Sim, a partir de 5 inscritos da mesma empresa.",q4:"As palestras têm tradução?",a4:"O site e os materiais estão em espanhol, inglês e português.",fin:"Pronto para a XXIII Jornada?",fins:"As vagas da pré-venda são limitadas.",ft:"Sociedade Latino-Americana de Operadores de Terminais Marítimos de Petróleo",demo:"Amostra de design · textos e imagens ilustrativos",audt:"Para quem é?",a_1:"Operadores de terminais marítimos e offshore",a_2:"Navios petroleiros",a_3:"Autoridades marítimas e portuárias",a_4:"Agências marítimas",a_5:"Fornecedores do setor",a_6:"Serviços a navios e rebocadores",a_7:"Empresas de engenharia",a_8:"Centros de formação e universidades",e6:"Patrocinadores e expositores",t6:"As empresas que tornam a Jornada possível",s6:"Cada nível mostra os logos que a SLOM carrega pelo painel. As empresas interessadas podem pedir seu estande online.",stand:"Ver mapa de estandes e reservar",n6:"Patrocínio"}
+};
+const A={es:[["08:00","Registro y bienvenida","Acreditación y café de networking","Networking","g"],["09:00","Apertura: terminales en transformación","Presidencia SLOM","Plenaria",""],["10:30","Seguridad de procesos en muelles","Panel de operadores de la región","Panel","b"],["14:00","Transición energética en puertos","Hidrógeno, GNL y nuevos combustibles","Conferencia",""],["19:30","Cena de gala","Reconocimientos SLOM","Social","g"]],
+ en:[["08:00","Registration and welcome","Badge pick-up and networking coffee","Networking","g"],["09:00","Opening: terminals in transformation","SLOM Presidency","Plenary",""],["10:30","Process safety at berths","Panel of regional operators","Panel","b"],["14:00","Energy transition in ports","Hydrogen, LNG and new fuels","Talk",""],["19:30","Gala dinner","SLOM awards","Social","g"]],
+ pt:[["08:00","Credenciamento e boas-vindas","Credenciais e café de networking","Networking","g"],["09:00","Abertura: terminais em transformação","Presidência SLOM","Plenária",""],["10:30","Segurança de processos nos berços","Painel de operadores da região","Painel","b"],["14:00","Transição energética nos portos","Hidrogênio, GNL e novos combustíveis","Palestra",""],["19:30","Jantar de gala","Prêmios SLOM","Social","g"]]};
+const B={es:[["08:30","Taller: respuesta a derrames","Ejercicio práctico guiado","Taller","b"],["11:00","Taller: digitalización de terminales","Casos de sensores y gemelos digitales","Taller","b"],["15:00","Visita técnica","Terminal anfitriona en Cartagena","Visita","g"]],
+ en:[["08:30","Workshop: spill response","Guided hands-on exercise","Workshop","b"],["11:00","Workshop: terminal digitalization","Sensors and digital twin cases","Workshop","b"],["15:00","Technical visit","Host terminal in Cartagena","Visit","g"]],
+ pt:[["08:30","Oficina: resposta a derramamentos","Exercício prático guiado","Oficina","b"],["11:00","Oficina: digitalização de terminais","Casos de sensores e gêmeos digitais","Oficina","b"],["15:00","Visita técnica","Terminal anfitrião em Cartagena","Visita","g"]]};
+const ES={};document.querySelectorAll('[data-i]').forEach(e=>{ES[e.dataset.i]=ES[e.dataset.i]||e.innerHTML});T.es=ES;
+let L='es',D=1;
+function draw(){const rows=(D==1?A:B)[L];document.getElementById('agenda').innerHTML=rows.map(r=>`<div class="slot"><time>${r[0]}</time><div><h5>${r[1]}</h5><p>${r[2]}</p></div><span class="tag ${r[4]}">${r[3]}</span></div>`).join('')}
+function setL(l){L=l;document.documentElement.lang=l;document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(v)e.innerHTML=v});document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));draw()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{D=+b.dataset.day;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));draw()});
+(function(){const t=Date.now()+142*864e5+8*36e5+36*6e4+12e3;const p=n=>String(n).padStart(2,'0');function tick(){let r=Math.max(0,t-Date.now())/1000;document.getElementById('d').textContent=Math.floor(r/86400);document.getElementById('h').textContent=p(Math.floor(r%86400/3600));document.getElementById('m').textContent=p(Math.floor(r%3600/60));document.getElementById('s').textContent=p(Math.floor(r%60))}tick();setInterval(tick,1000)})();
+draw();
+const qs=new URLSearchParams(location.search).get('l');if(qs)setL(qs);
+</script>
+<script>
+Object.assign(T.en,{mq0:"Operational safety",mq1:"LNG",mq2:"Hydrogen",mq3:"Berth automation",mq4:"Spill response",mq5:"Digital twins",mq6:"Energy transition",mq7:"Regional networking",bxt:"Two days facing the industry",bxs:"Operators, authorities and suppliers from all over Latin America.",bq:'Cartagena de Indias hosts the <em>23rd Jornada</em>: the walled city and its oil bay, in one trip.'});
+Object.assign(T.pt,{mq0:"Segurança operacional",mq1:"GNL",mq2:"Hidrogênio",mq3:"Automação de berços",mq4:"Resposta a derramamentos",mq5:"Gêmeos digitais",mq6:"Transição energética",mq7:"Networking regional",bxt:"Dois dias diante do setor",bxs:"Operadores, autoridades e fornecedores de toda a América Latina.",bq:'Cartagena das Índias recebe a <em>XXIII Jornada</em>: a cidade murada e sua baía petroleira, numa só viagem.'});
+(function(){
+ const shot=location.search.includes('shot');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);cnt(e.target)}}),{threshold:.15});
+ document.querySelectorAll('.rv').forEach(el=>shot?el.classList.add('in'):io.observe(el));
+ function cnt(el){el.querySelectorAll('.num').forEach(n=>{const t=+n.dataset.n;let i=0;const f=()=>{i++;n.textContent=Math.round(t*i/30);if(i<30)requestAnimationFrame(f)};f()})}
+ setTimeout(()=>document.body.classList.add('ready'),50);
+ const top=document.getElementById('top'),par=document.getElementById('par');
+ addEventListener('scroll',()=>{top.classList.toggle('sc',scrollY>40);const r=par.parentNode.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)par.style.transform=`translateY(${(r.top-innerHeight/2)*-.12}px)`},{passive:true});
+ document.querySelectorAll('.bx').forEach(b=>b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+  const q=new URLSearchParams(location.search).get('l');if(q)setL(q);
+})();
+</script>
+</body>
+</html>

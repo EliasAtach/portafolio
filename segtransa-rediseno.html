@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupo Segtransa · Propuesta de rediseño</title>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--or:#ff5e14;--or2:#ff8a4d;--or3:#ffb36b;--dk:#0d1320;--dk2:#161e2e;--mut:#5f6b7d;--line:#e6e9ef;--bg:#f5f6f8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,'Work Sans',system-ui,sans-serif;color:var(--dk);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none;cursor:pointer}
+h1,h2,h3,h4,.logo{font-family:'Work Sans',sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;color:#fff;transition:background .35s,box-shadow .35s}
+.nav.sc{background:rgba(13,19,32,.86);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;color:var(--or);font-style:italic}
+.logo svg{width:44px;height:26px}
+.nav .logo svg path:nth-child(2){fill:#fff}
+.links{display:flex;gap:4px;font-weight:600;font-size:14.5px}
+.links a{padding:9px 14px;border-radius:10px;opacity:.85;transition:.2s}
+.links a:hover{opacity:1;background:rgba(255,255,255,.1)}
+.rt{display:flex;gap:12px;align-items:center}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#fff;font:700 12px 'Work Sans';padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--or)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--or);color:#fff;font-weight:700;padding:13px 22px;border-radius:12px;font-size:14.5px;transition:.25s;box-shadow:0 12px 30px -12px rgba(255,94,20,.8);white-space:nowrap}
+.cta:hover{background:#ff6f2c;transform:translateY(-2px)}
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:0}
+.hero .img{position:absolute;inset:0;background:url(https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?w=2000&q=80&auto=format&fit=crop) center 40%/cover;z-index:-2;animation:kb 28s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.14) translate(-1.5%,1%)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,rgba(13,19,32,.95) 0%,rgba(13,19,32,.78) 40%,rgba(13,19,32,.2) 75%),radial-gradient(700px 400px at 0% 100%,rgba(255,94,20,.35),transparent 70%)}
+.hero .g{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end;width:100%;padding-top:140px;padding-bottom:60px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--or3)}
+.kick:before{content:"";width:28px;height:2px;background:var(--or)}
+h1{font-size:clamp(42px,5.6vw,88px);line-height:.98;font-weight:800;letter-spacing:-.04em;margin:20px 0 22px}
+h1 em{font-style:normal;display:block;background:linear-gradient(90deg,var(--or) 0%,var(--or3) 60%,#ffe1c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.3vw,19px);opacity:.82;max-width:580px}
+.trust{display:flex;margin-top:40px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(255,255,255,.05);backdrop-filter:blur(10px);width:max-content;max-width:100%}
+.trust>div{padding:16px 26px;border-right:1px solid rgba(255,255,255,.12)}.trust>div:last-child{border:0}
+.trust b{display:block;font:800 34px/1 'Work Sans';letter-spacing:-.03em}
+.trust span{font-size:13px;opacity:.7}
+.trk{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:24px;backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+.th{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;margin-bottom:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.track{display:flex;gap:8px;background:rgba(13,19,32,.55);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:6px}
+.track input{flex:1;min-width:0;border:0;background:none;color:#fff;font:600 15px Manrope;padding:0 12px;outline:none}
+.track input::placeholder{color:rgba(255,255,255,.5)}
+.track .cta{padding:12px 16px;box-shadow:none}
+.tres{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.tres>*{overflow:hidden;min-height:0}
+.tres.show{grid-template-rows:1fr;opacity:1}
+.tres{display:block;max-height:0;overflow:hidden;transition:max-height .9s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.tres.show{max-height:420px}
+.tr1{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.tr1 small{display:block;font-size:12px;opacity:.65}.tr1 b{font:700 17px 'Work Sans';letter-spacing:.02em}
+.st{font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(255,94,20,.2);color:var(--or3);border:1px solid rgba(255,94,20,.4)}
+.route{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:18px 0 8px}
+.route b{display:block;font:800 22px 'Work Sans';letter-spacing:.02em}.route small{font-size:12px;opacity:.65}
+.route div:last-child{text-align:right}
+.route .ln{position:relative;height:2px;background:rgba(255,255,255,.2)}
+.route .ln i{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--or3));transition:width 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+.show .route .ln i{width:78%}
+.route .ship{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--or);display:grid;place-items:center;color:#fff;box-shadow:0 0 0 6px rgba(255,94,20,.25);transition:left 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+.show .route .ship{left:78%}
+.steps{list-style:none;margin-top:16px;display:grid;gap:2px}
+.steps li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:8px 0 8px 26px;position:relative;opacity:.55;border-top:1px solid rgba(255,255,255,.08)}
+.steps li:before{content:"";position:absolute;left:4px;top:13px;width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+.steps li.ok{opacity:.9}.steps li.ok:before{background:#34d399;border-color:#34d399}
+.steps li.now{opacity:1;font-weight:700}.steps li.now:before{background:var(--or);border-color:var(--or);box-shadow:0 0 0 4px rgba(255,94,20,.3)}
+.steps small{opacity:.7;font-weight:500}
+/* ticker */
+.ticker{background:var(--or);color:#fff;overflow:hidden;white-space:nowrap}
+.tt{display:inline-flex;animation:tk 38s linear infinite}
+.tt span{font:800 clamp(18px,2vw,24px) 'Work Sans';letter-spacing:-.01em;padding:18px 0;display:inline-flex;align-items:center}
+.tt span:after{content:"✦";margin:0 30px;opacity:.6;font-size:.7em}
+@keyframes tk{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:120px 0;position:relative}
+.ey{display:inline-flex;align-items:center;gap:10px;color:var(--or);font-weight:800;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
+.ey:before{content:"";width:24px;height:2px;background:currentColor}
+h2{font-size:clamp(34px,4.4vw,64px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 16px;font-weight:800}
+.sub{color:var(--mut);font-size:18px;max-width:580px}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.btn2{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--dk);padding:12px 20px;border-radius:12px;font-weight:700;font-size:14.5px;transition:.25s}
+.btn2:hover{background:var(--dk);color:#fff}
+/* bento services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(230px,auto);gap:14px;margin-top:52px}
+.s{position:relative;border-radius:26px;padding:28px;background:var(--bg);border:1px solid var(--line);overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;display:flex;flex-direction:column}
+.s:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(13,19,32,.35)}
+.s:after{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(255,94,20,.12),transparent 50%);opacity:0;transition:.3s;pointer-events:none}
+.s:hover:after{opacity:1}
+.s .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#fff;color:var(--or);border:1px solid var(--line);margin-bottom:auto}
+.s h4{font-size:21px;letter-spacing:-.02em;margin:26px 0 6px}
+.s p{color:var(--mut);font-size:14.5px}
+.s .more{margin-top:14px;font-weight:800;font-size:14px;color:var(--or)}
+.s.w2{grid-column:span 2}
+.s.big{grid-column:span 2;grid-row:span 2}
+.s.ph{padding:0;color:#fff;border:0;background:#000;min-height:260px}
+.s.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.s.ph:hover img{transform:scale(1.07)}
+.s.ph .cap{position:relative;margin-top:auto;padding:28px;background:linear-gradient(0deg,rgba(13,19,32,.95) 10%,rgba(13,19,32,0));display:flex;flex-direction:column;height:100%;justify-content:flex-end}
+.s.ph .ic{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(8px);margin-bottom:0;position:absolute;top:24px;left:24px}
+.s.ph h4{font-size:26px;margin-top:0}
+.s.big h4{font-size:clamp(30px,3vw,44px)}
+.s.ph p{color:rgba(255,255,255,.75)}
+.s.ph .more{color:var(--or3)}
+.s.dk{background:var(--dk);color:#fff;border-color:var(--dk)}
+.s.dk p{color:rgba(255,255,255,.65)}.s.dk .ic{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+.s.orx{background:linear-gradient(135deg,var(--or),#ff8a4d);color:#fff;border:0;justify-content:space-between;flex-direction:row;align-items:flex-end;font:800 clamp(24px,2.4vw,34px)/1.1 'Work Sans';letter-spacing:-.02em}
+.s.orx b{font-size:44px;transition:.3s}.s.orx:hover b{transform:translateX(8px)}
+/* countries */
+.dark{background:var(--dk);color:#fff}
+.dark .sub{color:rgba(255,255,255,.65)}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:52px}
+.cc{border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);overflow:hidden;transition:.4s}
+.cc:hover{border-color:rgba(255,94,20,.5);transform:translateY(-4px)}
+.cc .top{display:flex;justify-content:space-between;align-items:center;padding:30px 30px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+.cc small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;font-weight:700}
+.cc h3{font-size:clamp(32px,3.4vw,48px);letter-spacing:-.03em;line-height:1.05}
+.flag{width:64px;height:43px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.cc .body{padding:22px 30px;display:grid;gap:12px}
+.li{display:flex;gap:12px;font-size:15.5px;opacity:.9}
+.li i{font-style:normal;flex:0 0 22px;height:22px;border-radius:50%;background:rgba(255,94,20,.2);color:var(--or3);display:grid;place-items:center;font-size:12px;font-weight:800}
+.cc .ft{display:flex;gap:10px;padding:0 30px 30px}
+.cc .btn2{border-color:rgba(255,255,255,.35);color:#fff}
+.cc .btn2:hover{background:#fff;color:var(--dk)}
+.cc .wab{border-color:#25d366;color:#25d366}
+/* timeline + certs */
+.time{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.tl{margin-top:36px;position:relative;padding-left:34px}
+.tl:before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--or),var(--line))}
+.tl>div{position:relative;padding-bottom:30px}
+.tl>div:before{content:"";position:absolute;left:-32px;top:10px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--or)}
+.tl b{font:800 clamp(34px,3.4vw,48px)/1 'Work Sans';letter-spacing:-.03em;display:block}
+.tl p{color:var(--mut);margin-top:6px}
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.cert{height:92px;border-radius:18px;border:1px dashed #cfd5df;display:grid;place-items:center;color:#9aa3b2;font-weight:800;font-size:13px;letter-spacing:.1em;background:linear-gradient(110deg,#f5f6f8 30%,#fbfbfc 50%,#f5f6f8 70%) 0 0/300% 100%;animation:sh 3s linear infinite}
+@keyframes sh{to{background-position:-300% 0}}
+/* quote */
+.quote{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;border-radius:36px;padding:60px;background:radial-gradient(600px 300px at 100% 0%,rgba(255,94,20,.35),transparent 60%),var(--dk);color:#fff}
+.quote .sub{color:rgba(255,255,255,.7)}
+.quote form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:24px;backdrop-filter:blur(10px)}
+.quote .f span{display:block;font-size:12.5px;opacity:.65;font-weight:700;margin-bottom:6px}
+.quote .in{background:rgba(13,19,32,.6);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:13px 14px;font-size:15px}
+.quote .full{grid-column:1/-1}
+.quote form .cta{grid-column:1/-1;padding:16px}
+/* cms */
+.soft{background:var(--bg)}
+.cms{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.editor{border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 50px 100px -50px rgba(13,19,32,.45);overflow:hidden;transform:perspective(1400px) rotateY(6deg);transition:.6s}
+.editor:hover{transform:none}
+.ebar{background:var(--dk);color:#cbd2dc;font-size:12.5px;padding:12px 16px;display:flex;align-items:center;gap:6px}
+.ebar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.ebar i:nth-child(2){background:#febc2e}.ebar i:nth-child(3){background:#28c840}
+.ebody{display:grid;grid-template-columns:150px 1fr;min-height:330px}
+.eside{background:#fafbfc;border-right:1px solid var(--line);padding:16px 10px;display:grid;gap:4px;align-content:start;font-size:13.5px}
+.eside span{padding:9px 12px;border-radius:10px;color:var(--mut);font-weight:600}
+.eside .on{background:rgba(255,94,20,.12);color:var(--or)}
+.emain{padding:20px;display:grid;gap:12px;align-content:start}
+.tabsl{display:flex;gap:6px}.tabsl span{font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;background:var(--bg);color:var(--mut)}.tabsl .on{background:var(--dk);color:#fff}
+.fld label{display:block;font-size:12px;color:var(--mut);font-weight:700;margin-bottom:4px}
+.fld div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.pub{justify-self:start;background:var(--or);color:#fff;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:10px}
+.checks{display:grid;gap:12px;margin-top:26px}
+.checks div{display:flex;gap:12px;font-size:16.5px;font-weight:600}
+.checks div:before{content:"✓";flex:0 0 26px;height:26px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-size:13px}
+/* footer */
+footer{background:var(--dk);color:rgba(255,255,255,.65);padding:70px 0 50px;font-size:14px}
+footer .g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+footer b{color:#fff;display:block;margin-bottom:10px}
+footer p{margin-bottom:6px}
+footer .logo svg path:nth-child(2){fill:#fff}
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;font-weight:700;font-size:14px;padding:14px 20px;border-radius:999px;box-shadow:0 14px 34px -10px rgba(37,211,102,.7);transition:.25s}
+.wa:hover{transform:translateY(-3px)}
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.s.rv.in:hover{transform:translateY(-6px)}
+.hero .g>*{animation:fu 1s cubic-bezier(.2,.8,.2,1) both}.hero .g>*:nth-child(2){animation-delay:.25s}
+@keyframes fu{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:1000px){
+ .links{display:none}
+ .hero .g,.time,.cms,.quote{grid-template-columns:minmax(0,1fr)}
+ .hero .g>*{min-width:0}
+ .svc{grid-template-columns:1fr 1fr}
+ .s.big{grid-row:span 1}
+ .ct{grid-template-columns:1fr}
+ footer .g{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+ .wrap{padding:0 18px}
+ .nav .cta{display:none}
+ .logo{font-size:17px}
+ section{padding:80px 0}
+ .hero .g{padding-top:110px;gap:30px;padding-bottom:30px}
+ .trust{width:100%}.trust>div{flex:1;min-width:0;padding:12px 12px}.trust b{font-size:26px}
+ .svc{grid-template-columns:1fr}
+ .s.w2,.s.big{grid-column:auto}
+ .s.ph{min-height:300px}
+ .quote{padding:28px 20px;border-radius:26px}
+ .quote form{grid-template-columns:1fr;padding:16px}
+ .ebody{grid-template-columns:1fr}.eside{display:none}
+ .editor{transform:none}
+ .certs{grid-template-columns:1fr 1fr}
+ .wa span{display:none}.wa{padding:16px}
+ .tr1 b{font-size:15px}.route b{font-size:18px}
+ .cc .top,.cc .body,.cc .ft{padding-left:22px;padding-right:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap">
+ <div class="logo">GRUPO SEGTRANSA<svg viewBox="0 0 46 26" aria-hidden="true"><path d="M2 22 Q20 12 44 2 L38 12 Q22 16 2 22Z" fill="#ff5e14"/><path d="M6 25 Q24 18 44 10 L40 18 Q24 21 6 25Z" fill="#1b2332"/><path d="M14 14 Q26 8 40 2 L34 8 Q24 11 14 14Z" fill="#ffb36b"/></svg></div>
+ <nav class="links"><a data-i="l1">Servicios</a><a data-i="l2">Costa Rica</a><a data-i="l3">Panamá</a><a data-i="l4">Empresa</a><a data-i="l5">Rastreo</a><a data-i="l6">Noticias</a></nav>
+ <div class="rt"><div class="seg"><button class="on" data-l="es">ES</button><button data-l="en">EN</button></div><a class="cta" data-i="c1">Cotizar envío</a></div>
+</div></header>
+
+<section class="hero">
+ <div class="img"></div>
+ <div class="wrap g">
+  <div class="hl">
+   <span class="kick" data-i="k">Su socio en aduanas y logística</span>
+   <h1 class="rvh" data-i="h1">Movemos su carga entre <em>Centroamérica y el mundo</em></h1>
+   <p class="lead" data-i="lead">Carga aérea, marítima y terrestre, correduría aduanera y almacén fiscal, con oficinas propias en Costa Rica y Panamá.</p>
+   <div class="trust"><div><b>2005</b><span data-i="t1">operando en Costa Rica</span></div><div><b>2015</b><span data-i="t2">llegamos a Panamá</span></div><div><b>8</b><span data-i="t3">líneas de servicio</span></div></div>
+  </div>
+  <div class="trk">
+   <div class="th"><span class="dot"></span><span data-i="tkt">Rastree su carga</span></div>
+   <div class="track"><input id="tin" data-ph="ph" placeholder="Número de guía, BL o contenedor" value="SGT-4821-CR"><a class="cta" id="tgo" data-i="tr">Rastrear carga</a></div>
+   <div class="tres" id="tres">
+    <div class="tr1"><div><small data-i="tk1">Contenedor 40'</small><b>MSKU 482190-3</b></div><span class="st" data-i="tk2">En tránsito</span></div>
+    <div class="route"><div><b>SHA</b><small>Shanghái</small></div><div class="ln"><i></i><span class="ship"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 15h18l-2.5 5h-13zM6 15V9h12v6M9 9V5h6v4"/></svg></span></div><div><b>LIO</b><small>Puerto Limón</small></div></div>
+    <ol class="steps"><li class="ok"><span data-i="tk3">Zarpó de origen</span><small>02 nov</small></li><li class="ok"><span data-i="tk4">Transbordo en Panamá</span><small>18 nov</small></li><li class="now"><span data-i="tk5">Llegada estimada a Limón</span><small>29 nov</small></li><li><span data-i="tk6">Desalmacenaje y entrega</span><small>—</small></li></ol>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="ticker"><div class="tt"><span data-i="sv1">Carga aérea</span><span data-i="sv2">Carga marítima</span><span data-i="sv3">Carga terrestre</span><span data-i="sv4">Correduría aduanera</span><span data-i="sv5">Almacén fiscal</span><span data-i="sv6">Carga peligrosa</span><span data-i="sv7">Carga dimensionada</span><span data-i="sv8">Packing</span><span data-i="sv1">Carga aérea</span><span data-i="sv2">Carga marítima</span><span data-i="sv3">Carga terrestre</span><span data-i="sv4">Correduría aduanera</span><span data-i="sv5">Almacén fiscal</span><span data-i="sv6">Carga peligrosa</span><span data-i="sv7">Carga dimensionada</span><span data-i="sv8">Packing</span></div></div>
+
+<section id="servicios"><div class="wrap">
+ <div class="row rv"><div><span class="ey" data-i="e1">Servicios</span><h2 data-i="h2a">Todo lo que su carga necesita</h2><p class="sub" data-i="s1">Cada servicio tiene su propia página optimizada para Google en español e inglés, para Costa Rica y para Panamá.</p></div><a class="btn2" data-i="all">Ver todos los servicios →</a></div>
+ <div class="svc"><div class="s ph big rv"><img src="https://images.unsplash.com/photo-1613690399151-65ea69478674?w=1200&q=80&auto=format&fit=crop" alt="Buque portacontenedores"><div class="cap"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l2 4h14l2-4M5 17V9h14v8M9 9V5h6v4"/></svg></div><h4 data-i="sv2">Carga marítima</h4><p data-i="sv2p">Contenedor completo (FCL) y consolidado (LCL).</p><div class="more" data-i="mas">Cotizar →</div></div></div><div class="s ph w2 rv"><img src="https://images.unsplash.com/photo-1571086291540-b137111fa1c7?w=1200&q=80&auto=format&fit=crop" alt="Avión de carga"><div class="cap"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16l20-6-3-3-6 2-6-6H4l4 7-4 1-2-2z"/></svg></div><h4 data-i="sv1">Carga aérea</h4><p data-i="sv1p">Importación y exportación con tiempos de tránsito cortos.</p><div class="more" data-i="mas">Cotizar →</div></div></div><div class="s  rv"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="14" height="10"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h4 data-i="sv3">Carga terrestre</h4><p data-i="sv3p">Transporte regional por Centroamérica.</p><div class="more" data-i="mas">Cotizar →</div></div><div class="s  rv"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM4 9h16M9 20V9"/></svg></div><h4 data-i="sv4">Correduría aduanera</h4><p data-i="sv4p">Trámites de importación y exportación sin sorpresas.</p><div class="more" data-i="mas">Cotizar →</div></div><div class="s ph w2 rv"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80&auto=format&fit=crop" alt="Almacén"><div class="cap"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6v10H3zM8 20v-6h8v6"/></svg></div><h4 data-i="sv5">Almacén fiscal</h4><p data-i="sv5p">Almacenaje seguro de mercancía en tránsito.</p><div class="more" data-i="mas">Cotizar →</div></div></div><div class="s  rv"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 20h20z"/><path d="M12 9v5M12 17v.5"/></svg></div><h4 data-i="sv6">Carga peligrosa</h4><p data-i="sv6p">Manejo y documentación especializada.</p><div class="more" data-i="mas">Cotizar →</div></div><div class="s  rv"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h20v10H2zM6 7v10M18 7v10"/></svg></div><h4 data-i="sv7">Carga dimensionada</h4><p data-i="sv7p">Proyectos y piezas fuera de medida.</p><div class="more" data-i="mas">Cotizar →</div></div><div class="s w2 dk rv"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></div><h4 data-i="sv8">Packing</h4><p data-i="sv8p">Embalaje profesional para proteger su carga.</p><div class="more" data-i="mas">Cotizar →</div></div><a class="s w2 orx rv"><span data-i="allx">Ver las 8 líneas de servicio</span><b>→</b></a></div>
+</div></section>
+
+<section class="countries dark"><div class="wrap">
+ <span class="ey" data-i="e2">Dos países, un mismo equipo</span><h2 data-i="h2b">Elija su operación</h2><p class="sub" data-i="s2">Contenido, servicios y contacto separados para cada país, para que cada cliente encuentre lo suyo en segundos.</p>
+ <div class="ct">
+  <div class="cc rv"><div class="top"><div><small data-i="op">Operación</small><h3>Costa Rica</h3></div><svg class="flag" viewBox="0 0 6 4"><rect width="6" height="4" fill="#002b7f"/><rect y=".67" width="6" height="2.67" fill="#fff"/><rect y="1.33" width="6" height="1.33" fill="#ce1126"/></svg></div>
+   <div class="body"><div class="li"><i>✓</i><span data-i="cr1">Oficinas en Alajuela y Paso Canoas (frontera con Panamá)</span></div><div class="li"><i>✓</i><span data-i="cr2">Correduría aduanera y almacén fiscal</span></div><div class="li"><i>✓</i><span data-i="cr3">Carga aérea, marítima y terrestre</span></div></div>
+   <div class="ft"><a class="btn2" data-i="vs">Ver servicios</a><a class="btn2 wab">WhatsApp</a></div></div>
+  <div class="cc rv"><div class="top"><div><small data-i="op">Operación</small><h3>Panamá</h3></div><svg class="flag" viewBox="0 0 6 4"><rect width="6" height="4" fill="#fff"/><rect x="3" width="3" height="2" fill="#d21034"/><rect y="2" width="3" height="2" fill="#005293"/></svg></div>
+   <div class="body"><div class="li"><i>✓</i><span data-i="pa1">Operación desde 2015</span></div><div class="li"><i>✓</i><span data-i="pa2">Conexión con el corredor logístico de Panamá</span></div><div class="li"><i>✓</i><span data-i="pa3">Atención en español e inglés</span></div></div>
+   <div class="ft"><a class="btn2" data-i="vs">Ver servicios</a><a class="btn2 wab">WhatsApp</a></div></div>
+ </div>
+</div></section>
+
+<section><div class="wrap time">
+ <div><span class="ey" data-i="e3">Trayectoria</span><h2 data-i="h2c">Más de 20 años moviendo carga</h2>
+  <div class="tl"><div><b>2005</b><p data-i="y1">Nace Grupo Segtransa en Costa Rica.</p></div><div><b>2015</b><p data-i="y2">Abrimos operación en Panamá.</p></div><div><b data-i="hoy">Hoy</b><p data-i="y3">Ocho líneas de servicio para importadores y exportadores.</p></div></div></div>
+ <div><span class="ey" data-i="e4">Certificaciones y membresías</span><p class="sub" data-i="s4">Aquí van los logos reales de sus certificaciones y membresías internacionales.</p>
+  <div class="certs"><div class="cert">LOGO 1</div><div class="cert">LOGO 2</div><div class="cert">LOGO 3</div><div class="cert">LOGO 4</div><div class="cert">LOGO 5</div><div class="cert">LOGO 6</div></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="quote rv">
+ <div><span class="ey" data-i="e5">Cotización</span><h2 data-i="h2d">Cotice su envío en 1 minuto</h2><p class="sub" data-i="s5">Su solicitud llega directo al equipo del país correcto, por correo y por WhatsApp.</p></div>
+ <form><div class="f"><span data-i="f1">Nombre y empresa</span><div class="in">María López · Importadora MX</div></div><div class="f"><span data-i="f2">País de operación</span><div class="in">Costa Rica</div></div><div class="f"><span data-i="f3">Servicio</span><div class="in" data-i="sv2">Carga marítima</div></div><div class="f"><span data-i="f4">Origen → destino</span><div class="in">Shanghái → Puerto Limón</div></div><div class="f full"><span data-i="f5">Detalle de la carga</span><div class="in" data-i="f5v">1 contenedor 40' · electrodomésticos</div></div><a class="cta" data-i="send">Solicitar cotización</a></form>
+</div></div></section>
+
+<section class="soft"><div class="wrap cms">
+ <div class="editor rv"><div class="ebar"><i></i><i></i><i></i>&nbsp; Panel de administración · Segtransa</div>
+  <div class="ebody"><div class="eside"><span>Inicio</span><span class="on">Servicios</span><span>Noticias</span><span>Banners</span><span>SEO</span><span>Formularios</span></div>
+  <div class="emain"><div class="tabsl"><span class="on">ES</span><span>EN</span><span>🇨🇷 CR</span><span>🇵🇦 PA</span></div>
+   <div class="fld"><label>Título del servicio</label><div>Carga marítima FCL y LCL</div></div>
+   <div class="fld"><label>Descripción</label><div>Contenedor completo y consolidado desde Asia, Europa y EE.UU…</div></div>
+   <div class="fld"><label>Palabras clave (SEO)</label><div>carga marítima costa rica, agente de carga limón</div></div>
+   <div class="fld"><label>Imagen</label><div>barco-contenedores.webp · 84 KB</div></div>
+   <span class="pub">Publicar cambios</span></div></div></div>
+ <div><span class="ey" data-i="e6">100% autoadministrable</span><h2 data-i="h2e">Ustedes lo actualizan, sin depender de nadie</h2>
+  <div class="checks"><div data-i="ch1">Textos, imágenes, servicios, noticias y banners</div><div data-i="ch2">Títulos y palabras clave SEO por página e idioma</div><div data-i="ch3">Capacitación en vivo y manual de uso</div><div data-i="ch4">Código, accesos y dominio a nombre de Segtransa</div><div data-i="ch5">Sin mensualidades obligatorias</div></div></div>
+</div></section>
+
+<footer><div class="wrap"><div class="g"><div><div class="logo" style="margin-bottom:12px">GRUPO SEGTRANSA<svg viewBox="0 0 46 26" aria-hidden="true"><path d="M2 22 Q20 12 44 2 L38 12 Q22 16 2 22Z" fill="#ff5e14"/><path d="M6 25 Q24 18 44 10 L40 18 Q24 21 6 25Z" fill="#ffffff"/><path d="M14 14 Q26 8 40 2 L34 8 Q24 11 14 14Z" fill="#ffb36b"/></svg></div><p data-i="u1">Aduanas y logística en Costa Rica y Panamá desde 2005</p></div><div><b data-i="l1">Servicios</b><p data-i="sv1">Carga aérea</p><p data-i="sv2">Carga marítima</p><p data-i="sv3">Carga terrestre</p></div><div><b>Costa Rica</b><p>Alajuela</p><p>Paso Canoas</p></div><div><b>Panamá</b><p data-i="of">Oficina Panamá</p></div></div></div></footer>
+<a class="wa"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span data-i="wa">¿Cómo podemos ayudarle?</span></a>
+<script>
+const EN={u1:"Customs and logistics in Costa Rica and Panama since 2005",l1:"Services",l2:"Costa Rica",l3:"Panama",l4:"Company",l5:"Tracking",l6:"News",c1:"Get a quote",k:"Your customs & logistics partner",h1:'We move your cargo between <em>Central America and the world</em>',lead:"Air, ocean and land freight, customs brokerage and bonded warehouse, with our own offices in Costa Rica and Panama.",tr:"Track cargo",t1:"operating in Costa Rica",t2:"arrived in Panama",t3:"service lines",e1:"Services",h2a:"Everything your cargo needs",s1:"Every service has its own Google-optimized page in Spanish and English, for Costa Rica and Panama.",all:"See all services →",sv1:"Air freight",sv1p:"Import and export with short transit times.",sv2:"Ocean freight",sv2p:"Full container (FCL) and consolidated (LCL).",sv3:"Land freight",sv3p:"Regional transport across Central America.",sv4:"Customs brokerage",sv4p:"Import and export paperwork with no surprises.",sv5:"Bonded warehouse",sv5p:"Secure storage for goods in transit.",sv6:"Dangerous goods",sv6p:"Specialized handling and documentation.",sv7:"Oversized cargo",sv7p:"Projects and out-of-gauge pieces.",sv8:"Packing",sv8p:"Professional packing to protect your cargo.",mas:"Get a quote →",e2:"Two countries, one team",h2b:"Choose your operation",s2:"Separate content, services and contact for each country.",op:"Operation",cr1:"Offices in Alajuela and Paso Canoas (Panama border)",cr2:"Customs brokerage and bonded warehouse",cr3:"Air, ocean and land freight",vs:"See services",pa1:"Operating since 2015",pa2:"Connected to Panama's logistics corridor",pa3:"Service in Spanish and English",e3:"Track record",h2c:"20+ years moving cargo",y1:"Grupo Segtransa is founded in Costa Rica.",y2:"We open operations in Panama.",hoy:"Today",y3:"Eight service lines for importers and exporters.",e4:"Certifications & memberships",s4:"Your real certification and membership logos go here.",e5:"Quote",h2d:"Get a freight quote in 1 minute",s5:"Your request goes straight to the right country team, by email and WhatsApp.",f1:"Name and company",f2:"Country of operation",f3:"Service",f4:"Origin → destination",f5:"Cargo details",f5v:"1 × 40' container · home appliances",send:"Request a quote",e6:"Fully self-managed",h2e:"You update it, no need to depend on anyone",ch1:"Texts, images, services, news and banners",ch2:"SEO titles and keywords per page and language",ch3:"Live training and user manual",ch4:"Code, access and domain owned by Segtransa",ch5:"No mandatory monthly fees",of:"Panama office",wa:"💬 How can we help?"};
+const ES={};document.querySelectorAll('[data-i]').forEach(e=>{ES[e.dataset.i]=ES[e.dataset.i]||e.innerHTML});
+function setL(l){const T=l=='en'?EN:ES;document.querySelectorAll('[data-i]').forEach(e=>{if(T[e.dataset.i])e.innerHTML=T[e.dataset.i]});document.querySelector('[data-ph]').placeholder=l=='en'?'Tracking, BL or container number':'Número de guía, BL o contenedor';document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.l==l))}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+const q=new URLSearchParams(location.search).get('l');if(q)setL(q);
+</script>
+<script>
+Object.assign(EN,{tkt:"Track your cargo",tk1:"40' container",tk2:"In transit",tk3:"Departed origin",tk4:"Transshipment in Panama",tk5:"Estimated arrival in Limón",tk6:"Customs release and delivery",allx:"See all 8 service lines"});
+(function(){const shot=location.search.includes('shot');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>shot?el.classList.add('in'):io.observe(el));
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>30),{passive:true});
+const r=document.getElementById('tres');document.getElementById('tgo').onclick=()=>{r.classList.remove('show');void r.offsetWidth;r.classList.add('show')};
+setTimeout(()=>r.classList.add('show'),shot?0:900);
+document.querySelectorAll('.s').forEach(b=>b.addEventListener('pointermove',e=>{const q=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-q.left)+'px');b.style.setProperty('--my',(e.clientY-q.top)+'px')}));
+const q=new URLSearchParams(location.search).get('l');if(q)setL(q);})();
+</script>
+</body>
+</html>
