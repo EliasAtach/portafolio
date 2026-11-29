@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albor · Identidad para panadería artesanal · Muestra</title>
+<meta name="description" content="Identidad de marca para una panadería artesanal mexicana de masa madre y pan dulce: logo animado, paleta, tipografía, versiones, usos incorrectos y aplicaciones en fachada, etiqueta, app de pedidos para recoger, bolsa kraft, caja de conchas, redes, taza y delantal.">
+<meta name="theme-color" content="#3b2417">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cor:#3b2417;--pil:#c0662b;--pil2:#9a4a1a;--con:#f0b7a4;--tri:#e6c88f;--tal:#284b8c;--har:#fbf5ea;--kraft:#c9a06a;--mut:#7a6656;--line:rgba(59,36,23,.13);--fd:'Young Serif',Georgia,serif;--fb:'Figtree',system-ui,sans-serif;--fm:'Spline Sans Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--har);color:var(--cor);font:400 16.5px/1.62 var(--fb);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.w{width:min(1260px,100% - 80px);margin:0 auto}
+em{font-style:normal;color:var(--pil)}
+.demo{background:var(--cor);color:var(--tri);font:400 11px var(--fm);letter-spacing:.12em;text-align:center;padding:8px 14px;text-transform:uppercase}
+.harina{position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,245,234,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.nav .brand{display:flex;align-items:center;gap:10px;font:400 25px/1 var(--fd);letter-spacing:-.01em}
+.nav .brand svg{width:32px;height:32px}
+.nav ul{display:flex;gap:2px;list-style:none}
+.nav ul a{font:500 13.5px var(--fb);padding:8px 14px;border-radius:12px;color:#6a5444;transition:.25s}
+.nav ul a:hover{background:var(--cor);color:var(--har)}
+
+/* hero */
+.hero{padding:80px 0 0;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.eyb{font:400 11.5px var(--fm);letter-spacing:.15em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px}
+.eyb:before{content:"";width:22px;height:11px;border-radius:22px 22px 0 0;background:var(--pil)}
+.hero h1{font:400 clamp(58px,7.6vw,124px)/.92 var(--fd);letter-spacing:-.035em;margin:26px 0 26px}
+.hero p{font-size:18.5px;color:#5a4636;max-width:520px}
+.stats{display:flex;gap:40px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);max-width:520px}
+.stats div{font:400 10.5px var(--fm);color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
+.stats b{display:block;font:400 42px/1 var(--fd);color:var(--cor);margin-bottom:8px;letter-spacing:-.02em;text-transform:none}
+.stage{position:relative;aspect-ratio:1;border-radius:36px;background:radial-gradient(120% 90% at 50% 100%,#f6c9a8 0%,#f0b7a4 34%,#e9d3b4 70%,#efe3cf 100%);display:grid;place-items:center;overflow:hidden;box-shadow:0 50px 90px -55px rgba(59,36,23,.7)}
+.stage .sun{position:absolute;left:50%;bottom:-38%;width:110%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,236,200,.85),rgba(255,236,200,0) 60%);animation:br 6s ease-in-out infinite}
+@keyframes br{50%{opacity:.6;transform:translateX(-50%) scale(1.06)}}
+.stage .ring{position:absolute;top:3%;left:8%;width:84%;height:84%;animation:rt 50s linear infinite;z-index:1}
+@keyframes rt{to{transform:rotate(360deg)}}
+.stage .mk{width:48%;position:relative;z-index:2;overflow:visible;margin-bottom:10%}
+.stage .ctl{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;z-index:4}
+.seg{display:flex;background:rgba(255,255,255,.55);border-radius:14px;padding:4px}
+.seg button{font:400 11.5px var(--fm);padding:7px 12px;border-radius:10px;color:#6a5444;transition:.25s}
+.seg button.on{background:var(--cor);color:var(--har)}
+.pill{font:400 11.5px var(--fm);padding:8px 13px;border-radius:14px;background:rgba(255,255,255,.55);color:#6a5444;transition:.25s}
+.pill:hover{background:var(--cor);color:var(--har)}
+/* logo anim: la masa sube, la concha se dibuja anillo por anillo, el corte se marca */
+.mk .lw,.mk .lwm{transform:translateY(40px)}.mk .lw{opacity:0}
+.mk .ar{fill:none;stroke:var(--pil);stroke-width:11;stroke-dasharray:340;stroke-dashoffset:340}
+.mk .sc{stroke-dasharray:110;stroke-dashoffset:110}
+.mk.play .lw,.mk.play .lwm{animation:up 1s cubic-bezier(.2,.9,.25,1.15) forwards}
+.mk.play .ar{animation:dr 1s cubic-bezier(.65,0,.35,1) forwards}
+.mk.play .ar.a1{animation-delay:.7s}.mk.play .ar.a2{animation-delay:.9s}.mk.play .ar.a3{animation-delay:1.1s}
+.mk.play .sc{animation:dr .7s 2s ease forwards}
+@keyframes up{to{transform:none;opacity:1}}
+@keyframes dr{to{stroke-dashoffset:0}}
+.mk .gl{opacity:0;transition:opacity .5s}
+.stage.gr .mk .gl{opacity:1}
+.stage.gr .ring{opacity:.25}
+.mq{margin-top:84px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--cor);color:var(--har)}
+.mq .t{display:flex;gap:30px;width:max-content;animation:mq 50s linear infinite;align-items:center}
+.mq span{font:400 25px var(--fd);white-space:nowrap}
+.mq small{font:400 11px var(--fm);letter-spacing:.12em;color:var(--tri);margin-left:10px;text-transform:uppercase}
+.mq i{width:18px;height:9px;border-radius:18px 18px 0 0;background:var(--con);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:112px 0;border-top:1px solid var(--line)}
+.sh2{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:50px}
+.sh2 h2{font:400 clamp(42px,5vw,78px)/.96 var(--fd);letter-spacing:-.03em}
+.sh2 p{color:var(--mut);max-width:470px;justify-self:end}
+.num{font:400 11.5px var(--fm);color:var(--pil2);letter-spacing:.15em;display:block;margin-bottom:16px;text-transform:uppercase}
+
+.cpt{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cpt>div{background:#fffaf2;border:1px solid var(--line);border-radius:26px;padding:32px;position:relative}
+.cpt>div:before{content:attr(data-i);position:absolute;right:26px;top:28px;font:400 11px var(--fm);color:#b09a86;letter-spacing:.1em}
+.cpt svg{width:76px;height:76px;margin-bottom:24px}
+.cpt h3{font:400 28px/1.05 var(--fd);margin-bottom:10px;letter-spacing:-.02em}
+.cpt p{color:var(--mut);font-size:15.5px}
+
+.pal{display:grid;grid-template-columns:1.6fr 1.3fr 1fr 1fr 1fr 1fr;gap:10px}
+.sw{border-radius:999px 999px 22px 22px / 140px 140px 22px 22px;min-height:270px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;position:relative;border:1px solid rgba(0,0,0,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.sw:before{content:"";position:absolute;left:50%;top:16px;width:72%;aspect-ratio:2;transform:translateX(-50%);border-radius:999px 999px 0 0;background:repeating-radial-gradient(circle at 50% 100%,currentColor 0 4px,transparent 4px 13px);opacity:.13;pointer-events:none}
+.sw:hover{transform:translateY(-6px)}
+.sw b{font:400 23px var(--fd);letter-spacing:-.01em}
+.sw span{font:400 10.5px var(--fm);opacity:.85;margin-top:4px;display:block;letter-spacing:.04em}
+.sw .cp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0;transition:.3s;background:rgba(255,255,255,.3);padding:4px 10px;border-radius:99px;margin:0}
+.sw:hover .cp{opacity:1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);opacity:0;visibility:hidden;background:var(--cor);color:var(--har);padding:11px 18px 11px 11px;border-radius:16px;display:flex;align-items:center;gap:10px;font:600 13.5px var(--fb);z-index:90;transition:.45s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast i{width:22px;height:22px;border-radius:22px 22px 4px 4px;display:block;border:2px solid rgba(255,255,255,.3);flex:none}
+
+.typ{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.tbox{background:#fffaf2;border:1px solid var(--line);border-radius:26px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.tbox .nm{display:flex;justify-content:space-between;gap:10px;font:400 10.5px var(--fm);color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+.spec{font:400 clamp(40px,4.6vw,70px)/1 var(--fd);letter-spacing:-.03em;min-height:2em;word-break:break-word}
+.spec.sans{font:700 clamp(36px,4.2vw,62px)/1.02 var(--fb);letter-spacing:-.035em}
+.trow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.trow input{flex:1;min-width:200px;font:400 15px var(--fb);padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--har);color:var(--cor);outline:none}
+.trow input:focus{border-color:var(--cor)}
+.trow .seg{background:#efe3cf}
+.scale{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.scale small{font:400 10.5px var(--fm);color:var(--mut);white-space:nowrap}
+
+.ver{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vc{aspect-ratio:1;border-radius:26px;display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.vc svg{width:46%}
+.vc.h svg{width:84%}
+.vc .lab{position:absolute;left:16px;bottom:14px;font:400 10.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.wrong{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wr{aspect-ratio:1;border-radius:26px;display:grid;place-items:center;position:relative;background:#fffaf2;border:1px solid var(--line);overflow:hidden}
+.wr svg.l{width:46%}
+.wr:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(to top right,transparent calc(50% - 1px),#c43b25 calc(50% - 1px),#c43b25 calc(50% + 1px),transparent calc(50% + 1px))}
+.wr .lab{position:absolute;left:14px;bottom:12px;font:400 10.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:#b3341f;z-index:3;background:#fff;padding:4px 8px;border-radius:8px}
+
+/* applications */
+.apps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.ap{border-radius:28px;overflow:hidden;position:relative;border:1px solid var(--line);background:#efe3cf}
+.ap .tag{position:absolute;left:16px;top:16px;z-index:6;font:400 10.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:rgba(251,245,234,.95);color:var(--cor);padding:6px 11px;border-radius:10px}
+.ap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ap>svg.ov{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+.a-fc{grid-column:span 8;aspect-ratio:1.6;align-self:start}
+.a-tg{grid-column:span 4;aspect-ratio:900/1100;align-self:start}
+.a-app{grid-column:span 5;background:var(--tal);padding:70px 20px 0;display:flex;justify-content:center;align-items:flex-end}
+.a-bx{grid-column:span 7;background:var(--con);padding:64px 22px 22px;display:grid;place-items:center;min-height:560px}
+.a-ig{grid-column:span 6;background:#efe3cf;padding:70px 30px 34px;display:grid;place-items:center}
+.a-mg{grid-column:span 6;background:var(--tri);padding:64px 22px 22px;display:grid;place-items:center}
+.a-fc .lbl2{position:absolute;right:16px;bottom:16px;z-index:6;background:var(--cor);color:var(--har);font:400 10.5px var(--fm);padding:7px 11px;border-radius:10px}
+
+/* phone app */
+.phone{width:100%;max-width:292px;aspect-ratio:9/18.6;border-radius:40px 40px 0 0;background:#120c08;padding:9px 9px 0;box-shadow:0 -10px 60px -10px rgba(0,0,0,.55)}
+.phone .scr{width:100%;height:100%;border-radius:32px 32px 0 0;overflow:hidden;background:var(--har);padding:28px 14px 0;display:flex;flex-direction:column}
+.phone .hi{display:flex;justify-content:space-between;align-items:center}
+.phone .hi svg{width:28px}
+.phone .hi small{font:400 9.5px var(--fm);color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.phone h6{font:400 24px/1.02 var(--fd);margin:12px 0 4px;letter-spacing:-.02em}
+.phone .sub{font:400 9.5px var(--fm);color:var(--pil2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.its{display:grid;gap:6px}
+.it{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:13px;padding:6px 7px;transition:border-color .2s}
+.it.on{border-color:var(--cor)}
+.it svg{width:34px;height:34px}
+.it b{display:block;font:600 12.5px/1.15 var(--fb)}
+.it small{display:block;font:400 9.5px/1.3 var(--fm);color:var(--mut);margin-top:2px}
+.qt{display:flex;align-items:center;gap:4px}
+.qt button{width:22px;height:22px;border-radius:8px;background:#f1e7d6;font:600 14px/1 var(--fb);display:grid;place-items:center}
+.qt button.p{background:var(--cor);color:var(--har)}
+.qt span{font:500 12px var(--fm);min-width:14px;text-align:center}
+.lab2{font:400 9px var(--fm);color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin:10px 0 6px}
+.hrs{display:flex;gap:4px}
+.hrs button{flex:1;font:500 11px var(--fm);padding:6px 0;border-radius:9px;border:1px solid var(--line);background:#fff;transition:.2s}
+.hrs button.on{background:var(--pil);border-color:var(--pil);color:#fff}
+.tot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;font:400 9.5px/1.4 var(--fm);color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.tot b{font:400 26px/1 var(--fd);color:var(--cor)}
+.phone .go{margin-top:9px;width:100%;background:var(--cor);color:var(--har);font:600 12.5px var(--fb);padding:12px;border-radius:13px;transition:.25s}
+.phone .go:hover{background:var(--pil)}
+
+.bx,.mg{width:100%;max-width:640px}
+
+/* ig */
+.igp{width:100%;max-width:360px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(59,36,23,.55)}
+.igp .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;font:600 13px var(--fb)}
+.igp .hd .av{width:30px;height:30px;border-radius:50%;background:var(--con);display:grid;place-items:center}
+.igp .hd .av svg{width:21px}
+.igp .hd small{display:block;font:400 11px var(--fb);color:#888}
+.igp .sq{aspect-ratio:4/5;position:relative;overflow:hidden}
+.igp .sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.igp .sq .ov{position:absolute;left:0;right:0;bottom:0;padding:22px 20px;background:linear-gradient(transparent,rgba(30,17,10,.9));color:var(--har)}
+.igp .sq .ov small{font:400 9.5px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--tri)}
+.igp .sq .ov b{display:block;font:400 30px/.98 var(--fd);margin-top:6px;letter-spacing:-.02em;font-weight:400}
+.igp .sq .ov b em{color:var(--con)}
+.igp .sq .bd{position:absolute;right:14px;top:14px;width:82px;height:82px;border-radius:50%;background:var(--har);color:var(--cor);display:grid;place-items:center;text-align:center;font:400 9px/1.25 var(--fm);letter-spacing:.06em;text-transform:uppercase;transform:rotate(9deg);box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.igp .sq .bd b{display:block;font:400 22px/1 var(--fd);letter-spacing:-.02em;color:var(--pil)}
+.igp .tx{padding:10px 12px 12px;font-size:12.5px;line-height:1.45}
+
+/* closing */
+.fin{padding:140px 0 100px;text-align:center;background:var(--cor);color:var(--har);position:relative;overflow:hidden}
+.fin:before{content:"";position:absolute;left:50%;bottom:-60%;width:120%;aspect-ratio:2;transform:translateX(-50%);border-radius:999px 999px 0 0;background:repeating-radial-gradient(circle at 50% 100%,rgba(240,183,164,.07) 0 26px,transparent 26px 58px)}
+.fin .w{position:relative}
+.fin svg{width:100px;margin:0 auto 30px}
+.fin h2{font:400 clamp(46px,6.8vw,110px)/.94 var(--fd);letter-spacing:-.035em}
+.fin h2 em{color:var(--con)}
+.fin p{color:#c9b5a3;max-width:540px;margin:26px auto 0}
+.fin .del{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:36px}
+.fin .del span{font:400 11.5px var(--fm);border:1px solid rgba(251,245,234,.2);border-radius:12px;padding:8px 13px;color:#e8d9c9}
+footer{background:var(--cor);color:#a58f7c;border-top:1px solid rgba(255,255,255,.08);padding:24px 0 32px;font:400 11px var(--fm)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+ .hero .w,.sh2,.typ{grid-template-columns:1fr}
+ .stage{max-width:540px;width:100%}
+ .sh2 p{justify-self:start}
+ .cpt{grid-template-columns:1fr}
+ .pal{grid-template-columns:repeat(3,1fr)}
+ .ver,.wrong{grid-template-columns:1fr 1fr}
+ .a-fc,.a-bx,.a-ig,.a-mg{grid-column:span 12}
+ .a-tg,.a-app{grid-column:span 6}
+}
+@media (max-width:640px){
+ .w{width:calc(100% - 32px)}
+ .nav ul{display:none}
+ .hero{padding:50px 0 0}
+ .hero p{font-size:16.5px}
+ .stats{gap:22px}
+ .stats b{font-size:32px}
+ .mq{margin-top:60px}
+ .mq span{font-size:21px}
+ section.s{padding:80px 0}
+ .pal{grid-template-columns:1fr 1fr}
+ .sw{min-height:180px}
+ .tbox{padding:22px}
+ .a-fc{aspect-ratio:1.05}
+ .a-fc .lbl2{display:none}
+ .a-tg,.a-app{grid-column:span 12}
+ .a-app{min-height:560px}
+ .a-bx{min-height:0;padding:58px 8px 12px}
+ .a-ig{padding:62px 16px 26px}
+ .a-mg{padding:58px 8px 12px}
+ .fin{padding:100px 0 70px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}.mk .ar,.mk .sc{stroke-dashoffset:0}.mk .lw,.mk .lwm{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="harina"></div>
+<div class="toast" id="toast"><i id="toasti"></i><span id="toastt"></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- isotipo: hogaza (abajo) + concha que amanece (arriba) -->
+  <symbol id="iso" viewBox="0 0 200 200">
+   <mask id="isoMA" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"/><path d="M14 160 C14 104 186 104 186 160 Q186 166 180 166 H20 Q14 166 14 160 Z" fill="#000" stroke="#000" stroke-width="16" stroke-linejoin="round"/></mask><mask id="isoML" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><rect x="-20" y="-20" width="240" height="240" fill="#fff"/><path d="M58 148 C80 132 116 126 146 132" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/></mask>
+   <g fill="none" stroke="var(--a,#c0662b)" stroke-width="11" mask="url(#isoMA)"><path d="M25.5 166 V116 A74.5 74.5 0 0 1 174.5 116 V166"/><path d="M47.5 166 V116 A52.5 52.5 0 0 1 152.5 116 V166"/><path d="M69.5 166 V116 A30.5 30.5 0 0 1 130.5 116 V166"/></g>
+   <path d="M14 160 C14 104 186 104 186 160 Q186 166 180 166 H20 Q14 166 14 160 Z" fill="currentColor" mask="url(#isoML)"/>
+  </symbol>
+  <symbol id="logo" viewBox="0 0 490 170">
+   <use href="#iso" x="0" y="0" width="170" height="170"/>
+   <text x="184" y="112" font-family="Young Serif" font-size="104" letter-spacing="-3" fill="currentColor">albor</text>
+   <text x="190" y="150" font-family="Spline Sans Mono" font-weight="500" font-size="14.5" letter-spacing="4.2" fill="var(--sub,#7a6656)">PANADERÍA · MASA MADRE</text>
+  </symbol>
+  <!-- pieza de pan dulce: concha -->
+  <symbol id="concha" viewBox="0 0 120 80">
+   <ellipse cx="60" cy="62" rx="56" ry="14" fill="#c98a45"/>
+   <path d="M6 60 C6 14 114 14 114 60 C96 66 24 66 6 60 Z" fill="var(--tp,#f0b7a4)"/>
+   <g fill="none" stroke="var(--ln,#d98f7a)" stroke-width="3" stroke-linecap="round"><path d="M60 58 C46 52 32 50 20 52"/><path d="M60 58 C50 48 44 42 36 39"/><path d="M60 58 C60 46 60 38 60 32"/><path d="M60 58 C70 48 76 42 84 39"/><path d="M60 58 C74 52 88 50 100 52"/></g>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="demo">Muestra de diseño · panadería ficticia</div>
+
+<nav class="nav"><div class="w">
+ <a class="brand" href="#top"><svg viewBox="0 0 200 200" style="color:#3b2417"><use href="#iso"/></svg>albor</a>
+ <ul><li><a href="#concepto">Concepto</a></li><li><a href="#paleta">Paleta</a></li><li><a href="#tipografia">Tipografía</a></li><li><a href="#versiones">Versiones</a></li><li><a href="#aplicaciones">Aplicaciones</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="w">
+  <div class="rv in">
+   <span class="eyb">Identidad de marca · Panadería artesanal</span>
+   <h1>El pan sale <em>antes que el sol.</em></h1>
+   <p>Albor es una panadería de barrio que hornea dos tradiciones bajo el mismo techo: pan de masa madre de fermentación lenta y pan dulce mexicano hecho a mano. Su marca tenía que oler a horno de madrugada y verse tan cuidada como cada concha.</p>
+   <div class="stats"><div><b data-n="36">0</b>Horas de fermentación</div><div><b data-n="3">0</b>Horneadas al día</div><div><b data-n="24">0</b>Panes en vitrina</div></div>
+  </div>
+  <div class="stage rv in" id="stage">
+   <div class="sun"></div>
+   <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="rp" d="M200 200 m-176 0 a176 176 0 1 1 352 0 a176 176 0 1 1 -352 0"/></defs><text font-family="Spline Sans Mono" font-size="12.5" letter-spacing="6.2" fill="#3b2417" opacity=".55"><textPath href="#rp">HORNEADO AL ALBA · MASA MADRE · PAN DULCE · HECHO A MANO · DESDE LAS 6:30 · </textPath></text></svg>
+   <svg class="mk" id="mk" viewBox="0 0 200 200" aria-label="Isotipo de Albor">
+    <defs><mask id="hMA" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"/><path class="lwm" d="M14 160 C14 104 186 104 186 160 Q186 166 180 166 H20 Q14 166 14 160 Z" fill="#000" stroke="#000" stroke-width="16" stroke-linejoin="round"/></mask><mask id="hML" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><rect x="-20" y="-20" width="240" height="240" fill="#fff"/><path class="sc" d="M58 148 C80 132 116 126 146 132" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/></mask></defs>
+    <g class="gl" fill="none" stroke="#3b2417" stroke-width=".5" stroke-dasharray="2 2"><line x1="0" y1="116" x2="200" y2="116"/><line x1="0" y1="166" x2="200" y2="166"/><line x1="0" y1="118" x2="200" y2="118"/><line x1="100" y1="0" x2="100" y2="200"/><circle cx="100" cy="116" r="80"/><circle cx="100" cy="116" r="58"/><circle cx="100" cy="116" r="36"/><circle cx="100" cy="116" r="25"/><line x1="14" y1="0" x2="14" y2="200"/><line x1="186" y1="0" x2="186" y2="200"/><line x1="0" y1="36" x2="200" y2="36"/></g>
+    <g mask="url(#hMA)"><path class="ar a3" d="M25.5 166 V116 A74.5 74.5 0 0 1 174.5 116 V166"/><path class="ar a2" d="M47.5 166 V116 A52.5 52.5 0 0 1 152.5 116 V166"/><path class="ar a1" d="M69.5 166 V116 A30.5 30.5 0 0 1 130.5 116 V166"/></g>
+    <g class="lw"><path d="M14 160 C14 104 186 104 186 160 Q186 166 180 166 H20 Q14 166 14 160 Z" fill="#3b2417" mask="url(#hML)"/></g>
+   </svg>
+   <div class="ctl"><div class="seg"><button class="on" data-v="logo">Logo</button><button data-v="grid">Retícula</button></div><button class="pill" id="replay">↻ Animar</button></div>
+  </div>
+ </div>
+ <div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+</header>
+
+<section class="s" id="concepto" style="border-top:0"><div class="w">
+ <div class="sh2 rv"><div><span class="num">01 · Concepto</span><h2>Dos panes, <em>un amanecer.</em></h2></div><p>El isotipo junta las dos mitades del negocio en un solo pan: al frente, la hogaza de masa madre con su corte; detrás, los anillos de azúcar de una concha que salen como el sol a las seis de la mañana.</p></div>
+ <div class="cpt">
+  <div class="rv" data-i="I"><svg viewBox="0 0 76 76"><path d="M6 60 C6 26 70 26 70 60 Q70 64 66 64 H10 Q6 64 6 60 Z" fill="#3b2417"/><path d="M22 52 C31 45 45 42 56 45" fill="none" stroke="#fffaf2" stroke-width="3.2" stroke-linecap="round"/></svg><h3>La hogaza</h3><p>Al frente, el pan de masa madre: oscuro, firme y con el corte que el panadero hace a mano antes de hornear. Es la base, literal.</p></div>
+  <div class="rv" data-i="II"><svg viewBox="0 0 76 76"><g fill="none" stroke="#c0662b" stroke-width="4.5"><path d="M10 62 V44 A28 28 0 0 1 66 44 V62"/><path d="M19 62 V44 A19 19 0 0 1 57 44 V62"/><path d="M28 62 V44 A10 10 0 0 1 48 44 V62"/></g></svg><h3>La concha</h3><p>Los anillos son la costra de azúcar del pan dulce más querido de México. Cálidos, dibujados con trazo grueso, sin perder lo artesanal.</p></div>
+  <div class="rv" data-i="III"><svg viewBox="0 0 76 76"><path d="M30 46 A8 8 0 0 1 46 46 Z" fill="#c0662b"/><line x1="6" y1="52" x2="70" y2="52" stroke="#3b2417" stroke-width="3"/><g stroke="#c0662b" stroke-width="3" stroke-linecap="round"><path d="M38 34 V26"/><path d="M26 38 L21 32"/><path d="M50 38 L55 32"/></g></svg><h3>El alba</h3><p>Los anillos también son un sol que se asoma detrás del pan. El aire entre los dos es la hora en que todo empieza: la primera horneada.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="paleta"><div class="w">
+ <div class="sh2 rv"><div><span class="num">02 · Paleta</span><h2>Sacada <em>del horno.</em></h2></div><p>Corteza tostada, piloncillo, el rosa de la concha, trigo, el azul de la talavera de la abuela y harina. Toca un color para copiar su código.</p></div>
+ <div class="pal rv">
+  <button class="sw" data-hex="#3B2417" style="background:#3b2417;color:#fbf5ea"><span class="cp">Copiar</span><b>Corteza</b><span>#3B2417 · principal</span></button>
+  <button class="sw" data-hex="#C0662B" style="background:#c0662b;color:#fff"><span class="cp">Copiar</span><b>Piloncillo</b><span>#C0662B · acento</span></button>
+  <button class="sw" data-hex="#F0B7A4" style="background:#f0b7a4;color:#3b2417"><span class="cp">Copiar</span><b>Concha</b><span>#F0B7A4</span></button>
+  <button class="sw" data-hex="#E6C88F" style="background:#e6c88f;color:#3b2417"><span class="cp">Copiar</span><b>Trigo</b><span>#E6C88F</span></button>
+  <button class="sw" data-hex="#284B8C" style="background:#284b8c;color:#fbf5ea"><span class="cp">Copiar</span><b>Talavera</b><span>#284B8C</span></button>
+  <button class="sw" data-hex="#FBF5EA" style="background:#fbf5ea;color:#3b2417"><span class="cp">Copiar</span><b>Harina</b><span>#FBF5EA</span></button>
+ </div>
+</div></section>
+
+<section class="s" id="tipografia"><div class="w">
+ <div class="sh2 rv"><div><span class="num">03 · Tipografía</span><h2>Redonda como <em>un bolillo.</em></h2></div><p>Young Serif para el logotipo y los titulares: suave, con remates gorditos y un aire de rótulo de barrio. Figtree para textos y la app. Spline Sans Mono para precios, horarios y etiquetas. Escribe abajo para probarlas.</p></div>
+ <div class="typ">
+  <div class="tbox rv"><div class="nm"><span id="tnm">Young Serif · Regular</span><span>Titulares</span></div>
+   <div class="spec" id="sp">Conchas de vainilla, <em>recién salidas.</em></div>
+   <div class="trow"><input id="tin" placeholder="Escribe aquí para probar la tipografía…" maxlength="44"><div class="seg" id="tsw"><button class="on" data-f="serif">Young Serif</button><button data-f="sans">Figtree</button></div></div>
+  </div>
+  <div class="tbox rv"><div class="nm"><span>Figtree · Spline Sans Mono</span><span>Textos y precios</span></div>
+   <p style="font-size:16.5px;color:#5a4636">Hogaza de trigo y centeno con 36 horas de fermentación. Corteza crujiente, miga húmeda y abierta. Sale del horno a las 7:00.</p>
+   <div class="scale">
+    <div><span style="font:400 34px var(--fd);letter-spacing:-.03em">Titular</span><small>Young Serif 400</small></div>
+    <div><span style="font:700 20px var(--fb);letter-spacing:-.02em">Subtítulo de la app</span><small>Figtree 700</small></div>
+    <div><span style="font:400 15.5px var(--fb)">Texto de lectura</span><small>Figtree 400</small></div>
+    <div><span style="font:400 12.5px var(--fm)">Concha · 1 pza · $18 · 7:00</span><small>Spline Mono</small></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="versiones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">04 · Versiones</span><h2>Del toldo <em>a la servilleta.</em></h2></div><p>Horizontal para fachada, web y empaques grandes; isotipo para sellos, etiquetas, la app y el sello de tinta que se estampa en cada bolsa de papel.</p></div>
+ <div class="ver">
+  <div class="vc h rv" style="background:#fffaf2"><svg viewBox="0 0 490 170" style="color:#3b2417"><use href="#logo"/></svg><span class="lab">Principal</span></div>
+  <div class="vc rv" style="background:#3b2417;color:#fbf5ea"><svg viewBox="0 0 200 200" style="color:#fbf5ea;--a:#e6c88f"><use href="#iso"/></svg><span class="lab">Negativo</span></div>
+  <div class="vc rv" style="background:#f0b7a4"><svg viewBox="0 0 200 200" style="color:#3b2417;--a:#3b2417"><use href="#iso"/></svg><span class="lab">Sobre concha</span></div>
+  <div class="vc rv" style="background:#c9a06a"><svg viewBox="0 0 200 200" style="color:#3b2417;--a:#3b2417;opacity:.88"><use href="#iso"/></svg><span class="lab">Sello sobre kraft</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="usos"><div class="w">
+ <div class="sh2 rv"><div><span class="num">05 · Así no</span><h2>Con la receta <em>de siempre.</em></h2></div><p>Cuatro reglas para que el pan se vea igual de antojable en el toldo, en la bolsa y en el celular.</p></div>
+ <div class="wrong">
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#3b2417;transform:scaleX(1.5)"><use href="#iso"/></svg><span class="lab">No estirar</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#7a1fd1;--a:#19d36b"><use href="#iso"/></svg><span class="lab">No cambiar colores</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="overflow:visible"><g transform="translate(0 26)"><path d="M14 160 C14 104 186 104 186 160 Q186 166 180 166 H20 Q14 166 14 160 Z" fill="#3b2417" mask="url(#isoML)"/></g><g transform="translate(22 -34) rotate(12 100 116)" fill="none" stroke="#c0662b" stroke-width="11"><path d="M25.5 116 A74.5 74.5 0 0 1 174.5 116"/><path d="M47.5 116 A52.5 52.5 0 0 1 152.5 116"/><path d="M69.5 116 A30.5 30.5 0 0 1 130.5 116"/></g></svg><span class="lab">No separar</span></div>
+  <div class="wr rv" style="background:#e6c88f"><svg class="l" viewBox="0 0 200 200" style="color:#d9b77a;--a:#efd39e"><use href="#iso"/></svg><span class="lab">Sin contraste</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="aplicaciones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">06 · Aplicaciones</span><h2>La marca, <em>calientita.</em></h2></div><p>El toldo de la fachada, la etiqueta de la hogaza, la app para apartar pan y recogerlo sin fila, la bolsa kraft, la caja de conchas, las redes, la taza y el delantal. La app se puede usar.</p></div>
+ <div class="apps">
+
+  <div class="ap a-fc rv"><span class="tag">Fachada · toldo y vinil</span>
+   <img src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=1600&h=1000&fit=crop&q=80" alt="Fachada de local con aparadores de madera azul y una bicicleta">
+   <svg class="ov" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-label="Toldo y vinil de Albor sobre la fachada">
+    <defs>
+     <linearGradient id="aw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+     <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+     <pattern id="st" width="96" height="10" patternUnits="userSpaceOnUse"><rect width="48" height="10" fill="#fbf5ea"/><rect x="48" width="48" height="10" fill="#284b8c"/></pattern>
+     <clipPath id="vc"><circle cx="420" cy="500" r="104"/></clipPath>
+    </defs>
+    <path d="M168 392 H1488 V470 H168 Z" fill="url(#sh)"/>
+    <path d="M196 222 H1460 L1490 330 H166 Z" fill="url(#st)"/>
+    <path d="M196 222 H1460 L1490 330 H166 Z" fill="url(#aw)"/>
+    <rect x="190" y="214" width="1276" height="12" rx="4" fill="#2a190f"/>
+    <path d="M166 330 H1490 V378 H166 Z" fill="#3b2417"/>
+    <path d="M166 378 Q182 398 198 378 Q214 398 230 378 Q246 398 262 378 Q278 398 294 378 Q310 398 326 378 Q342 398 358 378 Q374 398 390 378 Q406 398 422 378 Q438 398 454 378 Q470 398 486 378 Q502 398 518 378 Q534 398 550 378 Q566 398 582 378 Q598 398 614 378 Q630 398 646 378 Q662 398 678 378 Q694 398 710 378 Q726 398 742 378 Q758 398 774 378 Q790 398 806 378 Q822 398 838 378 Q854 398 870 378 Q886 398 902 378 Q918 398 934 378 Q950 398 966 378 Q982 398 998 378 Q1014 398 1030 378 Q1046 398 1062 378 Q1078 398 1094 378 Q1110 398 1126 378 Q1142 398 1158 378 Q1174 398 1190 378 Q1206 398 1222 378 Q1238 398 1254 378 Q1270 398 1286 378 Q1302 398 1318 378 Q1334 398 1350 378 Q1366 398 1382 378 Q1398 398 1414 378 Q1430 398 1446 378 Q1462 398 1478 378 Q1484 390 1490 378 Z" fill="#3b2417"/>
+    <use href="#iso" x="672" y="331" width="46" height="46" style="color:#fbf5ea;--a:#e6c88f"/>
+    <text x="728" y="368" font-family="Young Serif" font-size="36" fill="#fbf5ea">albor</text>
+    <text x="842" y="364" font-family="Spline Sans Mono" font-size="15" letter-spacing="4" fill="#e6c88f">· PAN DE MASA MADRE Y PAN DULCE</text>
+    <g opacity=".93">
+     <circle cx="420" cy="500" r="104" fill="none" stroke="#fbf5ea" stroke-width="3"/>
+     <circle cx="420" cy="500" r="94" fill="#fbf5ea" opacity=".9"/>
+     <use href="#iso" x="368" y="440" width="104" height="104" style="color:#3b2417"/>
+     <text x="420" y="566" text-anchor="middle" font-family="Spline Sans Mono" font-size="10" letter-spacing="2" fill="#3b2417">DESDE LAS 6:30</text>
+    </g>
+    <text x="815" y="560" text-anchor="middle" font-family="Spline Sans Mono" font-size="13" letter-spacing="3" fill="#fbf5ea" opacity=".9">ABIERTO</text>
+    <text x="815" y="582" text-anchor="middle" font-family="Spline Sans Mono" font-size="13" letter-spacing="2" fill="#fbf5ea" opacity=".9">6:30 – 20:00</text>
+   </svg>
+   <span class="lbl2">Toldo de lona · 7.6 × 1.1 m</span>
+  </div>
+
+  <div class="ap a-tg rv"><span class="tag">Etiqueta de hogaza</span>
+   <img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=900&h=1100&fit=crop&q=80" alt="Hogaza de masa madre enharinada sobre mesa de madera">
+   <svg class="ov" viewBox="0 0 900 1100" preserveAspectRatio="xMidYMid slice" aria-label="Etiqueta colgante de Albor">
+    <path d="M218 814 C240 760 300 736 318 714" fill="none" stroke="#e8dcc6" stroke-width="4"/>
+    <g transform="translate(6 -50) rotate(-11 230 960)">
+     <path d="M110 830 H350 V1080 H110 Z" fill="#000" opacity=".25" transform="translate(10 14)"/>
+     <path d="M140 830 H320 L350 860 V1080 H110 V860 Z" fill="#c9a06a"/>
+     <circle cx="230" cy="862" r="10" fill="#4a3424"/>
+     <use href="#iso" x="186" y="888" width="88" height="88" style="color:#3b2417;--a:#3b2417"/>
+     <text x="230" y="1008" text-anchor="middle" font-family="Young Serif" font-size="34" fill="#3b2417">albor</text>
+     <line x1="150" y1="1024" x2="310" y2="1024" stroke="#3b2417" stroke-width="1.5" opacity=".5"/>
+     <text x="230" y="1046" text-anchor="middle" font-family="Spline Sans Mono" font-size="11.5" letter-spacing="2" fill="#3b2417">HOGAZA DE CENTENO</text>
+     <text x="230" y="1064" text-anchor="middle" font-family="Spline Sans Mono" font-size="10" letter-spacing="2" fill="#5a3f2a">36 H · 800 G · $98</text>
+    </g>
+   </svg>
+  </div>
+
+  <div class="ap a-app rv"><span class="tag">App · pedido para recoger · tócala</span>
+   <div class="phone"><div class="scr">
+    <div class="hi"><svg viewBox="0 0 200 200" style="color:#3b2417"><use href="#iso"/></svg><small>Sucursal Centro</small></div>
+    <h6>Aparta tu pan, <em>sin fila.</em></h6>
+    <div class="sub">Próxima horneada · 7:00</div>
+    <div class="its" id="its">
+     <div class="it" data-p="18"><svg viewBox="0 0 120 80"><use href="#concha" style="--tp:#f0b7a4;--ln:#d98f7a"/></svg><div><b>Concha</b><small>Vainilla · $18</small></div><div class="qt"><button aria-label="Quitar concha">−</button><span>0</span><button class="p" aria-label="Agregar concha">+</button></div></div>
+     <div class="it" data-p="24"><svg viewBox="0 0 34 34"><path d="M4 22 C8 10 26 10 30 22 C24 26 10 26 4 22 Z" fill="#d9a15b"/><g stroke="#9a5a22" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M11 13 L13 22"/><path d="M17 11.5 V23"/><path d="M23 13 L21 22"/></g></svg><div><b>Cuerno</b><small>Mantequilla · $24</small></div><div class="qt"><button aria-label="Quitar cuerno">−</button><span>0</span><button class="p" aria-label="Agregar cuerno">+</button></div></div>
+     <div class="it" data-p="22"><svg viewBox="0 0 34 34"><path d="M17 29 C6 23 2 13 8 8 C12 5 17 8 17 12 C17 8 22 5 26 8 C32 13 28 23 17 29 Z" fill="#d9a15b"/><g fill="none" stroke="#8a4f1c" stroke-width="1.5" stroke-linecap="round"><path d="M17 13 C17 8 10 8 10 13 C10 16 14 17 15 14"/><path d="M17 13 C17 8 24 8 24 13 C24 16 20 17 19 14"/><path d="M17 14 V27"/></g></svg><div><b>Oreja</b><small>Hojaldre · $22</small></div><div class="qt"><button aria-label="Quitar oreja">−</button><span>0</span><button class="p" aria-label="Agregar oreja">+</button></div></div>
+     <div class="it" data-p="34"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="12" fill="#c98a45"/><path d="M17 17 m0 -3 a3 3 0 1 1 -3 3 a6 6 0 0 1 6 -6 a8 8 0 0 1 3 14" fill="none" stroke="#7a3f14" stroke-width="1.6" stroke-linecap="round"/><path d="M8 13 C12 15 22 15 27 12" stroke="#fbf5ea" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div><b>Rol de canela</b><small>Glaseado · $34</small></div><div class="qt"><button aria-label="Quitar rol">−</button><span>0</span><button class="p" aria-label="Agregar rol">+</button></div></div>
+     <div class="it" data-p="98"><svg viewBox="0 0 200 200"><path d="M20 80 H180 A80 70 0 0 1 20 80 Z" fill="#6b4226" transform="translate(0 -10)"/><path d="M20 80 C20 30 180 30 180 80 Z" fill="#8a5a33" transform="translate(0 -10)"/><path d="M50 70 C80 40 120 40 150 70" stroke="#efe3cf" stroke-width="10" fill="none" stroke-linecap="round" transform="translate(0 -6)"/></svg><div><b>Hogaza de centeno</b><small>Masa madre · $98</small></div><div class="qt"><button aria-label="Quitar hogaza">−</button><span>0</span><button class="p" aria-label="Agregar hogaza">+</button></div></div>
+    </div>
+    <div class="lab2">Hora de recogida</div>
+    <div class="hrs" id="hrs"><button data-h="7:00">7:00</button><button class="on" data-h="8:30">8:30</button><button data-h="13:00">13:00</button><button data-h="18:00">18:00</button></div>
+    <div class="tot"><span id="tc">0 piezas<br>Recoges 8:30</span><b id="tt">$0</b></div>
+    <button class="go" id="go">Apartar pan</button>
+   </div></div>
+  </div>
+
+  <div class="ap a-bx rv"><span class="tag">Papel, bolsa kraft y caja de conchas</span>
+   <svg class="bx" viewBox="0 0 640 530" aria-label="Papel de envoltura, bolsa kraft y caja de conchas con la marca Albor">
+    <defs><pattern id="pp" width="54" height="54" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><use href="#iso" x="8" y="8" width="38" height="38" style="color:#c0662b;--a:#c0662b" opacity=".35"/><use href="#iso" x="35" y="35" width="38" height="38" style="color:#284b8c;--a:#284b8c" opacity=".25"/><use href="#iso" x="-19" y="35" width="38" height="38" style="color:#284b8c;--a:#284b8c" opacity=".25"/></pattern></defs>
+    <g transform="rotate(-7 330 170)"><rect x="96" y="22" width="470" height="300" rx="3" fill="#000" opacity=".08" transform="translate(8 10)"/><rect x="96" y="22" width="470" height="300" rx="3" fill="#fbf5ea"/><rect x="96" y="22" width="470" height="300" rx="3" fill="url(#pp)"/><text x="550" y="306" text-anchor="end" font-family="Spline Sans Mono" font-size="10" letter-spacing="2.4" fill="#3b2417" opacity=".7">PAPEL ENCERADO · ENVOLTURA</text></g>
+    <g transform="translate(0 110)">
+    <ellipse cx="320" cy="398" rx="290" ry="15" fill="#3b2417" opacity=".16"/>
+    <!-- bolsa kraft -->
+    <path d="M58 112 H252 L262 392 H48 Z" fill="#c9a06a"/>
+    <path d="M58 112 H252 L250 132 H60 Z" fill="#b58a54"/>
+    <path d="M58 84 H252 V112 H58 Z" fill="#d6b07a"/>
+    <path d="M58 84 L66 112 M100 84 L108 112 M150 84 L158 112 M200 84 L208 112" stroke="#b58a54" stroke-width="1.5" opacity=".6"/>
+    <circle cx="155" cy="112" r="26" fill="#f0b7a4"/>
+    <use href="#iso" x="137" y="94" width="36" height="36" style="color:#3b2417;--a:#3b2417"/>
+    <use href="#iso" x="105" y="178" width="100" height="100" style="color:#3b2417;--a:#3b2417"/>
+    <text x="155" y="318" text-anchor="middle" font-family="Young Serif" font-size="42" fill="#3b2417">albor</text>
+    <text x="155" y="342" text-anchor="middle" font-family="Spline Sans Mono" font-size="9" letter-spacing="1.5" fill="#4a3424">PAN DEL DÍA · HECHO A MANO</text>
+    <text x="155" y="374" text-anchor="middle" font-family="Spline Sans Mono" font-size="8.5" letter-spacing="2" fill="#6d5236">ALBOR.EXAMPLE</text>
+    <!-- caja: tapa abierta -->
+    <path d="M318 196 L340 96 H588 L610 196 Z" fill="#fbf5ea"/>
+    <path d="M340 96 H588 L592 114 H336 Z" fill="#284b8c"/>
+    <use href="#iso" x="436" y="122" width="56" height="56" style="color:#284b8c;--a:#c0662b"/>
+    <path d="M318 196 H610 V214 H318 Z" fill="#e6dccb"/>
+    <!-- conchas -->
+    <use href="#concha" x="324" y="186" width="104" height="70" style="--tp:#f0b7a4;--ln:#d98f7a"/>
+    <use href="#concha" x="414" y="180" width="104" height="70" style="--tp:#5a3424;--ln:#3b2417"/>
+    <use href="#concha" x="502" y="186" width="104" height="70" style="--tp:#f7e9cc;--ln:#e0c48e"/>
+    <!-- caja: frente -->
+    <path d="M310 238 H618 V392 H310 Z" fill="#fbf5ea"/>
+    <path d="M310 238 H618 V256 H310 Z" fill="#284b8c"/>
+    <g fill="#fbf5ea"><circle cx="330" cy="247" r="3"/><circle cx="356" cy="247" r="3"/><circle cx="382" cy="247" r="3"/><circle cx="408" cy="247" r="3"/><circle cx="434" cy="247" r="3"/><circle cx="460" cy="247" r="3"/><circle cx="486" cy="247" r="3"/><circle cx="512" cy="247" r="3"/><circle cx="538" cy="247" r="3"/><circle cx="564" cy="247" r="3"/><circle cx="590" cy="247" r="3"/></g>
+    <use href="#logo" x="350" y="280" width="228" height="79" style="color:#3b2417"/>
+    <text x="464" y="378" text-anchor="middle" font-family="Spline Sans Mono" font-size="9.5" letter-spacing="2.4" fill="#284b8c">MEDIA DOCENA · CONCHAS SURTIDAS</text>
+   </g>
+   </svg>
+  </div>
+
+  <div class="ap a-ig rv"><span class="tag">Post de Instagram</span>
+   <div class="igp">
+    <div class="hd"><span class="av"><svg viewBox="0 0 200 200" style="color:#3b2417;--a:#3b2417"><use href="#iso"/></svg></span><div>albor.panaderia<small>Panadería de barrio</small></div></div>
+    <div class="sq"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&h=1000&fit=crop&q=80" alt="Hogazas de pan con semillas y espigas de trigo">
+     <span class="bd"><span><b>36 h</b>de reposo</span></span>
+     <div class="ov"><small>Sábado de centeno</small><b>La paciencia <em>también se hornea.</em></b></div></div>
+    <div class="tx"><b>albor.panaderia</b> La hogaza de centeno sale a las 7:00 y vuela. Apártala desde la app y recógela sin fila 🍞</div>
+   </div>
+  </div>
+
+  <div class="ap a-mg rv"><span class="tag">Taza y delantal</span>
+   <svg class="mg" viewBox="0 0 640 420" aria-label="Taza y delantal con la marca Albor">
+    <ellipse cx="320" cy="398" rx="280" ry="14" fill="#3b2417" opacity=".18"/>
+    <!-- delantal -->
+    <path d="M178 40 C178 18 238 18 238 40" fill="none" stroke="#2a190f" stroke-width="6"/>
+    <path d="M160 40 H256 L262 140 C300 150 330 160 346 170 L330 392 H86 L70 170 C86 160 116 150 154 140 Z" fill="#3b2417"/>
+    <path d="M70 170 C40 176 24 186 14 196 M346 170 C376 176 392 186 402 196" stroke="#2a190f" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M120 270 H296 V330 H120 Z" fill="#2f1c11"/>
+    <path d="M208 270 V330" stroke="#24150c" stroke-width="2" stroke-dasharray="4 4"/>
+    <g stroke="#e6c88f" stroke-width="1.2" stroke-dasharray="3 3" fill="none" opacity=".7"><path d="M164 44 H252 L258 142"/></g>
+    <use href="#iso" x="176" y="150" width="64" height="64" style="color:#e6c88f;--a:#f0b7a4"/>
+    <text x="208" y="242" text-anchor="middle" font-family="Young Serif" font-size="26" fill="#e6c88f">albor</text>
+    <!-- taza -->
+    <path d="M530 262 C566 262 576 300 548 330 C540 338 528 342 518 344" fill="none" stroke="#fbf5ea" stroke-width="15" stroke-linecap="round"/>
+    <path d="M400 228 H540 L532 380 C530 392 520 398 508 398 H432 C420 398 410 392 408 380 Z" fill="#fbf5ea"/>
+    <ellipse cx="470" cy="228" rx="70" ry="13" fill="#e9dfcc"/>
+    <ellipse cx="470" cy="230" rx="62" ry="9" fill="#5a3424"/>
+    <path d="M404 296 H536 L534 322 H406 Z" fill="#284b8c"/>
+    <use href="#iso" x="440" y="248" width="60" height="60" style="color:#284b8c;--a:#c0662b"/>
+    <text x="470" y="314" text-anchor="middle" font-family="Spline Sans Mono" font-size="9.5" letter-spacing="3" fill="#fbf5ea">CAFÉ DE OLLA</text>
+    <g fill="none" stroke="#3b2417" stroke-width="5" stroke-linecap="round" opacity=".35"><path d="M450 206 c-7 -9 7 -14 0 -26"/><path d="M472 202 c-7 -9 7 -14 0 -26"/><path d="M494 206 c-7 -9 7 -14 0 -26"/></g>
+   </svg>
+  </div>
+
+ </div>
+</div></section>
+
+<section class="fin"><div class="w rv">
+ <svg viewBox="0 0 200 200" style="color:#fbf5ea;--a:#f0b7a4"><use href="#iso"/></svg>
+ <h2>Una marca que <em>huele a pan.</em></h2>
+ <p>Todo lo necesario para que la marca se viva igual en el toldo, en la vitrina, en la bolsa de papel y en el celular de cada vecino.</p>
+ <div class="del"><span>Logo en SVG, PDF y PNG</span><span>Manual de marca</span><span>Toldo y viniles</span><span>Etiquetas y sellos de tinta</span><span>Bolsas y cajas</span><span>Diseño de app de pedidos</span><span>Plantillas de redes</span><span>Uniformes y vajilla</span></div>
+</div></section>
+
+<footer><div class="w"><span>Muestra de diseño · panadería ficticia creada para este portafolio</span><span>Fotografía: Unsplash</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mk=$('#mk');function play(){mk.classList.remove('play');void mk.getBoundingClientRect();mk.classList.add('play')}
+setTimeout(play,300);$('#replay').onclick=play;
+$$('#stage .seg button').forEach(b=>b.onclick=()=>{$$('#stage .seg button').forEach(x=>x.classList.toggle('on',x===b));$('#stage').classList.toggle('gr',b.dataset.v==='grid')});
+// marquee: pan del día
+const P=[['Conchas','6:30'],['Cuernos','6:30'],['Hogaza de centeno','7:00'],['Orejas','7:00'],['Bolillo','7:30'],['Rol de canela','11:00'],['Polvorones','11:00'],['Garibaldis','17:00'],['Baguette de masa madre','17:00']];
+const r=P.map(([n,h])=>`<span>${n}<small>${h}</small></span><i></i>`).join('');$('#mq').innerHTML=r+r;
+// counters
+function count(el){const n=+el.dataset.n;let t0;const go=t=>{t0??=t;const k=Math.min(1,(t-t0)/1300);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
+setTimeout(()=>$$('[data-n]').forEach(count),500);
+// toast + palette
+let tt;function toast(t,c){$('#toastt').textContent=t;$('#toasti').style.background=c;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2100)}
+$$('.sw').forEach(s=>s.onclick=()=>{const h=s.dataset.hex;try{navigator.clipboard&&navigator.clipboard.writeText(h).catch(()=>{})}catch(e){}toast(h+' copiado',h)});
+// type tester
+const sp=$('#sp'),orig=sp.innerHTML;$('#tin').oninput=e=>{const v=e.target.value.trim();if(!v){sp.innerHTML=orig;return}sp.textContent=v};
+$$('#tsw button').forEach(b=>b.onclick=()=>{$$('#tsw button').forEach(x=>x.classList.toggle('on',x===b));const s=b.dataset.f==='sans';sp.classList.toggle('sans',s);$('#tnm').textContent=s?'Figtree · Bold':'Young Serif · Regular'});
+// pickup app
+const Q=new Map();let H='8:30';const mx=v=>'$'+v.toLocaleString('es-MX');
+function upd(){let n=0,t=0;$$('#its .it').forEach(it=>{const q=Q.get(it)||0;n+=q;t+=q*+it.dataset.p;it.querySelector('.qt span').textContent=q;it.classList.toggle('on',q>0)});
+ $('#tt').textContent=mx(t);$('#tc').innerHTML=`${n} ${n===1?'pieza':'piezas'}<br>Recoges ${H}`;$('#go').textContent=n?`Apartar pan · ${mx(t)}`:'Apartar pan'}
+$$('#its .it').forEach(it=>{const [m,p]=it.querySelectorAll('.qt button');p.onclick=()=>{Q.set(it,Math.min(12,(Q.get(it)||0)+1));upd()};m.onclick=()=>{Q.set(it,Math.max(0,(Q.get(it)||0)-1));upd()}});
+const its=$$('#its .it');Q.set(its[0],2);Q.set(its[1],1);Q.set(its[4],1);
+$$('#hrs button').forEach(b=>b.onclick=()=>{$$('#hrs button').forEach(x=>x.classList.toggle('on',x===b));H=b.dataset.h;upd()});upd();
+$('#go').onclick=()=>{let n=0;Q.forEach(v=>n+=v);n?toast(`Listo: ${n} ${n===1?'pieza':'piezas'} para recoger a las ${H}`,'#f0b7a4'):toast('Agrega al menos una pieza','#c0662b')};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
