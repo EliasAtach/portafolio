@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Julián Ferro · Identidad de marca personal · Muestra</title>
+<meta name="description" content="Identidad de marca personal para un terapeuta Gestalt y sistémico: logo, paleta, tipografía, versiones, usos incorrectos y aplicaciones en Instagram, pódcast, YouTube y curso en línea.">
+<meta name="theme-color" content="#efe6d8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--arena:#efe6d8;--crema:#f8f3ea;--tinta:#2e2a26;--arcilla:#c4694a;--salvia:#8a9a7b;--niebla:#d9ddd2;--miel:#e3b266;--mut:#7a7168;--line:rgba(46,42,38,.14);--fs:'Fraunces',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fm:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--arena);color:var(--tinta);font:400 16.5px/1.6 var(--fb);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.w{width:min(1240px,100% - 80px);margin:0 auto}
+em{font-family:var(--fs);font-style:italic;font-weight:400}
+.grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.demo{background:var(--tinta);color:var(--arena);font:500 11.5px var(--fm);letter-spacing:.08em;text-align:center;padding:8px 14px;text-transform:uppercase}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(239,230,216,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.nav .brand{display:flex;align-items:center;gap:10px;font:500 17px var(--fs)}
+.nav .brand svg{width:28px;height:28px}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav ul a{font:500 13.5px var(--fb);padding:8px 14px;border-radius:99px;color:#5d554d;transition:.3s}
+.nav ul a:hover,.nav ul a.on{background:var(--tinta);color:var(--arena)}
+
+/* hero */
+.hero{padding:90px 0 70px;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.eyb{font:500 12px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px}
+.eyb:before{content:"";width:28px;height:1px;background:currentColor}
+.hero h1{font:300 clamp(54px,7.2vw,112px)/.95 var(--fs);letter-spacing:-.035em;margin:26px 0 26px}
+.hero h1 em{color:var(--arcilla)}
+.hero p.lead{font-size:18.5px;color:#5d554d;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chips span{font:500 12px var(--fm);border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:#5d554d}
+.stage{position:relative;aspect-ratio:1;border-radius:32px;background:var(--crema);display:grid;place-items:center;overflow:hidden;box-shadow:0 40px 80px -50px rgba(46,42,38,.5)}
+.stage .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
+.stage .b1{width:60%;height:60%;background:var(--miel);left:-10%;top:-10%;animation:fl 12s ease-in-out infinite}
+.stage .b2{width:55%;height:55%;background:var(--salvia);right:-12%;bottom:-12%;animation:fl 15s ease-in-out infinite reverse}
+@keyframes fl{50%{transform:translate(8%,6%) scale(1.08)}}
+.stage .mk{position:relative;width:52%;z-index:2}
+.stage .grid-ov{position:absolute;inset:0;z-index:3;opacity:0;transition:opacity .6s;pointer-events:none}
+.stage.gr .grid-ov{opacity:1}
+.stage.gr .mk{opacity:.85}
+.stage .ctl{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;z-index:4}
+.seg{display:flex;background:rgba(46,42,38,.08);border-radius:99px;padding:4px}
+.seg button{font:500 12px var(--fm);padding:7px 13px;border-radius:99px;color:#5d554d;transition:.3s}
+.seg button.on{background:var(--tinta);color:var(--arena)}
+.pill{font:500 12px var(--fm);padding:8px 14px;border-radius:99px;background:rgba(46,42,38,.08);color:#5d554d;transition:.3s}
+.pill:hover{background:var(--tinta);color:var(--arena)}
+.stage .wm{position:absolute;left:0;right:0;top:24px;text-align:center;font:500 11px var(--fm);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);z-index:4}
+
+/* logo animation */
+.mk .ring{fill:none;stroke:var(--tinta);stroke-width:7;stroke-linecap:round;stroke-dasharray:540;stroke-dashoffset:540}
+.mk .ring2{fill:none;stroke:var(--arcilla);stroke-width:7;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420}
+.mk .dt{fill:var(--arcilla);transform-origin:center;transform-box:fill-box;transform:scale(0)}
+.mk.play .ring{animation:dr 1.8s .1s cubic-bezier(.65,0,.35,1) forwards}
+.mk.play .ring2{animation:dr 1.6s .7s cubic-bezier(.65,0,.35,1) forwards}
+.mk.play .dt{animation:pop .7s 1.9s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes pop{to{transform:scale(1)}}
+
+/* sections */
+section.s{padding:110px 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:50px}
+.sh h2{font:300 clamp(40px,5vw,72px)/1 var(--fs);letter-spacing:-.03em}
+.sh h2 em{color:var(--arcilla)}
+.sh p{color:#5d554d;max-width:470px;justify-self:end}
+.num{font:500 12px var(--fm);color:var(--arcilla);letter-spacing:.1em;display:block;margin-bottom:14px}
+
+/* concept */
+.concept{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.concept div{background:var(--crema);border-radius:24px;padding:34px 30px;border:1px solid var(--line)}
+.concept svg{width:64px;height:64px;margin-bottom:26px}
+.concept h3{font:400 26px/1.15 var(--fs);margin-bottom:10px}
+.concept p{color:#5d554d;font-size:15.5px}
+
+/* palette */
+.pal{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;gap:12px}
+.sw{border-radius:22px;min-height:240px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;position:relative;transition:transform .4s cubic-bezier(.2,.8,.2,1);border:1px solid rgba(0,0,0,.06);text-align:left}
+.sw:hover{transform:translateY(-6px)}
+.sw b{font:400 22px var(--fs)}
+.sw span{font:500 11.5px var(--fm);opacity:.75;margin-top:4px;display:block}
+.sw .cp{position:absolute;top:16px;right:16px;font:500 11px var(--fm);opacity:0;transition:.3s;background:rgba(255,255,255,.25);padding:5px 9px;border-radius:99px}
+.sw:hover .cp{opacity:1}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--tinta);color:var(--arena);padding:12px 18px 12px 12px;border-radius:99px;display:flex;align-items:center;gap:10px;font:500 13.5px var(--fb);z-index:90;transition:transform .45s cubic-bezier(.2,.8,.2,1);opacity:0;visibility:hidden}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast i{width:22px;height:22px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.4)}
+
+/* type */
+.typ{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+.tbox{background:var(--crema);border:1px solid var(--line);border-radius:24px;padding:34px;display:flex;flex-direction:column;gap:18px}
+.tbox .nm{display:flex;justify-content:space-between;font:500 11.5px var(--fm);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.spec{font:300 clamp(40px,4.6vw,68px)/1.02 var(--fs);letter-spacing:-.03em;min-height:2.1em;word-break:break-word}
+.spec em{color:var(--arcilla)}
+.tbox input{font:400 15px var(--fb);padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--arena);color:var(--tinta);outline:none;transition:border-color .3s}
+.tbox input:focus{border-color:var(--tinta)}
+.abc{font:400 30px var(--fs);letter-spacing:.02em;color:#5d554d}
+.scale{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.scale small{font:500 11px var(--fm);color:var(--mut)}
+
+/* versions */
+.ver{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.vc{aspect-ratio:1;border-radius:22px;display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.vc svg{width:46%}
+.vc .lab{position:absolute;left:16px;bottom:14px;font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.vc.h svg{width:84%}
+
+/* wrong */
+.wrong{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.wr{aspect-ratio:1;border-radius:22px;display:grid;place-items:center;position:relative;background:var(--crema);border:1px solid var(--line);overflow:hidden}
+.wr svg.l{width:46%}
+.wr:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),#d23d2a calc(50% - 1px),#d23d2a calc(50% + 1px),transparent calc(50% + 1px))}
+.wr .lab{position:absolute;left:16px;bottom:14px;font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#b8381f;z-index:2}
+
+/* applications */
+.apps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px}
+.ap{border-radius:26px;overflow:hidden;position:relative;background:var(--niebla);border:1px solid var(--line)}
+.ap .tag{position:absolute;left:16px;top:16px;z-index:6;font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:rgba(248,243,234,.92);padding:6px 11px;border-radius:99px}
+.a-ig{grid-column:span 5;padding:70px 40px 40px;background:#e4dccd;display:grid;place-items:center}
+.a-st{grid-column:span 3;padding:70px 26px 34px;background:var(--salvia);display:grid;place-items:center}
+.a-pod{grid-column:span 4;padding:70px 34px 34px;background:var(--tinta);display:grid;place-items:center}
+.a-yt{grid-column:span 7;padding:70px 34px 34px;background:#d7cfc1;display:grid;place-items:center}
+.a-cur{grid-column:span 5;padding:70px 26px 0;background:var(--miel);display:flex;align-items:flex-end;justify-content:center}
+.a-full{grid-column:span 12;min-height:520px}
+
+/* IG post */
+.igp{width:100%;max-width:380px;background:#fff;border-radius:14px;box-shadow:0 30px 60px -30px rgba(46,42,38,.55);overflow:hidden;font-family:var(--fb)}
+.igp .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;font:600 13px var(--fb)}
+.igp .hd .av{width:30px;height:30px;border-radius:50%;background:var(--arena);display:grid;place-items:center}
+.igp .hd .av svg{width:20px}
+.igp .hd small{display:block;font:400 11px var(--fb);color:#888}
+.igp .sq{aspect-ratio:1;background:var(--arcilla);color:var(--crema);padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.igp .sq q{quotes:none;font:300 31px/1.08 var(--fs);letter-spacing:-.02em;position:relative;z-index:2}
+.igp .sq q em{color:var(--tinta)}
+.igp .sq .ft{display:flex;justify-content:space-between;align-items:center;font:500 10.5px var(--fm);letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:2}
+.igp .sq .ft svg{width:26px}
+.igp .sq .bg{position:absolute;right:-24%;bottom:-24%;width:70%;opacity:.18}
+.igp .ac{display:flex;gap:14px;padding:10px 12px 4px}
+.igp .ac svg{width:22px;height:22px;stroke:#222;fill:none;stroke-width:1.8}
+.igp .tx{padding:2px 12px 12px;font-size:12.5px;line-height:1.45}
+.igp .dots{display:flex;gap:4px;justify-content:center;padding-top:2px}
+.igp .dots i{width:5px;height:5px;border-radius:50%;background:#ccc}.igp .dots i:first-child{background:#3897f0}
+
+/* phone stories */
+.phone{width:100%;max-width:230px;aspect-ratio:9/19;border-radius:34px;background:#111;padding:8px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
+.phone .scr{width:100%;height:100%;border-radius:27px;overflow:hidden;position:relative;background:var(--tinta)}
+.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,42,38,.45),rgba(46,42,38,.0) 30%,rgba(46,42,38,.0) 45%,rgba(46,42,38,.85))}
+.story .bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:3px;z-index:3}
+.story .bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden;position:relative}
+.story .bars i:first-child:after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:bar 5s linear infinite}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.story .u{position:absolute;top:20px;left:12px;z-index:3;display:flex;align-items:center;gap:7px;color:#fff;font:600 11px var(--fb)}
+.story .u span{width:22px;height:22px;border-radius:50%;background:var(--arena);display:grid;place-items:center}
+.story .u span svg{width:15px}
+.story .c{position:absolute;left:16px;right:16px;bottom:22px;z-index:3;color:#fff}
+.story .c b{display:block;font:300 25px/1.05 var(--fs);letter-spacing:-.02em}
+.story .c b em{color:var(--miel)}
+.story .poll{margin-top:12px;background:rgba(255,255,255,.92);border-radius:12px;padding:8px;color:var(--tinta);font:600 11px var(--fb);display:grid;gap:5px}
+.story .poll div{border-radius:8px;padding:6px 8px;background:var(--arena);display:flex;justify-content:space-between}
+.story .poll div:first-child{background:linear-gradient(90deg,#e8c7b9 64%,var(--arena) 64%)}
+
+/* podcast */
+.pod{width:100%;max-width:320px}
+.pod .cv{aspect-ratio:1;border-radius:14px;background:var(--salvia);position:relative;overflow:hidden;padding:24px;display:flex;flex-direction:column;justify-content:space-between;color:var(--crema);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.pod .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;opacity:.55;filter:grayscale(1) contrast(1.1)}
+.pod .cv>*{position:relative;z-index:2}
+.pod .cv small{font:500 10px var(--fm);letter-spacing:.16em;text-transform:uppercase}
+.pod .cv b{font:300 38px/.95 var(--fs);letter-spacing:-.03em}
+.pod .cv b em{color:var(--arena)}
+.pod .cv .bt{display:flex;justify-content:space-between;align-items:center;font:500 10px var(--fm);letter-spacing:.1em;text-transform:uppercase}
+.pod .cv .bt svg{width:30px}
+.pod .pl{margin-top:16px;color:var(--arena)}
+.pod .pl .t{font:600 14px var(--fb)}
+.pod .pl .t2{font:400 12.5px var(--fb);opacity:.6;margin-bottom:12px}
+.pod .wave{display:flex;align-items:center;gap:2.5px;height:30px}
+.pod .wave i{flex:1;background:rgba(239,230,216,.35);border-radius:2px}
+.pod .wave i.on{background:var(--arcilla)}
+.pod .row{display:flex;justify-content:space-between;font:500 10.5px var(--fm);opacity:.6;margin-top:6px}
+
+/* youtube */
+.yt{width:100%;max-width:640px}
+.yt .th{aspect-ratio:16/9;border-radius:14px;overflow:hidden;position:relative;background:var(--arena);box-shadow:0 30px 60px -28px rgba(46,42,38,.6)}
+.yt .th img{position:absolute;right:0;top:0;width:52%;height:100%;object-fit:cover}
+.yt .th .l{position:absolute;left:0;top:0;bottom:0;width:58%;background:var(--arena);clip-path:polygon(0 0,100% 0,86% 100%,0 100%);padding:7% 0 7% 6%;display:flex;flex-direction:column;justify-content:space-between}
+.yt .th .l small{font:500 clamp(8px,1vw,11px) var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--arcilla)}
+.yt .th .l b{font:400 clamp(17px,3.3vw,46px)/.95 var(--fs);letter-spacing:-.035em;max-width:90%}
+.yt .th .l b em{color:var(--arcilla)}
+.yt .th .l .lg{display:flex;align-items:center;gap:8px;font:500 clamp(10px,1.1vw,13px) var(--fs)}
+.yt .th .l .lg svg{width:clamp(18px,2.2vw,26px)}
+.yt .th .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.8);color:#fff;font:600 11px var(--fb);padding:2px 5px;border-radius:4px}
+.yt .th .stk{position:absolute;right:44%;top:12%;background:var(--miel);color:var(--tinta);font:600 clamp(9px,1vw,12px) var(--fb);padding:5px 10px;border-radius:99px;transform:rotate(6deg);z-index:2}
+.yt .mt{display:flex;gap:12px;margin-top:14px}
+.yt .mt .av{width:36px;height:36px;border-radius:50%;background:var(--crema);display:grid;place-items:center;flex:none}
+.yt .mt .av svg{width:24px}
+.yt .mt b{display:block;font:600 15px/1.3 var(--fb)}
+.yt .mt span{font-size:13px;color:#6d655c}
+
+/* course page */
+.br{width:100%;max-width:520px;background:var(--crema);border-radius:14px 14px 0 0;box-shadow:0 -10px 60px -20px rgba(46,42,38,.4);overflow:hidden}
+.br .bb{height:30px;background:#e9e1d3;display:flex;align-items:center;gap:6px;padding:0 12px}
+.br .bb i{width:8px;height:8px;border-radius:50%;background:#cfc5b4}
+.br .bb span{margin-left:10px;font:400 10.5px var(--fm);color:#8a8175}
+.br .ct{padding:22px 24px 0}
+.br .cn{display:flex;justify-content:space-between;align-items:center;font:500 12px var(--fb)}
+.br .cn .lg{display:flex;gap:7px;align-items:center;font:500 14px var(--fs)}
+.br .cn .lg svg{width:20px}
+.br .cn a{background:var(--tinta);color:var(--arena);padding:6px 12px;border-radius:99px;font-size:11px}
+.br .hd2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:20px;align-items:center}
+.br .hd2 small{font:500 9.5px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--arcilla)}
+.br .hd2 b{display:block;font:300 28px/1 var(--fs);letter-spacing:-.03em;margin:8px 0}
+.br .hd2 b em{color:var(--arcilla)}
+.br .hd2 p{font-size:11.5px;color:#6d655c;line-height:1.45}
+.br .hd2 img{border-radius:12px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.br .buy{display:flex;align-items:center;gap:10px;margin-top:12px}
+.br .buy span{font:400 20px var(--fs)}
+.br .buy a{background:var(--arcilla);color:#fff;font:600 11px var(--fb);padding:8px 13px;border-radius:99px}
+.br .mods{margin-top:18px;border-top:1px solid var(--line);display:grid}
+.br .mods div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
+.br .mods div span:first-child{display:flex;gap:10px}
+.br .mods i{font:500 10px var(--fm);color:var(--arcilla);font-style:normal;padding-top:2px}
+.br .mods small{font:500 10.5px var(--fm);color:var(--mut)}
+
+/* consult room full */
+.a-full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a-full .sign{position:absolute;left:8%;top:50%;transform:translateY(-50%);background:var(--crema);border-radius:20px;padding:34px 36px;max-width:380px;box-shadow:0 30px 70px -30px rgba(0,0,0,.45);z-index:3}
+.a-full .sign svg{width:54px;margin-bottom:18px}
+.a-full .sign b{display:block;font:300 34px/1 var(--fs);letter-spacing:-.03em}
+.a-full .sign span{display:block;font:500 11px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+.a-full .sign p{margin-top:18px;font-size:14.5px;color:#5d554d}
+
+/* closing */
+.fin{padding:140px 0 100px;text-align:center;border-top:1px solid var(--line)}
+.fin svg{width:90px;margin:0 auto 30px}
+.fin h2{font:300 clamp(44px,6.4vw,96px)/.98 var(--fs);letter-spacing:-.035em}
+.fin h2 em{color:var(--arcilla)}
+.fin p{color:#5d554d;max-width:520px;margin:24px auto 0}
+.fin .del{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:34px}
+.fin .del span{font:500 12px var(--fm);border:1px solid var(--line);border-radius:99px;padding:8px 14px}
+footer{border-top:1px solid var(--line);padding:26px 0 34px;font:500 11.5px var(--fm);color:var(--mut)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+
+/* estrategia */
+.pil{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pil>div{border-radius:24px;padding:32px 30px;color:var(--crema);position:relative;overflow:hidden}
+.pil>div:nth-child(1){background:var(--arcilla)}.pil>div:nth-child(2){background:var(--tinta)}.pil>div:nth-child(3){background:var(--salvia)}
+.pil .k{font:500 11.5px var(--fm);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.pil h3{font:300 32px/1.05 var(--fs);letter-spacing:-.02em;margin:14px 0 10px}
+.pil p{font-size:15px;opacity:.85}
+.pil ul{list-style:none;margin-top:22px;display:grid;gap:8px}
+.pil li{background:rgba(255,255,255,.12);border-radius:12px;padding:11px 14px;font-size:14.5px;display:flex;gap:10px}
+.pil li:before{content:"→";opacity:.7}
+.pil .pct{position:absolute;right:24px;top:26px;font:300 44px var(--fs);opacity:.35}
+.cal-h{display:flex;justify-content:space-between;align-items:end;margin:70px 0 22px;gap:20px;flex-wrap:wrap}
+.cal-h h3{font:300 36px/1 var(--fs);letter-spacing:-.02em}
+.cal-h h3 em{color:var(--arcilla)}
+.lg2{display:flex;flex-wrap:wrap;gap:12px;font:500 11.5px var(--fm);color:var(--mut)}
+.lg2 span{display:flex;align-items:center;gap:6px}.lg2 i{width:10px;height:10px;border-radius:3px;display:block}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{background:var(--crema);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:250px;display:flex;flex-direction:column;gap:8px}
+.day>b{font:500 12px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between}
+.it{border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.35;color:var(--tinta);border-left:4px solid}
+.it small{display:block;font:500 10px var(--fm);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;opacity:.75}
+.f-reel{background:#f3dcd2;border-color:var(--arcilla)}
+.f-car{background:#e6eadf;border-color:var(--salvia)}
+.f-pod{background:#e8e3da;border-color:var(--tinta)}
+.f-yt{background:#f6e6c6;border-color:var(--miel)}
+.f-his{background:#e4e7df;border-color:#9aa39a}
+.day.rest{background:transparent;border-style:dashed;justify-content:center;align-items:center;text-align:center;color:var(--mut);font-size:13px}
+.day.rest>b{position:static;width:100%}
+.fun-h{margin:80px 0 26px}
+.funnel{display:grid;gap:10px;justify-items:center}
+.fs{width:var(--w);border-radius:20px;padding:22px 28px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;color:var(--crema);transition:transform .4s}
+.fs:hover{transform:scale(1.015)}
+.fs .st{font:500 11px var(--fm);letter-spacing:.12em;text-transform:uppercase;opacity:.8;min-width:68px}
+.fs b{font:300 26px/1.1 var(--fs);display:block}
+.fs p{font-size:14px;opacity:.85;margin-top:3px}
+.fs .m{font:400 28px var(--fs);text-align:right}
+.fs .m small{display:block;font:500 10.5px var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.fs1{--w:100%;background:var(--miel);color:var(--tinta)}.fs2{--w:86%;background:var(--arcilla)}.fs3{--w:72%;background:#9b4f36}.fs4{--w:58%;background:var(--tinta)}
+.note{text-align:center;font:500 11.5px var(--fm);color:var(--mut);margin-top:16px}
+@media (max-width:1020px){.pil{grid-template-columns:1fr}.cal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){
+ .cal{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;margin-inline:-16px;padding:0 16px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .cal::-webkit-scrollbar{display:none}.day{scroll-snap-align:start;min-height:220px}
+ .fs{--w:100%!important;grid-template-columns:1fr;gap:6px;padding:20px 22px}.fs .m{text-align:left}
+ .fs b{font-size:22px}
+ .cal-h h3{font-size:30px}
+}
+
+@media (max-width:1020px){
+ .hero .w,.sh,.typ{grid-template-columns:1fr}
+ .sh p{justify-self:start}
+ .concept{grid-template-columns:1fr}
+ .pal{grid-template-columns:1fr 1fr 1fr}
+ .sw:first-child{grid-column:span 3;min-height:180px}
+ .ver,.wrong{grid-template-columns:1fr 1fr}
+ .a-ig,.a-yt,.a-cur{grid-column:span 12}
+ .a-st,.a-pod{grid-column:span 6}
+}
+@media (max-width:640px){
+ .w{width:calc(100% - 32px)}
+ .nav ul{display:none}
+ .hero{padding:50px 0 50px}
+ .hero .w{gap:40px}
+ .hero h1{margin:20px 0}
+ .hero p.lead{font-size:16.5px}
+ section.s{padding:80px 0}
+ .pal{grid-template-columns:1fr 1fr}
+ .sw:first-child{grid-column:span 2}
+ .sw{min-height:150px}
+ .sw:last-child{grid-column:span 2;min-height:110px}
+ .yt .th .stk{display:none}
+ .tbox{padding:24px}
+ .apps{gap:16px}
+ .a-st,.a-pod{grid-column:span 12}
+ .a-ig{padding:64px 18px 26px}
+ .a-yt{padding:64px 16px 26px}
+ .a-cur{padding:64px 14px 0}
+ .br .hd2{grid-template-columns:1fr 110px}
+ .br .hd2 b{font-size:22px}
+ .a-full{min-height:560px}
+ .a-full .sign{left:16px;right:16px;top:auto;bottom:16px;transform:none;max-width:none;padding:26px}
+ .fin{padding:100px 0 70px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}.mk .ring,.mk .ring2{stroke-dashoffset:0}.mk .dt{transform:none}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="toast" id="toast"><i id="toasti"></i><span id="toastt"></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="iso" viewBox="0 0 200 200">
+   <path d="M150 52 A72 72 0 1 0 172 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+   <path d="M128 70 A44 44 0 1 1 84 59" fill="none" stroke="var(--ac,#c4694a)" stroke-width="9" stroke-linecap="round"/>
+   <circle cx="166" cy="74" r="9" fill="var(--ac,#c4694a)"/>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="demo">Muestra de diseño · marca personal ficticia</div>
+
+<nav class="nav"><div class="w">
+ <a class="brand" href="#top"><svg><use href="#iso"/></svg>Julián Ferro</a>
+ <ul>
+  <li><a href="#concepto">Concepto</a></li>
+  <li><a href="#paleta">Paleta</a></li>
+  <li><a href="#tipografia">Tipografía</a></li>
+  <li><a href="#versiones">Versiones</a></li>
+  <li><a href="#aplicaciones">Aplicaciones</a></li>
+  <li><a href="#estrategia">Contenido</a></li>
+ </ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="w">
+ <div class="rv in">
+  <span class="eyb">Identidad de marca personal · Terapia</span>
+  <h1>Un espacio para <em>darte cuenta.</em></h1>
+  <p class="lead">Marca personal para Julián Ferro, terapeuta Gestalt y sistémico. Una identidad cálida y serena, pensada para transmitir confianza desde el primer contacto: en consulta, en redes, en su pódcast y en sus cursos en línea.</p>
+  <div class="chips"><span>Logotipo e isotipo</span><span>Paleta</span><span>Tipografía</span><span>Redes sociales</span><span>Pódcast</span><span>YouTube</span><span>Curso en línea</span><span>Estrategia de contenido</span></div>
+ </div>
+ <div class="stage rv in" id="stage">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <span class="wm">Isotipo · «El contacto»</span>
+  <svg class="mk" id="mk" viewBox="0 0 200 200" aria-label="Isotipo de Julián Ferro">
+   <path class="ring" d="M150 52 A72 72 0 1 0 172 100"/>
+   <path class="ring2" d="M128 70 A44 44 0 1 1 84 59"/>
+   <circle class="dt" cx="166" cy="74" r="9"/>
+  </svg>
+  <svg class="grid-ov" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+   <g fill="none" stroke="#c4694a" stroke-width=".5" stroke-dasharray="2 2" transform="translate(48 48) scale(.52)">
+    <circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="44"/><circle cx="166" cy="74" r="9"/>
+    <line x1="0" y1="100" x2="200" y2="100"/><line x1="100" y1="0" x2="100" y2="200"/>
+    <line x1="0" y1="0" x2="200" y2="200"/><line x1="200" y1="0" x2="0" y2="200"/>
+    <rect x="28" y="28" width="144" height="144"/>
+   </g>
+  </svg>
+  <div class="ctl"><div class="seg"><button class="on" data-v="logo">Logo</button><button data-v="grid">Retícula</button></div><button class="pill" id="replay">↻ Animar</button></div>
+ </div>
+</div></header>
+
+<section class="s" id="concepto"><div class="w">
+ <div class="sh rv"><div><span class="num">01 · Concepto</span><h2>Dos círculos que <em>se encuentran.</em></h2></div><p>La Gestalt habla de cerrar figuras incompletas; lo sistémico, de los vínculos que nos rodean. El isotipo une las dos ideas en un solo trazo.</p></div>
+ <div class="concept">
+  <div class="rv"><svg viewBox="0 0 64 64"><path d="M48 16 A22 22 0 1 0 54 32" fill="none" stroke="#2e2a26" stroke-width="3" stroke-linecap="round"/></svg><h3>La figura abierta</h3><p>El círculo exterior no se cierra del todo: la terapia es un proceso, y el cierre lo hace cada persona.</p></div>
+  <div class="rv"><svg viewBox="0 0 64 64"><circle cx="24" cy="32" r="14" fill="none" stroke="#c4694a" stroke-width="3"/><circle cx="40" cy="32" r="14" fill="none" stroke="#2e2a26" stroke-width="3"/></svg><h3>El vínculo</h3><p>El círculo interior acompaña al exterior. Representa la familia, la pareja y los sistemas que nos forman.</p></div>
+  <div class="rv"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="8" fill="#c4694a"/><circle cx="32" cy="32" r="18" fill="none" stroke="#c4694a" stroke-width="1.5" opacity=".4"/></svg><h3>El punto de contacto</h3><p>El punto en la abertura es el «darse cuenta»: el momento en que algo hace clic en la sesión.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="paleta"><div class="w">
+ <div class="sh rv"><div><span class="num">02 · Paleta</span><h2>Colores de <em>tierra y calma.</em></h2></div><p>Tonos cálidos y naturales, nada clínicos. Toca cualquier color para copiar su código.</p></div>
+ <div class="pal rv" id="pal">
+  <button class="sw" data-hex="#C4694A" style="background:#c4694a;color:#f8f3ea"><span class="cp">Copiar</span><b>Arcilla</b><span>#C4694A · Principal</span></button>
+  <button class="sw" data-hex="#2E2A26" style="background:#2e2a26;color:#efe6d8"><span class="cp">Copiar</span><b>Tinta</b><span>#2E2A26</span></button>
+  <button class="sw" data-hex="#8A9A7B" style="background:#8a9a7b;color:#f8f3ea"><span class="cp">Copiar</span><b>Salvia</b><span>#8A9A7B</span></button>
+  <button class="sw" data-hex="#E3B266" style="background:#e3b266;color:#2e2a26"><span class="cp">Copiar</span><b>Miel</b><span>#E3B266</span></button>
+  <button class="sw" data-hex="#EFE6D8" style="background:#efe6d8;color:#2e2a26"><span class="cp">Copiar</span><b>Arena</b><span>#EFE6D8</span></button>
+  <button class="sw" data-hex="#D9DDD2" style="background:#d9ddd2;color:#2e2a26"><span class="cp">Copiar</span><b>Niebla</b><span>#D9DDD2</span></button>
+ </div>
+</div></section>
+
+<section class="s" id="tipografia"><div class="w">
+ <div class="sh rv"><div><span class="num">03 · Tipografía</span><h2>Una voz <em>suave y clara.</em></h2></div><p>Fraunces, una serif con curvas suaves, para títulos y frases. DM Sans, limpia y legible, para textos. Escribe abajo para probarla.</p></div>
+ <div class="typ">
+  <div class="tbox rv"><div class="nm"><span>Fraunces · Light / Italic</span><span>Títulos</span></div>
+   <div class="spec" id="sp">Lo que no se nombra, <em>se repite.</em></div>
+   <input id="tin" placeholder="Escribe aquí para probar la tipografía…" maxlength="70">
+   <div class="abc">Aa Bb Cc 0123 — <em>Aa Bb Cc</em></div>
+  </div>
+  <div class="tbox rv"><div class="nm"><span>DM Sans</span><span>Textos</span></div>
+   <p style="font-size:17px;color:#4b443d">Acompaño a personas, parejas y familias a entender lo que les pasa y a encontrar nuevas formas de relacionarse. Sesiones presenciales y en línea.</p>
+   <div class="scale">
+    <div><span style="font:300 34px var(--fs)">Título</span><small>Fraunces 300 · 34–96</small></div>
+    <div><span style="font:400 22px var(--fs);font-style:italic">Frase destacada</span><small>Fraunces Italic · 22</small></div>
+    <div><span style="font:600 16px var(--fb)">Subtítulo</span><small>DM Sans 600 · 16</small></div>
+    <div><span style="font:400 15px var(--fb)">Texto de lectura</span><small>DM Sans 400 · 15–17</small></div>
+    <div><span style="font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase">Etiqueta</span><small>DM Mono · 12</small></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="versiones"><div class="w">
+ <div class="sh rv"><div><span class="num">04 · Versiones</span><h2>Una marca, <em>cada lugar.</em></h2></div><p>Logotipo completo para documentos y web; isotipo solo para redes, favicon y espacios pequeños.</p></div>
+ <div class="ver">
+  <div class="vc h rv" style="background:var(--crema)"><svg viewBox="0 0 420 120"><use href="#iso" x="0" y="10" width="100" height="100" style="color:#2e2a26"/><text x="120" y="66" font-family="Fraunces" font-weight="400" font-size="44" fill="#2e2a26" letter-spacing="-1">Julián Ferro</text><text x="122" y="94" font-family="DM Mono" font-weight="500" font-size="12.5" fill="#7a7168" letter-spacing="2.6">TERAPIA GESTALT · SISTÉMICA</text></svg><span class="lab">Principal</span></div>
+  <div class="vc rv" style="background:var(--tinta);color:#efe6d8"><svg viewBox="0 0 200 200" style="color:#efe6d8"><use href="#iso"/></svg><span class="lab">Negativo</span></div>
+  <div class="vc rv" style="background:var(--arcilla);color:#f8f3ea;--ac:#f8f3ea"><svg viewBox="0 0 200 200" style="color:#f8f3ea;--ac:#2e2a26"><use href="#iso"/></svg><span class="lab">Sobre color</span></div>
+  <div class="vc rv" style="background:var(--niebla)"><svg viewBox="0 0 200 200" style="color:#2e2a26;--ac:#2e2a26"><use href="#iso"/></svg><span class="lab">Monocromo</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="usos"><div class="w">
+ <div class="sh rv"><div><span class="num">05 · Así no</span><h2>Para que siempre <em>se reconozca.</em></h2></div><p>Cuatro reglas sencillas para que la marca se vea igual en todos lados.</p></div>
+ <div class="wrong">
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#2e2a26;transform:scaleX(1.5)"><use href="#iso"/></svg><span class="lab">No deformar</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#2d6cdf;--ac:#22b07d"><use href="#iso"/></svg><span class="lab">No cambiar colores</span></div>
+  <div class="wr rv" style="background:#e3b266"><svg class="l" viewBox="0 0 200 200" style="color:#c4694a;--ac:#e3b266"><use href="#iso"/></svg><span class="lab" style="background:rgba(255,255,255,.7);padding:3px 6px;border-radius:6px">Sin contraste</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#2e2a26;filter:drop-shadow(6px 8px 4px rgba(0,0,0,.45))"><use href="#iso"/></svg><span class="lab">No agregar sombras</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="aplicaciones"><div class="w">
+ <div class="sh rv"><div><span class="num">06 · Aplicaciones</span><h2>La marca, <em>en acción.</em></h2></div><p>Plantillas listas para publicar: post y stories de Instagram, portada de pódcast, miniatura de YouTube y la página de su curso en línea.</p></div>
+ <div class="apps">
+
+  <div class="ap a-ig rv"><span class="tag">Post de Instagram</span>
+   <div class="igp">
+    <div class="hd"><span class="av"><svg viewBox="0 0 200 200" style="color:#2e2a26"><use href="#iso"/></svg></span><div>julianferro.terapia<small>Ciudad de México</small></div></div>
+    <div class="sq"><svg class="bg" viewBox="0 0 200 200" style="color:#f8f3ea;--ac:#f8f3ea"><use href="#iso"/></svg><span style="font:500 10.5px var(--fm);letter-spacing:.12em;text-transform:uppercase;position:relative;z-index:2;opacity:.85">Frase de la semana</span><q>No necesitas tenerlo todo claro para <em>empezar.</em></q><div class="ft"><span>Julián Ferro · Terapia</span><svg viewBox="0 0 200 200" style="color:#f8f3ea;--ac:#2e2a26"><use href="#iso"/></svg></div></div>
+    <div class="ac"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3L11 14M22 3l-7 18-4-7-7-4z"/></svg><span style="flex:1"></span><div class="dots"><i></i><i></i><i></i></div></div>
+    <div class="tx"><b>julianferro.terapia</b> A veces el primer paso es solo darte permiso de hablarlo. 🌿</div>
+   </div>
+  </div>
+
+  <div class="ap a-st rv"><span class="tag">Stories</span>
+   <div class="phone"><div class="scr story">
+    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600&h=1200&fit=crop&q=80" alt="Amanecer sobre un campo">
+    <div class="bars"><i></i><i></i><i></i></div>
+    <div class="u"><span><svg viewBox="0 0 200 200" style="color:#2e2a26"><use href="#iso"/></svg></span>julianferro.terapia</div>
+    <div class="c"><b>¿Hoy cómo <em>estás,</em> de verdad?</b>
+     <div class="poll"><div><span>Bien, tranquilo</span><span>64%</span></div><div><span>Cargando algo</span><span>36%</span></div></div>
+    </div>
+   </div></div>
+  </div>
+
+  <div class="ap a-pod rv"><span class="tag">Portada de pódcast</span>
+   <div class="pod">
+    <div class="cv"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=700&h=700&fit=crop&q=80" alt="Micrófono de pódcast">
+     <small>Pódcast · Episodio 24</small>
+     <b>Lo que <em>no se dice</em> en casa</b>
+     <div class="bt"><span>con Julián Ferro</span><svg viewBox="0 0 200 200" style="color:#f8f3ea;--ac:#2e2a26"><use href="#iso"/></svg></div>
+    </div>
+    <div class="pl"><div class="t">Lealtades familiares invisibles</div><div class="t2">Lo que no se dice en casa · 38 min</div><div class="wave" id="wave"></div><div class="row"><span>12:40</span><span>-25:18</span></div></div>
+   </div>
+  </div>
+
+  <div class="ap a-yt rv"><span class="tag">Miniatura de YouTube</span>
+   <div class="yt">
+    <div class="th"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=700&fit=crop&q=80" alt="Retrato del terapeuta"><span class="stk">Nuevo video</span>
+     <div class="l"><small>Terapia Gestalt</small><b>¿Por qué repetimos las mismas <em>peleas?</em></b><div class="lg"><svg viewBox="0 0 200 200" style="color:#2e2a26"><use href="#iso"/></svg>Julián Ferro</div></div>
+     <span class="dur">14:32</span></div>
+    <div class="mt"><span class="av"><svg viewBox="0 0 200 200" style="color:#2e2a26"><use href="#iso"/></svg></span><div><b>¿Por qué repetimos las mismas peleas? | Terapia Gestalt explicada</b><span>Julián Ferro · Terapia · 18 mil vistas · hace 3 días</span></div></div>
+   </div>
+  </div>
+
+  <div class="ap a-cur rv"><span class="tag">Página del curso en línea</span>
+   <div class="br">
+    <div class="bb"><i></i><i></i><i></i><span>julianferro.com/curso</span></div>
+    <div class="ct">
+     <div class="cn"><span class="lg"><svg viewBox="0 0 200 200" style="color:#2e2a26"><use href="#iso"/></svg>Julián Ferro</span><a>Inscribirme</a></div>
+     <div class="hd2"><div><small>Curso en línea · 6 semanas</small><b>Sanar el <em>vínculo</em> con tu familia</b><p>Un recorrido práctico, desde el enfoque sistémico, para entender los patrones que heredaste y elegir cuáles quieres conservar.</p><div class="buy"><span>$1,490 MXN</span><a>Empezar hoy</a></div></div><img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=500&h=620&fit=crop&q=80" alt="Persona tomando un curso en su laptop"></div>
+     <div class="mods"><div><span><i>01</i>Tu lugar en el sistema</span><small>4 clases</small></div><div><span><i>02</i>Lealtades invisibles</span><small>5 clases</small></div><div><span><i>03</i>Ordenar y soltar</span><small>4 clases</small></div></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="ap a-full rv"><span class="tag">Consultorio</span>
+   <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1800&h=1000&fit=crop&q=80" alt="Consultorio con sillón amarillo">
+   <div class="sign"><svg viewBox="0 0 200 200" style="color:#2e2a26"><use href="#iso"/></svg><b>Julián Ferro</b><span>Terapia Gestalt · Sistémica</span><p>Sesiones individuales, de pareja y familiares. Presencial y en línea.</p></div>
+  </div>
+
+ </div>
+</div></section>
+
+<section class="s" id="estrategia"><div class="w">
+ <div class="sh rv"><div><span class="num">07 · Estrategia de contenido</span><h2>Qué decir, <em>cuándo y dónde.</em></h2></div><p>La marca no solo se ve: también habla. Tres pilares de contenido, una semana tipo y el camino que sigue una persona desde que lo descubre hasta que agenda.</p></div>
+ <div class="pil">
+  <div class="rv"><span class="pct">40%</span><span class="k">Pilar 1 · Educar</span><h3>Entender la Gestalt y lo sistémico</h3><p>Conceptos explicados sin tecnicismos, para quien nunca ha ido a terapia.</p><ul><li>¿Qué es «darse cuenta» y por qué importa?</li><li>Lealtades familiares invisibles</li><li>Mitos sobre ir a terapia</li></ul></div>
+  <div class="rv"><span class="pct">30%</span><span class="k">Pilar 2 · Historias</span><h3>Casos y procesos reales</h3><p>Historias anonimizadas y con permiso, que ayudan a reconocerse.</p><ul><li>«Repetía la historia de mi madre»</li><li>Una pareja que aprendió a pelear distinto</li><li>Lo que cambia después de 10 sesiones</li></ul></div>
+  <div class="rv"><span class="pct">30%</span><span class="k">Pilar 3 · Herramientas</span><h3>Para el día a día</h3><p>Ejercicios cortos que se pueden hacer hoy, entre sesión y sesión.</p><ul><li>La silla vacía, en 5 minutos</li><li>Cómo poner un límite sin culpa</li><li>Respirar antes de responder</li></ul></div>
+ </div>
+
+ <div class="cal-h rv"><h3>Una semana <em>de ejemplo</em></h3><div class="lg2"><span><i style="background:var(--arcilla)"></i>Reel</span><span><i style="background:var(--salvia)"></i>Carrusel</span><span><i style="background:var(--tinta)"></i>Pódcast</span><span><i style="background:var(--miel)"></i>YouTube</span><span><i style="background:#9aa39a"></i>Historias</span></div></div>
+ <div class="cal rv">
+  <div class="day"><b>Lun</b><div class="it f-reel"><small>Reel · Educar</small>¿Qué es «darse cuenta»? En 30 segundos</div><div class="it f-his"><small>Historias</small>Encuesta: ¿cómo empezó tu semana?</div></div>
+  <div class="day"><b>Mar</b><div class="it f-car"><small>Carrusel · Herramientas</small>5 frases para poner límites sin culpa</div></div>
+  <div class="day"><b>Mié</b><div class="it f-pod"><small>Pódcast · Historias</small>Ep. 25: «Repetía la historia de mi madre»</div><div class="it f-his"><small>Historias</small>Detrás del episodio</div></div>
+  <div class="day"><b>Jue</b><div class="it f-reel"><small>Reel · Herramientas</small>La silla vacía, paso a paso</div></div>
+  <div class="day"><b>Vie</b><div class="it f-yt"><small>YouTube · Educar</small>Lealtades familiares invisibles (14 min)</div><div class="it f-his"><small>Historias</small>Pregunta abierta a la comunidad</div></div>
+  <div class="day"><b>Sáb</b><div class="it f-car"><small>Carrusel · Historias</small>Lo que cambia después de 10 sesiones</div></div>
+  <div class="day rest"><b>Dom</b>Descanso<br>y respuestas a mensajes</div>
+ </div>
+
+ <div class="cal-h fun-h rv"><h3>El camino de <em>la persona</em></h3><span class="lg2">De descubrirlo a agendar</span></div>
+ <div class="funnel rv">
+  <div class="fs fs1"><span class="st">Paso 1</span><div><b>Contenido gratis</b><p>Reels, carruseles, pódcast y YouTube: lo conocen y confían.</p></div><div class="m">Alcance<small>redes y pódcast</small></div></div>
+  <div class="fs fs2"><span class="st">Paso 2</span><div><b>Guía gratuita + newsletter</b><p>«7 ejercicios para entender tus patrones», a cambio de su correo.</p></div><div class="m">Correo<small>lista propia</small></div></div>
+  <div class="fs fs3"><span class="st">Paso 3</span><div><b>Sesión de prueba</b><p>Una primera sesión breve para conocerse y resolver dudas.</p></div><div class="m">Agenda<small>en línea</small></div></div>
+  <div class="fs fs4"><span class="st">Paso 4</span><div><b>Proceso o curso</b><p>Sesiones individuales, de pareja o familiares, o el curso en línea.</p></div><div class="m">Cliente<small>recurrente</small></div></div>
+ </div>
+ <p class="note">Calendario y temas de ejemplo para mostrar la estrategia.</p>
+</div></section>
+
+<section class="fin"><div class="w rv">
+ <svg viewBox="0 0 200 200" style="color:#2e2a26"><use href="#iso"/></svg>
+ <h2>Una marca que <em>acompaña</em> antes de la primera sesión.</h2>
+ <p>Todo lo necesario para que la marca se use igual en consulta, redes y cursos, aunque la aplique otra persona.</p>
+ <div class="del"><span>Logo en SVG, PNG y PDF</span><span>Paleta CMYK · RGB · HEX</span><span>Plantillas de Instagram</span><span>Portada de pódcast</span><span>Miniaturas de YouTube</span><span>Manual de marca</span></div>
+</div></section>
+
+<footer><div class="w"><span>Muestra de diseño · marca personal ficticia, creada para este portafolio</span><span>Fotografía: Unsplash</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// logo animation
+const mk=$('#mk');function play(){mk.classList.remove('play');void mk.getBoundingClientRect();mk.classList.add('play')}
+setTimeout(play,300);$('#replay').onclick=play;
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));$('#stage').classList.toggle('gr',b.dataset.v==='grid')});
+// toast
+let tt;function toast(t,c){$('#toastt').textContent=t;$('#toasti').style.background=c||'transparent';$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),1800)}
+// palette copy
+$$('.sw').forEach(s=>s.onclick=()=>{const h=s.dataset.hex;try{navigator.clipboard&&navigator.clipboard.writeText(h)}catch(e){}toast(h+' copiado',h)});
+// type tester
+const sp=$('#sp'),orig=sp.innerHTML;$('#tin').oninput=e=>{const v=e.target.value.trim();if(!v){sp.innerHTML=orig;return}sp.textContent=v};
+// podcast wave
+const wv=$('#wave');let h='';for(let i=0;i<46;i++){const v=20+Math.round(Math.abs(Math.sin(i*1.7)*60+Math.sin(i*.5)*20));h+=`<i class="${i<15?'on':''}" style="height:${Math.min(100,v)}%"></i>`}wv.innerHTML=h;
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OLMO Plásticos · Rediseño de identidad · Muestra</title>
+<meta name="description" content="Rediseño de identidad para un fabricante industrial de plásticos con 49 años: evolución del logo, sistema visual, papelería, presentación, cotización, flota, planta y empaque.">
+<meta name="theme-color" content="#1e2124">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,600;62..125,700;62..125,800;62..125,900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#e0402a;--graf:#1e2124;--graf2:#2a2e32;--verde:#3e7b4f;--conc:#a7a9a3;--hueso:#f2f0ea;--amar:#f2b705;--mut:#6f726f;--line:rgba(30,33,36,.14);--fd:'Archivo',system-ui,sans-serif;--fm:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--hueso);color:var(--graf);font:400 16px/1.6 var(--fd);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.w{width:min(1280px,100% - 80px);margin:0 auto}
+.x{font-stretch:125%}
+.demo{background:var(--rojo);color:#fff;font:500 11.5px var(--fm);letter-spacing:.08em;text-align:center;padding:8px 14px;text-transform:uppercase}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(242,240,234,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+.nav .brand{display:flex;align-items:center;gap:10px;font:800 17px var(--fd);font-stretch:125%;letter-spacing:.02em}
+.nav .brand svg{width:28px;height:28px}
+.nav ul{display:flex;gap:2px;list-style:none}
+.nav ul a{font:500 13px var(--fd);padding:8px 13px;border-radius:6px;color:#4b4e50;transition:.25s}
+.nav ul a:hover{background:var(--graf);color:var(--hueso)}
+
+/* hero */
+.hero{background:var(--graf);color:var(--hueso);position:relative;overflow:hidden;padding:90px 0 0}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;position:relative;z-index:2}
+.eyb{font:500 12px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#9aa0a3;display:flex;align-items:center;gap:12px}
+.eyb b{background:var(--rojo);color:#fff;padding:3px 8px;border-radius:3px;font-weight:500}
+.hero h1{font:900 clamp(46px,6.2vw,100px)/.88 var(--fd);font-stretch:125%;letter-spacing:-.035em;margin:28px 0 28px;text-transform:uppercase}
+.hero h1 span{color:var(--rojo)}
+.hero p{font-size:18px;color:#c3c6c4;max-width:540px}
+.hero .yrs{display:flex;gap:40px;margin:40px 0 70px}
+.hero .yrs div{font:500 12px var(--fm);color:#9aa0a3;text-transform:uppercase;letter-spacing:.06em}
+.hero .yrs b{display:block;font:800 48px/1 var(--fd);font-stretch:125%;color:var(--hueso);margin-bottom:6px;letter-spacing:-.02em}
+.stage{position:relative;aspect-ratio:1;background:var(--graf2);border-radius:20px 20px 0 0;display:grid;place-items:center;overflow:hidden}
+.stage .mk{width:56%;position:relative;z-index:2}
+.stage .pat{position:absolute;inset:0;opacity:.07;background-image:radial-gradient(circle at center,transparent 13px,#fff 14px,#fff 19px,transparent 20px);background-size:56px 56px}
+.stage .grid-ov{position:absolute;inset:0;z-index:3;opacity:0;transition:opacity .6s;pointer-events:none}
+.stage.gr .grid-ov{opacity:1}
+.stage .ctl{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;z-index:4}
+.stage .wm{position:absolute;left:0;right:0;top:22px;text-align:center;font:500 11px var(--fm);letter-spacing:.2em;text-transform:uppercase;color:#7e8487;z-index:4}
+.seg{display:flex;background:rgba(255,255,255,.07);border-radius:8px;padding:4px}
+.seg button{font:500 12px var(--fm);padding:7px 12px;border-radius:5px;color:#aeb3b5;transition:.25s}
+.seg button.on{background:var(--hueso);color:var(--graf)}
+.pill{font:500 12px var(--fm);padding:8px 13px;border-radius:8px;background:rgba(255,255,255,.07);color:#aeb3b5;transition:.25s}
+.pill:hover{background:var(--rojo);color:#fff}
+/* logo anim */
+.mk .o{fill:none;stroke:var(--hueso);stroke-width:26;stroke-dasharray:500;stroke-dashoffset:500}
+.mk .i{fill:none;stroke:var(--rojo);stroke-width:14;stroke-dasharray:200;stroke-dashoffset:200}
+.mk .n{fill:var(--graf2);transform-origin:100px 100px;transform:scaleY(0)}
+.mk.play .o{animation:dr 1.4s cubic-bezier(.65,0,.35,1) forwards}
+.mk.play .i{animation:dr 1.1s .6s cubic-bezier(.65,0,.35,1) forwards}
+.mk.play .n{animation:ny .6s 1.3s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes ny{to{transform:scaleY(1)}}
+.mq{background:var(--rojo);color:#fff;overflow:hidden;padding:16px 0;position:relative;z-index:3}
+.mq .t{display:flex;gap:36px;width:max-content;animation:mq 30s linear infinite;align-items:center}
+.mq span{font:800 22px var(--fd);font-stretch:125%;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.mq i{width:14px;height:14px;border-radius:50%;border:4px solid #fff;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:110px 0;border-top:1px solid var(--line)}
+section.dk{background:var(--graf);color:var(--hueso);border-top:0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:50px}
+.sh h2{font:800 clamp(38px,4.8vw,70px)/.95 var(--fd);font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase}
+.sh h2 span{color:var(--rojo)}
+.sh p{color:var(--mut);max-width:470px;justify-self:end}
+.dk .sh p{color:#a9adaf}
+.num{font:500 12px var(--fm);color:var(--rojo);letter-spacing:.12em;display:block;margin-bottom:14px;text-transform:uppercase}
+
+/* evolution */
+.evo{display:grid;grid-template-columns:1fr 1.4fr;gap:22px}
+.tl{display:grid;gap:12px}
+.tl>div{background:var(--graf2);border-radius:14px;padding:22px 24px;display:grid;grid-template-columns:70px 1fr;gap:18px;align-items:center;border:1px solid rgba(255,255,255,.06)}
+.tl svg{width:70px;height:70px}
+.tl b{font:800 22px var(--fd);font-stretch:125%;display:block}
+.tl span{font-size:14px;color:#a9adaf}
+.tl>div.now{background:var(--rojo);border-color:var(--rojo)}
+.tl>div.now span{color:#ffe1db}
+.ba{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.ba .p{position:absolute;inset:0;display:grid;place-items:center}
+.ba .old{background:#efe4cf}
+.ba .new{background:var(--hueso);clip-path:inset(0 0 0 var(--cut,50%))}
+.ba .old svg{width:46%}.ba .new svg{width:76%}
+.ba .lb{position:absolute;top:16px;font:500 11.5px var(--fm);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:5px;z-index:3}
+.ba .lb.l{left:16px;background:#c9361f;color:#fff}
+.ba .lb.r{right:16px;background:var(--graf);color:var(--hueso)}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:var(--graf);z-index:4;transform:translateX(-1px)}
+.ba .hd i{position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;background:var(--graf);color:#fff;transform:translate(-50%,-50%);display:grid;place-items:center;font-style:normal;font-size:16px;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.keep{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.keep div{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px 18px;font-size:14px;color:#c3c6c4}
+.keep b{display:block;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--amar);margin-bottom:6px}
+
+/* concept */
+.cpt{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cpt div{border:1px solid var(--line);border-radius:16px;padding:30px;background:#fff}
+.cpt svg{width:70px;height:70px;margin-bottom:24px}
+.cpt h3{font:800 21px/1.15 var(--fd);font-stretch:112%;text-transform:uppercase;margin-bottom:10px}
+.cpt p{color:var(--mut);font-size:15px}
+
+/* palette */
+.pal{display:grid;grid-template-columns:2fr 1.4fr 1fr 1fr 1fr 1fr;gap:10px}
+.sw{border-radius:14px;min-height:230px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1);text-align:left;border:1px solid rgba(0,0,0,.06)}
+.sw:hover{transform:translateY(-6px)}
+.sw b{font:800 18px var(--fd);font-stretch:118%;text-transform:uppercase}
+.sw span{font:500 11px var(--fm);opacity:.8;margin-top:3px;display:block}
+.sw .cp{position:absolute;top:14px;right:14px;opacity:0;transition:.3s;background:rgba(255,255,255,.22);padding:4px 8px;border-radius:5px}
+.sw:hover .cp{opacity:1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);opacity:0;visibility:hidden;background:var(--graf);color:var(--hueso);padding:11px 18px 11px 11px;border-radius:10px;display:flex;align-items:center;gap:10px;font:500 13.5px var(--fd);z-index:90;transition:.45s cubic-bezier(.2,.8,.2,1)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast i{width:22px;height:22px;border-radius:5px;display:block;border:2px solid rgba(255,255,255,.3)}
+
+/* type */
+.typ{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.tbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.tbox .nm{display:flex;justify-content:space-between;font:500 11px var(--fm);color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+.spec{font:900 clamp(38px,4.4vw,64px)/.95 var(--fd);font-stretch:125%;letter-spacing:-.02em;text-transform:uppercase;min-height:1.9em;word-break:break-word}
+.spec span{color:var(--rojo)}
+.tbox input{font:400 15px var(--fd);padding:13px 15px;border-radius:10px;border:1px solid var(--line);background:var(--hueso);color:var(--graf);outline:none}
+.tbox input:focus{border-color:var(--graf)}
+.wd{display:flex;gap:10px;align-items:center;font:500 11px var(--fm);color:var(--mut)}
+.wd input[type=range]{flex:1;accent-color:var(--rojo);padding:0;border:0;background:none}
+.scale{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.scale small{font:500 11px var(--fm);color:var(--mut)}
+
+/* versions */
+.ver{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vc{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.vc svg{width:46%}
+.vc.h svg{width:82%}
+.vc .lab{position:absolute;left:14px;bottom:12px;font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+/* wrong */
+.wrong{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wr{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;position:relative;background:#fff;border:1px solid var(--line);overflow:hidden}
+.wr svg.l{width:46%}
+.wr:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),#d23d2a calc(50% - 1px),#d23d2a calc(50% + 1px),transparent calc(50% + 1px))}
+.wr .lab{position:absolute;left:14px;bottom:12px;font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:#b8381f;z-index:2}
+
+/* system */
+.sys{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.sys>div{border-radius:16px;overflow:hidden;position:relative}
+.sys .pt{grid-column:span 7;min-height:300px;background:var(--rojo);background-image:radial-gradient(circle at center,transparent 15px,rgba(255,255,255,.95) 16px,rgba(255,255,255,.95) 23px,transparent 24px);background-size:64px 64px;animation:pp 18s linear infinite}
+@keyframes pp{to{background-position:64px 64px}}
+.sys .pt2{grid-column:span 5;min-height:300px;background:var(--graf);background-image:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.07) 22px 24px)}
+.sys .lb{position:absolute;left:16px;bottom:14px;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.35);color:#fff;padding:5px 9px;border-radius:5px}
+.sys .ic{grid-column:span 12;background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr)}
+.sys .ic div{padding:26px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.sys .ic div:last-child{border-right:0}
+.sys .ic svg{width:46px;height:46px;stroke:var(--graf);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sys .ic span{font:600 12.5px var(--fd);text-transform:uppercase;letter-spacing:.04em}
+.sys .ic small{font:500 10.5px var(--fm);color:var(--mut)}
+.lines{grid-column:span 12;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lines div{border-radius:16px;padding:26px;color:#fff;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}
+.lines b{font:800 26px/1 var(--fd);font-stretch:125%;text-transform:uppercase}
+.lines span{font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+
+/* applications */
+.apps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.ap{border-radius:18px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.ap .tag{position:absolute;left:14px;top:14px;z-index:6;font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:rgba(242,240,234,.94);color:var(--graf);padding:6px 10px;border-radius:5px}
+.a-pap{grid-column:span 7;background:#cfd1cc;min-height:520px}
+.a-pre{grid-column:span 5;background:var(--graf2);padding:70px 26px 30px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.a-cot{grid-column:span 5;background:#d9dbd6;padding:70px 26px 0;display:flex;justify-content:center;align-items:flex-end}
+.a-trk{grid-column:span 7;background:linear-gradient(#b9c6cc,#e4e6e1 70%,#9fa29d 70%);min-height:420px;display:grid;place-items:center;padding:70px 20px 30px}
+.a-pl{grid-column:span 8;min-height:480px}
+.a-box{grid-column:span 4;min-height:480px}
+.a-pl img,.a-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* stationery */
+.pap{position:absolute;inset:0}
+.pap .lt{position:absolute;left:8%;top:13%;width:44%;aspect-ratio:8.5/11;background:#fff;box-shadow:0 30px 50px -20px rgba(0,0,0,.35);transform:rotate(-4deg);padding:7% 5% 5%;display:flex;flex-direction:column}
+.pap .lt .hd{display:flex;justify-content:space-between;align-items:flex-start}
+.pap .lt .hd svg{width:52%}
+.pap .lt .hd small{font:500 6.5px/1.5 var(--fm);color:var(--mut);text-align:right}
+.pap .lt .ln{margin-top:18%;display:grid;gap:5px}
+.pap .lt .ln i{display:block;height:3px;background:#e7e7e3;border-radius:2px}
+.pap .lt .ln i:nth-child(3n){width:70%}
+.pap .lt .ft{margin-top:auto;height:6px;background:linear-gradient(90deg,var(--rojo) 0 30%,var(--graf) 30% 100%)}
+.pap .cd{position:absolute;width:30%;aspect-ratio:9/5;border-radius:6px;box-shadow:0 24px 40px -16px rgba(0,0,0,.45)}
+.pap .cd1{right:9%;top:17%;background:var(--rojo);transform:rotate(7deg);display:grid;place-items:center}
+.pap .cd1 svg{width:44%}
+.pap .cd2{right:15%;top:47%;background:#fff;transform:rotate(-3deg);padding:5% 6%;display:flex;flex-direction:column;justify-content:space-between}
+.pap .cd2 b{font:700 clamp(9px,1vw,13px) var(--fd);display:block}
+.pap .cd2 span{font:500 clamp(6px,.62vw,8.5px)/1.5 var(--fm);color:var(--mut);display:block}
+.pap .cd2 svg{width:30%}
+.pap .env{position:absolute;left:30%;bottom:6%;width:46%;aspect-ratio:22/11;background:#f4f3ef;box-shadow:0 26px 40px -20px rgba(0,0,0,.4);transform:rotate(2deg);padding:4% 5%;display:flex;justify-content:space-between;align-items:flex-start}
+.pap .env svg{width:34%}
+.pap .env .st{width:16%;aspect-ratio:1;border:2px dashed #cfcfca;border-radius:4px}
+
+/* presentation */
+.sl{aspect-ratio:16/9;border-radius:8px;overflow:hidden;position:relative;background:var(--graf);color:#fff;box-shadow:0 30px 50px -24px rgba(0,0,0,.7)}
+.sl img{position:absolute;right:0;top:0;width:55%;height:100%;object-fit:cover;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.sl .tx{position:absolute;left:6%;top:9%;bottom:9%;width:52%;display:flex;flex-direction:column;justify-content:space-between;z-index:2}
+.sl .tx svg{width:44%}
+.sl .tx small{font:500 clamp(6px,.75vw,9px) var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--amar)}
+.sl .tx b{font:900 clamp(15px,2.1vw,28px)/.92 var(--fd);font-stretch:125%;text-transform:uppercase;display:block;margin-top:4px}
+.sl .tx b span{color:var(--rojo)}
+.sl .tx em{font:500 clamp(6px,.7vw,9px) var(--fm);font-style:normal;color:#9aa0a3}
+.sl .bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:linear-gradient(90deg,var(--rojo) 0 35%,transparent 35%)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumbs div{aspect-ratio:16/9;border-radius:5px;background:var(--hueso);padding:8%;display:flex;flex-direction:column;justify-content:space-between}
+.thumbs div:nth-child(2){background:var(--rojo)}
+.thumbs div:nth-child(3){background:#fff}
+.thumbs i{display:block;height:4px;border-radius:2px;background:var(--graf);width:60%}
+.thumbs i+i{width:40%;opacity:.4}
+.thumbs b{font:800 clamp(10px,1.1vw,15px)/1 var(--fd);font-stretch:125%;color:var(--graf)}
+.thumbs div:nth-child(2) b{color:#fff}
+
+/* quote */
+.qt{width:100%;max-width:440px;background:#fff;border-radius:8px 8px 0 0;box-shadow:0 -10px 50px -18px rgba(0,0,0,.35);padding:26px 24px 0;font-size:11px}
+.qt .h{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:14px;border-bottom:3px solid var(--rojo)}
+.qt .h svg{width:46%}
+.qt .h div{text-align:right}
+.qt .h b{font:900 17px var(--fd);font-stretch:125%;display:block}
+.qt .h span{font:500 9.5px var(--fm);color:var(--mut)}
+.qt .cl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;font:500 9.5px/1.5 var(--fm);color:var(--mut)}
+.qt .cl b{display:block;font:600 11px var(--fd);color:var(--graf)}
+.qt table{width:100%;border-collapse:collapse}
+.qt th{font:500 9px var(--fm);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--graf);text-align:left;padding:7px 8px}
+.qt th:last-child,.qt td:last-child{text-align:right}
+.qt td{padding:8px;border-bottom:1px solid #eee;font-size:10.5px}
+.qt td small{display:block;color:var(--mut);font:400 9px var(--fm)}
+.qt .tot{display:flex;justify-content:flex-end;gap:30px;padding:12px 8px;font:500 10px var(--fm)}
+.qt .tot b{font:800 18px var(--fd);font-stretch:125%;color:var(--rojo)}
+
+/* truck */
+.trk{width:100%;max-width:640px;filter:drop-shadow(0 26px 20px rgba(0,0,0,.25))}
+
+/* plant sign over photo */
+.a-pl:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,33,36,.82),rgba(30,33,36,.2) 60%,transparent)}
+.a-pl .sg{position:absolute;left:6%;top:50%;transform:translateY(-50%);z-index:3;color:#fff;max-width:420px}
+.a-pl .sg .plate{display:inline-flex;align-items:center;gap:14px;background:var(--hueso);color:var(--graf);padding:16px 22px;border-radius:6px;border-bottom:6px solid var(--rojo)}
+.a-pl .sg .plate svg{width:180px}
+.a-pl .sg p{margin-top:18px;font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#d8dbdb}
+.a-pl .sg .hz{margin-top:16px;height:14px;width:220px;background:repeating-linear-gradient(-45deg,var(--amar) 0 12px,var(--graf) 12px 24px);border-radius:3px}
+.a-box .lbl{position:absolute;left:31%;top:44%;width:24%;aspect-ratio:1.5;transform:translate(-50%,-50%) rotate(-26deg) skewX(6deg);z-index:3;background:#f6f2ea;border-radius:3px;padding:3%;display:flex;align-items:center;gap:6%;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.a-box .lbl b{font:900 clamp(9px,1vw,15px) var(--fd);font-stretch:125%;color:#1e2124;line-height:1}
+.a-box .lbl small{display:block;white-space:nowrap;font:500 clamp(5px,.5vw,7px) var(--fm);color:#6f726f;margin-top:3px}
+.a-box .lbl svg{display:block;flex:none}
+
+/* closing */
+.fin{padding:140px 0 100px;text-align:center;background:var(--graf);color:var(--hueso)}
+.fin svg{width:96px;margin:0 auto 30px}
+.fin h2{font:900 clamp(42px,6.6vw,104px)/.9 var(--fd);font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase}
+.fin h2 span{color:var(--rojo)}
+.fin p{color:#a9adaf;max-width:540px;margin:24px auto 0}
+.fin .del{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:34px}
+.fin .del span{font:500 12px var(--fm);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:8px 13px;color:#d0d3d3}
+footer{background:var(--graf);color:#7e8487;border-top:1px solid rgba(255,255,255,.08);padding:24px 0 32px;font:500 11.5px var(--fm)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+ .hero .w,.sh,.typ,.evo{grid-template-columns:1fr}
+ .sh p{justify-self:start}
+ .stage{border-radius:20px 20px 0 0;max-width:560px}
+ .cpt{grid-template-columns:1fr}
+ .pal{grid-template-columns:1fr 1fr 1fr}
+ .sw:first-child{grid-column:span 3;min-height:170px}
+ .ver,.wrong{grid-template-columns:1fr 1fr}
+ .sys .pt,.sys .pt2{grid-column:span 12;min-height:200px}
+ .sys .ic{grid-template-columns:repeat(3,1fr)}
+ .sys .ic div:nth-child(3){border-right:0}
+ .sys .ic div:nth-child(-n+3){border-bottom:1px solid var(--line)}
+ .lines{grid-template-columns:1fr}
+ .a-pap,.a-pre,.a-cot,.a-trk,.a-pl,.a-box{grid-column:span 12}
+ .a-box{min-height:520px}
+}
+@media (max-width:640px){
+ .w{width:calc(100% - 32px)}
+ .nav ul{display:none}
+ .hero{padding:56px 0 0}
+ .hero h1{margin:22px 0}
+ .hero p{font-size:16px}
+ .hero .yrs{gap:24px;margin:30px 0 40px}
+ .hero .yrs b{font-size:34px}
+ section.s{padding:80px 0}
+ .keep{grid-template-columns:1fr}
+ .pal{grid-template-columns:1fr 1fr}
+ .sw:first-child{grid-column:span 2}
+ .sw:last-child{grid-column:span 2;min-height:110px}
+ .sw{min-height:140px}
+ .tbox{padding:22px}
+ .sys .ic{grid-template-columns:1fr 1fr}
+ .sys .ic div{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)}
+ .sys .ic div:nth-child(2n){border-right:0!important}
+ .a-pap{min-height:360px}
+ .a-trk{min-height:300px}
+ .a-pl{min-height:440px}
+ .a-pl:after{background:linear-gradient(0deg,rgba(30,33,36,.9),rgba(30,33,36,.2) 70%)}
+ .a-pl .sg{top:auto;bottom:24px;transform:none;left:18px;right:18px}
+ .a-pl .sg .plate svg{width:140px}
+ .fin{padding:100px 0 70px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}.mk .o,.mk .i{stroke-dashoffset:0}.mk .n{transform:none}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"><i id="toasti"></i><span id="toastt"></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- isotipo nuevo: sección de tubo extruido -->
+  <symbol id="iso" viewBox="0 0 200 200">
+   <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="26"/>
+   <circle cx="100" cy="100" r="30" fill="none" stroke="var(--ac,#e0402a)" stroke-width="14"/>
+   <rect x="160" y="88" width="30" height="24" fill="var(--bgc,#f2f0ea)"/>
+  </symbol>
+  <!-- logo nuevo horizontal -->
+  <symbol id="logo" viewBox="0 0 520 140">
+   <use href="#iso" x="0" y="10" width="120" height="120"/>
+   <text x="142" y="98" font-family="Archivo" font-weight="900" font-stretch="125%" font-size="84" letter-spacing="2" fill="currentColor">OLMO</text>
+   <text x="146" y="128" font-family="IBM Plex Mono" font-weight="500" font-size="15" letter-spacing="4.6" fill="var(--sub,#6f726f)">PLÁSTICOS · DESDE 1977</text>
+  </symbol>
+  <!-- logo antiguo 1977 -->
+  <symbol id="old" viewBox="0 0 240 240">
+   <circle cx="120" cy="120" r="112" fill="#c9361f"/>
+   <circle cx="120" cy="120" r="98" fill="none" stroke="#efe4cf" stroke-width="3"/>
+   <circle cx="120" cy="120" r="70" fill="#efe4cf"/>
+   <path id="arcT" d="M38 120 A82 82 0 0 1 202 120" fill="none"/>
+   <path id="arcB" d="M44 128 A76 76 0 0 0 196 128" fill="none"/>
+   <text font-family="Georgia,serif" font-weight="700" font-size="17" letter-spacing="3" fill="#efe4cf"><textPath href="#arcT" startOffset="50%" text-anchor="middle">PLÁSTICOS OLMO</textPath></text>
+   <text font-family="Georgia,serif" font-weight="700" font-size="13" letter-spacing="3" fill="#efe4cf"><textPath href="#arcB" startOffset="50%" text-anchor="middle">S.A. · 1977</textPath></text>
+   <text x="120" y="146" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="74" fill="#c9361f">Om</text>
+  </symbol>
+  <!-- intermedio 1995 -->
+  <symbol id="mid" viewBox="0 0 240 240">
+   <rect x="14" y="60" width="212" height="120" rx="14" fill="#c9361f"/>
+   <circle cx="66" cy="120" r="34" fill="none" stroke="#fff" stroke-width="12"/>
+   <text x="112" y="136" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" font-style="italic" fill="#fff">OLMO</text>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="demo">Muestra de diseño · empresa ficticia · rediseño de identidad</div>
+
+<nav class="nav"><div class="w">
+ <a class="brand" href="#top"><svg viewBox="0 0 200 200" style="color:#1e2124;--bgc:#f2f0ea"><use href="#iso"/></svg>OLMO</a>
+ <ul>
+  <li><a href="#evolucion">Evolución</a></li>
+  <li><a href="#concepto">Concepto</a></li>
+  <li><a href="#paleta">Paleta</a></li>
+  <li><a href="#sistema">Sistema</a></li>
+  <li><a href="#aplicaciones">Aplicaciones</a></li>
+ </ul>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="w">
+  <div class="rv in">
+   <span class="eyb"><b>Rediseño</b>Inyección y extrusión · Agro y construcción</span>
+   <h1>49 años. <span>Una marca</span> a la altura.</h1>
+   <p>OLMO fabrica tubería, conexiones y piezas plásticas para el campo y la construcción desde 1977. El rediseño moderniza su imagen sin romper la herencia: mismo rojo, mismo círculo, ahora con la precisión de una empresa industrial de hoy.</p>
+   <div class="yrs"><div><b data-n="49">0</b>años</div><div><b data-n="3">0</b>plantas</div><div><b data-n="1200">0</b>productos</div></div>
+  </div>
+  <div class="stage rv in" id="stage">
+   <div class="pat"></div>
+   <span class="wm">Isotipo · sección de tubo</span>
+   <svg class="mk" id="mk" viewBox="0 0 200 200" aria-label="Isotipo OLMO">
+    <circle class="o" cx="100" cy="100" r="70" transform="rotate(-90 100 100)"/>
+    <circle class="i" cx="100" cy="100" r="30" transform="rotate(-90 100 100)"/>
+    <rect class="n" x="160" y="88" width="30" height="24"/>
+   </svg>
+   <svg class="grid-ov" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#f2b705" stroke-width=".45" stroke-dasharray="2 2" transform="translate(44 44) scale(.56)">
+    <circle cx="100" cy="100" r="83"/><circle cx="100" cy="100" r="57"/><circle cx="100" cy="100" r="37"/><circle cx="100" cy="100" r="23"/>
+    <line x1="0" y1="100" x2="200" y2="100"/><line x1="100" y1="0" x2="100" y2="200"/><line x1="0" y1="88" x2="200" y2="88"/><line x1="0" y1="112" x2="200" y2="112"/>
+    <rect x="17" y="17" width="166" height="166"/></g></svg>
+   <div class="ctl"><div class="seg"><button class="on" data-v="logo">Logo</button><button data-v="grid">Retícula</button></div><button class="pill" id="replay">↻ Animar</button></div>
+  </div>
+ </div>
+ <div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+</header>
+
+<section class="s dk" id="evolucion"><div class="w">
+ <div class="sh rv"><div><span class="num">01 · Evolución</span><h2>De 1977 a hoy, <span>sin perder</span> el origen.</h2></div><p>Mueve la barra para comparar el sello original con el logo nuevo. Conservamos lo que la gente ya reconoce y quitamos lo que lo hacía ver viejo.</p></div>
+ <div class="evo">
+  <div class="tl rv">
+   <div><svg viewBox="0 0 240 240"><use href="#old"/></svg><div><b>1977</b><span>Sello original: círculo rojo, iniciales y texto en arco.</span></div></div>
+   <div><svg viewBox="0 0 240 240"><use href="#mid"/></svg><div><b>1995</b><span>Se agregó el tubo y una tipografía inclinada de la época.</span></div></div>
+   <div class="now"><svg viewBox="0 0 200 200" style="color:#fff;--ac:#1e2124;--bgc:#e0402a"><use href="#iso"/></svg><div><b>2026</b><span>El círculo se vuelve la sección de un tubo: limpio, sólido y fácil de reproducir.</span></div></div>
+  </div>
+  <div class="rv">
+   <div class="ba" id="ba">
+    <div class="p old"><svg viewBox="0 0 240 240"><use href="#old"/></svg></div>
+    <div class="p new"><svg viewBox="0 0 520 140" style="color:#1e2124"><use href="#logo"/></svg></div>
+    <span class="lb l">Antes · 1977</span><span class="lb r">Después · 2026</span>
+    <div class="hd"><i>⇆</i></div>
+    <input type="range" min="0" max="100" value="50" id="bar" aria-label="Comparar antes y después">
+   </div>
+   <div class="keep">
+    <div><b>Se conserva</b>El rojo, el círculo y el nombre OLMO al centro.</div>
+    <div><b>Se simplifica</b>Sin textos en arco ni sombras: se lee a 50 metros y a 16 px.</div>
+    <div><b>Se suma</b>El tubo como símbolo de lo que hacen: inyección y extrusión.</div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="concepto"><div class="w">
+ <div class="sh rv"><div><span class="num">02 · Concepto</span><h2>El corte de un <span>tubo.</span></h2></div><p>Visto de frente, un tubo extruido es un círculo dentro de otro. Esa sección es el corazón de la marca.</p></div>
+ <div class="cpt">
+  <div class="rv"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="24" fill="none" stroke="#1e2124" stroke-width="9"/></svg><h3>La «O» de OLMO</h3><p>El anillo exterior es la letra O del nombre y el sello circular de 1977.</p></div>
+  <div class="rv"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="24" fill="none" stroke="#1e2124" stroke-width="9"/><circle cx="35" cy="35" r="10" fill="none" stroke="#e0402a" stroke-width="5"/></svg><h3>El flujo</h3><p>El anillo rojo interior es el agua, el riego y el material que pasa por sus tubos.</p></div>
+  <div class="rv"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="24" fill="none" stroke="#1e2124" stroke-width="9"/><rect x="54" y="30" width="12" height="10" fill="#fff"/><circle cx="35" cy="35" r="10" fill="none" stroke="#e0402a" stroke-width="5"/></svg><h3>La conexión</h3><p>La abertura a la derecha es una conexión: OLMO une el campo con la obra.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="paleta"><div class="w">
+ <div class="sh rv"><div><span class="num">03 · Paleta</span><h2>Rojo de <span>origen.</span></h2></div><p>El rojo se actualiza a un tono más vivo. El grafito da solidez industrial y cada línea de negocio tiene su color. Toca un color para copiarlo.</p></div>
+ <div class="pal rv">
+  <button class="sw" data-hex="#E0402A" style="background:#e0402a;color:#fff"><span class="cp">Copiar</span><b>Rojo OLMO</b><span>#E0402A · Pantone 172 C</span></button>
+  <button class="sw" data-hex="#1E2124" style="background:#1e2124;color:#f2f0ea"><span class="cp">Copiar</span><b>Grafito</b><span>#1E2124</span></button>
+  <button class="sw" data-hex="#3E7B4F" style="background:#3e7b4f;color:#fff"><span class="cp">Copiar</span><b>Verde agro</b><span>#3E7B4F</span></button>
+  <button class="sw" data-hex="#A7A9A3" style="background:#a7a9a3;color:#1e2124"><span class="cp">Copiar</span><b>Concreto</b><span>#A7A9A3</span></button>
+  <button class="sw" data-hex="#F2B705" style="background:#f2b705;color:#1e2124"><span class="cp">Copiar</span><b>Seguridad</b><span>#F2B705</span></button>
+  <button class="sw" data-hex="#F2F0EA" style="background:#f2f0ea;color:#1e2124"><span class="cp">Copiar</span><b>Hueso</b><span>#F2F0EA</span></button>
+ </div>
+</div></section>
+
+<section class="s" id="tipografia"><div class="w">
+ <div class="sh rv"><div><span class="num">04 · Tipografía</span><h2>Ancha y <span>firme.</span></h2></div><p>Archivo en su versión expandida para títulos: se ve robusta y técnica. La misma familia, normal, para textos y fichas. Escribe y mueve el ancho para probarla.</p></div>
+ <div class="typ">
+  <div class="tbox rv"><div class="nm"><span>Archivo Expanded · Black</span><span>Títulos</span></div>
+   <div class="spec" id="sp">Tubería que <span>dura.</span></div>
+   <input id="tin" placeholder="Escribe aquí para probar la tipografía…" maxlength="40">
+   <label class="wd">Ancho <input type="range" id="wdr" min="62" max="125" value="125"> <span id="wdv">125%</span></label>
+  </div>
+  <div class="tbox rv"><div class="nm"><span>Archivo · IBM Plex Mono</span><span>Textos y fichas</span></div>
+   <p style="font-size:16px;color:#3c4043">Tubo hidráulico de PVC para riego por goteo y conducción de agua. Fabricado bajo norma, con certificado de calidad por lote.</p>
+   <div class="scale">
+    <div><span style="font:900 30px var(--fd);font-stretch:125%;text-transform:uppercase">Título</span><small>Archivo 125% · 900</small></div>
+    <div><span style="font:700 18px var(--fd)">Subtítulo</span><small>Archivo · 700</small></div>
+    <div><span style="font:400 15px var(--fd)">Texto de lectura</span><small>Archivo · 400</small></div>
+    <div><span style="font:500 12.5px var(--fm)">Ø 50 mm · 10 kg/cm²</span><small>Plex Mono · fichas</small></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="versiones"><div class="w">
+ <div class="sh rv"><div><span class="num">05 · Versiones</span><h2>Una marca, <span>cada uso.</span></h2></div><p>Horizontal para documentos y fachadas; isotipo solo para redes, cascos, empaques y piezas inyectadas.</p></div>
+ <div class="ver">
+  <div class="vc h rv" style="background:#fff"><svg viewBox="0 0 520 140" style="color:#1e2124;--bgc:#fff"><use href="#logo"/></svg><span class="lab">Principal</span></div>
+  <div class="vc rv" style="background:#1e2124;color:#f2f0ea"><svg viewBox="0 0 200 200" style="color:#f2f0ea;--bgc:#1e2124"><use href="#iso"/></svg><span class="lab">Negativo</span></div>
+  <div class="vc rv" style="background:#e0402a;color:#fff"><svg viewBox="0 0 200 200" style="color:#fff;--ac:#1e2124;--bgc:#e0402a"><use href="#iso"/></svg><span class="lab">Sobre rojo</span></div>
+  <div class="vc rv" style="background:#d6d8d3"><svg viewBox="0 0 200 200" style="color:#1e2124;--ac:#1e2124;--bgc:#d6d8d3"><use href="#iso"/></svg><span class="lab">Grabado / una tinta</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="usos"><div class="w">
+ <div class="sh rv"><div><span class="num">06 · Así no</span><h2>Reglas <span>claras.</span></h2></div><p>Para que la marca se vea igual en el camión, en la cotización y en la pieza.</p></div>
+ <div class="wrong">
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#1e2124;--bgc:#fff;transform:scaleY(.6)"><use href="#iso"/></svg><span class="lab">No aplastar</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#1d4fa8;--ac:#1db954;--bgc:#fff"><use href="#iso"/></svg><span class="lab">No cambiar colores</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 240 240"><use href="#old"/></svg><span class="lab">No usar el sello viejo</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#1e2124;--bgc:#fff;transform:rotate(90deg)"><use href="#iso"/></svg><span class="lab">No girar</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="sistema"><div class="w">
+ <div class="sh rv"><div><span class="num">07 · Sistema visual</span><h2>Patrones, íconos y <span>líneas.</span></h2></div><p>El tubo se repite como patrón para fondos, lonas y empaques. Los íconos usan el mismo grosor de trazo. Cada línea de negocio tiene su color.</p></div>
+ <div class="sys">
+  <div class="pt rv"><span class="lb">Patrón de tubos</span></div>
+  <div class="pt2 rv"><span class="lb">Textura de extrusión</span></div>
+  <div class="ic rv">
+   <div><svg viewBox="0 0 48 48"><path d="M6 30h36M6 18h36"/><circle cx="14" cy="24" r="3"/><circle cx="34" cy="24" r="3"/></svg><span>Tubería</span><small>PVC · PEAD</small></div>
+   <div><svg viewBox="0 0 48 48"><path d="M24 6v8M24 34v8M6 24h8M34 24h8"/><circle cx="24" cy="24" r="10"/></svg><span>Conexiones</span><small>Inyección</small></div>
+   <div><svg viewBox="0 0 48 48"><path d="M24 40V20M24 20c0-8 6-12 12-12 0 8-6 12-12 12zM24 26c0-6-5-9-10-9 0 6 5 9 10 9z"/></svg><span>Riego</span><small>Agro</small></div>
+   <div><svg viewBox="0 0 48 48"><path d="M8 40h32M12 40V18l12-8 12 8v22M20 40V28h8v12"/></svg><span>Construcción</span><small>Obra</small></div>
+   <div><svg viewBox="0 0 48 48"><rect x="8" y="14" width="22" height="18" rx="2"/><path d="M30 20h6l4 6v6H30M14 36a3 3 0 1 0 0 .1M34 36a3 3 0 1 0 0 .1"/></svg><span>Entrega</span><small>Flota propia</small></div>
+   <div><svg viewBox="0 0 48 48"><path d="M24 6l14 6v10c0 10-6 16-14 20-8-4-14-10-14-20V12z"/><path d="M18 24l4 4 8-8"/></svg><span>Calidad</span><small>Norma y lote</small></div>
+  </div>
+  <div class="lines">
+   <div class="rv" style="background:#3e7b4f"><span>Línea</span><b>OLMO Agro</b><span>Riego · invernadero · ganadería</span></div>
+   <div class="rv" style="background:#1e2124"><span>Línea</span><b>OLMO Obra</b><span>Hidráulica · sanitaria · eléctrica</span></div>
+   <div class="rv" style="background:#e0402a"><span>Línea</span><b>OLMO Industria</b><span>Piezas a medida · inyección</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="aplicaciones"><div class="w">
+ <div class="sh rv"><div><span class="num">08 · Aplicaciones</span><h2>La marca, <span>trabajando.</span></h2></div><p>Plantillas listas para usar: papelería, portada de presentación y formato de cotización. Y la marca en la flota, la planta y el empaque.</p></div>
+ <div class="apps">
+
+  <div class="ap a-pap rv"><span class="tag">Papelería</span>
+   <div class="pap">
+    <div class="lt"><div class="hd"><svg viewBox="0 0 520 140" style="color:#1e2124;--bgc:#fff"><use href="#logo"/></svg><small>Parque Industrial Norte, nave 4<br>ventas@olmo.example<br>olmo.example</small></div><div class="ln"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ft"></div></div>
+    <div class="cd cd1"><svg viewBox="0 0 200 200" style="color:#fff;--ac:#1e2124;--bgc:#e0402a"><use href="#iso"/></svg></div>
+    <div class="cd cd2"><svg viewBox="0 0 200 200" style="color:#1e2124;--bgc:#fff"><use href="#iso"/></svg><div><b>Mariana Ríos</b><span>Gerente comercial · Línea Agro<br>ventas@olmo.example</span></div></div>
+    <div class="env"><svg viewBox="0 0 520 140" style="color:#1e2124;--bgc:#f4f3ef"><use href="#logo"/></svg><span class="st"></span></div>
+   </div>
+  </div>
+
+  <div class="ap a-pre rv"><span class="tag">Portada de presentación</span>
+   <div class="sl"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=900&h=700&fit=crop&q=80" alt="Cultivo en surcos"><div class="tx"><svg viewBox="0 0 520 140" style="color:#f2f0ea;--sub:#9aa0a3;--bgc:#1e2124"><use href="#logo"/></svg><div><small>Propuesta comercial · 2026</small><b>Riego que <span>rinde</span> más por hectárea</b></div><em>Línea OLMO Agro · Distribuidores</em></div><div class="bar"></div></div>
+   <div class="thumbs"><div><i></i><i></i></div><div><b>49 años</b><i style="background:#fff"></i></div><div><b>Catálogo</b><i></i></div></div>
+  </div>
+
+  <div class="ap a-cot rv"><span class="tag">Formato de cotización</span>
+   <div class="qt">
+    <div class="h"><svg viewBox="0 0 520 140" style="color:#1e2124;--bgc:#fff"><use href="#logo"/></svg><div><b>COTIZACIÓN</b><span>N.º C-2026-0418 · 29/11/2026</span></div></div>
+    <div class="cl"><div><b>Cliente</b>Agrícola del Valle<br>Atención: Ing. Ramos</div><div><b>Condiciones</b>Vigencia 15 días<br>Entrega en 5 días hábiles</div></div>
+    <table><thead><tr><th>Producto</th><th>Cant.</th><th>Importe</th></tr></thead><tbody>
+     <tr><td>Tubo PVC hidráulico Ø 50 mm<small>Clase 10 · tramo 6 m</small></td><td>400</td><td>$48,800</td></tr>
+     <tr><td>Manguera de goteo 16 mm<small>Rollo 500 m</small></td><td>30</td><td>$36,600</td></tr>
+     <tr><td>Conexión «T» inyectada<small>Ø 50 mm</small></td><td>250</td><td>$7,250</td></tr>
+    </tbody></table>
+    <div class="tot"><span>Total (IVA incl.)</span><b>$107,532</b></div>
+   </div>
+  </div>
+
+  <div class="ap a-trk rv"><span class="tag">Flota</span>
+   <svg class="trk" viewBox="0 0 640 260" aria-label="Camión con la marca OLMO">
+    <rect x="20" y="30" width="420" height="170" rx="6" fill="#f2f0ea"/>
+    <rect x="20" y="30" width="420" height="170" rx="6" fill="url(#tp)" opacity=".5"/>
+    <rect x="20" y="170" width="420" height="30" fill="#e0402a"/>
+    <use href="#logo" x="60" y="62" width="300" height="81" style="color:#1e2124;--bgc:#f2f0ea"/>
+    <text x="60" y="190" font-family="IBM Plex Mono" font-weight="500" font-size="13" fill="#fff" letter-spacing="2">TUBERÍA · CONEXIONES · RIEGO · OBRA</text>
+    <path d="M448 80h92l44 52v68H448z" fill="#1e2124"/>
+    <path d="M462 92h70l34 40h-104z" fill="#8fa3ad"/>
+    <circle cx="474" cy="150" r="0"/>
+    <use href="#iso" x="530" y="150" width="36" height="36" style="color:#f2f0ea;--bgc:#1e2124"/>
+    <rect x="584" y="170" width="16" height="22" rx="3" fill="#f2b705"/>
+    <rect x="12" y="198" width="600" height="14" rx="4" fill="#2a2e32"/>
+    <g fill="#1e2124"><circle cx="100" cy="214" r="30"/><circle cx="170" cy="214" r="30"/><circle cx="520" cy="214" r="30"/></g>
+    <g fill="#a7a9a3"><circle cx="100" cy="214" r="12"/><circle cx="170" cy="214" r="12"/><circle cx="520" cy="214" r="12"/></g>
+    <defs><pattern id="tp" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="9" fill="none" stroke="#d9d6cf" stroke-width="4"/></pattern></defs>
+   </svg>
+  </div>
+
+  <div class="ap a-pl rv"><span class="tag">Planta</span>
+   <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=1600&h=1000&fit=crop&q=80" alt="Planta industrial con tuberías">
+   <div class="sg"><div class="plate"><svg viewBox="0 0 520 140" style="color:#1e2124;--bgc:#f2f0ea"><use href="#logo"/></svg></div><p>Planta 2 · Extrusión</p><div class="hz"></div></div>
+  </div>
+
+  <div class="ap a-box rv"><span class="tag">Empaque</span>
+   <img src="https://images.unsplash.com/photo-1595246140625-573b715d11dc?w=900&h=1100&fit=crop&q=80" alt="Cajas de cartón">
+   <div class="lbl"><svg viewBox="0 0 200 200" style="width:40%;color:#1e2124;--bgc:#f6f2ea"><use href="#iso"/></svg><div><b>OLMO</b><small>CONEXIÓN T · Ø50</small></div></div>
+  </div>
+
+ </div>
+</div></section>
+
+<section class="fin"><div class="w rv">
+ <svg viewBox="0 0 200 200" style="color:#f2f0ea;--bgc:#1e2124"><use href="#iso"/></svg>
+ <h2>La misma empresa. <span>Una imagen</span> nueva.</h2>
+ <p>Todo lo necesario para que planta, ventas y proveedores apliquen la marca igual, en papel, en pantalla y en la pieza.</p>
+ <div class="del"><span>Logo en SVG, PDF y DWG</span><span>Manual de marca</span><span>Papelería editable</span><span>Plantilla de presentación</span><span>Formato de cotización</span><span>Rotulación de flota</span><span>Señalética de planta</span><span>Etiquetas de empaque</span></div>
+</div></section>
+
+<footer><div class="w"><span>Muestra de diseño · empresa ficticia creada para este portafolio</span><span>Fotografía: Unsplash</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mk=$('#mk');function play(){mk.classList.remove('play');void mk.getBoundingClientRect();mk.classList.add('play')}
+setTimeout(play,300);$('#replay').onclick=play;
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));$('#stage').classList.toggle('gr',b.dataset.v==='grid')});
+// marquee
+const W=['Tubería','Conexiones','Riego por goteo','Obra hidráulica','Inyección','Extrusión','Desde 1977'];const r=W.map(w=>`<span>${w}</span><i></i>`).join('');$('#mq').innerHTML=r+r+r;
+// counters
+function count(el){const n=+el.dataset.n;let t0;const go=t=>{t0??=t;const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString('es-MX');if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
+setTimeout(()=>$$('[data-n]').forEach(count),500);
+// before/after
+const ba=$('#ba');$('#bar').oninput=e=>ba.style.setProperty('--cut',e.target.value+'%');
+// toast + palette
+let tt;function toast(t,c){$('#toastt').textContent=t;$('#toasti').style.background=c;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),1800)}
+$$('.sw').forEach(s=>s.onclick=()=>{const h=s.dataset.hex;try{navigator.clipboard&&navigator.clipboard.writeText(h)}catch(e){}toast(h+' copiado',h)});
+// type tester
+const sp=$('#sp'),orig=sp.innerHTML;$('#tin').oninput=e=>{const v=e.target.value.trim();if(!v){sp.innerHTML=orig;return}sp.textContent=v};
+$('#wdr').oninput=e=>{sp.style.fontStretch=e.target.value+'%';$('#wdv').textContent=e.target.value+'%'};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
