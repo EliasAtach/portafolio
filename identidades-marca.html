@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identidades de marca · 3 casos</title>
+<meta name="description" content="Tres identidades de marca completas: logo, retícula de construcción, paleta, tipografía, versiones, usos incorrectos y aplicaciones reales.">
+<meta property="og:title" content="Identidades de marca · 3 casos">
+<meta property="og:description" content="Molienda, Vértice y Pulso: logo, manual y aplicaciones.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1561986810-4f3ba2f46ceb?w=1200&h=630&fit=crop&q=80">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&family=Syne:wght@500;600;700;800&family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0e0e0e;--p:#f2efe9;--m:#8b8780;--line:rgba(242,239,233,.12);--fb:'Inter Tight',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;--fs:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--k);color:var(--p);font-family:var(--fb);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:300;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--p);mix-blend-mode:difference;pointer-events:none;z-index:400;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center}
+.cur span{font:700 10px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .2s}
+.cur.big{width:86px;height:86px}.cur.big span{opacity:1}
+@media(hover:none),(max-width:720px){.cur{display:none}}
+.mono{font-family:var(--fm)}
+.eb{font:600 12px var(--fm);letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* nav */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:200;display:flex;gap:4px;padding:6px;border-radius:99px;background:rgba(20,20,20,.7);backdrop-filter:blur(14px);border:1px solid var(--line)}
+.nav a{padding:10px 18px;border-radius:99px;font-size:14px;font-weight:500;color:rgba(242,239,233,.7);transition:all .3s;white-space:nowrap}
+.nav a.on{background:var(--p);color:#111}
+.nav a i{font-style:normal;font:500 11px var(--fm);opacity:.5;margin-right:6px}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero h1{font:400 clamp(56px,9.6vw,156px)/.9 var(--fs);letter-spacing:-.03em}
+.hero h1 em{font-style:italic}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:50px;flex-wrap:wrap}
+.hrow p{max-width:440px;color:rgba(242,239,233,.7)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:70px}
+.tc{position:relative;aspect-ratio:1/1.05;border-radius:24px;overflow:hidden;display:grid;place-items:center;cursor:pointer;opacity:0;animation:pop 1s cubic-bezier(.2,.8,.2,1) forwards}
+.tc:nth-child(1){background:#f1e6d3;color:#2b1a12;animation-delay:.5s}
+.tc:nth-child(2){background:#1c1d1f;color:#ecebe6;animation-delay:.65s}
+.tc:nth-child(3){background:#ff2d3d;color:#0d0d0f;animation-delay:.8s}
+@keyframes pop{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
+.tc svg{width:44%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.tc:hover svg{transform:scale(1.1) rotate(-6deg)}
+.tc .lb{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;font:600 12px var(--fm);letter-spacing:.1em;text-transform:uppercase}
+.tc .no{position:absolute;top:18px;left:20px;font:600 12px var(--fm)}
+/* case base */
+.case{position:relative;padding:140px 0 120px;background:var(--bg);color:var(--fg)}
+.case .line{border-color:var(--ln)}
+.chead{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.chead>*{min-width:0}
+#vertice .cname{font-size:clamp(44px,5.5vw,80px)}
+.ap.s4,.ap.s5{aspect-ratio:auto;min-height:320px}
+.cnum{font:600 13px var(--fm);letter-spacing:.14em;text-transform:uppercase;display:flex;gap:16px;opacity:.75}
+.cname{font-size:clamp(70px,11vw,176px);line-height:.85;margin:24px 0 26px}
+.ctxt{max-width:520px;opacity:.82;font-size:18px}
+.ctags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.ctags span{font:500 12px var(--fm);padding:7px 12px;border-radius:99px;border:1px solid var(--ln)}
+.stage{position:relative;aspect-ratio:1;border-radius:32px;background:var(--stage);display:grid;place-items:center;overflow:hidden}
+.stage svg.big{width:56%;overflow:visible;position:relative;z-index:2}
+.grid-ov{position:absolute;inset:0;z-index:3;opacity:0;transition:opacity .6s;pointer-events:none}
+.stage.gr .grid-ov{opacity:1}
+.stage.gr svg.big{opacity:.85}
+.stools{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;gap:10px;z-index:4;flex-wrap:wrap}
+.pill{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:rgba(0,0,0,.12);backdrop-filter:blur(8px)}
+.pill button{border:0;background:none;padding:8px 13px;border-radius:99px;font:600 11.5px var(--fm);letter-spacing:.04em;cursor:pointer;color:inherit;opacity:.7}
+.pill button.on{background:var(--fg);color:var(--bg);opacity:1}
+/* draw animation */
+.drw .st{stroke-dasharray:var(--len,700);stroke-dashoffset:var(--len,700);transition:stroke-dashoffset 2s cubic-bezier(.6,0,.2,1)}
+.drw .fl{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .8s 1s,transform 1.2s 1s cubic-bezier(.2,.9,.3,1.3)}
+.drw .tx{opacity:0;transition:opacity 1s 1.4s}
+.drw.on .st{stroke-dashoffset:0}
+.drw.on .fl{opacity:1;transform:none}
+.drw.on .tx{opacity:1}
+/* blocks */
+.blk{margin-top:120px}
+.bh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.bh h3{font-size:clamp(34px,4vw,58px);line-height:1;letter-spacing:-.02em}
+.bh p{max-width:420px;opacity:.75}
+.pal{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;height:380px}
+.sw{position:relative;border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1),flex .5s;border:1px solid rgba(0,0,0,.06);overflow:hidden}
+.sw:hover{transform:translateY(-8px)}
+.sw b{font:700 22px var(--fb);letter-spacing:-.01em}
+.sw span{font:500 12px var(--fm);opacity:.8;margin-top:4px}
+.sw small{position:absolute;top:20px;right:20px;font:600 11px var(--fm);opacity:0;transition:opacity .3s}
+.sw:hover small{opacity:.8}
+.typ{display:grid;grid-template-columns:1.3fr .7fr;gap:12px}
+.tbox{border-radius:24px;padding:36px;border:1px solid var(--ln);position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column}
+.tbox .nm{display:flex;justify-content:space-between;font:600 12px var(--fm);letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:22px}
+.tbox .spec{font-size:clamp(46px,6.2vw,100px);line-height:.95;letter-spacing:-.02em;flex:1;overflow-wrap:normal;word-break:normal;hyphens:none;outline:none}
+#sp2{font-size:clamp(34px,4.4vw,70px)!important}
+.tbox input{margin-top:20px;width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--ln);background:transparent;outline:none;font-size:15px}
+.tbox input::placeholder{color:inherit;opacity:.5}
+.abc{font-size:28px;line-height:1.4;letter-spacing:.02em;margin-top:auto}
+.vers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vr{border-radius:22px;aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--ln)}
+.vr svg{width:58%}
+.vr span{position:absolute;left:16px;bottom:14px;font:600 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.wrong{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wr{border-radius:22px;aspect-ratio:4/3;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--ln)}
+.wr svg.lg{width:38%}
+.wr:after{content:"";position:absolute;inset:16px;background:linear-gradient(to top right,transparent calc(50% - 1.5px),#ff3b30 calc(50% - 1.5px),#ff3b30 calc(50% + 1.5px),transparent calc(50% + 1.5px));opacity:.85}
+.wr span{position:absolute;left:16px;bottom:14px;font:600 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;z-index:2}
+.apps{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.ap{position:relative;border-radius:24px;overflow:hidden;background:#ddd;aspect-ratio:4/3}
+.ap img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.ap:hover img.bg{transform:scale(1.04)}
+.ap .ov{position:absolute;transform:translate(-50%,-50%);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.ap:hover .ov{transform:translate(-50%,-50%) scale(1.04)}
+.ap .tag{position:absolute;left:16px;top:16px;font:600 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.85);color:#111;z-index:3}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.ap.tall{aspect-ratio:auto;height:100%}
+/* css mockups */
+.phone{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) rotate(-8deg);width:42%;aspect-ratio:9/19;border-radius:34px;background:#111;padding:10px;box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+.phone .scr{width:100%;height:100%;border-radius:26px;overflow:hidden;position:relative}
+.card3d{position:absolute;left:50%;top:50%;width:56%;aspect-ratio:1.75;border-radius:10px;transform:translate(-50%,-50%) rotateX(52deg) rotateZ(-28deg);box-shadow:-30px 40px 50px rgba(0,0,0,.25);display:grid;place-items:center}
+.paper{position:absolute;left:50%;top:52%;width:52%;aspect-ratio:1/1.414;background:#fbfaf7;transform:translate(-50%,-50%) rotate(-4deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.35);padding:7%;color:#1c1d1f;font-size:8px;display:flex;flex-direction:column}
+.insta{position:absolute;inset:12%;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.fin{padding:160px 0 60px;text-align:center}
+.fin h2{font:400 clamp(54px,8vw,128px)/.92 var(--fs);letter-spacing:-.03em}
+.fin h2 em{font-style:italic}
+.fin p{max-width:560px;margin:28px auto 0;color:rgba(242,239,233,.7)}
+.fin .inc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
+.fin .inc span{font:500 13px var(--fm);padding:10px 16px;border-radius:99px;border:1px solid var(--line)}
+.foot{border-top:1px solid var(--line);padding:26px 0;font:500 12px var(--fm);color:var(--m);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,160%);z-index:350;background:var(--p);color:#111;border-radius:99px;padding:12px 20px;font:600 13px var(--fm);transition:transform .5s cubic-bezier(.2,.9,.3,1.3);display:flex;gap:10px;align-items:center}
+.toast.on{transform:translate(-50%,0)}
+.toast i{width:16px;height:16px;border-radius:5px;display:inline-block}
+/* themes */
+#molienda{--bg:#f1e6d3;--fg:#2b1a12;--ln:rgba(43,26,18,.16);--stage:#e7d8bf}
+#molienda .cname,#molienda .bh h3{font-family:'Fraunces',serif;font-weight:800;font-style:italic;letter-spacing:-.04em}
+#vertice{--bg:#ecebe6;--fg:#1c1d1f;--ln:rgba(28,29,31,.14);--stage:#1c1d1f}
+#vertice .cname,#vertice .bh h3{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:-.04em;text-transform:uppercase}
+#vertice .stage{color:#ecebe6}
+#vertice .stools{color:#ecebe6}
+#vertice .stools .pill button.on{background:#ecebe6;color:#1c1d1f}
+#pulso{--bg:#0d0d0f;--fg:#e9eef2;--ln:rgba(233,238,242,.14);--stage:#ff2d3d}
+#pulso .cname,#pulso .bh h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;font-style:normal}
+#pulso .cname{transform:skewX(-8deg);transform-origin:left}
+#pulso .stage{color:#0d0d0f}
+#pulso .stools .pill button.on{background:#0d0d0f;color:#ff2d3d}
+@media (max-width:1000px){
+.chead,.typ{grid-template-columns:1fr}
+.pal{grid-template-columns:1fr 1fr;height:auto}
+.sw{min-height:170px}
+.vers{grid-template-columns:repeat(2,1fr)}
+.apps{grid-template-columns:1fr}
+.s4,.s5,.s6,.s7,.s8,.s12{grid-column:auto}
+}
+@media (max-width:720px){
+body{font-size:16px}
+.wrap{padding:0 18px}
+.nav{top:auto;bottom:14px}
+.nav a{padding:9px 12px;font-size:13px}
+.nav a i{display:none}
+.hero{padding:90px 0 70px}
+.trio{grid-template-columns:1fr;gap:10px}
+.tc{aspect-ratio:16/10}
+.tc svg{width:30%}
+.case{padding:90px 0 80px}
+.blk{margin-top:80px}
+.stage{border-radius:24px}
+.pill button{padding:7px 10px;font-size:10.5px}
+.tbox{padding:24px;min-height:260px}
+.wrong{grid-template-columns:1fr}
+.pal{grid-template-columns:1fr 1fr}
+.sw:first-child{grid-column:span 2}
+.bh h3{font-size:32px}
+#vertice .bh h3{font-size:25px}
+#vertice .cname{font-size:12.2vw!important}
+.cname{font-size:clamp(54px,17vw,90px)!important}
+.ap.s4,.ap.s5{aspect-ratio:4/3;min-height:0}
+.ap.s5[style*="min-height:100%"]{aspect-ratio:4/5!important;min-height:0!important}
+.phone{width:40%}
+.ap img[alt="Tarjeta negra en la mano"]~.ov{left:55%!important;top:47%!important;transform:translate(-50%,-50%) rotate(-8deg) scale(.8)!important}
+.ap img[alt="Gimnasio oscuro"]~.ov{top:30%!important}
+.fin{padding:110px 0 90px}
+.foot{padding-bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="cur" id="cur"><span id="curt">Ver</span></div>
+<div class="toast" id="toast"><i id="toasti"></i><span id="toastt"></span></div>
+
+<!-- SÍMBOLOS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="mol-ring" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/>
+    <mask id="mol-crease" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+      <rect width="200" height="200" fill="#fff"/>
+      <path d="M100 60 C 84 84, 116 116, 100 140" transform="rotate(-28 100 100)" fill="none" stroke="#000" stroke-width="6.5" stroke-linecap="round"/>
+    </mask>
+    <mask id="pul-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M30 32 H45 L51.5 17 L60 47 L66 32 H96" fill="none" stroke="#000" stroke-width="6.5" stroke-linejoin="miter" stroke-linecap="square"/>
+    </mask>
+  </defs>
+  <symbol id="mol" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="100" cy="100" r="68" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <text font-family="JetBrains Mono, monospace" font-size="11.4" font-weight="600" letter-spacing="3.1" fill="currentColor"><textPath href="#mol-ring">TOSTADORES DE CAFÉ · CIUDAD DE MÉXICO · </textPath></text>
+    <ellipse cx="100" cy="100" rx="27" ry="40" transform="rotate(-28 100 100)" fill="currentColor" mask="url(#mol-crease)"/>
+  </symbol>
+  <symbol id="mol-bean" viewBox="40 40 120 120">
+    <ellipse cx="100" cy="100" rx="27" ry="40" transform="rotate(-28 100 100)" fill="currentColor" mask="url(#mol-crease)"/>
+  </symbol>
+  <symbol id="ver" viewBox="0 0 100 100">
+    <polygon points="0,0 27,0 50,60 50,100" fill="currentColor"/>
+    <polygon points="100,0 73,0 50,60 50,100" fill="currentColor" opacity=".52"/>
+    <rect x="45.5" y="9.5" width="9" height="9" transform="rotate(45 50 14)" fill="#b4693f"/>
+  </symbol>
+  <symbol id="ver-mono" viewBox="0 0 100 100">
+    <polygon points="0,0 27,0 50,60 50,100" fill="currentColor"/>
+    <polygon points="100,0 73,0 50,60 50,100" fill="currentColor" opacity=".52"/>
+    <rect x="45.5" y="9.5" width="9" height="9" transform="rotate(45 50 14)" fill="currentColor"/>
+  </symbol>
+  <symbol id="pul" viewBox="0 0 100 100">
+    <path d="M8 0 H58 A32 32 0 0 1 58 64 H33 V100 H8 Z" fill="currentColor" mask="url(#pul-cut)"/>
+  </symbol>
+</svg>
+
+<nav class="nav" id="nav"><a href="#top" class="on" data-s="top">Inicio</a><a href="#molienda" data-s="molienda"><i>01</i>Molienda</a><a href="#vertice" data-s="vertice"><i>02</i>Vértice</a><a href="#pulso" data-s="pulso"><i>03</i>Pulso</a></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eb">Identidad de marca · 3 casos completos</span>
+    <h1 style="margin-top:26px"><span class="ln"><span>Marcas que se</span></span><span class="ln"><span><em>quedan</em> en la cabeza.</span></span></h1>
+    <div class="hrow">
+      <p>Cada caso incluye logo, retícula de construcción, paleta, tipografía, versiones, usos incorrectos y aplicaciones reales. Todo lo que trae un manual de marca, en una página que puedes explorar.</p>
+      <span class="eb">Desliza ↓</span>
+    </div>
+    <div class="trio">
+      <a class="tc" href="#molienda" data-cur="Abrir"><span class="no">01</span><svg viewBox="0 0 200 200"><use href="#mol"/></svg><div class="lb"><span>Molienda</span><span>Café</span></div></a>
+      <a class="tc" href="#vertice" data-cur="Abrir"><span class="no">02</span><svg viewBox="0 0 100 100"><use href="#ver"/></svg><div class="lb"><span>Vértice</span><span>Arquitectura</span></div></a>
+      <a class="tc" href="#pulso" data-cur="Abrir"><span class="no">03</span><svg viewBox="0 0 100 100"><use href="#pul"/></svg><div class="lb"><span>Pulso</span><span>Box y fuerza</span></div></a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MOLIENDA ================= -->
+<section class="case" id="molienda">
+  <div class="wrap">
+    <div class="chead">
+      <div class="rv">
+        <div class="cnum"><span>01 / 03</span><span>Tostadores de café · CDMX</span></div>
+        <h2 class="cname">Molienda</h2>
+        <p class="ctxt">Un sello que se estampa en cada bolsa. El grano, con su surco en S, es el corazón; el anillo de texto recuerda los sellos de los costales de café de origen. Cálido, artesanal y fácil de reconocer a dos metros del anaquel.</p>
+        <div class="ctags"><span>Sello circular</span><span>Isotipo grano</span><span>Logotipo serif</span><span>Empaque</span></div>
+      </div>
+      <div class="stage rv" id="st1">
+        <svg class="big drw" id="d1" viewBox="0 0 200 200">
+          <circle class="st" cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="3" style="--len:604"/>
+          <circle class="st" cx="100" cy="100" r="68" fill="none" stroke="currentColor" stroke-width="1.4" style="--len:428"/>
+          <text class="tx" font-family="JetBrains Mono, monospace" font-size="11.4" font-weight="600" letter-spacing="3.1" fill="currentColor"><textPath href="#mol-ring">TOSTADORES DE CAFÉ · CIUDAD DE MÉXICO · </textPath></text>
+          <g class="fl"><ellipse cx="100" cy="100" rx="27" ry="40" transform="rotate(-28 100 100)" fill="currentColor" mask="url(#mol-crease)"/></g>
+        </svg>
+        <svg class="grid-ov" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" style="padding:0">
+          <g transform="translate(44 44) scale(.56)" fill="none" stroke="#c2562b" stroke-width="1" vector-effect="non-scaling-stroke">
+            <line x1="100" y1="-20" x2="100" y2="220" stroke-dasharray="4 4"/><line x1="-20" y1="100" x2="220" y2="100" stroke-dasharray="4 4"/>
+            <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="68"/><circle cx="100" cy="100" r="40"/>
+            <ellipse cx="100" cy="100" rx="27" ry="40" transform="rotate(-28 100 100)"/>
+            <line x1="100" y1="100" x2="100" y2="4" transform="rotate(-28 100 100)" stroke-dasharray="2 3"/>
+            <text x="104" y="16" font-size="8" fill="#c2562b" stroke="none" font-family="JetBrains Mono">28°</text>
+            <rect x="-14" y="-14" width="228" height="228" stroke-dasharray="6 4"/>
+            <text x="-12" y="-18" font-size="8" fill="#c2562b" stroke="none" font-family="JetBrains Mono">ÁREA DE RESPETO = 1/7</text>
+          </g>
+        </svg>
+        <div class="stools"><div class="pill"><button class="on" data-g="0">Logo</button><button data-g="1">Retícula</button></div><div class="pill"><button data-r="1">↻ Animar</button></div></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Paleta</h3><p>Colores tomados del proceso: del grano verde al tueste oscuro. Toca un color para copiar su código.</p></div>
+      <div class="pal">
+        <div class="sw" style="background:#2b1a12;color:#f1e6d3" data-hex="#2B1A12" data-cur="Copiar"><small>Principal</small><b>Espresso</b><span>#2B1A12 · RGB 43 26 18</span></div>
+        <div class="sw" style="background:#c2562b;color:#f1e6d3" data-hex="#C2562B" data-cur="Copiar"><small>Acento</small><b>Arcilla</b><span>#C2562B</span></div>
+        <div class="sw" style="background:#5b6b3a;color:#f1e6d3" data-hex="#5B6B3A" data-cur="Copiar"><small>Apoyo</small><b>Grano verde</b><span>#5B6B3A</span></div>
+        <div class="sw" style="background:#fbf5ea;color:#2b1a12" data-hex="#FBF5EA" data-cur="Copiar"><small>Fondo</small><b>Crema</b><span>#FBF5EA</span></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Tipografía</h3><p>Fraunces para títulos: una serif con calidez de imprenta. Inter Tight para textos largos y etiquetas. Escribe abajo para probarla.</p></div>
+      <div class="typ">
+        <div class="tbox"><div class="nm"><span>Fraunces · Italic 800</span><span>Títulos</span></div><div class="spec" id="sp1" style="font-family:'Fraunces',serif;font-style:italic;font-weight:800">Tueste lento, sabor honesto.</div><input data-t="sp1" placeholder="Escribe aquí para probar la tipografía…"></div>
+        <div class="tbox"><div class="nm"><span>Inter Tight</span><span>Texto</span></div><p style="font-size:17px;opacity:.85">Origen: Pluma Hidalgo, Oaxaca. Altura: 1,350 m. Proceso lavado. Notas de cacao, mandarina y panela. Tueste medio, perfecto para filtrado y espresso.</p><div class="abc" style="font-family:'Fraunces',serif">Aa Bb Cc 0123</div></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Versiones</h3><p>Una versión para cada superficie: sello completo, grano solo para espacios pequeños y logotipo para textos.</p></div>
+      <div class="vers">
+        <div class="vr" style="background:#fbf5ea;color:#2b1a12"><svg viewBox="0 0 200 200"><use href="#mol"/></svg><span>Positivo</span></div>
+        <div class="vr" style="background:#2b1a12;color:#f1e6d3"><svg viewBox="0 0 200 200"><use href="#mol"/></svg><span>Negativo</span></div>
+        <div class="vr" style="background:#c2562b;color:#fbf5ea"><svg viewBox="40 40 120 120" style="width:34%"><use href="#mol-bean"/></svg><span>Isotipo</span></div>
+        <div class="vr" style="background:#e7d8bf;color:#2b1a12"><div style="font:italic 800 clamp(34px,3.6vw,54px)/1 'Fraunces',serif;letter-spacing:-.04em">molienda<span style="color:#c2562b">.</span></div><span>Logotipo</span></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Aplicaciones</h3><p>El sello vive en la bolsa, el vaso y el local. Siempre en un solo color, como un sello de tinta.</p></div>
+      <div class="apps">
+        <div class="ap s7" data-cur="Ver"><span class="tag">Empaque 340 g</span><img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1651761483492-7d2e26dd3455?w=1400&h=1050&fit=crop&q=80" alt="Bolsa kraft de café"><svg class="ov" viewBox="0 0 200 200" style="left:50.5%;top:47%;width:21%;color:#2b1a12;mix-blend-mode:multiply;opacity:.9"><use href="#mol"/></svg><div class="ov" style="left:50.5%;top:68%;font:italic 800 clamp(13px,1.5vw,22px)/1 'Fraunces',serif;color:#2b1a12;mix-blend-mode:multiply;opacity:.88;white-space:nowrap;text-align:center">Pluma Hidalgo<br><span style="font:600 .45em var(--fm);letter-spacing:.2em;font-style:normal">TUESTE MEDIO · 340 G</span></div></div>
+        <div class="ap s5" data-cur="Ver"><span class="tag">Vaso para llevar</span><img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1615485736894-a2d2e6d4cd9a?w=1000&h=750&fit=crop&q=80" alt="Vaso de café blanco"><svg class="ov" viewBox="0 0 200 200" style="left:53%;top:54%;width:25%;color:#c2562b;mix-blend-mode:multiply;opacity:.92"><use href="#mol"/></svg></div>
+        <div class="ap s5" data-cur="Ver"><span class="tag">Tostador</span><img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1561986810-4f3ba2f46ceb?w=1000&h=750&fit=crop&q=80" alt="Tostador de café"><div class="ov" style="left:50%;top:50%;width:34%;aspect-ratio:1;border-radius:50%;background:rgba(241,230,211,.92);display:grid;place-items:center;color:#2b1a12;box-shadow:0 20px 40px rgba(0,0,0,.35)"><svg viewBox="0 0 200 200" style="width:82%"><use href="#mol"/></svg></div></div>
+        <div class="ap s7" data-cur="Ver" style="background:#c2562b"><span class="tag">Tarjeta de lealtad</span><div class="card3d" style="background:#fbf5ea;color:#2b1a12;grid-template-columns:auto 1fr;gap:8%;padding:0 9%"><svg viewBox="0 0 200 200" style="width:min(110px,15vw)"><use href="#mol"/></svg><div style="font:600 clamp(8px,.9vw,12px) var(--fm);letter-spacing:.1em">TU DÉCIMO CAFÉ<br>VA POR NOSOTROS<div style="display:flex;gap:4px;margin-top:8px">●●●●●●○○○○</div></div></div><div class="card3d" style="background:#2b1a12;color:#f1e6d3;transform:translate(-36%,-82%) rotateX(52deg) rotateZ(-28deg)"><div style="font:italic 800 clamp(20px,2.4vw,36px)/1 'Fraunces',serif;letter-spacing:-.04em">molienda<span style="color:#c2562b">.</span></div></div></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Así no</h3><p>Para que la marca se vea igual en todos lados, estas son las tres reglas que no se rompen.</p></div>
+      <div class="wrong">
+        <div class="wr" style="background:#fbf5ea;color:#2b1a12"><svg class="lg" viewBox="0 0 200 200" style="transform:scaleX(1.45)"><use href="#mol"/></svg><span>No deformar</span></div>
+        <div class="wr" style="background:#fbf5ea;color:#3a7bd5"><svg class="lg" viewBox="0 0 200 200"><use href="#mol"/></svg><span>No cambiar colores</span></div>
+        <div class="wr" style="background:url(https://images.unsplash.com/photo-1610632380989-680fe40816c6?w=800&h=600&fit=crop&q=70) center/cover;color:#2b1a12"><svg class="lg" viewBox="0 0 200 200" style="filter:drop-shadow(6px 6px 4px rgba(0,0,0,.6))"><use href="#mol"/></svg><span style="color:#fff">Sin contraste ni sombras</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VÉRTICE ================= -->
+<section class="case" id="vertice">
+  <div class="wrap">
+    <div class="chead">
+      <div class="rv">
+        <div class="cnum"><span>02 / 03</span><span>Arquitectura e interiores · Monterrey</span></div>
+        <h2 class="cname">Vértice</h2>
+        <p class="ctxt">Dos planos que se pliegan como un muro que gira hacia la luz. Forman una V y, en el punto más alto, un cuadro de cobre marca el vértice: el detalle que hace único cada proyecto. Sobrio, preciso y con un toque cálido.</p>
+        <div class="ctags"><span>Monograma V</span><span>Geometría 1:1</span><span>Papelería</span><span>Señalética</span></div>
+      </div>
+      <div class="stage rv" id="st2">
+        <svg class="big drw" id="d2" viewBox="0 0 100 100" style="width:46%">
+          <polygon class="st" points="0,0 27,0 50,60 50,100" fill="none" stroke="currentColor" stroke-width=".8" style="--len:260"/>
+          <polygon class="st" points="100,0 73,0 50,60 50,100" fill="none" stroke="currentColor" stroke-width=".8" style="--len:260"/>
+          <g class="fl"><polygon points="0,0 27,0 50,60 50,100" fill="currentColor"/><polygon points="100,0 73,0 50,60 50,100" fill="currentColor" opacity=".52"/></g>
+          <rect class="tx" x="45.5" y="9.5" width="9" height="9" transform="rotate(45 50 14)" fill="#b4693f"/>
+        </svg>
+        <svg class="grid-ov" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+          <g transform="translate(27 27) scale(.46)" fill="none" stroke="#b4693f" stroke-width="1" vector-effect="non-scaling-stroke">
+            <rect x="0" y="0" width="100" height="100"/>
+            <line x1="50" y1="-12" x2="50" y2="112" stroke-dasharray="3 3"/>
+            <line x1="0" y1="60" x2="100" y2="60" stroke-dasharray="3 3"/>
+            <line x1="27" y1="-12" x2="27" y2="112" stroke-dasharray="1 3"/><line x1="73" y1="-12" x2="73" y2="112" stroke-dasharray="1 3"/>
+            <line x1="0" y1="0" x2="50" y2="100"/><line x1="100" y1="0" x2="50" y2="100"/>
+            <circle cx="50" cy="60" r="3"/>
+            <text x="2" y="-4" font-size="5" fill="#b4693f" stroke="none" font-family="JetBrains Mono">27 · 46 · 27</text>
+            <text x="54" y="58" font-size="5" fill="#b4693f" stroke="none" font-family="JetBrains Mono">0.6</text>
+          </g>
+        </svg>
+        <div class="stools"><div class="pill"><button class="on" data-g="0">Logo</button><button data-g="1">Retícula</button></div><div class="pill"><button data-r="2">↻ Animar</button></div></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Paleta</h3><p>Los materiales de la obra: grafito, concreto, hueso y un cobre que solo aparece en el detalle.</p></div>
+      <div class="pal">
+        <div class="sw" style="background:#1c1d1f;color:#ecebe6" data-hex="#1C1D1F" data-cur="Copiar"><small>Principal</small><b>Grafito</b><span>#1C1D1F · RGB 28 29 31</span></div>
+        <div class="sw" style="background:#9a9a94;color:#1c1d1f" data-hex="#9A9A94" data-cur="Copiar"><small>Apoyo</small><b>Concreto</b><span>#9A9A94</span></div>
+        <div class="sw" style="background:#b4693f;color:#ecebe6" data-hex="#B4693F" data-cur="Copiar"><small>Detalle</small><b>Cobre</b><span>#B4693F</span></div>
+        <div class="sw" style="background:#f7f6f2;color:#1c1d1f" data-hex="#F7F6F2" data-cur="Copiar"><small>Fondo</small><b>Hueso</b><span>#F7F6F2</span></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Tipografía</h3><p>Syne en mayúsculas, con aire, para títulos y señalética. Inter Tight para fichas técnicas y propuestas.</p></div>
+      <div class="typ">
+        <div class="tbox"><div class="nm"><span>Syne · ExtraBold</span><span>Títulos</span></div><div class="spec" id="sp2" style="font-family:'Syne',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.03em">Espacios que se sienten.</div><input data-t="sp2" placeholder="Escribe aquí para probar la tipografía…"></div>
+        <div class="tbox" style="background:#1c1d1f;color:#ecebe6;border-color:#1c1d1f"><div class="nm"><span>Ficha técnica</span><span>Inter Tight</span></div><p style="font-size:15px;opacity:.85;font-family:var(--fm);line-height:1.9">PROYECTO · Casa Chipinque<br>SUPERFICIE · 420 m²<br>AÑO · 2026<br>MATERIALES · Concreto aparente, nogal, latón</p><div class="abc" style="font-family:'Syne',sans-serif;font-weight:700">AA BB CC 0123</div></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Versiones</h3><p>Monograma con firma, monograma solo, monocromo y la medida mínima para que siempre se lea.</p></div>
+      <div class="vers">
+        <div class="vr" style="background:#f7f6f2;color:#1c1d1f;grid-template-rows:auto auto;align-content:center;gap:16px"><svg viewBox="0 0 100 100" style="width:34%;justify-self:center"><use href="#ver"/></svg><div style="font:800 clamp(16px,1.7vw,24px)/1 'Syne',sans-serif;letter-spacing:.32em;text-align:center;padding-left:.32em">VÉRTICE</div><span>Firma</span></div>
+        <div class="vr" style="background:#1c1d1f;color:#ecebe6"><svg viewBox="0 0 100 100" style="width:40%"><use href="#ver"/></svg><span>Negativo</span></div>
+        <div class="vr" style="background:#b4693f;color:#f7f6f2"><svg viewBox="0 0 100 100" style="width:40%"><use href="#ver-mono"/></svg><span>Monocromo</span></div>
+        <div class="vr" style="background:#ecebe6;color:#1c1d1f;border-style:dashed"><div style="display:flex;align-items:flex-end;gap:26px"><svg viewBox="0 0 100 100" style="width:48px"><use href="#ver"/></svg><svg viewBox="0 0 100 100" style="width:24px"><use href="#ver"/></svg><svg viewBox="0 0 100 100" style="width:14px"><use href="#ver"/></svg></div><span>Mínimo 14 px</span></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Aplicaciones</h3><p>Papelería impecable, tarjetas en papel negro y un monograma que funciona igual en una placa de latón que en una pantalla.</p></div>
+      <div class="apps">
+        <div class="ap s6" data-cur="Ver"><span class="tag">Tarjeta de presentación</span><img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1628891439478-c613e85af7d6?w=1200&h=900&fit=crop&q=80" alt="Tarjeta negra en la mano"><div class="ov" style="left:56%;top:47%;transform:translate(-50%,-50%) rotate(-8deg);display:flex;align-items:center;gap:12px;color:#ecebe6"><svg viewBox="0 0 100 100" style="width:clamp(24px,3vw,44px)"><use href="#ver"/></svg><span style="font:800 clamp(10px,1.1vw,16px)/1 'Syne',sans-serif;letter-spacing:.3em">VÉRTICE</span></div></div>
+        <div class="ap s6" data-cur="Ver" style="background:#9a9a94"><span class="tag">Hoja membretada</span><div class="paper"><div style="display:flex;justify-content:space-between;align-items:center"><svg viewBox="0 0 100 100" style="width:16%"><use href="#ver"/></svg><span style="font:800 .9em 'Syne',sans-serif;letter-spacing:.3em">VÉRTICE</span></div><div style="margin-top:18%;font:700 1.6em/1.1 'Syne',sans-serif;text-transform:uppercase;letter-spacing:-.02em">Propuesta<br>Casa Chipinque</div><div style="margin-top:8%;display:grid;gap:5px"><i style="display:block;height:3px;background:#d8d6cf"></i><i style="display:block;height:3px;background:#d8d6cf;width:92%"></i><i style="display:block;height:3px;background:#d8d6cf;width:96%"></i><i style="display:block;height:3px;background:#d8d6cf;width:70%"></i></div><div style="margin-top:auto;display:flex;justify-content:space-between;font:500 .8em var(--fm);color:#9a9a94;border-top:1px solid #d8d6cf;padding-top:6px"><span>San Pedro Garza García, N.L.</span><span style="color:#b4693f">■</span></div></div></div>
+        <div class="ap s8" data-cur="Ver"><span class="tag">Fachada del estudio</span><img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1763046289892-857b83dc070f?w=1600&h=1200&fit=crop&q=80" alt="Arquitectura minimalista"><div class="ov" style="left:30%;top:58%;padding:3% 3.4%;background:rgba(28,29,31,.88);color:#ecebe6;display:flex;align-items:center;gap:14px;box-shadow:0 20px 40px rgba(0,0,0,.25)"><svg viewBox="0 0 100 100" style="width:clamp(26px,3.4vw,52px)"><use href="#ver"/></svg><span style="font:800 clamp(11px,1.3vw,20px)/1 'Syne',sans-serif;letter-spacing:.32em">VÉRTICE</span></div></div>
+        <div class="ap s4" data-cur="Ver" style="background:#1c1d1f"><span class="tag">Sitio web</span><div class="phone"><div class="scr" style="background:#f7f6f2;color:#1c1d1f;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;padding:14% 9% 0"><svg viewBox="0 0 100 100" style="width:16%"><use href="#ver"/></svg><span style="font:600 9px var(--fm)">☰</span></div><div style="padding:12% 9% 0;font:800 clamp(11px,1.15vw,16px)/1.05 'Syne',sans-serif;text-transform:uppercase;letter-spacing:-.01em">Espacios<br>que se<br>sienten.</div><img loading="lazy" src="https://images.unsplash.com/photo-1614595737476-42487331b8a1?w=600&h=700&fit=crop&q=75" alt="" style="margin-top:auto;height:52%;width:100%;object-fit:cover"></div></div></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Así no</h3><p>El monograma ya trae su sombra y su detalle; no necesita más.</p></div>
+      <div class="wrong">
+        <div class="wr" style="background:#f7f6f2;color:#1c1d1f"><svg class="lg" viewBox="0 0 100 100" style="transform:rotate(18deg)"><use href="#ver"/></svg><span>No rotar</span></div>
+        <div class="wr" style="background:#f7f6f2;color:#1c1d1f"><svg class="lg" viewBox="0 0 100 100" style="width:30%;transform:scaleY(.62)"><use href="#ver"/></svg><span>No aplastar</span></div>
+        <div class="wr" style="background:linear-gradient(135deg,#ff6ec4,#7873f5);color:#fff"><svg class="lg" viewBox="0 0 100 100" style="width:30%"><use href="#ver"/></svg><span>Sin degradados</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PULSO ================= -->
+<section class="case" id="pulso">
+  <div class="wrap">
+    <div class="chead">
+      <div class="rv">
+        <div class="cnum"><span>03 / 03</span><span>Estudio de box y fuerza · Guadalajara</span></div>
+        <h2 class="cname">Pulso</h2>
+        <p class="ctxt">Una P maciza, como un guante cerrado, atravesada por la línea de un latido. Se lee de lejos en una playera sudada y en el ícono de una app. Rojo intenso, negro profundo y tipografía condensada que empuja hacia adelante.</p>
+        <div class="ctags"><span>Isotipo P + latido</span><span>Wordmark condensado</span><span>Ropa</span><span>App</span></div>
+      </div>
+      <div class="stage rv" id="st3">
+        <svg class="big drw" id="d3" viewBox="0 0 100 100" style="width:44%">
+          <path class="st" d="M8 0 H58 A32 32 0 0 1 58 64 H33 V100 H8 Z" fill="none" stroke="currentColor" stroke-width=".9" style="--len:330"/>
+          <g class="fl"><path d="M8 0 H58 A32 32 0 0 1 58 64 H33 V100 H8 Z" fill="currentColor" mask="url(#pul-cut)"/></g>
+                  </svg>
+        <svg class="grid-ov" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+          <g transform="translate(28 28) scale(.44)" fill="none" stroke="#e9eef2" stroke-width="1" vector-effect="non-scaling-stroke">
+            <rect x="8" y="0" width="82" height="100" stroke-dasharray="3 3"/>
+            <circle cx="58" cy="32" r="32"/>
+            <line x1="33" y1="-10" x2="33" y2="110" stroke-dasharray="2 3"/>
+            <line x1="-6" y1="32" x2="104" y2="32" stroke-dasharray="2 3"/>
+            <line x1="-6" y1="64" x2="104" y2="64" stroke-dasharray="2 3"/>
+            <text x="10" y="108" font-size="5" fill="#e9eef2" stroke="none" font-family="JetBrains Mono">25 · R32 · LATIDO 6.5</text>
+          </g>
+        </svg>
+        <div class="stools"><div class="pill"><button class="on" data-g="0">Logo</button><button data-g="1">Retícula</button></div><div class="pill"><button data-r="3">↻ Animar</button></div></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Paleta</h3><p>Pocos colores y muy fuertes. El rojo se usa para llamar a la acción; el hielo, para respirar.</p></div>
+      <div class="pal">
+        <div class="sw" style="background:#ff2d3d;color:#0d0d0f" data-hex="#FF2D3D" data-cur="Copiar"><small>Principal</small><b>Rojo pulso</b><span>#FF2D3D · RGB 255 45 61</span></div>
+        <div class="sw" style="background:#18181b;color:#e9eef2;border-color:rgba(255,255,255,.08)" data-hex="#0D0D0F" data-cur="Copiar"><small>Base</small><b>Negro</b><span>#0D0D0F</span></div>
+        <div class="sw" style="background:#565d66;color:#e9eef2" data-hex="#565D66" data-cur="Copiar"><small>Apoyo</small><b>Acero</b><span>#565D66</span></div>
+        <div class="sw" style="background:#e9eef2;color:#0d0d0f" data-hex="#E9EEF2" data-cur="Copiar"><small>Fondo</small><b>Hielo</b><span>#E9EEF2</span></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Tipografía</h3><p>Anton inclinada para gritar en grande. Inter Tight para horarios, precios y la app.</p></div>
+      <div class="typ">
+        <div class="tbox" style="background:#ff2d3d;color:#0d0d0f;border-color:#ff2d3d"><div class="nm"><span>Anton · Inclinada −8°</span><span>Títulos</span></div><div class="spec" id="sp3" style="font-family:'Anton',sans-serif;text-transform:uppercase;transform:skewX(-8deg);transform-origin:left;letter-spacing:0">Un round más.</div><input data-t="sp3" placeholder="Escribe aquí para probar la tipografía…" style="border-color:rgba(13,13,15,.3)"></div>
+        <div class="tbox"><div class="nm"><span>Horario</span><span>Inter Tight</span></div><div style="display:grid;gap:10px;font-size:15px"><div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--ln);padding-bottom:10px"><span>Box técnico</span><b>6:00 · 19:00</b></div><div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--ln);padding-bottom:10px"><span>Fuerza</span><b>7:00 · 20:00</b></div><div style="display:flex;justify-content:space-between"><span>Open gym</span><b style="color:#ff2d3d">24 h</b></div></div><div class="abc" style="font-family:'Anton',sans-serif">AA BB CC 0123</div></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Versiones</h3><p>Isotipo + wordmark para fachada y ropa; isotipo solo para app, redes y bordados pequeños.</p></div>
+      <div class="vers">
+        <div class="vr" style="background:#ff2d3d;color:#0d0d0f;border-color:#ff2d3d"><div style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 100 100" style="width:clamp(34px,3.6vw,54px)"><use href="#pul"/></svg><span style="font:400 clamp(34px,3.6vw,56px)/1 'Anton',sans-serif;transform:skewX(-8deg);position:static;opacity:1;letter-spacing:.01em">PULSO</span></div><span>Principal</span></div>
+        <div class="vr" style="background:#0d0d0f;color:#ff2d3d"><svg viewBox="0 0 100 100" style="width:40%"><use href="#pul"/></svg><span style="color:#e9eef2">Isotipo</span></div>
+        <div class="vr" style="background:#e9eef2;color:#0d0d0f"><svg viewBox="0 0 100 100" style="width:40%"><use href="#pul"/></svg><span>Positivo</span></div>
+        <div class="vr" style="background:#565d66;color:#e9eef2"><div style="width:38%;aspect-ratio:1;border-radius:22%;background:#ff2d3d;display:grid;place-items:center;color:#0d0d0f;box-shadow:0 20px 30px -10px rgba(0,0,0,.5)"><svg viewBox="0 0 100 100" style="width:52%"><use href="#pul"/></svg></div><span>Ícono de app</span></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Aplicaciones</h3><p>La marca se usa: en la playera, en la pared del ring y en el teléfono de cada miembro.</p></div>
+      <div class="apps">
+        <div class="ap s5" data-cur="Ver" style="aspect-ratio:auto;min-height:100%"><span class="tag">Playera oficial</span><img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=1000&h=750&fit=crop&q=80" alt="Playera blanca en gancho"><div class="ov" style="left:50%;top:63%;display:flex;flex-direction:column;align-items:center;gap:4px;color:#ff2d3d;mix-blend-mode:multiply"><svg viewBox="0 0 100 100" style="width:clamp(26px,3vw,48px)"><use href="#pul"/></svg><span style="font:400 clamp(9px,1vw,15px)/1 'Anton',sans-serif;letter-spacing:.1em;color:#0d0d0f">PULSO GDL</span></div></div>
+        <div class="ap s7" data-cur="Ver"><span class="tag">Muro del ring</span><img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1671970922029-0430d2ae122c?w=1400&h=1050&fit=crop&q=80" alt="Gimnasio oscuro"><div class="ov" style="left:50%;top:24%;display:flex;align-items:center;gap:14px;color:#ff2d3d;filter:drop-shadow(0 0 12px rgba(255,45,61,.85)) drop-shadow(0 0 30px rgba(255,45,61,.5))"><svg viewBox="0 0 100 100" style="width:clamp(30px,4vw,64px)"><use href="#pul"/></svg><span style="font:400 clamp(30px,4.2vw,66px)/1 'Anton',sans-serif;transform:skewX(-8deg)">PULSO</span></div></div>
+        <div class="ap s7" data-cur="Ver"><span class="tag">Campaña</span><img class="bg" loading="lazy" src="https://images.unsplash.com/photo-1517438322307-e67111335449?w=1400&h=1050&fit=crop&q=80" alt="Entrenamiento de box"><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,15,.85),transparent 65%)"></div><div style="position:absolute;left:7%;bottom:10%;color:#e9eef2;z-index:2"><div style="font:400 clamp(34px,5vw,80px)/.9 'Anton',sans-serif;transform:skewX(-8deg);transform-origin:left">UN ROUND<br><span style="color:#ff2d3d">MÁS.</span></div><div style="display:flex;align-items:center;gap:10px;margin-top:16px;font:600 12px var(--fm);letter-spacing:.1em"><svg viewBox="0 0 100 100" style="width:22px;color:#ff2d3d"><use href="#pul"/></svg>PRIMERA CLASE GRATIS</div></div></div>
+        <div class="ap s5" data-cur="Ver" style="background:#ff2d3d"><span class="tag">App de miembros</span><div class="phone" style="transform:translate(-50%,-50%) rotate(7deg)"><div class="scr" style="background:#0d0d0f;color:#e9eef2;padding:14% 9%;display:flex;flex-direction:column;gap:10%"><div style="display:flex;justify-content:space-between;align-items:center"><svg viewBox="0 0 100 100" style="width:16%;color:#ff2d3d"><use href="#pul"/></svg><span style="font:600 8px var(--fm)">HOLA, ANA</span></div><div><div style="font:600 8px var(--fm);opacity:.6">RACHA</div><div style="font:400 clamp(24px,3vw,40px)/1 'Anton',sans-serif">12 DÍAS</div></div><div style="display:flex;gap:3px;align-items:flex-end;height:22%"><i style="flex:1;height:40%;background:#565d66;border-radius:2px"></i><i style="flex:1;height:65%;background:#565d66;border-radius:2px"></i><i style="flex:1;height:50%;background:#565d66;border-radius:2px"></i><i style="flex:1;height:85%;background:#ff2d3d;border-radius:2px"></i><i style="flex:1;height:70%;background:#565d66;border-radius:2px"></i><i style="flex:1;height:95%;background:#ff2d3d;border-radius:2px"></i><i style="flex:1;height:30%;background:#565d66;border-radius:2px"></i></div><div style="margin-top:auto;background:#ff2d3d;color:#0d0d0f;border-radius:10px;padding:9px;text-align:center;font:400 13px 'Anton',sans-serif;letter-spacing:.06em">RESERVAR 19:00</div></div></div></div>
+      </div>
+    </div>
+
+    <div class="blk rv">
+      <div class="bh"><h3>Así no</h3><p>El rojo es el rojo. Y el latido nunca se tapa.</p></div>
+      <div class="wrong">
+        <div class="wr" style="background:#0d0d0f;color:#ff8a00"><svg class="lg" viewBox="0 0 100 100" style="width:30%"><use href="#pul"/></svg><span style="color:#e9eef2">No cambiar el rojo</span></div>
+        <div class="wr" style="background:#0d0d0f;color:#ff2d3d"><svg class="lg" viewBox="0 0 100 100" style="width:30%;transform:skewX(-24deg)"><use href="#pul"/></svg><span style="color:#e9eef2">No inclinar el isotipo</span></div>
+        <div class="wr" style="background:#ff2d3d;color:#ff4d5b"><svg class="lg" viewBox="0 0 100 100" style="width:30%"><use href="#pul"/></svg><span style="color:#0d0d0f">Sin contraste</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mas" id="mas"><style>
+.mas{padding:140px 0 0}.mas .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:44px}
+.mas h2{font:400 clamp(44px,6vw,92px)/.95 var(--fs);letter-spacing:-.03em}.mas h2 em{font-style:italic}
+.mas .hd p{max-width:420px;color:rgba(242,239,233,.7)}
+.mis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mi{position:relative;aspect-ratio:1/1.12;border-radius:22px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;text-decoration:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mi:hover{transform:translateY(-6px)}.mi:focus-visible{outline:2px solid #f2efe9;outline-offset:3px}
+.mi .mn{font:500 12px var(--fm);opacity:.6}.mi .ml{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.mi .ml svg{width:44%;overflow:visible}
+.mi .mb{position:relative;display:flex;flex-direction:column;gap:4px}.mi b{font:600 22px var(--fb);letter-spacing:-.02em}.mi small{font:400 12px var(--fm);opacity:.7}
+.mi i{position:absolute;right:20px;bottom:20px;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(128,128,128,.18)}
+@media (max-width:1000px){.mis{grid-template-columns:repeat(2,minmax(0,1fr))}.mas .hd{flex-direction:column;align-items:flex-start;gap:18px}}
+@media (max-width:720px){.mas{padding-top:100px}.mis{gap:10px}.mi{padding:14px;border-radius:18px}.mi b{font-size:17px}.mi small{font-size:10.5px}.mi i{display:none}.mi .ml svg{width:46%;transform:translateY(-10%)}}
+</style>
+  <div class="wrap">
+    <div class="hd rv"><div><span class="eb">Más identidades</span><h2 style="margin-top:22px">Ocho marcas <em>más,</em> cada una con su página.</h2></div><p>Logo animado, paleta, tipografía, versiones, usos incorrectos y aplicaciones reales para cada giro.</p></div>
+    <div class="mis"><a class="mi rv" href="identidad-terapeuta.html" target="_blank" rel="noopener" style="background:#efe6d8;color:#2e2a26"><span class="mn">04</span><div class="ml"><svg viewBox="0 0 200 200"><path class="r1" style="--L:540" d="M150 52 A72 72 0 1 0 172 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path class="r2" style="--L:420" d="M128 70 A44 44 0 1 1 84 59" fill="none" stroke="#c4694a" stroke-width="9" stroke-linecap="round"/><circle class="pt" cx="166" cy="74" r="9" fill="#c4694a"/></svg></div><div class="mb"><b>Julián Ferro</b><small>Terapia Gestalt</small></div><i>↗</i></a><a class="mi rv" href="identidad-plasticos.html" target="_blank" rel="noopener" style="background:#1e2124;color:#f2f0ea"><span class="mn">05</span><div class="ml"><svg viewBox="0 0 200 200"><circle class="o" style="--L:440" cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="26" transform="rotate(-90 100 100)"/><circle class="i" style="--L:190" cx="100" cy="100" r="30" fill="none" stroke="#e0402a" stroke-width="14" transform="rotate(-90 100 100)"/><rect x="160" y="88" width="30" height="24" fill="#1e2124"/></svg></div><div class="mb"><b>OLMO</b><small>Plásticos industriales</small></div><i>↗</i></a><a class="mi rv" href="identidad-imprenta.html" target="_blank" rel="noopener" style="background:#ffffff;color:#111111"><span class="mn">06</span><div class="ml"><svg viewBox="0 0 200 200"><path class="c1" d="M30 30 H130 L170 70 V170 H30 Z" fill="#00a6d6" style="mix-blend-mode:multiply"/><path class="c2" d="M40 40 H140 L180 80 V180 H40 Z" fill="#e6007e" opacity=".9" style="mix-blend-mode:multiply"/><path class="c3" d="M50 50 H150 L190 90 V190 H50 Z" fill="#ffd400" opacity=".9" style="mix-blend-mode:multiply"/><path d="M30 30 H130 L170 70 V170 H30 Z" fill="#111"/><path d="M130 30 V70 H170 Z" fill="#fff"/><text x="100" y="138" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="92" fill="#fff" letter-spacing="-6">p</text></svg></div><div class="mb"><b>Pliego</b><small>Imprenta digital</small></div><i>↗</i></a><a class="mi rv" href="identidad-restaurante.html" target="_blank" rel="noopener" style="background:#1f1b18;color:#f6eedd"><span class="mn">07</span><div class="ml"><svg viewBox="0 0 200 200"><circle cx="100" cy="104" r="78" fill="#2a2420"/><circle cx="100" cy="104" r="78" fill="none" stroke="#c8341e" stroke-width="6"/><g class="tt"><circle cx="100" cy="104" r="46" fill="#f3c24b"/><g fill="#1f1b18"><circle cx="86" cy="96" r="3.4"/><circle cx="112" cy="92" r="2.6"/><circle cx="104" cy="116" r="3"/><circle cx="122" cy="112" r="2.2"/></g></g><g class="vp" fill="none" stroke="#f6eedd" stroke-width="6" stroke-linecap="round"><path d="M80 44 c-8 -10 8 -16 0 -28"/><path d="M100 40 c-8 -10 8 -16 0 -28"/><path d="M120 44 c-8 -10 8 -16 0 -28"/></g></svg></div><div class="mb"><b>Comal</b><small>Restaurante</small></div><i>↗</i></a><a class="mi rv" href="identidad-dental.html" target="_blank" rel="noopener" style="background:#dff3ee;color:#0f3b3a"><span class="mn">08</span><div class="ml"><svg viewBox="0 0 200 200"><path class="th" style="--L:620" d="M100 52 C82 36 44 34 40 70 C36 102 52 120 56 150 C60 176 80 178 84 152 C88 132 92 122 100 122 C108 122 112 132 116 152 C120 178 140 176 144 150 C148 120 164 102 160 70 C156 34 118 36 100 52 Z" fill="none" stroke="#0f3b3a" stroke-width="9" stroke-linejoin="round"/><path class="sn" d="M68 104 A32 32 0 0 1 132 104 Z" fill="#7fd3c0"/><path class="sk" d="M150 34 L154 48 L168 52 L154 56 L150 70 L146 56 L132 52 L146 48 Z" fill="#ff8a6b"/></svg></div><div class="mb"><b>Alba Dental</b><small>Clínica dental</small></div><i>↗</i></a><a class="mi rv" href="identidad-belleza.html" target="_blank" rel="noopener" style="background:#e8c4c0;color:#2b1f22"><span class="mn">09</span><div class="ml"><svg viewBox="0 0 200 200"><path class="fr" style="--L:420" d="M100 150 L36 92 C40 52 70 30 100 30 C130 30 160 52 164 92 Z" fill="none" stroke="#2b1f22" stroke-width="7" stroke-linejoin="round"/><g class="ry" fill="none" stroke="#2b1f22" stroke-width="6" stroke-linecap="round"><path d="M100 150 L60 52"/><path d="M100 150 L80 36"/><path d="M100 150 L100 31"/><path d="M100 150 L120 36"/><path d="M100 150 L140 52"/></g><circle class="pl" cx="100" cy="150" r="15" fill="#b8925a"/></svg></div><div class="mb"><b>Nácar</b><small>Estudio de belleza</small></div><i>↗</i></a><a class="mi rv" href="identidad-inmobiliaria.html" target="_blank" rel="noopener" style="background:#17201e;color:#e9e2d5"><span class="mn">10</span><div class="ml"><svg viewBox="0 0 200 200"><g transform="translate(30 22) scale(.7)"><path class="dr" d="M59 176 V96 A41 41 0 0 1 100 55 V176 Z" fill="#a9532f"/><path class="ar" d="M48 176 V96 A52 52 0 0 1 152 96 V176" fill="none" stroke="#e9e2d5" stroke-width="22"/><rect class="th" x="28" y="181" width="144" height="11" fill="#b89b5e"/></g></svg></div><div class="mb"><b>Umbral</b><small>Inmobiliaria</small></div><i>↗</i></a><a class="mi rv" href="identidad-despacho.html" target="_blank" rel="noopener" style="background:#1b2230;color:#f3eee4"><span class="mn">11</span><div class="ml"><svg viewBox="0 0 200 200"><circle class="rg" cx="100" cy="100" r="86" fill="none" stroke="#f3eee4" stroke-width="3.5"/><g transform="translate(-2.5 0)"><path class="br" d="M55 110H100V116H55Z" fill="#c0473f"/><g class="lt" fill="#f3eee4"><path d="M79 58H85L56 142H50Z"/><path d="M79 58H95L124 142H108Z"/><path d="M118 142H124L153 58H147Z"/><path d="M40 138H66V142H40Z"/><path d="M100 138H132V142H100Z"/><path d="M138 58H162V62H138Z"/></g></g></svg></div><div class="mb"><b>Aldana & Vértiz</b><small>Despacho de abogados</small></div><i>↗</i></a></div>
+  </div>
+</section>
+
+<section class="fin">
+  <div class="wrap">
+    <span class="eb">Lo que recibes</span>
+    <h2 style="margin-top:22px">Tu marca, <em>lista para usarse</em> en todos lados.</h2>
+    <p>Logo en todas sus versiones, archivos para imprenta y para pantalla, y un manual sencillo para que cualquier persona la use bien.</p>
+    <div class="inc"><span>Logo vectorial (SVG, PDF)</span><span>PNG para redes</span><span>Paleta CMYK · RGB · HEX</span><span>Tipografías</span><span>Manual de marca</span><span>Aplicaciones</span></div>
+  </div>
+</section>
+<div class="wrap"><div class="foot"><span>Muestra de diseño · marcas ficticias creadas para este portafolio</span><span>Fotografía: Unsplash</span></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>io.observe(e));
+// draw logos on view
+const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');dio.unobserve(e.target)}}),{threshold:.4});
+$$('.drw').forEach(d=>dio.observe(d));
+$$('[data-r]').forEach(b=>b.onclick=()=>{const d=$('#d'+b.dataset.r);d.classList.remove('on');void d.getBoundingClientRect();setTimeout(()=>d.classList.add('on'),60)});
+// grid toggle
+$$('.stage').forEach(st=>st.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{st.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));st.classList.toggle('gr',b.dataset.g==='1')}));
+// copy swatches
+let tt;function toast(t,c){$('#toastt').textContent=t;$('#toasti').style.background=c||'transparent';$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2200)}
+$$('.sw').forEach(s=>s.onclick=()=>{const h=s.dataset.hex;try{navigator.clipboard.writeText(h)}catch(e){}toast(h+' copiado',h)});
+// type tester
+$$('input[data-t]').forEach(i=>{const el=$('#'+i.dataset.t),def=el.textContent;i.oninput=()=>el.textContent=i.value||def});
+// cursor
+const cur=$('#cur'),curt=$('#curt');let cx=-100,cy=-100,tx=-100,ty=-100;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+(function lp(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(lp)})();
+document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-cur]');if(t){curt.textContent=t.dataset.cur;cur.classList.add('big')}else cur.classList.remove('big')});
+// nav active
+const secs=['top','molienda','vertice','pulso'].map(id=>document.getElementById(id));
+addEventListener('scroll',()=>{let a='top';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)a=s.id});$$('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.s===a))},{passive:true});
+// parallax on stage
+$$('.stage').forEach(st=>{const g=st.querySelector('svg.big');st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;g.style.transform=`translate(${x*18}px,${y*18}px) rotate(${x*4}deg)`});st.addEventListener('pointerleave',()=>g.style.transform='')});
+$$('.stage svg.big').forEach(g=>g.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)');
+</script>
+</body>
+</html>

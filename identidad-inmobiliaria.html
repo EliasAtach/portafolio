@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umbral · Identidad para inmobiliaria · Muestra</title>
+<meta name="description" content="Identidad de marca para una inmobiliaria: logo animado, paleta, tipografía, versiones, usos incorrectos y aplicaciones en letrero de venta, app de propiedades, ficha con simulador de crédito, tarjeta de presentación, redes y kit de entrega de llaves.">
+<meta name="theme-color" content="#17201e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:wght@300;400;500;600;700&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#17201e;--noche2:#222d2a;--cantera:#e9e2d5;--barro:#a9532f;--agave:#5f7566;--laton:#b89b5e;--cal:#f7f4ee;--mut:#6c706a;--line:rgba(23,32,30,.13);--fd:'Gloock',Georgia,serif;--fb:'Albert Sans',system-ui,sans-serif;--fm:'Azeret Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--cal);color:var(--noche);font:400 16.5px/1.62 var(--fb);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.w{width:min(1280px,100% - 80px);margin:0 auto}
+.demo{background:var(--noche);color:var(--cantera);font:400 11px var(--fm);letter-spacing:.12em;text-align:center;padding:8px 14px;text-transform:uppercase}
+.demo b{color:var(--laton);font-weight:400}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(247,244,238,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.nav .brand{display:flex;align-items:center;gap:11px;font:500 16px var(--fb);letter-spacing:.32em}
+.nav .brand svg{width:30px;height:30px}
+.nav ul{display:flex;gap:2px;list-style:none}
+.nav ul a{font:500 13.5px var(--fb);padding:8px 14px;border-radius:2px;color:#4f544f;transition:.25s}
+.nav ul a:hover{background:var(--noche);color:var(--cal)}
+
+/* hero */
+.hero{padding:84px 0 0;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative}
+.eyb{font:400 11.5px var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px}
+.eyb:before{content:"";width:34px;height:2px;background:var(--barro)}
+.hero h1{font:400 clamp(58px,7.6vw,124px)/.92 var(--fd);letter-spacing:-.025em;margin:26px 0 28px}
+.hero h1 span{color:var(--barro)}
+.hero p{font-size:18.5px;color:#454a45;max-width:520px}
+.stats{display:flex;gap:44px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line);max-width:520px}
+.stats div{font:400 11px var(--fm);color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
+.stats b{display:block;font:400 44px/1 var(--fd);color:var(--noche);margin-bottom:8px;letter-spacing:-.02em;text-transform:none}
+.stage{position:relative;aspect-ratio:1;border-radius:4px;background:var(--noche);display:grid;place-items:center;overflow:hidden;box-shadow:0 50px 90px -50px rgba(23,32,30,.7)}
+.stage .bp{position:absolute;inset:0;background-image:linear-gradient(rgba(233,226,213,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(233,226,213,.05) 1px,transparent 1px);background-size:40px 40px;background-position:center}
+.stage .glow{position:absolute;left:50%;bottom:-30%;width:90%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(169,83,47,.35),transparent 62%)}
+.stage .mk{width:54%;position:relative;z-index:2;overflow:visible}
+.stage .wm{position:absolute;left:0;right:0;top:22px;text-align:center;font:400 10.5px var(--fm);letter-spacing:.24em;text-transform:uppercase;color:#7f8a85;z-index:4}
+.stage .grid-ov{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none;z-index:3}
+.stage.gr .grid-ov{opacity:1}
+.stage .ctl{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;z-index:4}
+.seg{display:flex;background:rgba(233,226,213,.08);border-radius:3px;padding:4px}
+.seg button{font:400 11.5px var(--fm);padding:7px 12px;border-radius:2px;color:#b4bcb7;transition:.25s}
+.seg button.on{background:var(--cantera);color:var(--noche)}
+.pill{font:400 11.5px var(--fm);padding:8px 13px;border-radius:3px;background:rgba(233,226,213,.08);color:#b4bcb7;transition:.25s}
+.pill:hover{background:var(--barro);color:#fff}
+/* logo anim: arco se traza, la hoja de la puerta se abre, el umbral se asienta */
+.mk .arc{fill:none;stroke:var(--cantera);stroke-width:22;stroke-dasharray:340;stroke-dashoffset:340}
+.mk .leaf{fill:var(--barro);transform-origin:59px 176px;transform:scaleX(0)}
+.mk .sill{fill:var(--laton);transform-origin:100px 186px;transform:scaleX(0)}
+.mk.play .arc{animation:dr 1.5s cubic-bezier(.65,0,.35,1) forwards}
+.mk.play .leaf{animation:op 1s 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.mk.play .sill{animation:op .8s .5s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes op{to{transform:none}}
+.mq{margin-top:84px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--cantera)}
+.mq .t{display:flex;gap:34px;width:max-content;animation:mq 46s linear infinite;align-items:center}
+.mq span{font:400 26px var(--fd);white-space:nowrap;letter-spacing:-.01em}
+.mq i{width:12px;height:16px;border:2px solid var(--barro);border-bottom:0;border-radius:6px 6px 0 0;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:116px 0;border-top:1px solid var(--line)}
+.sh2{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:52px}
+.sh2 h2{font:400 clamp(42px,5vw,78px)/.96 var(--fd);letter-spacing:-.02em}
+.sh2 h2 span{color:var(--barro)}
+.sh2 p{color:var(--mut);max-width:470px;justify-self:end}
+.num{font:400 11.5px var(--fm);color:var(--barro);letter-spacing:.16em;display:block;margin-bottom:16px;text-transform:uppercase}
+
+.cpt{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cpt>div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:32px;position:relative}
+.cpt>div:before{content:attr(data-i);position:absolute;right:26px;top:26px;font:400 11px var(--fm);color:#a3a69f;letter-spacing:.1em}
+.cpt svg{width:76px;height:76px;margin-bottom:26px}
+.cpt h3{font:400 30px/1.05 var(--fd);margin-bottom:10px;letter-spacing:-.01em}
+.cpt p{color:var(--mut);font-size:15.5px}
+
+.pal{display:grid;grid-template-columns:1.7fr 1.3fr 1fr 1fr 1fr 1fr;gap:10px}
+.sw{border-radius:4px;min-height:270px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;position:relative;border:1px solid rgba(0,0,0,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sw:hover{transform:translateY(-6px)}
+.sw:after{content:"";position:absolute;left:20px;right:20px;top:20px;height:44%;border:1.5px solid currentColor;border-bottom:0;border-radius:999px 999px 0 0;opacity:.16;pointer-events:none}
+.sw b{font:400 24px var(--fd);letter-spacing:-.01em}
+.sw span{font:400 10.5px var(--fm);opacity:.82;margin-top:4px;display:block;letter-spacing:.04em}
+.sw .cp{position:absolute;top:14px;right:14px;opacity:0;transition:.3s;background:rgba(255,255,255,.28);padding:4px 9px;border-radius:2px;margin:0}
+.sw:hover .cp{opacity:1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);opacity:0;visibility:hidden;background:var(--noche);color:var(--cal);padding:11px 18px 11px 11px;border-radius:4px;display:flex;align-items:center;gap:10px;font:500 13.5px var(--fb);z-index:90;transition:.45s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast i{width:22px;height:22px;border-radius:3px;display:block;border:2px solid rgba(255,255,255,.3);flex:none}
+
+.typ{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.tbox{background:#fff;border:1px solid var(--line);border-radius:4px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.tbox .nm{display:flex;justify-content:space-between;gap:10px;font:400 10.5px var(--fm);color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+.spec{font:400 clamp(42px,4.6vw,70px)/1 var(--fd);letter-spacing:-.02em;min-height:2em;word-break:break-word;transition:letter-spacing .3s}
+.spec span{color:var(--barro)}
+.spec.sans{font:500 clamp(30px,3.4vw,50px)/1.1 var(--fb);letter-spacing:.2em;text-transform:uppercase}
+.trow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.trow input{flex:1;min-width:200px;font:400 15px var(--fb);padding:13px 15px;border-radius:3px;border:1px solid var(--line);background:var(--cal);color:var(--noche);outline:none}
+.trow input:focus{border-color:var(--noche)}
+.trow .seg{background:var(--cantera)}
+.trow .seg button{color:#4f544f}
+.trow .seg button.on{background:var(--noche);color:var(--cal)}
+.scale{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.scale small{font:400 10.5px var(--fm);color:var(--mut);white-space:nowrap}
+
+.ver{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vc{aspect-ratio:1;border-radius:4px;display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.vc svg{width:46%}
+.vc.h svg{width:84%}
+.vc .lab{position:absolute;left:16px;bottom:14px;font:400 10.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;opacity:.72}
+.wrong{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wr{aspect-ratio:1;border-radius:4px;display:grid;place-items:center;position:relative;background:#fff;border:1px solid var(--line);overflow:hidden}
+.wr svg.l{width:46%;position:relative;z-index:1}
+.wr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wr:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(to top right,transparent calc(50% - 1px),#c43b25 calc(50% - 1px),#c43b25 calc(50% + 1px),transparent calc(50% + 1px))}
+.wr .lab{position:absolute;left:14px;bottom:12px;font:400 10.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:#b3341f;z-index:3;background:#fff;padding:4px 8px;border-radius:2px}
+
+/* applications */
+.apps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.ap{border-radius:4px;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--cantera)}
+.ap .tag{position:absolute;left:16px;top:16px;z-index:6;font:400 10.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:rgba(247,244,238,.95);color:var(--noche);padding:6px 11px;border-radius:2px}
+.ap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a-sg{grid-column:span 8;min-height:540px}
+.a-app{grid-column:span 4;background:var(--noche);padding:70px 20px 0;display:flex;justify-content:center;align-items:flex-end;min-height:100%}
+.a-fi{grid-column:span 7;background:var(--cantera);padding:70px 28px 30px;display:grid;place-items:center}
+.a-bc{grid-column:span 5;background:var(--agave);padding:70px 26px 34px;display:grid;place-items:center}
+.a-ig{grid-column:span 5;background:var(--cantera);padding:70px 26px 34px;display:grid;place-items:center}
+.a-ky{grid-column:span 7;background:#ddd4c4;padding:56px 20px 20px;display:grid;place-items:center}
+
+/* yard sign over facade photo */
+.ysign{position:absolute;left:62%;bottom:5%;width:23%;z-index:3;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28))}
+.ysign .post{position:absolute;left:4%;top:0;bottom:0;width:4.5%;background:linear-gradient(90deg,#0e1413,#2b3633 60%,#0e1413)}
+.ysign .arm{position:absolute;left:4%;right:0;top:0;height:3.4%;min-height:5px;background:linear-gradient(#2b3633,#0e1413)}
+.ysign .chain{position:absolute;top:3.4%;width:1px;height:6%;background:#333}
+.ysign .chain.a{left:24%}.ysign .chain.b{right:8%}
+.ysign .panel{margin:calc(9.4% + 0px) 0 38% 16%;aspect-ratio:.86;background:var(--noche);color:var(--cal);display:flex;flex-direction:column;border-radius:1px;overflow:hidden}
+.ysign .panel .band{background:var(--barro);font:600 clamp(11px,1.45vw,20px)/1 var(--fb);letter-spacing:.24em;text-transform:uppercase;text-align:center;padding:9% 0 8%}
+.ysign .panel .bd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9%;padding:8% 9%}
+.ysign .panel .bd svg{width:42%}
+.ysign .panel .bd b{font:500 clamp(8px,.95vw,13px)/1 var(--fb);letter-spacing:.42em;text-indent:.42em}
+.ysign .panel .ft{border-top:1px solid rgba(233,226,213,.18);display:flex;justify-content:space-between;padding:6% 8%;font:400 clamp(5px,.52vw,7.5px) var(--fm);letter-spacing:.08em;color:#b8bfba;text-transform:uppercase}
+
+/* phone app */
+.phone{width:100%;max-width:290px;aspect-ratio:9/18.5;border-radius:40px 40px 0 0;background:#060807;padding:9px 9px 0;box-shadow:0 -10px 60px -10px rgba(0,0,0,.6)}
+.phone .scr{width:100%;height:100%;border-radius:32px 32px 0 0;overflow:hidden;background:var(--cal);padding:30px 14px 0;display:flex;flex-direction:column}
+.phone .hi{display:flex;justify-content:space-between;align-items:center}
+.phone .hi svg{width:26px}
+.phone .hi small{font:400 9.5px var(--fm);color:var(--mut);letter-spacing:.06em}
+.phone h6{font:400 26px/1 var(--fd);margin:14px 0 12px;letter-spacing:-.01em}
+.phone h6 span{color:var(--barro)}
+.flt{display:flex;gap:5px;margin-bottom:8px}
+.flt button{font:500 11px var(--fb);padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;transition:.2s;white-space:nowrap}
+.flt button.on{background:var(--noche);color:var(--cal);border-color:var(--noche)}
+.cnt{font:400 9.5px var(--fm);color:var(--mut);letter-spacing:.06em;margin-bottom:8px;text-transform:uppercase}
+.lst{display:grid;gap:8px;align-content:start;overflow:hidden;flex:1}
+.pc{display:grid;grid-template-columns:72px 1fr;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;align-items:center;transition:opacity .3s}
+.pc img{width:72px;height:64px;object-fit:cover;border-radius:6px}
+.pc small{font:400 8.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--barro)}
+.pc b{display:block;font:600 12.5px/1.2 var(--fb)}
+.pc span{display:block;font:400 9.5px var(--fm);color:var(--mut);margin-top:2px}
+.pc em{font:400 15px var(--fd);font-style:normal;display:block;margin-top:2px}
+.pc[hidden]{display:none}
+
+/* ficha + simulador */
+.fi{width:100%;max-width:640px;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(23,32,30,.55);display:grid;grid-template-columns:1fr 1fr}
+.fi .ph{position:relative;min-height:100%}
+.fi .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fi .ph .rf{position:absolute;left:12px;bottom:12px;background:var(--noche);color:var(--cal);font:400 9.5px var(--fm);letter-spacing:.1em;padding:5px 8px;border-radius:2px}
+.fi .ph .lg{position:absolute;left:12px;top:12px;width:30px;background:var(--cal);border-radius:2px;padding:4px}
+.fi .bd{padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px}
+.fi .bd small{font:400 9.5px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--barro)}
+.fi .bd h4{font:400 26px/1 var(--fd);letter-spacing:-.01em;margin-top:4px}
+.fi .bd .loc{font-size:12.5px;color:var(--mut)}
+.fi .pr{font:400 28px/1 var(--fd);display:flex;align-items:baseline;gap:6px}
+.fi .pr small{color:var(--mut);letter-spacing:.06em}
+.fi .spx{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fi .spx div{padding:8px 0;text-align:center;font:400 8.5px var(--fm);color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.fi .spx div+div{border-left:1px solid var(--line)}
+.fi .spx b{display:block;font:600 15px var(--fb);color:var(--noche);letter-spacing:0}
+.sim{background:var(--cal);border-radius:4px;padding:12px;display:grid;gap:9px}
+.sim .r{display:flex;justify-content:space-between;align-items:center;font:400 9.5px var(--fm);color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.sim .r b{font:600 12px var(--fb);color:var(--noche);letter-spacing:0;text-transform:none}
+.sim input[type=range]{width:100%;accent-color:var(--barro)}
+.sim .pl{display:flex;gap:4px}
+.sim .pl button{flex:1;font:500 11px var(--fb);padding:6px 0;border-radius:3px;border:1px solid var(--line);background:#fff;transition:.2s}
+.sim .pl button.on{background:var(--noche);color:var(--cal);border-color:var(--noche)}
+.sim .mo{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px dashed #cfc6b6;padding-top:9px}
+.sim .mo span{font:400 9.5px/1.4 var(--fm);color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.sim .mo b{font:400 24px/1 var(--fd);color:var(--barro)}
+.fi .go{width:100%;background:var(--noche);color:var(--cal);font:600 12.5px var(--fb);letter-spacing:.06em;padding:12px;border-radius:3px;transition:.25s}
+.fi .go:hover{background:var(--barro)}
+
+/* business card */
+.bcw{position:relative;width:100%;max-width:440px;aspect-ratio:1.15}
+.bc{position:absolute;width:78%;aspect-ratio:1.75;border-radius:4px;box-shadow:0 30px 50px -24px rgba(0,0,0,.5)}
+.bc.f{left:0;top:4%;background:var(--noche);transform:rotate(-6deg);display:grid;place-items:center}
+.bc.f svg{width:62%}
+.bc.b{right:0;bottom:6%;background:var(--cal);transform:rotate(4deg);padding:6% 7%;display:flex;flex-direction:column;justify-content:space-between}
+.bc.b .t{display:flex;justify-content:space-between;align-items:flex-start}
+.bc.b .t svg{width:16%}
+.bc.b .t small{font:400 clamp(6px,.6vw,8px) var(--fm);letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.bc.b b{font:400 clamp(17px,1.7vw,24px)/1 var(--fd);display:block}
+.bc.b span{display:block;font:400 clamp(6.5px,.66vw,9px)/1.6 var(--fm);color:var(--mut);letter-spacing:.04em}
+.bc.b .rl{height:2px;width:22%;background:var(--barro);margin:5% 0}
+
+/* ig */
+.igp{width:100%;max-width:360px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(23,32,30,.5)}
+.igp .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;font:600 13px var(--fb)}
+.igp .hd .av{width:30px;height:30px;border-radius:50%;background:var(--noche);display:grid;place-items:center}
+.igp .hd .av svg{width:20px}
+.igp .hd small{display:block;font:400 11px var(--fb);color:#888}
+.igp .sq{aspect-ratio:4/5;position:relative;overflow:hidden}
+.igp .sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.igp .sq .fr{position:absolute;inset:14px;border:1px solid rgba(247,244,238,.7);pointer-events:none}
+.igp .sq .ov{position:absolute;left:14px;right:14px;bottom:14px;background:var(--noche);color:var(--cal);padding:16px 16px 14px}
+.igp .sq .ov small{font:400 9.5px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--laton)}
+.igp .sq .ov b{display:block;font:400 26px/1 var(--fd);margin:6px 0 8px}
+.igp .sq .ov b span{color:#e0a27f}
+.igp .sq .ov em{font:400 9.5px var(--fm);font-style:normal;letter-spacing:.06em;color:#b8bfba;display:flex;gap:12px}
+.igp .sq .st{position:absolute;right:14px;top:14px;background:var(--barro);color:#fff;font:600 10px var(--fb);letter-spacing:.2em;text-transform:uppercase;padding:7px 10px}
+.igp .tx{padding:10px 12px 12px;font-size:12.5px;line-height:1.45}
+
+.kys{width:100%;max-width:760px}
+
+/* closing */
+.fin{padding:140px 0 100px;text-align:center;background:var(--noche);color:var(--cal);position:relative;overflow:hidden}
+.fin:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(233,226,213,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(233,226,213,.04) 1px,transparent 1px);background-size:48px 48px;background-position:center}
+.fin .w{position:relative}
+.fin svg{width:96px;margin:0 auto 32px}
+.fin h2{font:400 clamp(46px,6.8vw,110px)/.94 var(--fd);letter-spacing:-.02em}
+.fin h2 span{color:#e0a27f}
+.fin p{color:#aab3ae;max-width:540px;margin:26px auto 0}
+.fin .del{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:36px}
+.fin .del span{font:400 11.5px var(--fm);border:1px solid rgba(233,226,213,.2);border-radius:2px;padding:8px 13px;color:#d6dbd7}
+footer{background:var(--noche);color:#7f8a85;border-top:1px solid rgba(255,255,255,.08);padding:24px 0 32px;font:400 11px var(--fm)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+ .hero .w,.sh2,.typ{grid-template-columns:1fr}
+ .stage{max-width:540px;width:100%}
+ .sh2 p{justify-self:start}
+ .cpt{grid-template-columns:1fr}
+ .pal{grid-template-columns:repeat(3,1fr)}
+ .ver,.wrong{grid-template-columns:1fr 1fr}
+ .a-sg,.a-fi,.a-ky{grid-column:span 12}
+ .a-app,.a-bc,.a-ig{grid-column:span 6}
+ .a-app{min-height:560px}
+}
+@media (max-width:640px){
+ .w{width:calc(100% - 32px)}
+ .nav ul{display:none}
+ .hero{padding:52px 0 0}
+ .hero p{font-size:16.5px}
+ .stats{gap:26px}
+ .stats b{font-size:34px}
+ .mq{margin-top:60px}
+ .mq span{font-size:21px}
+ section.s{padding:82px 0}
+ .pal{grid-template-columns:1fr 1fr}
+ .sw{min-height:170px}
+ .tbox{padding:22px}
+ .a-app,.a-bc,.a-ig{grid-column:span 12}
+ .a-sg{min-height:470px}
+ .a-sg>img{object-position:72% 50%}
+ .ysign{left:auto;right:7%;width:52%;bottom:4%}
+ .ysign .panel .band{font-size:13px}
+ .ysign .panel .bd b{font-size:10px}
+ .ysign .panel .ft{font-size:6.5px}
+ .a-app{min-height:540px}
+ .a-fi{padding:62px 14px 18px}
+ .fi{grid-template-columns:1fr}
+ .fi .ph{min-height:200px}
+ .a-bc,.a-ig{padding:62px 16px 26px}
+ .bc.b .t small{font-size:6.5px}
+ .bc.b span{font-size:7.5px}
+ .bc.b b{font-size:17px}
+ .a-ky{padding:52px 6px 8px}
+ .fin{padding:100px 0 70px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}.mk .arc{stroke-dashoffset:0}.mk .leaf,.mk .sill{transform:none}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"><i id="toasti"></i><span id="toastt"></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- isotipo: arco de puerta + hoja entreabierta + umbral -->
+  <symbol id="iso" viewBox="0 0 200 200">
+   <path d="M59 176 V96 A41 41 0 0 1 100 55 V176 Z" fill="var(--ac,#a9532f)"/>
+   <path d="M48 176 V96 A52 52 0 0 1 152 96 V176" fill="none" stroke="currentColor" stroke-width="22"/>
+   <rect x="28" y="181" width="144" height="11" fill="var(--sl,currentColor)"/>
+  </symbol>
+  <!-- logotipo horizontal -->
+  <symbol id="logo" viewBox="0 0 610 170">
+   <use href="#iso" x="0" y="0" width="170" height="170"/>
+   <text x="186" y="106" font-family="Albert Sans" font-weight="500" font-size="78" letter-spacing="17" fill="currentColor">UMBRAL</text>
+   <text x="190" y="146" font-family="Azeret Mono" font-weight="400" font-size="14.5" letter-spacing="5.2" fill="var(--sub,#6c706a)">BIENES RAÍCES · MÉXICO</text>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="demo">Muestra de diseño <b>·</b> inmobiliaria ficticia</div>
+
+<nav class="nav"><div class="w">
+ <a class="brand" href="#top"><svg viewBox="0 0 200 200" style="color:#17201e"><use href="#iso"/></svg>UMBRAL</a>
+ <ul><li><a href="#concepto">Concepto</a></li><li><a href="#paleta">Paleta</a></li><li><a href="#tipografia">Tipografía</a></li><li><a href="#versiones">Versiones</a></li><li><a href="#aplicaciones">Aplicaciones</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="w">
+  <div class="rv in">
+   <span class="eyb">Identidad de marca · Inmobiliaria</span>
+   <h1>Todo hogar empieza en el <span>umbral.</span></h1>
+   <p>Umbral es una inmobiliaria boutique que vende y renta casas y departamentos seleccionados uno por uno. Su marca tenía que verse tan cuidada como las propiedades que ofrece: sobria, arquitectónica y cálida, como una buena casa mexicana.</p>
+   <div class="stats"><div><b data-n="214">0</b>Propiedades</div><div><b data-n="38">0</b>Días promedio de venta</div><div><b data-n="6">0</b>Ciudades</div></div>
+  </div>
+  <div class="stage rv in" id="stage">
+   <div class="bp"></div><div class="glow"></div>
+   <span class="wm">Isotipo · el umbral</span>
+   <svg class="mk" id="mk" viewBox="0 0 200 200" aria-label="Isotipo de Umbral">
+    <path class="leaf" d="M59 176 V96 A41 41 0 0 1 100 55 V176 Z"/>
+    <path class="arc" d="M48 176 V96 A52 52 0 0 1 152 96 V176"/>
+    <rect class="sill" x="28" y="181" width="144" height="11"/>
+   </svg>
+   <svg class="grid-ov" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#b89b5e" stroke-width=".42" stroke-dasharray="2 2" transform="translate(46 46) scale(.54)">
+    <circle cx="100" cy="96" r="52"/><circle cx="100" cy="96" r="41"/><circle cx="100" cy="96" r="63"/>
+    <line x1="100" y1="0" x2="100" y2="200"/><line x1="0" y1="96" x2="200" y2="96"/><line x1="0" y1="176" x2="200" y2="176"/><line x1="0" y1="192" x2="200" y2="192"/><line x1="0" y1="33" x2="200" y2="33"/>
+    <line x1="37" y1="0" x2="37" y2="200"/><line x1="163" y1="0" x2="163" y2="200"/><line x1="59" y1="0" x2="59" y2="200"/><line x1="141" y1="0" x2="141" y2="200"/>
+    <rect x="28" y="28" width="144" height="164"/></g></svg>
+   <div class="ctl"><div class="seg"><button class="on" data-v="logo">Logo</button><button data-v="grid">Retícula</button></div><button class="pill" id="replay">↻ Animar</button></div>
+  </div>
+ </div>
+ <div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+</header>
+
+<section class="s" id="concepto"><div class="w">
+ <div class="sh2 rv"><div><span class="num">01 · Concepto</span><h2>El paso entre buscar y <span>llegar.</span></h2></div><p>El umbral es la línea que cruzas el día que una casa se vuelve tuya. El isotipo dibuja ese momento con tres piezas de arquitectura: un arco, una puerta entreabierta y el escalón de entrada.</p></div>
+ <div class="cpt">
+  <div class="rv" data-i="I"><svg viewBox="0 0 76 76"><path d="M18 68 V36 A20 20 0 0 1 58 36 V68" fill="none" stroke="#17201e" stroke-width="7"/></svg><h3>El arco</h3><p>Viene de la arquitectura mexicana: portales, haciendas y casas de patio. También es una «U» invertida, la inicial de Umbral.</p></div>
+  <div class="rv" data-i="II"><svg viewBox="0 0 76 76"><path d="M18 68 V36 A20 20 0 0 1 58 36 V68" fill="none" stroke="#17201e" stroke-width="7" opacity=".18"/><path d="M22 68 V36 A16 16 0 0 1 38 20 V68 Z" fill="#a9532f"/></svg><h3>La puerta entreabierta</h3><p>Mitad sombra, mitad luz: la casa que todavía no conoces y la invitación a pasar. El barro le da calidez de hogar.</p></div>
+  <div class="rv" data-i="III"><svg viewBox="0 0 76 76"><path d="M18 68 V36 A20 20 0 0 1 58 36 V68" fill="none" stroke="#17201e" stroke-width="7" opacity=".18"/><rect x="10" y="66" width="56" height="5" fill="#b89b5e"/></svg><h3>El umbral</h3><p>La línea de la base es el escalón de entrada y da nombre a la marca. Separada del arco, como un piso que se asienta firme.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="paleta"><div class="w">
+ <div class="sh2 rv"><div><span class="num">02 · Paleta</span><h2>Materiales, <span>no colores.</span></h2></div><p>Cada tono sale de una casa: la noche de la herrería, la cantera, el barro, el agave del jardín, el latón de las manijas y la cal de los muros. Toca un color para copiarlo.</p></div>
+ <div class="pal rv">
+  <button class="sw" data-hex="#17201E" style="background:#17201e;color:#f7f4ee"><span class="cp">Copiar</span><b>Noche</b><span>#17201E · principal</span></button>
+  <button class="sw" data-hex="#E9E2D5" style="background:#e9e2d5;color:#17201e"><span class="cp">Copiar</span><b>Cantera</b><span>#E9E2D5</span></button>
+  <button class="sw" data-hex="#A9532F" style="background:#a9532f;color:#fff"><span class="cp">Copiar</span><b>Barro</b><span>#A9532F · acento</span></button>
+  <button class="sw" data-hex="#5F7566" style="background:#5f7566;color:#fff"><span class="cp">Copiar</span><b>Agave</b><span>#5F7566</span></button>
+  <button class="sw" data-hex="#B89B5E" style="background:#b89b5e;color:#17201e"><span class="cp">Copiar</span><b>Latón</b><span>#B89B5E</span></button>
+  <button class="sw" data-hex="#F7F4EE" style="background:#f7f4ee;color:#17201e"><span class="cp">Copiar</span><b>Cal</b><span>#F7F4EE</span></button>
+ </div>
+</div></section>
+
+<section class="s" id="tipografia"><div class="w">
+ <div class="sh2 rv"><div><span class="num">03 · Tipografía</span><h2>Con aplomo y <span>espacio.</span></h2></div><p>Gloock, una serif de contraste alto, para titulares con presencia editorial. Albert Sans en mayúsculas espaciadas para el logotipo y señalética; en minúsculas para textos. Azeret Mono para precios y medidas. Escribe abajo para probarla.</p></div>
+ <div class="typ">
+  <div class="tbox rv"><div class="nm"><span id="tnm">Gloock · Regular</span><span>Titulares</span></div>
+   <div class="spec" id="sp">Casa con jardín, <span>luz de oriente.</span></div>
+   <div class="trow"><input id="tin" placeholder="Escribe aquí para probar la tipografía…" maxlength="40"><div class="seg" id="tsw"><button class="on" data-f="serif">Gloock</button><button data-f="sans">Albert Sans</button></div></div>
+  </div>
+  <div class="tbox rv"><div class="nm"><span>Albert Sans · Azeret</span><span>Textos</span></div>
+   <p style="font-size:16.5px;color:#454a45">Casa de dos niveles con patio interior, doble altura en la sala y cocina abierta al jardín. Escrituras en orden y lista para habitar.</p>
+   <div class="scale">
+    <div><span style="font:400 34px var(--fd);letter-spacing:-.02em">Titular</span><small>Gloock 400</small></div>
+    <div><span style="font:500 15px var(--fb);letter-spacing:.32em">UMBRAL</span><small>Albert Sans 500 · +320</small></div>
+    <div><span style="font:400 15.5px var(--fb)">Texto de lectura</span><small>Albert Sans 400</small></div>
+    <div><span style="font:400 12.5px var(--fm)">320 m² · 3 rec · $8,450,000</span><small>Azeret Mono</small></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="versiones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">04 · Versiones</span><h2>Firme en <span>cualquier muro.</span></h2></div><p>Horizontal para letreros, web y documentos; isotipo para la app, redes, llaveros y el sello en relieve de la carpeta de entrega.</p></div>
+ <div class="ver">
+  <div class="vc h rv" style="background:#fff"><svg viewBox="0 0 610 170" style="color:#17201e"><use href="#logo"/></svg><span class="lab">Principal</span></div>
+  <div class="vc rv" style="background:#17201e;color:#f7f4ee"><svg viewBox="0 0 200 200" style="color:#e9e2d5;--sl:#b89b5e"><use href="#iso"/></svg><span class="lab">Negativo</span></div>
+  <div class="vc rv" style="background:#a9532f;color:#fff"><svg viewBox="0 0 200 200" style="color:#f7f4ee;--ac:#17201e"><use href="#iso"/></svg><span class="lab">Sobre barro</span></div>
+  <div class="vc rv" style="background:linear-gradient(135deg,#d6bf8c,#a88a4f);color:#17201e"><svg viewBox="0 0 200 200" style="color:#f5e7c6;--ac:#f5e7c6"><use href="#iso"/></svg><span class="lab">Grabado en latón</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="usos"><div class="w">
+ <div class="sh2 rv"><div><span class="num">05 · Así no</span><h2>Sin <span>remodelaciones.</span></h2></div><p>Cuatro reglas para que el arco se vea igual en el letrero de la calle, en la ficha y en el llavero.</p></div>
+ <div class="wrong">
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#17201e;transform:scaleX(1.5)"><use href="#iso"/></svg><span class="lab">No estirar</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#1b5fd1;--ac:#ffcc00;--sl:#e5267a"><use href="#iso"/></svg><span class="lab">No cambiar colores</span></div>
+  <div class="wr rv"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&h=600&fit=crop&q=80" alt="Sala de estar con muro de madera"><svg class="l" viewBox="0 0 200 200" style="color:#e9e2d5;--ac:#c9a98d;--sl:#e9e2d5"><use href="#iso"/></svg><span class="lab">Sin contraste sobre foto</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#17201e;filter:drop-shadow(6px 8px 3px rgba(0,0,0,.45)) drop-shadow(0 0 10px #ffb300)"><use href="#iso"/></svg><span class="lab">Sin sombras ni brillos</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="aplicaciones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">06 · Aplicaciones</span><h2>La marca, <span>de la calle a la llave.</span></h2></div><p>Del letrero frente a la casa a la carpeta de entrega: cada punto de contacto se siente igual de sólido y confiable. La app y la ficha se pueden usar.</p></div>
+ <div class="apps">
+
+  <div class="ap a-sg rv"><span class="tag">Letrero de venta · fachada</span>
+   <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=1600&h=1000&fit=crop&q=80" alt="Casa blanca de volúmenes geométricos con jardín">
+   <div class="ysign" aria-label="Letrero En venta de Umbral">
+    <div class="post"></div><div class="arm"></div><i class="chain a"></i><i class="chain b"></i>
+    <div class="panel">
+     <div class="band">En venta</div>
+     <div class="bd"><svg viewBox="0 0 200 200" style="color:#e9e2d5;--sl:#b89b5e"><use href="#iso"/></svg><b>UMBRAL</b></div>
+     <div class="ft"><span>umbral.example</span><span>Ref. 0412</span></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="ap a-app rv"><span class="tag">App de propiedades · tócala</span>
+   <div class="phone"><div class="scr">
+    <div class="hi"><svg viewBox="0 0 200 200" style="color:#17201e"><use href="#iso"/></svg><small>Monterrey, N.L.</small></div>
+    <h6>Encuentra tu <span>lugar.</span></h6>
+    <div class="flt" id="flt"><button class="on" data-t="all">Todas</button><button data-t="casa">Casas</button><button data-t="depto">Deptos.</button><button data-t="terreno">Terrenos</button></div>
+    <div class="cnt" id="cnt">5 propiedades</div>
+    <div class="lst" id="lst">
+     <div class="pc" data-t="casa"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=200&h=180&fit=crop&q=80" alt="Casa moderna de madera y cristal"><div><small>Casa · venta</small><b>Casa Jacarandas</b><span>320 m² · 3 rec</span><em>$8,450,000</em></div></div>
+     <div class="pc" data-t="depto"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=200&h=180&fit=crop&q=80" alt="Sala luminosa con sofá de piel"><div><small>Depto. · venta</small><b>Residencial Ceiba 7B</b><span>142 m² · 2 rec</span><em>$4,180,000</em></div></div>
+     <div class="pc" data-t="casa"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=200&h=180&fit=crop&q=80" alt="Fachada de madera y concreto"><div><small>Casa · venta</small><b>Casa Patio Mezquite</b><span>280 m² · 3 rec</span><em>$6,900,000</em></div></div>
+     <div class="pc" data-t="depto"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=200&h=180&fit=crop&q=80" alt="Departamento con muro de madera"><div><small>Depto. · renta</small><b>Loft Alameda 302</b><span>96 m² · 1 rec</span><em>$24,500 / mes</em></div></div>
+     <div class="pc" data-t="terreno"><img src="https://images.unsplash.com/photo-1558036117-15d82a90b9b1?w=200&h=180&fit=crop&q=80" alt="Terreno con pasto y casa al fondo"><div><small>Terreno · venta</small><b>Lote Los Encinos</b><span>1,200 m² · habitacional</span><em>$3,600,000</em></div></div>
+    </div>
+   </div></div>
+  </div>
+
+  <div class="ap a-fi rv"><span class="tag">Ficha de propiedad · simulador</span>
+   <div class="fi">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&h=900&fit=crop&q=80" alt="Casa moderna iluminada al atardecer"><svg class="lg" viewBox="0 0 200 200" style="color:#17201e"><use href="#iso"/></svg><span class="rf">REF. UMB-0412</span></div>
+    <div class="bd">
+     <div><small>Casa en venta · San Pedro, N.L.</small><h4>Casa Jacarandas</h4></div>
+     <div class="pr" id="price">$8,450,000 <small style="font:400 10px var(--fm)">MXN</small></div>
+     <div class="spx"><div><b>320</b>m²</div><div><b>3</b>Rec.</div><div><b>3.5</b>Baños</div><div><b>2</b>Autos</div></div>
+     <div class="sim">
+      <div class="r">Enganche <b id="eng">20% · $1,690,000</b></div>
+      <input type="range" id="engr" min="10" max="50" step="5" value="20" aria-label="Porcentaje de enganche">
+      <div class="r">Plazo</div>
+      <div class="pl" id="plz"><button data-y="10">10 años</button><button data-y="15">15 años</button><button class="on" data-y="20">20 años</button></div>
+      <div class="mo"><span>Pago mensual<br>estimado · tasa 10.5%</span><b id="men">$67,500</b></div>
+     </div>
+     <button class="go" id="vis">Agendar visita</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="ap a-bc rv"><span class="tag" style="background:rgba(247,244,238,.92)">Tarjeta de presentación</span>
+   <div class="bcw">
+    <div class="bc f"><svg viewBox="0 0 610 170" style="color:#e9e2d5;--sub:#9aa39e;--sl:#b89b5e"><use href="#logo"/></svg></div>
+    <div class="bc b">
+     <div class="t"><svg viewBox="0 0 200 200" style="color:#17201e"><use href="#iso"/></svg><small>Asesoría patrimonial</small></div>
+     <div><b>Valeria Ortiz</b><div class="rl"></div><span>Asesora inmobiliaria certificada<br>valeria@umbral.example<br>umbral.example</span></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="ap a-ig rv"><span class="tag">Post de Instagram</span>
+   <div class="igp">
+    <div class="hd"><span class="av"><svg viewBox="0 0 200 200" style="color:#e9e2d5;--sl:#b89b5e"><use href="#iso"/></svg></span><div>umbral.inmuebles<small>Bienes raíces</small></div></div>
+    <div class="sq"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&h=1000&fit=crop&q=80" alt="Sala amplia con ventanales y plantas"><div class="fr"></div><span class="st">Nueva</span>
+     <div class="ov"><small>Residencial Ceiba · 7B</small><b>Luz de la mañana, <span>todo el año.</span></b><em><span>142 m²</span><span>2 rec</span><span>$4.18 M</span></em></div></div>
+    <div class="tx"><b>umbral.inmuebles</b> Departamento con orientación oriente y vista al cerro. Agenda tu visita desde la app.</div>
+   </div>
+  </div>
+
+  <div class="ap a-ky rv"><span class="tag">Kit de entrega de llaves</span>
+   <svg class="kys" viewBox="20 40 680 390" aria-label="Carpeta de escrituras, llavero en forma de arco y tarjeta de bienvenida">
+    <defs>
+     <linearGradient id="brass" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e3cf9b"/><stop offset=".5" stop-color="#b89b5e"/><stop offset="1" stop-color="#8a7140"/></linearGradient>
+     <linearGradient id="fold" x1="0" x2="1"><stop offset="0" stop-color="#1d2826"/><stop offset="1" stop-color="#121a18"/></linearGradient>
+    </defs>
+    <ellipse cx="350" cy="404" rx="300" ry="16" fill="#17201e" opacity=".14"/>
+    <!-- carpeta -->
+    <g transform="rotate(-5 250 220)">
+     <rect x="70" y="60" width="330" height="330" rx="4" fill="#e9e2d5"/>
+     <rect x="64" y="52" width="330" height="330" rx="4" fill="url(#fold)"/>
+     <rect x="64" y="52" width="330" height="330" rx="4" fill="none" stroke="#b89b5e" stroke-width="1" stroke-dasharray="0" opacity=".25" transform="translate(12 12) scale(.927)"/>
+     <use href="#iso" x="184" y="120" width="90" height="90" style="color:#2a3633;--ac:#2a3633;--sl:#2a3633"/>
+     <use href="#iso" x="183" y="119" width="90" height="90" style="color:#0f1514;--ac:#0f1514;--sl:#0f1514" opacity=".55"/>
+     <text x="229" y="250" text-anchor="middle" font-family="Albert Sans" font-weight="500" font-size="17" letter-spacing="7" fill="#b89b5e">UMBRAL</text>
+     <line x1="199" y1="270" x2="259" y2="270" stroke="#b89b5e" stroke-width="1" opacity=".6"/>
+     <text x="229" y="296" text-anchor="middle" font-family="Azeret Mono" font-size="9" letter-spacing="3" fill="#8f9893">ESCRITURAS · CASA JACARANDAS</text>
+    </g>
+    <!-- tarjeta bienvenida -->
+    <g transform="rotate(6 540 150)">
+     <rect x="440" y="70" width="210" height="150" rx="3" fill="#f7f4ee"/>
+     <rect x="440" y="70" width="210" height="6" fill="#a9532f"/>
+     <text x="462" y="128" font-family="Gloock" font-size="25" fill="#17201e">Bienvenidos</text>
+     <text x="462" y="158" font-family="Gloock" font-size="25" fill="#a9532f">a casa.</text>
+     <text x="462" y="198" font-family="Azeret Mono" font-size="8.5" letter-spacing="1.6" fill="#6c706a">ENTREGA · 29 · 11 · 2026</text>
+    </g>
+    <!-- llavero -->
+    <g transform="translate(541 327) rotate(24)">
+     <path d="M-34 92 V24 A34 34 0 0 1 34 24 V92 Z" fill="#a9532f"/>
+     <path d="M-28 86 V25 A28 28 0 0 1 28 25 V86 Z" fill="none" stroke="#f2e6d8" stroke-width="1.4" stroke-dasharray="3 3" opacity=".55"/>
+     <circle cx="0" cy="0" r="7" fill="#ddd4c4"/>
+     <circle cx="0" cy="0" r="7" fill="none" stroke="url(#brass)" stroke-width="3"/>
+     <use href="#iso" x="-19" y="36" width="38" height="38" style="color:#f2e6d8;--ac:#f2e6d8;--sl:#f2e6d8" opacity=".92"/>
+    </g>
+    <g transform="translate(579 327) rotate(38)">
+     <circle cx="0" cy="0" r="19" fill="url(#brass)"/>
+     <circle cx="0" cy="0" r="7" fill="#ddd4c4"/>
+     <rect x="16" y="-5" width="82" height="10" rx="2" fill="url(#brass)"/>
+     <path d="M66 5 h6 v7 h6 v-7 h5 v10 h6 v-10 h9 v-2 h-32 z" fill="url(#brass)"/>
+    </g>
+    <circle cx="560" cy="320" r="20" fill="none" stroke="url(#brass)" stroke-width="5"/>
+   </svg>
+  </div>
+
+ </div>
+</div></section>
+
+<section class="fin"><div class="w rv">
+ <svg viewBox="0 0 200 200" style="color:#e9e2d5;--sl:#b89b5e"><use href="#iso"/></svg>
+ <h2>Una marca que <span>abre puertas.</span></h2>
+ <p>Todo lo necesario para que asesores, oficina y redes apliquen la marca igual: en la calle, en la pantalla y en el día de la entrega.</p>
+ <div class="del"><span>Logo en SVG, PDF y PNG</span><span>Manual de marca</span><span>Letreros de venta y renta</span><span>Plantilla de ficha de propiedad</span><span>Diseño de app</span><span>Papelería y tarjetas</span><span>Plantillas de redes</span><span>Kit de entrega de llaves</span></div>
+</div></section>
+
+<footer><div class="w"><span>Muestra de diseño · inmobiliaria ficticia creada para este portafolio</span><span>Fotografía: Unsplash</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mk=$('#mk');function play(){mk.classList.remove('play');void mk.getBoundingClientRect();mk.classList.add('play')}
+setTimeout(play,300);$('#replay').onclick=play;
+$$('#stage .seg button').forEach(b=>b.onclick=()=>{$$('#stage .seg button').forEach(x=>x.classList.toggle('on',x===b));$('#stage').classList.toggle('gr',b.dataset.v==='grid')});
+// marquee
+const W=['San Pedro Garza García','Polanco','Zapopan','Mérida','Querétaro','San Miguel de Allende','Valle de Bravo','Puebla'];const r=W.map(w=>`<span>${w}</span><i></i>`).join('');$('#mq').innerHTML=r+r;
+// counters
+function count(el){const n=+el.dataset.n;let t0;const go=t=>{t0??=t;const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString('es-MX');if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
+setTimeout(()=>$$('[data-n]').forEach(count),500);
+// toast + palette
+let tt;function toast(t,c){$('#toastt').textContent=t;$('#toasti').style.background=c;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),1900)}
+$$('.sw').forEach(s=>s.onclick=()=>{const h=s.dataset.hex;try{navigator.clipboard&&navigator.clipboard.writeText(h).catch(()=>{})}catch(e){}toast(h+' copiado',h)});
+// type tester
+const sp=$('#sp'),orig=sp.innerHTML;$('#tin').oninput=e=>{const v=e.target.value.trim();if(!v){sp.innerHTML=orig;return}sp.textContent=v};
+$$('#tsw button').forEach(b=>b.onclick=()=>{$$('#tsw button').forEach(x=>x.classList.toggle('on',x===b));const s=b.dataset.f==='sans';sp.classList.toggle('sans',s);$('#tnm').textContent=s?'Albert Sans · 500 · +200':'Gloock · Regular'});
+// app filter
+const N={all:'propiedades',casa:'casas',depto:'departamentos',terreno:'terrenos'};
+$$('#flt button').forEach(b=>b.onclick=()=>{$$('#flt button').forEach(x=>x.classList.toggle('on',x===b));const t=b.dataset.t;let n=0;
+ $$('#lst .pc').forEach((c,i)=>{const show=t==='all'||c.dataset.t===t;c.hidden=!show;if(show)n++});
+ $('#cnt').textContent=n+' '+(n===1?N[t].replace(/s$/,''):N[t])});
+// mortgage simulator
+const P=8450000,R=.105/12;let Y=20;const mx=v=>'$'+Math.round(v).toLocaleString('es-MX');
+function sim(){const e=+$('#engr').value,d=P*e/100,L=P-d,n=Y*12,m=L*R/(1-Math.pow(1+R,-n));$('#eng').textContent=e+'% · '+mx(d);$('#men').textContent=mx(Math.round(m/100)*100)}
+$('#engr').oninput=sim;$$('#plz button').forEach(b=>b.onclick=()=>{$$('#plz button').forEach(x=>x.classList.toggle('on',x===b));Y=+b.dataset.y;sim()});sim();
+$('#vis').onclick=()=>toast('Visita agendada: sábado 6 dic, 11:00','#a9532f');
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

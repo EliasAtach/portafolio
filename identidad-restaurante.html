@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comal · Identidad para restaurante · Muestra</title>
+<meta name="description" content="Identidad de marca para un restaurante de cocina mexicana: logo animado, paleta, tipografía, versiones, usos incorrectos y aplicaciones en menú, letrero, delantal, empaques para llevar y redes.">
+<meta name="theme-color" content="#1f1b18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--maiz:#f3c24b;--chile:#c8341e;--nix:#f6eedd;--carbon:#1f1b18;--cil:#3f6b3a;--barro:#a65a36;--mut:#7a6f64;--line:rgba(31,27,24,.14);--fd:'Bricolage Grotesque',system-ui,sans-serif;--fs:'Fraunces',Georgia,serif;--fm:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--nix);color:var(--carbon);font:400 16.5px/1.6 var(--fd);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.w{width:min(1260px,100% - 80px);margin:0 auto}
+em{font-family:var(--fs);font-style:italic;font-weight:400}
+.demo{background:var(--chile);color:var(--nix);font:500 11.5px var(--fm);letter-spacing:.08em;text-align:center;padding:8px 14px;text-transform:uppercase}
+.papel{position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,238,221,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+.nav .brand{display:flex;align-items:center;gap:10px;font:800 22px var(--fd);letter-spacing:-.04em}
+.nav .brand svg{width:30px;height:30px}
+.nav ul{display:flex;gap:2px;list-style:none}
+.nav ul a{font:600 13.5px var(--fd);padding:8px 14px;border-radius:99px;color:#5a4f45;transition:.25s}
+.nav ul a:hover{background:var(--carbon);color:var(--nix)}
+
+.hero{background:var(--carbon);color:var(--nix);padding:80px 0 90px;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative;z-index:2}
+.eyb{font:500 12px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#c9b9a5;display:flex;align-items:center;gap:10px}
+.eyb:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--maiz)}
+.hero h1{font:800 clamp(56px,7.8vw,128px)/.86 var(--fd);letter-spacing:-.055em;margin:26px 0}
+.hero h1 em{color:var(--maiz);font-weight:400;letter-spacing:-.03em}
+.hero p{font-size:18.5px;color:#d9ccbb;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chips span{font:500 12px var(--fm);border:1px solid rgba(246,238,221,.2);border-radius:99px;padding:6px 12px;color:#d9ccbb}
+.stage{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#3a312a,#1f1b18 70%);display:grid;place-items:center;border:1px solid rgba(246,238,221,.12)}
+.stage .mk{width:62%;overflow:visible}
+.stage .ctl{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;gap:8px;z-index:4}
+.seg{display:flex;background:rgba(246,238,221,.08);border-radius:99px;padding:4px}
+.seg button{font:500 12px var(--fm);padding:7px 12px;border-radius:99px;color:#cdbfae}
+.seg button.on{background:var(--maiz);color:var(--carbon)}
+.pill{font:500 12px var(--fm);padding:8px 13px;border-radius:99px;background:rgba(246,238,221,.08);color:#cdbfae;transition:.25s}
+.pill:hover{background:var(--chile);color:#fff}
+.stage .grid-ov{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none;z-index:3}
+.stage.gr .grid-ov{opacity:1}
+/* logo anim */
+.mk .disc{transform-origin:100px 100px;transform:scale(.2);opacity:0;transition:transform 1s cubic-bezier(.3,1.4,.5,1),opacity .4s}
+.mk .tort{transform-origin:100px 104px;transform:scale(0);transition:transform .8s .5s cubic-bezier(.3,1.6,.5,1)}
+.mk .st{stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset 1s 1s ease}
+.mk .st:nth-of-type(2){transition-delay:1.2s}.mk .st:nth-of-type(3){transition-delay:1.4s}
+.mk.play .disc{transform:none;opacity:1}
+.mk.play .tort{transform:none}
+.mk.play .st{stroke-dashoffset:0}
+.mk.play .stm{animation:stm 2.4s 2.4s ease-in-out infinite}
+@keyframes stm{50%{transform:translateY(-5px);opacity:.6}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--nix);-webkit-mask:radial-gradient(22px at 50% 0,#0000 98%,#000) 50% 0/44px 100%;mask:radial-gradient(22px at 50% 0,#0000 98%,#000) 50% 0/44px 100%}
+
+section.s{padding:110px 0;border-top:1px solid var(--line)}
+.sh2{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:50px}
+.sh2 h2{font:800 clamp(40px,5vw,76px)/.92 var(--fd);letter-spacing:-.05em}
+.sh2 h2 em{color:var(--chile);font-weight:400}
+.sh2 p{color:var(--mut);max-width:470px;justify-self:end}
+.num{font:500 12px var(--fm);color:var(--chile);letter-spacing:.12em;display:block;margin-bottom:14px;text-transform:uppercase}
+
+.cpt{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cpt div{background:#fffaf0;border:1px solid var(--line);border-radius:24px;padding:30px}
+.cpt svg{width:72px;height:72px;margin-bottom:22px}
+.cpt h3{font:700 24px/1.1 var(--fd);letter-spacing:-.03em;margin-bottom:8px}
+.cpt p{color:var(--mut);font-size:15.5px}
+
+.pal{display:grid;grid-template-columns:1.6fr 1.2fr 1fr 1fr 1fr 1fr;gap:10px}
+.sw{border-radius:22px;min-height:250px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;position:relative;border:1px solid rgba(0,0,0,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sw:hover{transform:translateY(-6px) rotate(-1deg)}
+.sw b{font:800 22px var(--fd);letter-spacing:-.03em}
+.sw span{font:500 11px var(--fm);opacity:.8;margin-top:3px;display:block}
+.sw .cp{position:absolute;top:14px;right:14px;opacity:0;transition:.3s;background:rgba(255,255,255,.3);padding:3px 8px;border-radius:99px}
+.sw:hover .cp{opacity:1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);opacity:0;visibility:hidden;background:var(--carbon);color:var(--nix);padding:11px 18px 11px 11px;border-radius:99px;display:flex;align-items:center;gap:10px;font:600 13.5px var(--fd);z-index:90;transition:.45s cubic-bezier(.2,.8,.2,1)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast i{width:22px;height:22px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.35)}
+
+.typ{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.tbox{background:#fffaf0;border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.tbox .nm{display:flex;justify-content:space-between;font:500 11px var(--fm);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.spec{font:800 clamp(40px,4.6vw,70px)/.92 var(--fd);letter-spacing:-.05em;min-height:1.9em;word-break:break-word}
+.spec em{color:var(--chile);font-weight:400}
+.tbox input{font:400 15px var(--fd);padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--nix);color:var(--carbon);outline:none}
+.tbox input:focus{border-color:var(--carbon)}
+.scale{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.scale small{font:500 11px var(--fm);color:var(--mut)}
+
+.ver{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vc{aspect-ratio:1;border-radius:22px;display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.vc svg{width:50%}
+.vc.h svg{width:80%}
+.vc .lab{position:absolute;left:14px;bottom:12px;font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.wrong{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wr{aspect-ratio:1;border-radius:22px;display:grid;place-items:center;position:relative;background:#fffaf0;border:1px solid var(--line);overflow:hidden}
+.wr svg.l{width:50%}
+.wr:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),#c8341e calc(50% - 1px),#c8341e calc(50% + 1px),transparent calc(50% + 1px))}
+.wr .lab{position:absolute;left:14px;bottom:12px;font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#b02a17;z-index:2}
+
+.apps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.ap{border-radius:26px;overflow:hidden;position:relative;border:1px solid var(--line);background:#e9dfcc}
+.ap .tag{position:absolute;left:14px;top:14px;z-index:6;font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;background:rgba(246,238,221,.95);color:var(--carbon);padding:6px 10px;border-radius:99px}
+.ap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a-in{grid-column:span 8;aspect-ratio:1.6;align-self:start}
+.a-ch{grid-column:span 4;aspect-ratio:900/1100;align-self:start}
+.a-mn{grid-column:span 5;background:var(--cil);padding:70px 30px 34px;display:grid;place-items:center}
+.a-tk{grid-column:span 7;background:var(--maiz);padding:60px 20px 20px;display:grid;place-items:center;min-height:460px}
+.a-ig{grid-column:span 6;background:#efe3cc;padding:70px 30px 34px;display:grid;place-items:center}
+.a-lc{grid-column:span 6;background:var(--chile);padding:70px 30px 34px;display:grid;place-items:center}
+
+/* neon sign over the red panel */
+.a-in .neon{position:absolute;left:48.2%;top:38.6%;width:7.8%;transform:translate(-50%,-50%);z-index:3;filter:drop-shadow(0 0 6px rgba(243,194,75,.9)) drop-shadow(0 0 18px rgba(243,194,75,.6))}
+.a-in .neon svg{width:100%;overflow:visible}
+.a-in .lbl2{position:absolute;right:16px;bottom:16px;z-index:4;background:var(--carbon);color:var(--nix);font:500 11px var(--fm);padding:7px 11px;border-radius:99px}
+/* apron patch */
+.a-ch .patch{position:absolute;left:52.3%;top:65%;width:15%;aspect-ratio:1.25;transform:translate(-50%,-50%) rotate(-4deg);z-index:3;background:#1c1f30;border-radius:40%;display:grid;place-items:center;box-shadow:0 0 10px 8px #1c1f30;opacity:.97}
+.a-ch .patch svg{width:100%}
+.a-ch .patch2{position:absolute;left:69.3%;top:54.6%;width:8%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:3;background:#ebe5dc;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 8px 6px #ebe5dc}
+.a-ch .patch2 svg{width:80%}
+
+/* menu */
+.menu{width:100%;max-width:360px;background:#fffaf0;border-radius:6px;padding:30px 28px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5);transform:rotate(-2deg)}
+.menu .hd{text-align:center;border-bottom:2px solid var(--carbon);padding-bottom:14px;margin-bottom:14px}
+.menu .hd svg{width:150px;margin:0 auto}
+.menu .hd small{display:block;font:500 10px var(--fm);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+.menu h5{font:500 11px var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--chile);margin:14px 0 8px}
+.menu .it{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:9px}
+.menu .it b{font:700 15px var(--fd)}
+.menu .it small{display:block;font:400 12px var(--fd);color:var(--mut)}
+.menu .it span{font:700 15px var(--fd);white-space:nowrap}
+.menu .it span:before{content:"";display:inline-block;width:30px;border-bottom:1px dotted #bba98f;margin-right:6px;vertical-align:4px}
+.menu .ft{margin-top:14px;text-align:center;font:italic 400 14px var(--fs);color:var(--cil)}
+
+/* takeaway svg */
+.tk{width:100%;max-width:640px}
+
+/* ig */
+.igp{width:100%;max-width:360px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);font-family:var(--fd)}
+.igp .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;font:600 13px var(--fd)}
+.igp .hd .av{width:30px;height:30px;border-radius:50%;background:var(--carbon);display:grid;place-items:center}
+.igp .hd .av svg{width:22px}
+.igp .hd small{display:block;font:400 11px var(--fd);color:#888}
+.igp .sq{aspect-ratio:4/5;position:relative;overflow:hidden}
+.igp .sq img{width:100%;height:100%;object-fit:cover}
+.igp .sq .ov{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(31,27,24,.9));color:var(--nix)}
+.igp .sq .ov small{font:500 10px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--maiz)}
+.igp .sq .ov b{display:block;font:800 30px/.95 var(--fd);letter-spacing:-.04em;margin-top:6px}
+.igp .sq .ov b em{color:var(--maiz);font-weight:400}
+.igp .sq .st2{position:absolute;right:16px;top:16px;width:74px;height:74px;border-radius:50%;background:var(--maiz);display:grid;place-items:center;text-align:center;font:800 13px/1 var(--fd);color:var(--carbon);transform:rotate(10deg)}
+.igp .tx{padding:10px 12px 12px;font-size:12.5px;line-height:1.45}
+
+/* loyalty card */
+.lc{width:100%;max-width:420px;aspect-ratio:1.7;border-radius:16px;background:var(--nix);padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -24px rgba(0,0,0,.5);transform:rotate(3deg)}
+.lc .tp{display:flex;justify-content:space-between;align-items:flex-start}
+.lc .tp svg{width:120px}
+.lc .tp small{font:500 10px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:right}
+.lc .dots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lc .dots button{aspect-ratio:1;border-radius:50%;border:2px dashed #c9b79d;display:grid;place-items:center;transition:.25s}
+.lc .dots button.on{background:var(--maiz);border:2px solid var(--carbon)}
+.lc .dots button.on:after{content:"";width:46%;height:46%;border-radius:50%;background:var(--chile)}
+.lc .dots button:last-child{border-color:var(--chile)}
+.lc .bt{display:flex;justify-content:space-between;font:500 11px var(--fm);color:var(--mut)}
+.lc .bt b{color:var(--chile)}
+
+.fin{padding:140px 0 100px;text-align:center;background:var(--carbon);color:var(--nix)}
+.fin svg{width:110px;margin:0 auto 30px}
+.fin h2{font:800 clamp(44px,6.8vw,108px)/.9 var(--fd);letter-spacing:-.055em}
+.fin h2 em{color:var(--maiz);font-weight:400}
+.fin p{color:#bfb1a0;max-width:540px;margin:24px auto 0}
+.fin .del{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:34px}
+.fin .del span{font:500 12px var(--fm);border:1px solid rgba(246,238,221,.18);border-radius:99px;padding:8px 13px;color:#d9ccbb}
+footer{background:var(--carbon);color:#8a7d70;border-top:1px solid rgba(255,255,255,.08);padding:24px 0 32px;font:500 11.5px var(--fm)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+ .hero .w,.sh2,.typ{grid-template-columns:1fr}
+ .stage{max-width:520px;width:100%;margin:0 auto}
+ .sh2 p{justify-self:start}
+ .cpt{grid-template-columns:1fr}
+ .pal{grid-template-columns:repeat(3,1fr)}
+ .ver,.wrong{grid-template-columns:1fr 1fr}
+ .a-in,.a-ch,.a-mn,.a-tk,.a-ig,.a-lc{grid-column:span 12}
+}
+@media (max-width:640px){
+ .w{width:calc(100% - 32px)}
+ .nav ul{display:none}
+ .hero{padding:50px 0 80px}
+ .hero p{font-size:16.5px}
+ section.s{padding:80px 0}
+ .pal{grid-template-columns:1fr 1fr}
+ .sw{min-height:150px}
+ .tbox{padding:22px}
+ .a-tk{min-height:320px;padding:56px 8px 10px}
+ .a-mn,.a-ig,.a-lc{padding:62px 16px 26px}
+ .fin{padding:100px 0 70px}
+ .a-in .lbl2{display:none}
+ .a-in .neon{width:11%}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="papel"></div>
+<div class="toast" id="toast"><i id="toasti"></i><span id="toastt"></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- isotipo: comal con tortilla y vapor -->
+  <symbol id="iso" viewBox="0 0 200 200">
+   <circle cx="100" cy="104" r="78" fill="var(--d,#1f1b18)"/>
+   <circle cx="100" cy="104" r="78" fill="none" stroke="var(--r,#c8341e)" stroke-width="6"/>
+   <circle cx="100" cy="104" r="46" fill="var(--t,#f3c24b)"/>
+   <g fill="var(--d,#1f1b18)" opacity=".85"><circle cx="86" cy="96" r="3.4"/><circle cx="112" cy="92" r="2.6"/><circle cx="104" cy="116" r="3"/><circle cx="122" cy="112" r="2.2"/><circle cx="82" cy="118" r="2.2"/></g>
+   <g fill="none" stroke="var(--s,#1f1b18)" stroke-width="6" stroke-linecap="round"><path d="M80 44 c-8 -10 8 -16 0 -28"/><path d="M100 40 c-8 -10 8 -16 0 -28"/><path d="M120 44 c-8 -10 8 -16 0 -28"/></g>
+  </symbol>
+  <symbol id="logo" viewBox="0 0 560 170">
+   <use href="#iso" x="0" y="0" width="170" height="170"/>
+   <text x="186" y="118" font-family="Bricolage Grotesque" font-weight="800" font-size="112" letter-spacing="-7" fill="currentColor">comal</text>
+   <text x="192" y="154" font-family="DM Mono" font-weight="500" font-size="15" letter-spacing="4.4" fill="var(--sub,#7a6f64)">COCINA DE MAÍZ · DESDE HOY</text>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="demo">Muestra de diseño · restaurante ficticio</div>
+
+<nav class="nav"><div class="w">
+ <a class="brand" href="#top"><svg viewBox="0 0 200 200"><use href="#iso"/></svg>comal</a>
+ <ul><li><a href="#concepto">Concepto</a></li><li><a href="#paleta">Paleta</a></li><li><a href="#tipografia">Tipografía</a></li><li><a href="#versiones">Versiones</a></li><li><a href="#aplicaciones">Aplicaciones</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="w">
+  <div class="rv in">
+   <span class="eyb">Identidad de marca · Restaurante</span>
+   <h1>Todo empieza en el <em>comal.</em></h1>
+   <p>Comal es un restaurante de cocina mexicana contemporánea donde el maíz es el protagonista: tortillas hechas al momento, salsas de molcajete y platos para compartir. Su marca huele a hogar, pero se ve de hoy.</p>
+   <div class="chips"><span>Logo animado</span><span>Paleta</span><span>Tipografía</span><span>Menú</span><span>Letrero</span><span>Delantal</span><span>Para llevar</span><span>Redes</span><span>Tarjeta de lealtad</span></div>
+  </div>
+  <div class="stage rv in" id="stage">
+   <svg class="mk" id="mk" viewBox="0 0 200 200" aria-label="Isotipo de Comal">
+    <g class="disc"><circle cx="100" cy="104" r="78" fill="#2a2420"/><circle cx="100" cy="104" r="78" fill="none" stroke="#c8341e" stroke-width="6"/></g>
+    <g class="tort"><circle cx="100" cy="104" r="46" fill="#f3c24b"/><g fill="#1f1b18" opacity=".85"><circle cx="86" cy="96" r="3.4"/><circle cx="112" cy="92" r="2.6"/><circle cx="104" cy="116" r="3"/><circle cx="122" cy="112" r="2.2"/><circle cx="82" cy="118" r="2.2"/></g></g>
+    <g class="stm" fill="none" stroke="#f6eedd" stroke-width="6" stroke-linecap="round"><path class="st" d="M80 44 c-8 -10 8 -16 0 -28"/><path class="st" d="M100 40 c-8 -10 8 -16 0 -28"/><path class="st" d="M120 44 c-8 -10 8 -16 0 -28"/></g>
+   </svg>
+   <svg class="grid-ov" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#f3c24b" stroke-width=".4" stroke-dasharray="2 2" transform="translate(38 38) scale(.62)"><circle cx="100" cy="104" r="78"/><circle cx="100" cy="104" r="46"/><circle cx="100" cy="104" r="62"/><line x1="0" y1="104" x2="200" y2="104"/><line x1="100" y1="0" x2="100" y2="200"/><line x1="80" y1="0" x2="80" y2="60"/><line x1="120" y1="0" x2="120" y2="60"/><line x1="0" y1="26" x2="200" y2="26"/></g></svg>
+   <div class="ctl"><div class="seg"><button class="on" data-v="logo">Logo</button><button data-v="grid">Retícula</button></div><button class="pill" id="replay">↻</button></div>
+  </div>
+ </div>
+ <div class="wave"></div>
+</header>
+
+<section class="s" id="concepto" style="border-top:0"><div class="w">
+ <div class="sh2 rv"><div><span class="num">01 · Concepto</span><h2>Visto desde <em>arriba.</em></h2></div><p>El isotipo es un comal visto desde arriba: el disco negro, la tortilla dorada con sus marcas de cocción y el vapor que avisa que ya está lista.</p></div>
+ <div class="cpt">
+  <div class="rv"><svg viewBox="0 0 72 72"><circle cx="36" cy="38" r="28" fill="#1f1b18"/><circle cx="36" cy="38" r="28" fill="none" stroke="#c8341e" stroke-width="3"/></svg><h3>El comal</h3><p>El círculo negro con borde rojo es el comal de barro sobre el fuego: el origen de todo.</p></div>
+  <div class="rv"><svg viewBox="0 0 72 72"><circle cx="36" cy="38" r="20" fill="#f3c24b"/><g fill="#1f1b18"><circle cx="30" cy="34" r="2"/><circle cx="42" cy="32" r="1.6"/><circle cx="38" cy="44" r="1.8"/></g></svg><h3>La tortilla</h3><p>El círculo dorado con sus «pintitas» de cocción: hecha al momento, nunca de paquete.</p></div>
+  <div class="rv"><svg viewBox="0 0 72 72"><g fill="none" stroke="#1f1b18" stroke-width="3.5" stroke-linecap="round"><path d="M26 54 c-6 -8 6 -12 0 -22"/><path d="M36 52 c-6 -8 6 -12 0 -22"/><path d="M46 54 c-6 -8 6 -12 0 -22"/></g></svg><h3>El vapor</h3><p>Tres líneas de vapor: comida caliente, recién hecha. En redes se animan como un saludo.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="paleta"><div class="w">
+ <div class="sh2 rv"><div><span class="num">02 · Paleta</span><h2>Colores que <em>abren el apetito.</em></h2></div><p>Tomados de la cocina: maíz, chile seco, nixtamal, carbón, cilantro y barro. Toca un color para copiar su código.</p></div>
+ <div class="pal rv">
+  <button class="sw" data-hex="#F3C24B" style="background:#f3c24b;color:#1f1b18"><span class="cp">Copiar</span><b>Maíz</b><span>#F3C24B · principal</span></button>
+  <button class="sw" data-hex="#C8341E" style="background:#c8341e;color:#f6eedd"><span class="cp">Copiar</span><b>Chile</b><span>#C8341E</span></button>
+  <button class="sw" data-hex="#1F1B18" style="background:#1f1b18;color:#f6eedd"><span class="cp">Copiar</span><b>Carbón</b><span>#1F1B18</span></button>
+  <button class="sw" data-hex="#3F6B3A" style="background:#3f6b3a;color:#f6eedd"><span class="cp">Copiar</span><b>Cilantro</b><span>#3F6B3A</span></button>
+  <button class="sw" data-hex="#A65A36" style="background:#a65a36;color:#f6eedd"><span class="cp">Copiar</span><b>Barro</b><span>#A65A36</span></button>
+  <button class="sw" data-hex="#F6EEDD" style="background:#f6eedd;color:#1f1b18"><span class="cp">Copiar</span><b>Nixtamal</b><span>#F6EEDD</span></button>
+ </div>
+</div></section>
+
+<section class="s" id="tipografia"><div class="w">
+ <div class="sh2 rv"><div><span class="num">03 · Tipografía</span><h2>Con carácter, <em>sin solemnidad.</em></h2></div><p>Bricolage Grotesque para títulos: expresiva, cercana y con un toque artesanal. Fraunces itálica para los detalles. DM Mono para precios y horarios. Escribe para probarla.</p></div>
+ <div class="typ">
+  <div class="tbox rv"><div class="nm"><span>Bricolage Grotesque · ExtraBold</span><span>Títulos</span></div>
+   <div class="spec" id="sp">Tacos de canasta <em>los martes.</em></div>
+   <input id="tin" placeholder="Escribe aquí para probar la tipografía…" maxlength="44">
+  </div>
+  <div class="tbox rv"><div class="nm"><span>Bricolage · Fraunces · DM Mono</span><span>Textos y precios</span></div>
+   <p style="font-size:16.5px;color:#4b423a">Tortillas de maíz criollo nixtamalizado en casa, salsas de molcajete y platos de temporada para compartir.</p>
+   <div class="scale">
+    <div><span style="font:800 32px var(--fd);letter-spacing:-.05em">Título</span><small>Bricolage 800</small></div>
+    <div><span style="font:italic 400 22px var(--fs)">Frase de la casa</span><small>Fraunces Italic</small></div>
+    <div><span style="font:400 15.5px var(--fd)">Texto de lectura</span><small>Bricolage 400</small></div>
+    <div><span style="font:500 13px var(--fm)">Mar–Dom · 13:00–23:00 · $145</span><small>DM Mono</small></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="versiones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">04 · Versiones</span><h2>Del letrero <em>a la servilleta.</em></h2></div><p>Horizontal para fachada, menú y web; isotipo para sellos, empaques, redes y el bordado del delantal.</p></div>
+ <div class="ver">
+  <div class="vc h rv" style="background:#fffaf0"><svg viewBox="0 0 560 170" style="color:#1f1b18"><use href="#logo"/></svg><span class="lab">Principal</span></div>
+  <div class="vc rv" style="background:#1f1b18;color:#f6eedd"><svg viewBox="0 0 200 200" style="--d:#2a2420;--s:#f6eedd"><use href="#iso"/></svg><span class="lab">Sobre carbón</span></div>
+  <div class="vc rv" style="background:#f3c24b"><svg viewBox="0 0 200 200" style="--t:#f6eedd;--s:#1f1b18"><use href="#iso"/></svg><span class="lab">Sobre maíz</span></div>
+  <div class="vc rv" style="background:#e5d8c0"><svg viewBox="0 0 200 200" style="--d:#a65a36;--r:#a65a36;--t:#e5d8c0;--s:#a65a36"><use href="#iso"/></svg><span class="lab">Sello · una tinta</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="usos"><div class="w">
+ <div class="sh2 rv"><div><span class="num">05 · Así no</span><h2>Con la receta <em>original.</em></h2></div><p>Cuatro reglas para que el logo siempre se vea antojable.</p></div>
+ <div class="wrong">
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="transform:scaleY(.6)"><use href="#iso"/></svg><span class="lab">No aplastar</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="--d:#2b4c9c;--r:#22a06b;--t:#b86ae0"><use href="#iso"/></svg><span class="lab">No cambiar colores</span></div>
+  <div class="wr rv" style="background:#c8341e"><svg class="l" viewBox="0 0 200 200" style="--r:#c8341e;--d:#a52b18;--t:#c94a33"><use href="#iso"/></svg><span class="lab" style="color:#fff">Sin contraste</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="transform:rotate(180deg)"><use href="#iso"/></svg><span class="lab">No voltear</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="aplicaciones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">06 · Aplicaciones</span><h2>La marca, <em>a la mesa.</em></h2></div><p>Letrero de neón en el salón, delantal bordado, menú, empaques para llevar, redes sociales y tarjeta de lealtad.</p></div>
+ <div class="apps">
+
+  <div class="ap a-in rv"><span class="tag">Letrero de neón · salón</span>
+   <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1600&h=1000&fit=crop&q=80" alt="Salón del restaurante">
+   <div class="neon"><svg viewBox="0 0 220 120"><circle cx="50" cy="60" r="38" fill="none" stroke="#ffe08a" stroke-width="5"/><circle cx="50" cy="60" r="20" fill="none" stroke="#ffe08a" stroke-width="5"/><text x="96" y="76" font-family="Bricolage Grotesque" font-weight="700" font-size="50" letter-spacing="-3" fill="none" stroke="#ffe08a" stroke-width="3.2">comal</text></svg></div>
+   <span class="lbl2">Neón flex · 120 × 60 cm</span>
+  </div>
+
+  <div class="ap a-ch rv"><span class="tag">Delantal bordado</span>
+   <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=900&h=1100&fit=crop&q=80" alt="Chef en la cocina">
+   <div class="patch"><svg viewBox="0 0 200 230" style="width:62%;--s:#e9dfcc;--d:#1c1f30;--r:#e9dfcc;--t:#e9dfcc"><use href="#iso" x="20" y="0" width="160" height="160"/><text x="100" y="214" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="56" letter-spacing="-3" fill="#e9dfcc">comal</text></svg></div>
+   <div class="patch2"><svg viewBox="0 0 200 200" style="opacity:.85"><use href="#iso"/></svg></div>
+  </div>
+
+  <div class="ap a-mn rv"><span class="tag">Menú</span>
+   <div class="menu">
+    <div class="hd"><svg viewBox="0 0 560 170" style="color:#1f1b18"><use href="#logo"/></svg><small>Para compartir</small></div>
+    <h5>Del comal</h5>
+    <div class="it"><div><b>Tacos de suadero</b><small>tortilla de maíz azul, cebolla, cilantro</small></div><span>$145</span></div>
+    <div class="it"><div><b>Quesadilla de flor</b><small>flor de calabaza, quesillo, epazote</small></div><span>$128</span></div>
+    <div class="it"><div><b>Tlayuda de la casa</b><small>asiento, tasajo, aguacate</small></div><span>$210</span></div>
+    <h5>Del molcajete</h5>
+    <div class="it"><div><b>Guacamole martajado</b><small>chapulines opcionales</small></div><span>$135</span></div>
+    <div class="ft">Tortillas hechas al momento, siempre.</div>
+   </div>
+  </div>
+
+  <div class="ap a-tk rv"><span class="tag">Para llevar · bolsa, vaso y caja</span>
+   <svg class="tk" viewBox="0 0 640 400" aria-label="Empaques para llevar con la marca Comal">
+    <ellipse cx="320" cy="372" rx="270" ry="16" fill="#1f1b18" opacity=".15"/>
+    <!-- bolsa kraft -->
+    <path d="M60 120 H250 L262 370 H48 Z" fill="#c99a63"/>
+    <path d="M60 120 H250 L246 150 H64 Z" fill="#b8874f"/>
+    <path d="M110 120 C110 60 200 60 200 120" fill="none" stroke="#8a5f33" stroke-width="7"/>
+    <use href="#iso" x="95" y="175" width="120" height="120" style="--d:#1f1b18"/>
+    <text x="155" y="325" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="34" letter-spacing="-2" fill="#1f1b18">comal</text>
+    <text x="155" y="348" text-anchor="middle" font-family="DM Mono" font-size="10" letter-spacing="2.4" fill="#5b3b1e">GRACIAS POR VENIR</text>
+    <!-- vaso -->
+    <path d="M300 170 H400 L390 370 H310 Z" fill="#f6eedd"/>
+    <rect x="292" y="152" width="116" height="22" rx="6" fill="#1f1b18"/>
+    <path d="M304 230 H396 L392 300 H308 Z" fill="#c8341e"/>
+    <use href="#iso" x="322" y="232" width="56" height="56" style="--d:#1f1b18;--r:#f3c24b"/>
+    <text x="350" y="330" text-anchor="middle" font-family="DM Mono" font-size="10" letter-spacing="2" fill="#1f1b18">AGUA DE JAMAICA</text>
+    <!-- caja -->
+    <path d="M430 250 L520 220 L610 250 L520 280 Z" fill="#f3c24b"/>
+    <path d="M430 250 L520 280 V370 L430 340 Z" fill="#e0ab33"/>
+    <path d="M520 280 L610 250 V340 L520 370 Z" fill="#1f1b18"/>
+    <g transform="translate(520 250) scale(1 .34) rotate(45)"><use href="#iso" x="-34" y="-34" width="68" height="68" style="--d:#1f1b18;--t:#f6eedd"/></g>
+    <text x="566" y="318" text-anchor="middle" font-family="DM Mono" font-size="9" letter-spacing="2" fill="#f3c24b" transform="rotate(-18 566 318)">CALIENTITO</text>
+   </svg>
+  </div>
+
+  <div class="ap a-ig rv"><span class="tag">Post de Instagram</span>
+   <div class="igp">
+    <div class="hd"><span class="av"><svg viewBox="0 0 200 200" style="--d:#2a2420;--s:#f6eedd"><use href="#iso"/></svg></span><div>comal.cocina<small>Ubicación de ejemplo</small></div></div>
+    <div class="sq"><img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=800&h=1000&fit=crop&q=80" alt="Plato de tacos">
+     <span class="st2">2×1<br>martes</span>
+     <div class="ov"><small>Martes de tacos</small><b>Pide dos, paga <em>uno.</em></b></div></div>
+    <div class="tx"><b>comal.cocina</b> Tortillas recién salidas del comal, como deben ser. 🌽</div>
+   </div>
+  </div>
+
+  <div class="ap a-lc rv"><span class="tag">Tarjeta de lealtad · tócala</span>
+   <div class="lc">
+    <div class="tp"><svg viewBox="0 0 560 170" style="color:#1f1b18"><use href="#logo"/></svg><small>Tarjeta<br>de lealtad</small></div>
+    <div class="dots" id="dots"><button class="on" aria-label="Sello 1"></button><button class="on" aria-label="Sello 2"></button><button aria-label="Sello 3"></button><button aria-label="Sello 4"></button><button aria-label="Sello 5"></button><button aria-label="Sello 6"></button><button aria-label="Sello 7"></button><button aria-label="Sello 8"></button><button aria-label="Sello 9"></button><button aria-label="Sello 10"></button></div>
+    <div class="bt"><span>Junta 10 sellos</span><span id="lct"><b>8</b> para tu comida gratis</span></div>
+   </div>
+  </div>
+
+ </div>
+</div></section>
+
+<section class="fin"><div class="w rv">
+ <svg viewBox="0 0 200 200" style="--d:#2a2420;--s:#f6eedd"><use href="#iso"/></svg>
+ <h2>Una marca que <em>sabe</em> a casa.</h2>
+ <p>Todo lo necesario para que la marca se vea igual en el letrero, en la mesa, en la bolsa y en el celular de cada cliente.</p>
+ <div class="del"><span>Logo en SVG, PDF y PNG</span><span>Manual de marca</span><span>Menú editable</span><span>Plantillas de redes</span><span>Empaques para llevar</span><span>Letrero y señalética</span><span>Uniformes</span></div>
+</div></section>
+
+<footer><div class="w"><span>Muestra de diseño · restaurante ficticio creado para este portafolio</span><span>Fotografía: Unsplash</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mk=$('#mk');function play(){mk.classList.remove('play');void mk.getBoundingClientRect();setTimeout(()=>mk.classList.add('play'),60)}
+setTimeout(play,300);$('#replay').onclick=play;
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));$('#stage').classList.toggle('gr',b.dataset.v==='grid')});
+let tt;function toast(t,c){$('#toastt').textContent=t;$('#toasti').style.background=c;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),1800)}
+$$('.sw').forEach(s=>s.onclick=()=>{const h=s.dataset.hex;try{navigator.clipboard&&navigator.clipboard.writeText(h)}catch(e){}toast(h+' copiado',h)});
+const sp=$('#sp'),orig=sp.innerHTML;$('#tin').oninput=e=>{const v=e.target.value.trim();if(!v){sp.innerHTML=orig;return}sp.textContent=v};
+$$('#dots button').forEach(b=>b.onclick=()=>{b.classList.toggle('on');const n=$$('#dots button.on').length;$('#lct').innerHTML=n>=10?'<b>¡Comida gratis!</b>':`<b>${10-n}</b> para tu comida gratis`;if(n>=10)toast('¡Tarjeta completa! Comida gratis','#f3c24b')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
