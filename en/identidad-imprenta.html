@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pliego · Digital Print Shop Brand Identity · Sample</title>
+<meta name="description" content="Brand identity for a digital print shop: logo, CMYK palette, typography, logo versions, misuse rules, and applications across large format, packaging, floor display, DTF apparel, and an online store.">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#111111;--c:#00a6d6;--m:#e6007e;--y:#ffd400;--pap:#f4f2ee;--white:#ffffff;--mut:#6c6a66;--line:rgba(17,17,17,.13);--fd:'Space Grotesk',system-ui,sans-serif;--fm:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--pap);color:var(--k);font:400 16px/1.6 var(--fd);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.w{width:min(1280px,100% - 80px);margin:0 auto}
+.demo{background:var(--k);color:#fff;font:400 11px var(--fm);letter-spacing:.1em;text-align:center;padding:8px 14px;text-transform:uppercase}
+.demo b{color:var(--y)}
+.crop{position:relative}
+.crop:before,.crop:after{content:"";position:absolute;width:18px;height:18px;border:1.5px solid currentColor;opacity:.35;pointer-events:none}
+.crop:before{left:-10px;top:-10px;border-right:0;border-bottom:0}
+.crop:after{right:-10px;bottom:-10px;border-left:0;border-top:0}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(244,242,238,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.nav .brand{display:flex;align-items:center;gap:10px;font:700 20px var(--fd);letter-spacing:-.04em}
+.nav .brand svg{width:28px;height:28px}
+.nav ul{display:flex;gap:2px;list-style:none}
+.nav ul a{font:500 13.5px var(--fd);padding:8px 13px;border-radius:99px;color:#4a4845;transition:.25s}
+.nav ul a:hover{background:var(--k);color:#fff}
+
+/* hero */
+.hero{padding:80px 0 0;overflow:hidden;position:relative}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.eyb{font:400 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:flex;gap:8px;align-items:center}
+.eyb i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.hero h1{font:700 clamp(54px,7.6vw,124px)/.88 var(--fd);letter-spacing:-.06em;margin:26px 0}
+.hero h1 .c{color:var(--c)}.hero h1 .m{color:var(--m)}.hero h1 .y{color:var(--y);-webkit-text-stroke:2px var(--k)}
+.hero p{font-size:18px;color:#45433f;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chips span{font:400 12px var(--fm);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.stage{position:relative;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.stage .mk{width:58%;position:relative;z-index:2;overflow:visible}
+.stage .reg{position:absolute;width:26px;height:26px;opacity:.5}
+.stage .reg.a{left:18px;top:18px}.stage .reg.b{right:18px;top:18px}.stage .reg.c{left:18px;bottom:64px}.stage .reg.d{right:18px;bottom:64px}
+.stage .bar{position:absolute;left:0;right:0;top:0;height:10px;display:flex}
+.stage .bar i{flex:1}
+.stage .grid-ov{position:absolute;inset:0;z-index:3;opacity:0;transition:opacity .5s;pointer-events:none}
+.stage.gr .grid-ov{opacity:1}
+.stage .ctl{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;z-index:4}
+.seg{display:flex;background:#f0eeea;border-radius:99px;padding:4px}
+.seg button{font:400 12px var(--fm);padding:7px 12px;border-radius:99px;color:#5a5853}
+.seg button.on{background:var(--k);color:#fff}
+.pill{font:400 12px var(--fm);padding:8px 13px;border-radius:99px;background:#f0eeea;color:#5a5853;transition:.25s}
+.pill:hover{background:var(--m);color:#fff}
+/* logo anim: 4 sheets slide into place */
+.mk .sh{mix-blend-mode:multiply;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
+.mk .s1{transform:translate(-70px,-60px)}.mk .s2{transform:translate(70px,-60px)}.mk .s3{transform:translate(-70px,60px)}
+.mk .fold{transform-origin:150px 50px;transform:scale(0);transition:transform .7s 1.1s cubic-bezier(.3,1.5,.5,1)}
+.mk.play .sh{transform:none}
+.mk.play .fold{transform:scale(1)}
+.mk .tx{opacity:0;transition:opacity .6s 1.5s}
+.mk.play .tx{opacity:1}
+.strip{margin-top:70px;display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{height:16px}
+
+section.s{padding:110px 0;border-top:1px solid var(--line)}
+.sh2{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:50px}
+.sh2 h2{font:700 clamp(40px,5vw,74px)/.94 var(--fd);letter-spacing:-.055em}
+.sh2 h2 span{color:var(--m)}
+.sh2 p{color:var(--mut);max-width:470px;justify-self:end}
+.num{font:400 12px var(--fm);color:var(--m);letter-spacing:.1em;display:block;margin-bottom:14px;text-transform:uppercase}
+
+.cpt{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cpt div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px}
+.cpt svg{width:80px;height:80px;margin-bottom:22px}
+.cpt h3{font:700 23px/1.1 var(--fd);letter-spacing:-.03em;margin-bottom:8px}
+.cpt p{color:var(--mut);font-size:15px}
+
+.pal{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sw{border-radius:16px;min-height:240px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;position:relative;border:1px solid rgba(0,0,0,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sw:hover{transform:translateY(-6px)}
+.sw b{font:700 20px var(--fd);letter-spacing:-.03em}
+.sw span{font:400 11px var(--fm);opacity:.8;margin-top:3px;display:block;line-height:1.45}
+.sw .cp{position:absolute;top:14px;right:14px;opacity:0;transition:.3s;background:rgba(255,255,255,.3);padding:3px 8px;border-radius:99px}
+.sw:hover .cp{opacity:1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);opacity:0;visibility:hidden;background:var(--k);color:#fff;padding:11px 18px 11px 11px;border-radius:99px;display:flex;align-items:center;gap:10px;font:500 13.5px var(--fd);z-index:90;transition:.45s cubic-bezier(.2,.8,.2,1)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast i{width:22px;height:22px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.35)}
+
+.typ{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.tbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.tbox .nm{display:flex;justify-content:space-between;font:400 11px var(--fm);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.spec{font:700 clamp(40px,4.6vw,70px)/.95 var(--fd);letter-spacing:-.055em;min-height:1.9em;word-break:break-word}
+.spec span{color:var(--c)}
+.tbox input{font:400 15px var(--fd);padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--pap);color:var(--k);outline:none}
+.tbox input:focus{border-color:var(--k)}
+.inks{display:flex;gap:8px}
+.inks button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);transition:.2s}
+.inks button.on{box-shadow:0 0 0 2px var(--k)}
+.scale{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.scale small{font:400 11px var(--fm);color:var(--mut)}
+
+.ver{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vc{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.vc svg{width:50%}
+.vc.h svg{width:80%}
+.vc .lab{position:absolute;left:14px;bottom:12px;font:400 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.wrong{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wr{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;position:relative;background:#fff;border:1px solid var(--line);overflow:hidden}
+.wr svg.l{width:50%}
+.wr:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),#d6261f calc(50% - 1px),#d6261f calc(50% + 1px),transparent calc(50% + 1px))}
+.wr .lab{position:absolute;left:14px;bottom:12px;font:400 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#c0211b;z-index:2}
+
+/* applications */
+.apps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.ap{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--line);background:#e9e6e0}
+.ap .tag{position:absolute;left:14px;top:14px;z-index:6;font:400 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.94);color:var(--k);padding:6px 10px;border-radius:99px}
+.ap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a-gf{grid-column:span 8;min-height:520px}
+.a-tx{grid-column:span 4;min-height:520px}
+.a-pk{grid-column:span 6;min-height:440px;background:#dcd7ce;display:grid;place-items:center;padding:60px 20px 30px}
+.a-ex{grid-column:span 6;min-height:440px}
+.a-sh{grid-column:span 12;background:linear-gradient(135deg,#00a6d6 0%,#00a6d6 25%,#e6007e 25%,#e6007e 50%,#ffd400 50%,#ffd400 75%,#111 75%);padding:80px 30px 0;display:flex;justify-content:center;align-items:flex-end;min-height:520px}
+
+/* gran formato banner over store */
+.banner{position:absolute;left:50%;top:9%;width:58%;transform:translateX(-50%);z-index:3}
+.banner .rope{display:flex;justify-content:space-between;padding:0 8%}
+.banner .rope i{width:2px;height:34px;background:#222}
+.banner .ln{background:var(--k);color:#fff;border-radius:4px;padding:3.2% 5%;display:flex;align-items:center;justify-content:space-between;gap:4%;box-shadow:0 30px 40px -24px rgba(0,0,0,.7);position:relative;overflow:hidden}
+.banner .ln:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8%;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 25% 50%,var(--y) 50% 75%,#fff 75%)}
+.banner .ln b{font:700 clamp(16px,2.6vw,40px)/.95 var(--fd);letter-spacing:-.05em}
+.banner .ln b span{color:var(--y)}
+.banner .ln small{display:block;font:400 clamp(7px,.75vw,11px) var(--fm);opacity:.75;margin-top:6px;letter-spacing:.06em;text-transform:uppercase}
+.banner .ln svg{width:20%;flex:none}
+.a-gf .meas{position:absolute;left:21%;right:21%;bottom:7%;z-index:3;display:flex;align-items:center;gap:8px;font:400 11px var(--fm);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.a-gf .meas i{flex:1;height:1px;background:#fff;opacity:.8}
+
+/* tee print */
+.a-tx .print{position:absolute;left:51%;top:47%;width:27%;transform:translate(-50%,-50%);z-index:3;mix-blend-mode:multiply;opacity:.92}
+.a-tx .badge{position:absolute;right:14px;bottom:14px;z-index:4;background:var(--k);color:#fff;font:400 11px var(--fm);padding:8px 12px;border-radius:99px}
+
+/* packaging svg */
+.pk{width:100%;max-width:560px}
+
+/* exhibitor */
+.a-ex .exb{position:absolute;right:9%;bottom:4%;width:30%;z-index:3;filter:drop-shadow(0 30px 24px rgba(0,0,0,.45))}
+.a-ex:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 50%);z-index:2}
+
+/* shop */
+.br{width:100%;max-width:980px;background:#fff;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -20px 60px -20px rgba(0,0,0,.45)}
+.br .bb{height:34px;background:#f0eeea;display:flex;align-items:center;gap:6px;padding:0 14px}
+.br .bb i{width:9px;height:9px;border-radius:50%;background:#d0cdc6}
+.br .bb span{margin-left:12px;font:400 11px var(--fm);color:#8a8781;background:#fff;padding:3px 14px;border-radius:99px}
+.shop{padding:22px 28px 0}
+.shop .top{display:flex;justify-content:space-between;align-items:center}
+.shop .top svg{width:120px}
+.shop .top nav{display:flex;gap:20px;font:500 13.5px var(--fd);color:#4a4845}
+.shop .top .cart{font:500 13px var(--fd);background:var(--k);color:#fff;padding:8px 14px;border-radius:99px}
+.shop .cart b{background:var(--y);color:var(--k);border-radius:99px;padding:0 6px;margin-left:6px}
+.shop .hd{display:flex;justify-content:space-between;align-items:end;margin:26px 0 18px;gap:20px}
+.shop .hd h4{font:700 34px/1 var(--fd);letter-spacing:-.05em}
+.shop .hd h4 span{color:var(--m)}
+.shop .hd p{font:400 12px var(--fm);color:var(--mut)}
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pr{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pr .ph{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.pr .ph svg{width:58%}
+.pr .bd{padding:12px 14px 14px}
+.pr b{font:600 14.5px var(--fd);display:block}
+.pr small{font:400 11px var(--fm);color:var(--mut)}
+.pr .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.pr .row span{font:700 16px var(--fd)}
+.pr .row button{font:500 12px var(--fd);background:var(--k);color:#fff;padding:7px 11px;border-radius:99px;transition:.2s}
+.pr .row button:hover{background:var(--m)}
+.pr .ph .lb{position:absolute;left:10px;top:10px;font:400 10px var(--fm);background:var(--y);padding:3px 7px;border-radius:99px}
+
+.fin{padding:140px 0 100px;text-align:center;background:var(--k);color:#fff}
+.fin svg{width:110px;margin:0 auto 30px}
+.fin h2{font:700 clamp(44px,6.8vw,110px)/.9 var(--fd);letter-spacing:-.06em}
+.fin h2 span{color:var(--y)}
+.fin p{color:#a8a6a1;max-width:540px;margin:24px auto 0}
+.fin .del{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:34px}
+.fin .del span{font:400 12px var(--fm);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:8px 13px;color:#d6d4cf}
+footer{background:var(--k);color:#7a7873;border-top:1px solid rgba(255,255,255,.08);padding:24px 0 32px;font:400 11.5px var(--fm)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.lang{display:flex;align-items:center;gap:2px;font:400 11px var(--fm);letter-spacing:.06em;border:1px solid var(--line);border-radius:99px;padding:3px;background:#fff;flex:none}
+.lang a,.lang b{padding:5px 10px;border-radius:99px;font-weight:400;transition:.25s}
+.lang a{color:#4a4845}
+.lang a:hover{background:var(--y);color:var(--k)}
+.lang b{background:var(--k);color:#fff}
+@media (min-width:641px) and (max-width:1020px){.nav ul a{padding:8px 8px;font-size:12.5px}}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+ .hero .w,.sh2,.typ{grid-template-columns:1fr}
+ .sh2 p{justify-self:start}
+ .cpt{grid-template-columns:1fr}
+ .pal{grid-template-columns:repeat(3,1fr)}
+ .ver,.wrong{grid-template-columns:1fr 1fr}
+ .a-gf,.a-tx,.a-pk,.a-ex{grid-column:span 12}
+ .prods{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+ .w{width:calc(100% - 32px)}
+ .nav ul{display:none}
+ .hero{padding:50px 0 0}
+ .hero p{font-size:16px}
+ .strip{margin-top:50px}
+ section.s{padding:80px 0}
+ .pal{grid-template-columns:1fr 1fr}
+ .sw{min-height:150px}
+ .tbox{padding:22px}
+ .a-gf{min-height:360px}
+ .banner{width:84%;top:12%}
+ .a-gf .meas{left:8%;right:8%}
+ .a-tx{min-height:460px}
+ .a-pk{min-height:340px}
+ .a-ex{min-height:420px}
+ .a-ex .exb{width:46%;right:6%}
+ .a-sh{padding:64px 12px 0;min-height:0}
+ .shop{padding:16px 14px 0}
+ .shop .top nav{display:none}
+ .shop .hd{flex-direction:column;align-items:flex-start;gap:6px}
+ .shop .hd h4{font-size:26px}
+ .prods{gap:10px}
+ .pr .bd{padding:10px}
+ .pr .row{flex-direction:column;align-items:flex-start;gap:6px}
+ .fin{padding:100px 0 70px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}.rv{opacity:1;transform:none}.mk .sh,.mk .fold{transform:none}.mk .tx{opacity:1}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"><i id="toasti"></i><span id="toastt"></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- symbol: dog-eared sheet built from 4 inks -->
+  <symbol id="iso" viewBox="0 0 200 200">
+   <g style="mix-blend-mode:multiply">
+    <path d="M30 30 H130 L170 70 V170 H30 Z" fill="#00a6d6"/>
+    <path d="M30 30 H130 L170 70 V170 H30 Z" fill="#e6007e" transform="translate(10 10)" opacity=".9"/>
+    <path d="M30 30 H130 L170 70 V170 H30 Z" fill="#ffd400" transform="translate(20 20)" opacity=".9"/>
+   </g>
+   <path d="M40 40 H140 L180 80 V180 H40 Z" fill="var(--kf,#111)" transform="translate(-10 -10) scale(1)" />
+   <path d="M130 30 V70 H170 Z" fill="var(--fc,#f4f2ee)" transform="translate(0 0)"/>
+   <text x="100" y="138" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="92" fill="var(--pc,#f4f2ee)" letter-spacing="-6">p</text>
+  </symbol>
+  <symbol id="logo" viewBox="0 0 560 160">
+   <use href="#iso" x="0" y="0" width="160" height="160"/>
+   <text x="176" y="112" font-family="Space Grotesk" font-weight="700" font-size="108" letter-spacing="-7" fill="currentColor">pliego</text>
+   <text x="182" y="148" font-family="Space Mono" font-size="15" letter-spacing="4" fill="var(--sub,#6c6a66)">DIGITAL PRINTING</text>
+  </symbol>
+  <symbol id="reg" viewBox="0 0 26 26"><circle cx="13" cy="13" r="7" fill="none" stroke="#111" stroke-width="1.3"/><path d="M13 0V26M0 13H26" stroke="#111" stroke-width="1.3"/></symbol>
+ </defs>
+</svg>
+
+<div class="demo">Design sample · <b>fictional brand</b> · print shop identity</div>
+
+<nav class="nav"><div class="w">
+ <a class="brand" href="#top"><svg viewBox="0 0 200 200"><use href="#iso"/></svg>pliego</a>
+ <ul><li><a href="#concepto">Concept</a></li><li><a href="#paleta">Palette</a></li><li><a href="#tipografia">Typography</a></li><li><a href="#versiones">Versions</a></li><li><a href="#aplicaciones">Applications</a></li></ul>
+ <div class="lang" aria-label="Language"><a href="../identidad-imprenta.html" hreflang="es" lang="es">ES</a><b aria-current="true">EN</b></div>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="w">
+  <div class="rv in">
+   <span class="eyb"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i>Brand identity · Digital print shop</span>
+   <h1>Whatever you <span class="c">imagine,</span> <span class="m">printed</span> <span class="y">today.</span></h1>
+   <p>Pliego is a Brooklyn digital print shop for large format, packaging, retail displays, DTF apparel, and custom merch. The brand grows out of what it does best: layering inks until the color is just right.</p>
+   <div class="chips"><span>Logo</span><span>CMYK palette</span><span>Typography</span><span>Large format</span><span>Packaging</span><span>Floor display</span><span>DTF apparel</span><span>Online store</span></div>
+  </div>
+  <div class="stage rv in" id="stage">
+   <div class="bar"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i></div>
+   <svg class="reg a"><use href="#reg"/></svg><svg class="reg b"><use href="#reg"/></svg><svg class="reg c"><use href="#reg"/></svg><svg class="reg d"><use href="#reg"/></svg>
+   <svg class="mk" id="mk" viewBox="0 0 200 200" aria-label="Pliego symbol">
+    <path class="sh s1" d="M30 30 H130 L170 70 V170 H30 Z" fill="#00a6d6"/>
+    <path class="sh s2" d="M40 40 H140 L180 80 V180 H40 Z" fill="#e6007e" opacity=".9"/>
+    <path class="sh s3" d="M50 50 H150 L190 90 V190 H50 Z" fill="#ffd400" opacity=".9"/>
+    <path d="M30 30 H130 L170 70 V170 H30 Z" fill="#111"/>
+    <path class="fold" d="M130 30 V70 H170 Z" fill="#fff"/>
+    <text class="tx" x="100" y="138" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="92" fill="#fff" letter-spacing="-6">p</text>
+   </svg>
+   <svg class="grid-ov" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#e6007e" stroke-width=".4" stroke-dasharray="2 2" transform="translate(42 42) scale(.58)">
+    <rect x="30" y="30" width="140" height="140"/><line x1="130" y1="0" x2="130" y2="200"/><line x1="0" y1="70" x2="200" y2="70"/><line x1="130" y1="30" x2="170" y2="70"/><line x1="100" y1="0" x2="100" y2="200"/><line x1="0" y1="100" x2="200" y2="100"/><circle cx="100" cy="112" r="30"/><rect x="40" y="40" width="140" height="140"/><rect x="50" y="50" width="140" height="140"/></g></svg>
+   <div class="ctl"><div class="seg"><button class="on" data-v="logo">Logo</button><button data-v="grid">Grid</button></div><button class="pill" id="replay">↻ Replay</button></div>
+  </div>
+ </div>
+ <div class="strip"><div style="background:var(--c)"></div><div style="background:var(--m)"></div><div style="background:var(--y)"></div><div style="background:var(--k)"></div></div>
+</header>
+
+<section class="s" id="concepto"><div class="w">
+ <div class="sh2 rv"><div><span class="num">01 · Concept</span><h2>Four inks, <span>one sheet.</span></h2></div><p>In Spanish, a <i>pliego</i> is a press sheet. And on press, the richest black comes from layering cyan, magenta, yellow, and black. The symbol tells that story: four sheets coming together.</p></div>
+ <div class="cpt">
+  <div class="rv"><svg viewBox="0 0 80 80"><rect x="10" y="10" width="40" height="40" fill="#00a6d6"/><rect x="18" y="18" width="40" height="40" fill="#e6007e" style="mix-blend-mode:multiply"/><rect x="26" y="26" width="40" height="40" fill="#ffd400" style="mix-blend-mode:multiply"/></svg><h3>Four-color process</h3><p>The three offset inks are the “registration”: what you see on a proof before everything lines up.</p></div>
+  <div class="rv"><svg viewBox="0 0 80 80"><path d="M14 10 H50 L66 26 V70 H14 Z" fill="#111"/><path d="M50 10 V26 H66 Z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg><h3>The sheet</h3><p>A page with a folded corner: where every print job begins.</p></div>
+  <div class="rv"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="18" fill="none" stroke="#111" stroke-width="2.5"/><path d="M40 8V72M8 40H72" stroke="#111" stroke-width="2.5"/></svg><h3>Precision</h3><p>Registration and crop marks become part of the visual system: on stationery, packaging, and social.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="paleta"><div class="w">
+ <div class="sh2 rv"><div><span class="num">02 · Palette</span><h2>Process <span>colors.</span></h2></div><p>The palette is the ink coming off their presses, plus a warm paper background, with press-ready CMYK values. Tap a color to copy it.</p></div>
+ <div class="pal rv">
+  <button class="sw" data-hex="#00A6D6" style="background:#00a6d6;color:#fff"><span class="cp">Copy</span><b>Cyan</b><span>#00A6D6<br>C100 M10 Y0 K0</span></button>
+  <button class="sw" data-hex="#E6007E" style="background:#e6007e;color:#fff"><span class="cp">Copy</span><b>Magenta</b><span>#E6007E<br>C0 M100 Y0 K0</span></button>
+  <button class="sw" data-hex="#FFD400" style="background:#ffd400;color:#111"><span class="cp">Copy</span><b>Yellow</b><span>#FFD400<br>C0 M10 Y100 K0</span></button>
+  <button class="sw" data-hex="#111111" style="background:#111;color:#fff"><span class="cp">Copy</span><b>Rich Black</b><span>#111111<br>C60 M40 Y40 K100</span></button>
+  <button class="sw" data-hex="#F4F2EE" style="background:#f4f2ee;color:#111"><span class="cp">Copy</span><b>Paper</b><span>#F4F2EE<br>Main background</span></button>
+  <button class="sw" data-hex="#FFFFFF" style="background:#fff;color:#111"><span class="cp">Copy</span><b>White</b><span>#FFFFFF<br>No ink</span></button>
+ </div>
+</div></section>
+
+<section class="s" id="tipografia"><div class="w">
+ <div class="sh2 rv"><div><span class="num">03 · Typography</span><h2>Direct and <span>technical.</span></h2></div><p>Space Grotesk for headlines and body: geometric, modern, and legible at any size. Space Mono for sizes, prices, and spec sheets. Type and switch the ink to try it.</p></div>
+ <div class="typ">
+  <div class="tbox rv"><div class="nm"><span>Space Grotesk · Bold</span><span>Headlines</span></div>
+   <div class="spec" id="sp">A 10×6 ft banner, <span>ready tomorrow.</span></div>
+   <input id="tin" placeholder="Type here to test the typeface…" maxlength="44">
+   <div class="inks" id="inks"><button class="on" data-c="#111" style="background:#111" aria-label="Black"></button><button data-c="#00a6d6" style="background:#00a6d6" aria-label="Cyan"></button><button data-c="#e6007e" style="background:#e6007e" aria-label="Magenta"></button><button data-c="#c9a800" style="background:#ffd400" aria-label="Yellow"></button></div>
+  </div>
+  <div class="tbox rv"><div class="nm"><span>Space Grotesk · Space Mono</span><span>Body &amp; specs</span></div>
+   <p style="font-size:16px;color:#3e3c39">Printed on 13 oz frontlit vinyl with eco-solvent inks, grommets every 2 ft, and hemmed edges. Ready to hang.</p>
+   <div class="scale">
+    <div><span style="font:700 32px var(--fd);letter-spacing:-.05em">Headline</span><small>Grotesk 700 · −5%</small></div>
+    <div><span style="font:600 18px var(--fd)">Subhead</span><small>Grotesk 600</small></div>
+    <div><span style="font:400 15px var(--fd)">Body copy</span><small>Grotesk 400</small></div>
+    <div><span style="font:400 13px var(--fm)">120 × 72 in · 13 oz</span><small>Space Mono · specs</small></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="versiones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">04 · Versions</span><h2>One brand, <span>any substrate.</span></h2></div><p>Full color for screen and offset; one color for vinyl, stamps, and laser engraving.</p></div>
+ <div class="ver">
+  <div class="vc h rv" style="background:#fff"><svg viewBox="0 0 560 160" style="color:#111"><use href="#logo"/></svg><span class="lab">Primary</span></div>
+  <div class="vc rv" style="background:#111;color:#fff"><svg viewBox="0 0 200 200" style="--kf:#f4f2ee;--fc:#111;--pc:#111"><use href="#iso"/></svg><span class="lab">Reversed</span></div>
+  <div class="vc rv" style="background:#e6007e;color:#fff"><svg viewBox="0 0 200 200"><path d="M30 30 H130 L170 70 V170 H30 Z" fill="#fff"/><path d="M130 30 V70 H170 Z" fill="#e6007e"/><text x="100" y="138" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="92" fill="#e6007e" letter-spacing="-6">p</text></svg><span class="lab">One color</span></div>
+  <div class="vc rv" style="background:#e9e6e0"><svg viewBox="0 0 200 200"><path d="M30 30 H130 L170 70 V170 H30 Z" fill="#111"/><path d="M130 30 V70 H170 Z" fill="#e9e6e0"/><text x="100" y="138" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="92" fill="#e9e6e0" letter-spacing="-6">p</text></svg><span class="lab">Stamp / vinyl</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="usos"><div class="w">
+ <div class="sh2 rv"><div><span class="num">05 · Don’ts</span><h2>Perfectly <span>registered.</span></h2></div><p>Four mistakes a print shop would never make with its own brand.</p></div>
+ <div class="wrong">
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="transform:scaleX(1.45)"><use href="#iso"/></svg><span class="lab">Don’t stretch</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="filter:hue-rotate(140deg) saturate(.6)"><use href="#iso"/></svg><span class="lab">Don’t swap inks</span></div>
+  <div class="wr rv" style="background:#00a6d6"><svg class="l" viewBox="0 0 200 200"><use href="#iso"/></svg><span class="lab" style="color:#fff">No ink backgrounds</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="filter:blur(2.5px)"><use href="#iso"/></svg><span class="lab">No low resolution</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="aplicaciones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">06 · Applications</span><h2>The brand, <span>in every format.</span></h2></div><p>The same products Pliego sells, wearing its own brand: large format, DTF apparel, packaging, a floor display, and the online store.</p></div>
+ <div class="apps">
+
+  <div class="ap a-gf rv"><span class="tag">Large format · hanging banner</span>
+   <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&h=1000&fit=crop&q=80" alt="Retail store interior">
+   <div class="banner"><div class="rope"><i></i><i></i></div><div class="ln"><svg viewBox="0 0 200 200" style="--kf:#f4f2ee;--fc:#111;--pc:#111"><use href="#iso"/></svg><div><b>End-of-season <span>sale.</span></b><small>Printed by Pliego · 13 oz vinyl</small></div></div></div>
+   <div class="meas"><span>120 in</span><i></i><span>× 32 in</span></div>
+  </div>
+
+  <div class="ap a-tx rv"><span class="tag">DTF apparel</span>
+   <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900&h=1200&fit=crop&q=80" alt="White T-shirt">
+   <svg class="print" viewBox="0 0 200 230"><use href="#iso" x="20" y="0" width="160" height="160"/><text x="100" y="200" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="44" letter-spacing="-3" fill="#111">pliego</text><text x="100" y="226" text-anchor="middle" font-family="Space Mono" font-size="12" letter-spacing="3" fill="#111">CREW 2026</text></svg>
+   <span class="badge">DTF · full color</span>
+  </div>
+
+  <div class="ap a-pk rv"><span class="tag">Packaging · dieline &amp; box</span>
+   <svg class="pk" viewBox="0 0 560 360" aria-label="Pliego-branded box and its dieline">
+    <g transform="translate(20 40)" fill="none" stroke="#111" stroke-width="1.2" stroke-dasharray="6 4" opacity=".55">
+     <rect x="60" y="60" width="100" height="140"/><rect x="160" y="60" width="60" height="140"/><rect x="0" y="60" width="60" height="140"/><rect x="60" y="0" width="100" height="60"/><rect x="60" y="200" width="100" height="60"/><path d="M220 60 h16 v140 h-16"/>
+    </g>
+    <text x="30" y="335" font-family="Space Mono" font-size="11" fill="#111" opacity=".6">DIELINE · BOX 4 × 5.5 × 2.5 IN</text>
+    <g transform="translate(300 40)">
+     <path d="M30 70 L130 30 L230 70 L130 110 Z" fill="#00a6d6"/>
+     <path d="M30 70 L130 110 V280 L30 240 Z" fill="#f4f2ee"/>
+     <path d="M130 110 L230 70 V240 L130 280 Z" fill="#111"/>
+     <g transform="translate(30 70) skewY(21.8)"><use href="#iso" x="18" y="52" width="64" height="64"/><text x="18" y="148" font-family="Space Grotesk" font-weight="700" font-size="26" letter-spacing="-2" fill="#111">pliego</text></g>
+     <g transform="translate(130 110) skewY(-21.8)"><rect x="0" y="120" width="100" height="10" fill="#e6007e"/><rect x="0" y="130" width="100" height="10" fill="#ffd400"/><text x="14" y="60" font-family="Space Mono" font-size="11" fill="#fff" letter-spacing="2">MADE</text><text x="14" y="78" font-family="Space Mono" font-size="11" fill="#fff" letter-spacing="2">IN COLOR</text></g>
+     <path d="M30 70 L130 30 L230 70 L130 110 Z" fill="url(#dots)" opacity=".35"/>
+    </g>
+    <defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2" fill="#fff"/></pattern></defs>
+   </svg>
+  </div>
+
+  <div class="ap a-ex rv"><span class="tag">Floor display</span>
+   <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=1200&h=900&fit=crop&q=80" alt="Supermarket aisle">
+   <svg class="exb" viewBox="0 0 200 400" aria-label="Branded cardboard floor display">
+    <path d="M10 60 H190 V390 H10 Z" fill="#fff"/>
+    <path d="M0 0 H200 V90 H0 Z" fill="#111"/>
+    <use href="#iso" x="14" y="12" width="66" height="66" style="--kf:#f4f2ee;--fc:#111;--pc:#111"/>
+    <text x="88" y="46" font-family="Space Grotesk" font-weight="700" font-size="30" letter-spacing="-2" fill="#fff">pliego</text>
+    <text x="90" y="66" font-family="Space Mono" font-size="9" letter-spacing="1.6" fill="#ffd400">CUSTOM STICKERS</text>
+    <g><rect x="22" y="112" width="156" height="78" fill="#00a6d6"/><rect x="22" y="204" width="156" height="78" fill="#e6007e"/><rect x="22" y="296" width="156" height="78" fill="#ffd400"/></g>
+    <g fill="#fff"><circle cx="58" cy="151" r="22"/><circle cx="106" cy="151" r="22"/><circle cx="154" cy="151" r="16"/><rect x="40" y="222" width="40" height="40" rx="8"/><rect x="92" y="222" width="40" height="40" rx="20"/><rect x="142" y="226" width="28" height="32" rx="6"/></g>
+    <g fill="#111"><circle cx="58" cy="335" r="20"/><circle cx="106" cy="335" r="20"/><circle cx="152" cy="335" r="20"/></g>
+    <path d="M10 390 H190" stroke="#111" stroke-width="3"/>
+   </svg>
+  </div>
+
+  <div class="ap a-sh rv"><span class="tag">Online store</span>
+   <div class="br">
+    <div class="bb"><i></i><i></i><i></i><span>pliego.example/shop</span></div>
+    <div class="shop">
+     <div class="top"><svg viewBox="0 0 560 160" style="color:#111"><use href="#logo"/></svg><nav><span>Large format</span><span>Packaging</span><span>Apparel</span><span>Custom</span></nav><span class="cart" id="cart">Cart <b id="cc">0</b></span></div>
+     <div class="hd"><h4>Upload your design, <span>get it tomorrow.</span></h4><p>Sample prices · instant quotes</p></div>
+     <div class="prods" id="prods">
+      <div class="pr"><div class="ph" style="background:#e3f5fb"><span class="lb">Best seller</span><svg viewBox="0 0 100 70"><rect x="5" y="10" width="90" height="50" rx="3" fill="#00a6d6"/><circle cx="12" cy="17" r="2.5" fill="#fff"/><circle cx="88" cy="17" r="2.5" fill="#fff"/><rect x="20" y="28" width="46" height="8" fill="#fff"/><rect x="20" y="40" width="30" height="5" fill="#fff" opacity=".7"/></svg></div><div class="bd"><b>Vinyl banner</b><small>per sq ft · 13 oz</small><div class="row"><span>$12</span><button>Add</button></div></div></div>
+      <div class="pr"><div class="ph" style="background:#fde3f1"><svg viewBox="0 0 100 100"><circle cx="35" cy="40" r="22" fill="#e6007e"/><rect x="52" y="44" width="34" height="34" rx="8" fill="#111"/><circle cx="35" cy="40" r="8" fill="#fff"/></svg></div><div class="bd"><b>Die-cut stickers</b><small>100 pcs · 2 in</small><div class="row"><span>$79</span><button>Add</button></div></div></div>
+      <div class="pr"><div class="ph" style="background:#fff6c7"><svg viewBox="0 0 100 100"><path d="M30 18 L42 12 Q50 20 58 12 L70 18 L82 32 L72 40 V88 H28 V40 L18 32 Z" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="50" cy="52" r="10" fill="#ffd400"/></svg></div><div class="bd"><b>DTF T-shirt</b><small>full color · 100% cotton</small><div class="row"><span>$24</span><button>Add</button></div></div></div>
+      <div class="pr"><div class="ph" style="background:#ece9e3"><svg viewBox="0 0 100 100"><path d="M20 38 L50 24 L80 38 L50 52 Z" fill="#00a6d6"/><path d="M20 38 L50 52 V84 L20 70 Z" fill="#fff" stroke="#111" stroke-width="1"/><path d="M50 52 L80 38 V70 L50 84 Z" fill="#111"/></svg></div><div class="bd"><b>Printed box</b><small>from 50 pcs</small><div class="row"><span>$2.40</span><button>Add</button></div></div></div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</div></section>
+
+<section class="fin"><div class="w rv">
+ <svg viewBox="0 0 200 200" style="--kf:#f4f2ee;--fc:#111;--pc:#111"><use href="#iso"/></svg>
+ <h2>A print shop that <span>looks</span> flawless.</h2>
+ <p>Everything the brand needs to print the same on a business card, a 30-foot banner, or a box.</p>
+ <div class="del"><span>Logo in SVG, PDF &amp; AI</span><span>Palette in CMYK · RGB · HEX</span><span>Brand guidelines</span><span>Social templates</span><span>Labels &amp; packaging</span><span>Online store design</span></div>
+</div></section>
+
+<footer><div class="w"><span>Design sample · fictional brand created for this portfolio</span><span>Photography: Unsplash</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mk=$('#mk');function play(){mk.classList.remove('play');void mk.getBoundingClientRect();setTimeout(()=>mk.classList.add('play'),60)}
+setTimeout(play,300);$('#replay').onclick=play;
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));$('#stage').classList.toggle('gr',b.dataset.v==='grid')});
+let tt;function toast(t,c){$('#toastt').textContent=t;$('#toasti').style.background=c;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),1800)}
+$$('.sw').forEach(s=>s.onclick=()=>{const h=s.dataset.hex;try{navigator.clipboard&&navigator.clipboard.writeText(h)}catch(e){}toast(h+' copied',h)});
+const sp=$('#sp'),orig=sp.innerHTML;$('#tin').oninput=e=>{const v=e.target.value.trim();if(!v){sp.innerHTML=orig;return}sp.textContent=v};
+$$('#inks button').forEach(b=>b.onclick=()=>{$$('#inks button').forEach(x=>x.classList.toggle('on',x===b));sp.style.color=b.dataset.c});
+let cc=0;$$('#prods button').forEach(b=>b.onclick=()=>{cc++;$('#cc').textContent=cc;const n=b.closest('.pr').querySelector('b').textContent;toast(n+' added to cart','#ffd400')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aldana &amp; Vértiz · Law Firm Brand Identity · Sample</title>
+<meta name="description" content="Brand identity for a law firm: animated monogram, palette, typography, logo versions, misuse rules and applications on a reception plaque, stationery, case folders, a client portal, LinkedIn and an email signature.">
+<meta name="theme-color" content="#1b2230">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--toga:#1b2230;--lacre:#8c2f2b;--laton:#a9874f;--perg:#f3eee4;--papel:#fbf9f4;--piedra:#d9d3c7;--pizarra:#56606e;--mut:#6b6f76;--line:rgba(27,34,48,.13);--fs:'Newsreader',Georgia,serif;--fb:'Schibsted Grotesk',system-ui,sans-serif;--fm:'Red Hat Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--perg);color:var(--toga);font:400 16.5px/1.62 var(--fb);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.w{width:min(1260px,100% - 80px);margin:0 auto}
+em{font-family:var(--fs);font-style:italic;font-weight:400}
+.demo{background:var(--toga);color:#c9c2b4;font:400 11.5px var(--fm);letter-spacing:.1em;text-align:center;padding:8px 14px;text-transform:uppercase}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(243,238,228,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.nav .brand{display:flex;align-items:center;gap:11px;font:400 21px var(--fs);letter-spacing:-.01em;white-space:nowrap}
+.nav .brand em{color:var(--lacre)}
+.nav .brand svg{width:32px;height:32px}
+.nav ul{display:flex;gap:2px;list-style:none}
+.nav ul a{font:500 13.5px var(--fb);padding:8px 14px;border-radius:4px;color:#4d5461;transition:.25s}
+.nav ul a:hover{background:var(--toga);color:var(--perg)}
+.lng{display:flex;align-items:center;gap:2px;font:400 11px var(--fm);letter-spacing:.1em;border:1px solid var(--line);border-radius:4px;padding:3px;flex-shrink:0}
+.lng a{padding:5px 9px;border-radius:2px;color:#4d5461;transition:.25s}
+.lng a:hover{color:var(--toga)}
+.lng a[aria-current]{background:var(--toga);color:var(--perg)}
+
+/* hero */
+.hero{padding:84px 0 96px;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.eyb{font:400 12px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px}
+.eyb:before{content:"";width:34px;height:1px;background:var(--lacre)}
+.hero h1{font:300 clamp(56px,7.6vw,124px)/.9 var(--fs);letter-spacing:-.035em;margin:26px 0 28px}
+.hero h1 em{color:var(--lacre)}
+.hero p{font-size:18.5px;color:#454b56;max-width:530px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chips span{font:400 12px var(--fm);border:1px solid var(--line);border-radius:3px;padding:6px 11px;color:#4d5461;background:rgba(255,255,255,.35)}
+.stage{position:relative;aspect-ratio:1;border-radius:6px;background:radial-gradient(120% 90% at 50% 38%,#26304a 0%,#1b2230 55%,#141a25 100%);display:grid;place-items:center;overflow:hidden;box-shadow:0 50px 90px -50px rgba(27,34,48,.7)}
+.stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(243,238,228,.035) 0 1px,transparent 1px 44px)}
+.stage .frame{position:absolute;inset:22px;border:1px solid rgba(169,135,79,.35);pointer-events:none}
+.stage .frame:after{content:"";position:absolute;inset:6px;border:1px solid rgba(169,135,79,.18)}
+.stage .mk{width:56%;position:relative;z-index:2;overflow:visible}
+.stage .grid-ov{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;pointer-events:none;z-index:3}
+.stage.gr .grid-ov{opacity:1}
+.stage.gr .mk{opacity:.8}
+.stage .wm{position:absolute;left:0;right:0;top:44px;text-align:center;font:400 11px var(--fm);letter-spacing:.22em;text-transform:uppercase;color:#a9a397;z-index:4}
+.stage .ctl{position:absolute;left:38px;right:38px;bottom:38px;display:flex;justify-content:space-between;z-index:4}
+.seg{display:flex;background:rgba(243,238,228,.08);border:1px solid rgba(243,238,228,.12);border-radius:4px;padding:3px}
+.seg button{font:400 12px var(--fm);padding:7px 12px;border-radius:3px;color:#c9c2b4;transition:.25s}
+.seg button.on{background:var(--perg);color:var(--toga)}
+.pill{font:400 12px var(--fm);padding:8px 13px;border-radius:4px;background:rgba(243,238,228,.08);border:1px solid rgba(243,238,228,.12);color:#c9c2b4;transition:.25s}
+.pill:hover{background:var(--lacre);border-color:var(--lacre);color:#fff}
+/* monogram animation */
+.mk .ring{fill:none;stroke:var(--perg);stroke-width:3.5;stroke-dasharray:541;stroke-dashoffset:541;transition:none}
+.mk .pt{fill:var(--perg);opacity:0;transform:translateY(14px);transform-box:fill-box}
+.mk .sf{fill:var(--perg);transform:scaleX(0);transform-box:fill-box;transform-origin:center}
+.mk .bar{fill:#c0473f;transform:scaleX(0);transform-box:fill-box;transform-origin:left center}
+.mk .seal{fill:var(--laton);transform:scale(0);transform-box:fill-box;transform-origin:center}
+.mk.play .ring{stroke-dashoffset:0;transition:stroke-dashoffset 1.7s cubic-bezier(.65,0,.35,1)}
+.mk.play .pt{opacity:1;transform:none;transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.mk.play .p1{transition-delay:.55s}.mk.play .p2{transition-delay:.75s}.mk.play .p3{transition-delay:.95s}
+.mk.play .sf{transform:none;transition:transform .55s 1.35s cubic-bezier(.2,.8,.2,1)}
+.mk.play .bar{transform:none;transition:transform .8s 1.75s cubic-bezier(.65,0,.35,1)}
+.mk.play .seal{transform:none;transition:transform .6s 2.2s cubic-bezier(.3,1.6,.5,1)}
+
+/* sections */
+section.s{padding:112px 0;border-top:1px solid var(--line)}
+.sh2{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:52px}
+.sh2 h2{font:300 clamp(42px,5.2vw,78px)/.96 var(--fs);letter-spacing:-.03em}
+.sh2 h2 em{color:var(--lacre)}
+.sh2 p{color:#555b66;max-width:470px;justify-self:end}
+.num{font:400 12px var(--fm);color:var(--lacre);letter-spacing:.14em;display:block;margin-bottom:16px;text-transform:uppercase}
+
+.cpt{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cpt>div{background:var(--papel);border:1px solid var(--line);border-radius:6px;padding:32px 30px;position:relative}
+.cpt>div:before{content:attr(data-n);position:absolute;right:26px;top:26px;font:400 11px var(--fm);color:#9a9ca1;letter-spacing:.1em}
+.cpt svg{width:72px;height:72px;margin-bottom:24px}
+.cpt h3{font:400 28px/1.08 var(--fs);letter-spacing:-.02em;margin-bottom:10px}
+.cpt p{color:#555b66;font-size:15.5px}
+
+/* palette */
+.pal{display:grid;grid-template-columns:1.7fr 1.2fr 1fr 1fr 1fr 1fr;gap:10px}
+.sw{border-radius:5px;min-height:270px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;position:relative;border:1px solid rgba(0,0,0,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sw:hover{transform:translateY(-6px)}
+.sw b{font:400 25px/1.1 var(--fs);letter-spacing:-.01em}
+.sw span{font:400 11px var(--fm);opacity:.82;margin-top:4px;display:block}
+.sw .cp{position:absolute;top:14px;right:14px;opacity:0;transition:.3s;background:rgba(255,255,255,.22);padding:3px 8px;border-radius:3px;margin:0}
+.sw:hover .cp{opacity:1}
+.sw .rl{position:absolute;left:20px;right:20px;top:20px;height:1px;background:currentColor;opacity:.22}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);opacity:0;visibility:hidden;background:var(--toga);color:var(--perg);padding:11px 18px 11px 11px;border-radius:6px;display:flex;align-items:center;gap:10px;font:500 13.5px var(--fb);z-index:90;transition:.45s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast i{width:22px;height:22px;border-radius:3px;display:block;border:2px solid rgba(255,255,255,.35);flex:none}
+
+/* type */
+.typ{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.tbox{background:var(--papel);border:1px solid var(--line);border-radius:6px;padding:34px;display:flex;flex-direction:column;gap:18px}
+.tbox .nm{display:flex;justify-content:space-between;gap:10px;font:400 11px var(--fm);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.spec{font:300 clamp(40px,4.6vw,70px)/1 var(--fs);letter-spacing:-.03em;min-height:2em;word-break:break-word}
+.spec em{color:var(--lacre)}
+.tbox input{font:400 15px var(--fb);padding:13px 15px;border-radius:4px;border:1px solid var(--line);background:var(--perg);color:var(--toga);outline:none;transition:border-color .3s}
+.tbox input:focus{border-color:var(--toga)}
+.abc{font:300 30px var(--fs);color:#555b66;letter-spacing:.01em}
+.scale{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.scale small{font:400 11px var(--fm);color:var(--mut);white-space:nowrap}
+
+/* versions / wrong */
+.ver{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vc{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.vc svg{width:48%}
+.vc.h svg{width:86%}
+.vc .lab{position:absolute;left:16px;bottom:14px;font:400 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.wrong{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wr{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;position:relative;background:var(--papel);border:1px solid var(--line);overflow:hidden}
+.wr svg.l{width:48%}
+.wr:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),#c0392b calc(50% - 1px),#c0392b calc(50% + 1px),transparent calc(50% + 1px))}
+.wr .lab{position:absolute;left:16px;bottom:14px;font:400 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#a93226;z-index:2}
+
+/* applications */
+.apps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.ap{border-radius:6px;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--piedra)}
+.ap .tag{position:absolute;left:16px;top:16px;z-index:6;font:400 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;background:rgba(251,249,244,.95);color:var(--toga);padding:6px 11px;border-radius:3px}
+.ap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a-rc{grid-column:span 8;aspect-ratio:1.6;align-self:start}
+.a-app{grid-column:span 4;background:var(--toga);padding:70px 20px 0;display:flex;justify-content:center;align-items:flex-end;align-self:stretch;min-height:540px}
+.a-pap{grid-column:span 7;background:#cfc8ba;padding:64px 24px 28px;display:grid;place-items:center;min-height:560px}
+.a-exp{grid-column:span 5;background:#e6dfd1;padding:64px 26px 26px;display:grid;place-items:center;min-height:560px}
+.a-li{grid-column:span 5;background:#dde1e6;padding:70px 28px 34px;display:grid;place-items:center}
+.a-ml{grid-column:span 7;background:var(--lacre);padding:70px 30px 34px;display:grid;place-items:center}
+.a-full{grid-column:span 12;min-height:540px}
+
+/* reception plaque over office photo */
+.a-rc .plq{position:absolute;left:22%;top:30%;width:26%;transform:translate(-50%,-50%);z-index:3;background:linear-gradient(135deg,#cdb07a 0%,#a9874f 38%,#c9aa72 62%,#93733f 100%);padding:2.1% 2.3% 1.9%;border-radius:2px;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 14px 24px -10px rgba(0,0,0,.65)}
+.a-rc .plq svg{width:100%;display:block}
+.a-rc .plq i{position:absolute;width:3.5px;height:3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2e3c2,#7a5d2e)}
+.a-rc .plq i:nth-of-type(1){left:5px;top:5px}.a-rc .plq i:nth-of-type(2){right:5px;top:5px}.a-rc .plq i:nth-of-type(3){left:5px;bottom:5px}.a-rc .plq i:nth-of-type(4){right:5px;bottom:5px}
+
+/* phone portal */
+.phone{width:100%;max-width:282px;aspect-ratio:9/18.6;border-radius:40px 40px 0 0;background:#07090d;padding:9px 9px 0;box-shadow:0 -10px 60px -10px rgba(0,0,0,.6)}
+.phone .scr{width:100%;height:100%;border-radius:32px 32px 0 0;overflow:hidden;background:var(--perg);padding:26px 14px 0;font-family:var(--fb);position:relative}
+.phone .isl{position:absolute;left:50%;top:9px;width:74px;height:20px;border-radius:20px;background:#07090d;transform:translateX(-50%)}
+.phone .hi{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.phone .hi span{display:flex;align-items:center;gap:7px;font:400 14px var(--fs)}
+.phone .hi span em{color:var(--lacre)}
+.phone .hi svg{width:24px;height:24px}
+.phone .hi small{font:400 9.5px var(--fm);color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.phone h6{font:300 25px/1.02 var(--fs);letter-spacing:-.02em;margin:14px 0 12px}
+.phone h6 em{color:var(--lacre)}
+.cases{display:grid;gap:6px}
+.cases button{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-align:left;transition:.2s}
+.cases button b{font:600 12px/1.2 var(--fb);display:block}
+.cases button small{font:400 9px var(--fm);color:var(--mut);letter-spacing:.04em}
+.cases button .dot{width:7px;height:7px;border-radius:50%;background:var(--laton);flex:none}
+.cases button.on{background:var(--toga);color:var(--perg);border-color:var(--toga)}
+.cases button.on small{color:#b9b3a6}
+.trk{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.trk .tt{display:flex;justify-content:space-between;font:400 9px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.trk .tt b{color:var(--lacre);font-weight:500}
+.trk .bar{height:3px;background:#ece7dc;border-radius:2px;overflow:hidden;margin-bottom:9px}
+.trk .bar i{display:block;height:100%;background:var(--lacre);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.trk ol{list-style:none;display:grid;gap:5px}
+.trk li{display:flex;align-items:center;gap:8px;font:400 11.5px/1.25 var(--fb);color:#8d9097}
+.trk li:before{content:"";width:11px;height:11px;border-radius:50%;border:1.5px solid #c9c3b6;flex:none;box-sizing:border-box}
+.trk li.ok{color:var(--toga)}
+.trk li.ok:before{background:var(--toga);border-color:var(--toga);box-shadow:inset 0 0 0 2px #fff}
+.trk li.now{color:var(--toga);font-weight:600}
+.trk li.now:before{border-color:var(--lacre);background:var(--lacre);animation:pul 1.6s ease-in-out infinite}
+@keyframes pul{50%{box-shadow:0 0 0 4px rgba(140,47,43,.18)}}
+.nxt{margin-top:8px;background:var(--toga);color:var(--perg);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.nxt small{font:400 8.5px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#cdb07a}
+.nxt b{font:500 12.5px/1.25 var(--fb)}
+.nxt span{font-size:10.5px;opacity:.72}
+.phone .go{margin-top:8px;width:100%;background:var(--lacre);color:#fff;font:600 12.5px var(--fb);padding:11px;border-radius:8px;transition:.2s}
+.phone .go:hover{background:#7a2622}
+
+/* stationery */
+.desk{position:relative;width:100%;max-width:640px;aspect-ratio:1.12;container-type:inline-size}
+.env{position:absolute;right:1%;top:4%;width:56%;aspect-ratio:2/1;background:var(--toga);transform:rotate(5deg);box-shadow:0 22px 40px -22px rgba(0,0,0,.6);overflow:hidden}
+.env:before{content:"";position:absolute;left:0;right:0;top:0;height:62%;background:#232c3d;clip-path:polygon(0 0,100% 0,50% 100%);}
+.env svg{position:absolute;right:6%;bottom:9%;width:38%}
+.env .seal{position:absolute;left:50%;top:62%;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 35%,#b3463f,#7c2724 70%);transform:translate(-50%,-50%);box-shadow:0 2px 3px rgba(0,0,0,.4);display:grid;place-items:center}
+.env .seal svg{position:static;width:78%}
+.sheet{position:absolute;left:3%;top:3%;width:52%;aspect-ratio:1/1.414;background:#fff;transform:rotate(-3.5deg);box-shadow:0 26px 44px -24px rgba(0,0,0,.55);padding:6.2cqw 4.6cqw 3.6cqw;display:flex;flex-direction:column;color:var(--toga)}
+.sheet .lh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:.2cqw solid var(--toga);padding-bottom:1.8cqw}
+.sheet .lh svg{width:62%}
+.sheet .lh small{font:400 1.05cqw/1.5 var(--fm);letter-spacing:.06em;text-align:right;color:var(--mut);text-transform:uppercase}
+.sheet .dt{font:400 1.2cqw var(--fm);color:var(--mut);margin:3cqw 0 1.6cqw;letter-spacing:.04em}
+.sheet .to{font:600 1.45cqw/1.4 var(--fb)}
+.sheet .as{font:400 2.4cqw/1.1 var(--fs);letter-spacing:-.02em;margin:2.2cqw 0 1.6cqw}
+.sheet .as em{color:var(--lacre)}
+.sheet p{font:400 1.28cqw/1.6 var(--fb);color:#3f4550;margin-bottom:1.1cqw}
+.sheet .sg{margin-top:auto;font:italic 300 2.6cqw var(--fs);color:var(--toga);border-bottom:.12cqw solid #c9c3b6;padding-bottom:.4cqw;width:52%}
+.sheet .sgn{font:400 1.1cqw/1.5 var(--fm);color:var(--mut);margin-top:.8cqw;text-transform:uppercase;letter-spacing:.06em}
+.sheet .ft{display:flex;justify-content:space-between;font:400 1cqw var(--fm);color:var(--mut);border-top:.12cqw solid #e2ddd2;padding-top:1.2cqw;margin-top:2.4cqw;letter-spacing:.04em}
+.bc{position:absolute;width:36%;aspect-ratio:1.75;box-shadow:0 18px 30px -16px rgba(0,0,0,.55);border-radius:.6cqw;overflow:hidden}
+.bc.f{right:5%;bottom:37%;background:var(--toga);transform:rotate(-8deg);display:grid;place-items:center}
+.bc.f svg{width:34%}
+.bc.f:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5%;background:var(--lacre)}
+.bc.b{right:13%;bottom:5%;background:#fff;transform:rotate(4deg);padding:3.2cqw 3cqw;display:flex;flex-direction:column;justify-content:space-between}
+.bc.b b{display:block;font:400 2.5cqw/1 var(--fs);letter-spacing:-.02em}
+.bc.b small{display:block;font:400 1.05cqw var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--lacre);margin-top:.9cqw}
+.bc.b .ct{font:400 1.15cqw/1.55 var(--fm);color:#3f4550}
+.bc.b .ct span{display:block}
+.bc.b svg.mini{position:absolute;right:3cqw;top:3cqw;width:4.6cqw}
+.pen{position:absolute;left:8%;bottom:4.5%;width:42%;height:2.2%;border-radius:99px;background:linear-gradient(180deg,#2b3446,#141a25);transform:rotate(-7deg);box-shadow:0 10px 14px -8px rgba(0,0,0,.6)}
+.pen:after{content:"";position:absolute;right:-6%;top:15%;width:8%;height:70%;background:linear-gradient(180deg,#d9bf8a,#8f703c);clip-path:polygon(0 0,100% 50%,0 100%)}
+.pen:before{content:"";position:absolute;left:14%;top:-40%;width:28%;height:40%;background:#b89a62;border-radius:2px}
+
+/* folder */
+.fold{width:100%;max-width:520px;filter:drop-shadow(0 30px 34px rgba(27,34,48,.32))}
+
+/* linkedin */
+.li{width:100%;max-width:420px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(27,34,48,.5);font-family:-apple-system,system-ui,'Segoe UI',sans-serif;color:#1d2226}
+.li .hd{display:flex;gap:10px;padding:12px 14px 8px;align-items:center}
+.li .av{width:44px;height:44px;border-radius:4px;background:var(--toga);display:grid;place-items:center;flex:none}
+.li .av svg{width:34px}
+.li .hd b{display:block;font:600 14px/1.25 inherit;font-family:inherit}
+.li .hd small{display:block;font-size:11.5px;color:#666;line-height:1.35}
+.li .hd .fl{margin-left:auto;color:#0a66c2;font-weight:600;font-size:13px;white-space:nowrap}
+.li .tx{padding:2px 14px 10px;font-size:13px;line-height:1.45}
+.li .tx span{color:#666}
+.li .im{aspect-ratio:1.2;position:relative;overflow:hidden;background:var(--toga)}
+.li .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05)}
+.li .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,34,48,.15) 20%,rgba(27,34,48,.94) 78%)}
+.li .im .cp{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;color:var(--perg)}
+.li .im .cp small{font:400 10px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#cdb07a}
+.li .im .cp b{display:block;font:300 31px/1.02 var(--fs);letter-spacing:-.025em;margin:8px 0 14px}
+.li .im .cp b em{color:#e8a39a}
+.li .im .cp .lg{display:flex;align-items:center;gap:8px;font:400 13px var(--fs);border-top:1px solid rgba(243,238,228,.25);padding-top:10px}
+.li .im .cp .lg svg{width:22px}
+.li .im .cp .lg em{color:#e8a39a}
+.li .st{display:flex;justify-content:space-between;padding:8px 14px;font-size:11.5px;color:#666;border-bottom:1px solid #eee}
+.li .st i{display:inline-block;width:15px;height:15px;border-radius:50%;background:#378fe9;vertical-align:-3px;margin-right:4px;border:1.5px solid #fff}
+.li .st i+i{background:#df704d;margin-left:-8px}
+.li .ac{display:flex;justify-content:space-around;padding:6px 4px}
+.li .ac span{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#5e5e5e;padding:8px 6px}
+.li .ac svg{width:17px;height:17px;fill:none;stroke:#5e5e5e;stroke-width:1.8}
+
+/* mail signature */
+.ml{width:100%;max-width:600px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 34px 70px -30px rgba(0,0,0,.6)}
+.ml .bb{height:34px;background:#f1efea;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid #e4e0d7}
+.ml .bb i{width:10px;height:10px;border-radius:50%;background:#d6d1c6}
+.ml .bb span{margin-left:auto;font:400 11px var(--fm);color:#8a8d93}
+.ml .hf{padding:6px 22px 0}
+.ml .hf div{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #efece5;font-size:13.5px}
+.ml .hf div span:first-child{color:#8a8d93;width:52px;flex:none}
+.ml .bd{padding:18px 22px 22px;font-size:14px;line-height:1.6;color:#2b313b}
+.ml .bd p+p{margin-top:10px}
+.sig{display:flex;gap:16px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid #efece5}
+.sig .ic{width:58px;height:58px;flex:none;background:var(--toga);border-radius:3px;display:grid;place-items:center}
+.sig .ic svg{width:46px}
+.sig .tx{border-left:2px solid var(--laton);padding-left:16px}
+.sig b{display:block;font:400 20px/1.1 var(--fs);letter-spacing:-.01em;color:var(--toga)}
+.sig small{display:block;font:400 10.5px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--lacre);margin:4px 0 6px}
+.sig .ln{font:400 12px/1.55 var(--fb);color:#555b66}
+.sig .ln a{color:var(--toga);border-bottom:1px solid rgba(27,34,48,.25)}
+.disc{margin-top:16px;font:400 10.5px/1.5 var(--fb);color:#9a9ca1}
+
+/* meeting room full */
+.a-full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.a-full .sign{position:absolute;right:6%;top:50%;transform:translateY(-50%);background:var(--toga);color:var(--perg);border-radius:4px;padding:36px 38px;width:min(400px,90%);box-shadow:0 30px 70px -30px rgba(0,0,0,.6);z-index:3}
+.a-full .sign:before{content:"";position:absolute;inset:8px;border:1px solid rgba(169,135,79,.35);pointer-events:none}
+.a-full .sign svg{width:56px;margin-bottom:20px;display:block}
+.a-full .sign small{font:400 10.5px var(--fm);letter-spacing:.16em;text-transform:uppercase;color:#cdb07a}
+.a-full .sign b{display:block;font:300 40px/1 var(--fs);letter-spacing:-.03em;margin-top:10px}
+.a-full .sign b em{color:#e8a39a}
+.a-full .sign ul{list-style:none;margin-top:22px;border-top:1px solid rgba(243,238,228,.16)}
+.a-full .sign li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(243,238,228,.16);font-size:13.5px}
+.a-full .sign li span:last-child{font:400 11.5px var(--fm);color:#b9b3a6}
+.a-full .sign li.on span:last-child{color:#e8a39a}
+
+/* closing */
+.fin{padding:140px 0 100px;text-align:center;background:var(--toga);color:var(--perg);position:relative;overflow:hidden}
+.fin:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(243,238,228,.03) 0 1px,transparent 1px 64px)}
+.fin .w{position:relative}
+.fin svg{width:96px;margin:0 auto 32px}
+.fin h2{font:300 clamp(46px,6.6vw,108px)/.95 var(--fs);letter-spacing:-.035em}
+.fin h2 em{color:#e8a39a}
+.fin p{color:#b9b3a6;max-width:540px;margin:24px auto 0}
+.fin .del{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:36px}
+.fin .del span{font:400 12px var(--fm);border:1px solid rgba(243,238,228,.2);border-radius:3px;padding:8px 13px;color:#ddd6c8}
+footer{background:var(--toga);color:#8f949c;border-top:1px solid rgba(255,255,255,.08);padding:24px 0 32px;font:400 11.5px var(--fm)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+ .hero .w,.sh2,.typ{grid-template-columns:1fr}
+ .stage{max-width:540px;width:100%}
+ .sh2 p{justify-self:start}
+ .cpt{grid-template-columns:1fr}
+ .pal{grid-template-columns:repeat(3,1fr)}
+ .sw:first-child{grid-column:span 3;min-height:190px}
+ .ver,.wrong{grid-template-columns:1fr 1fr}
+ .a-rc,.a-pap,.a-exp,.a-li,.a-ml{grid-column:span 12}
+ .a-app{grid-column:span 12}
+}
+@media (max-width:640px){
+ .w{width:calc(100% - 32px)}
+ .nav ul{display:none}
+ .hero{padding:50px 0 70px}
+ .hero h1{margin:20px 0 22px}
+ .eyb{font-size:11px;letter-spacing:.1em}
+ .hero p{font-size:16.5px}
+ .hero .w{gap:44px}
+ .stage .frame{inset:12px}
+ .stage .wm{top:30px;font-size:10px}
+ .stage .ctl{left:24px;right:24px;bottom:24px}
+ section.s{padding:80px 0}
+ .sh2{margin-bottom:36px;gap:22px}
+ .pal{grid-template-columns:1fr 1fr}
+ .sw:first-child{grid-column:span 2}
+ .sw{min-height:150px}
+ .tbox{padding:24px}
+ .scale small{white-space:normal;text-align:right}
+ .apps{gap:16px}
+ .a-rc{aspect-ratio:1.2}
+ .a-rc>img{object-position:18% center}
+ .a-rc .plq{left:24.5%;top:30%;width:39%;padding:3% 3.2% 2.8%}
+ .a-app{min-height:0}
+ .a-pap{min-height:0;padding:58px 8px 18px}
+ .a-exp{min-height:0;padding:58px 12px 18px}
+ .a-li,.a-ml{padding:62px 14px 24px}
+ .ml .hf{padding:4px 16px 0}
+ .ml .bd{padding:16px}
+ .ml .hf div{font-size:13px}
+ .sig{gap:12px}
+ .sig .ic{width:48px;height:48px}.sig .ic svg{width:38px}
+ .sig .tx{padding-left:12px}
+ .a-full{min-height:0;display:flex;flex-direction:column;background:var(--toga)}
+ .a-full img{position:relative;inset:auto;height:auto;aspect-ratio:1.15;object-position:42% center}
+ .a-full .sign{position:relative;left:auto;right:auto;top:auto;width:auto;transform:none;margin:-70px 14px 14px;padding:26px 24px}
+ .a-full .sign b{font-size:32px}
+ .fin{padding:100px 0 70px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"><i id="toasti"></i><span id="toastt"></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- symbol: A·V monogram sharing the thick stroke, sealing-wax bar (the scale) and seal ring -->
+  <symbol id="iso" viewBox="0 0 200 200">
+   <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="3.5"/>
+   <g transform="translate(-2.5 0)">
+    <path d="M55 110H100V116H55Z" fill="var(--ac,#8c2f2b)"/>
+    <g fill="currentColor">
+     <path d="M79 58H85L56 142H50Z"/>
+     <path d="M79 58H95L124 142H108Z"/>
+     <path d="M118 142H124L153 58H147Z"/>
+     <path d="M40 138H66V142H40Z"/>
+     <path d="M100 138H132V142H100Z"/>
+     <path d="M138 58H162V62H138Z"/>
+    </g>
+   </g>
+  </symbol>
+  <symbol id="logo" viewBox="0 0 716 180">
+   <use href="#iso" x="0" y="0" width="180" height="180"/>
+   <text x="204" y="104" font-family="Newsreader" font-weight="400" font-size="74" letter-spacing="-1.5" fill="currentColor">Aldana <tspan font-style="italic" font-weight="300" fill="var(--ac,#8c2f2b)">&amp;</tspan> Vértiz</text>
+   <text x="207" y="142" font-family="Red Hat Mono" font-weight="400" font-size="15" letter-spacing="4.6" fill="var(--sub,#6b6f76)">ATTORNEYS AT LAW · CHICAGO</text>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="demo">Design sample · fictional law firm</div>
+
+<nav class="nav"><div class="w">
+ <a class="brand" href="#top"><svg viewBox="0 0 200 200"><use href="#iso"/></svg><span>Aldana <em>&amp;</em> Vértiz</span></a>
+ <ul><li><a href="#concepto">Concept</a></li><li><a href="#paleta">Palette</a></li><li><a href="#tipografia">Typography</a></li><li><a href="#versiones">Versions</a></li><li><a href="#aplicaciones">Applications</a></li></ul>
+ <span class="lng" role="group" aria-label="Language"><a href="../identidad-despacho.html" hreflang="es" lang="es">ES</a><a href="identidad-despacho.html" hreflang="en" aria-current="true">EN</a></span>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="w">
+  <div class="rv in">
+   <span class="eyb">Brand identity · Law firm</span>
+   <h1>Certainty can be <em>designed, too.</em></h1>
+   <p>Aldana &amp; Vértiz is a Chicago firm focused on corporate law, tax and commercial litigation. The brand had to look as rigorous as its contracts, without the usual coldness: serious, editorial and easy to understand.</p>
+   <div class="chips"><span>Animated monogram</span><span>Palette</span><span>Typography</span><span>Reception plaque</span><span>Stationery</span><span>Case files</span><span>Client portal</span><span>LinkedIn</span><span>Email signature</span></div>
+  </div>
+  <div class="stage rv in" id="stage">
+   <div class="frame"></div>
+   <span class="wm">Monogram · “The shared stroke”</span>
+   <svg class="mk" id="mk" viewBox="0 0 200 200" aria-label="Aldana &amp; Vértiz monogram">
+    <circle class="ring" cx="100" cy="100" r="86" transform="rotate(-90 100 100)"/>
+    <circle class="seal" cx="100" cy="14" r="4.5"/>
+    <g transform="translate(-2.5 0)">
+     <path class="bar" d="M55 110H100V116H55Z"/>
+     <path class="pt p1" d="M79 58H85L56 142H50Z"/>
+     <path class="pt p2" d="M79 58H95L124 142H108Z"/>
+     <path class="pt p3" d="M118 142H124L153 58H147Z"/>
+     <path class="sf" d="M40 138H66V142H40Z"/>
+     <path class="sf" d="M100 138H132V142H100Z"/>
+     <path class="sf" d="M138 58H162V62H138Z"/>
+    </g>
+   </svg>
+   <svg class="grid-ov" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g fill="none" stroke="#cdb07a" stroke-width=".35" stroke-dasharray="1.6 1.6" transform="translate(44 44) scale(.56)">
+     <circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="62"/>
+     <line x1="-30" y1="58" x2="230" y2="58"/><line x1="-30" y1="142" x2="230" y2="142"/><line x1="-30" y1="113" x2="230" y2="113"/>
+     <line x1="100" y1="-30" x2="100" y2="230"/><line x1="-30" y1="100" x2="230" y2="100"/>
+     <line x1="61.5" y1="7" x2="133.5" y2="195"/><line x1="94" y1="7" x2="34" y2="195"/><line x1="166" y1="7" x2="104" y2="195"/>
+    </g>
+    <g font-family="Red Hat Mono" font-size="3.4" fill="#cdb07a" letter-spacing=".3" transform="translate(44 44) scale(.56)">
+     <text x="-26" y="55">STEM · 58</text><text x="-26" y="139">BASE · 142</text><text x="168" y="110">BEAM · 113</text><text x="104" y="-22">AXIS</text>
+    </g>
+   </svg>
+   <div class="ctl"><div class="seg"><button class="on" data-v="logo">Logo</button><button data-v="grid">Grid</button></div><button class="pill" id="replay">↻ Replay</button></div>
+  </div>
+ </div>
+</header>
+
+<section class="s" id="concepto"><div class="w">
+ <div class="sh2 rv"><div><span class="num">01 · Concept</span><h2>Two initials, <em>one stroke.</em></h2></div><p>The A of Aldana and the V of Vértiz share their thickest line: two partners who sign with the same hand. Around them, a seal; in the middle, the beam of a scale.</p></div>
+ <div class="cpt">
+  <div class="rv" data-n="I"><svg viewBox="0 0 72 72"><g fill="#1b2230"><path d="M28 18H31L19 54H16Z"/><path d="M28 18H35L47 54H40Z"/><path d="M44 54H47L59 18H56Z"/></g></svg><h3>The shared stroke</h3><p>A single diagonal holds up both letters. It speaks of partnership and shared judgment: every matter gets two partners’ attention.</p></div>
+  <div class="rv" data-n="II"><svg viewBox="0 0 72 72"><line x1="10" y1="36" x2="62" y2="36" stroke="#8c2f2b" stroke-width="4"/><path d="M36 20V52" stroke="#1b2230" stroke-width="2"/><path d="M14 36L8 48H20Z M58 36L52 48H64Z" fill="none" stroke="#1b2230" stroke-width="1.6" stroke-linejoin="round"/></svg><h3>The balance beam</h3><p>The crossbar of the A, in sealing-wax red, is the monogram’s only color: the point of balance. It suggests justice without resorting to the usual scales.</p></div>
+  <div class="rv" data-n="III"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="26" fill="none" stroke="#1b2230" stroke-width="2.5"/><circle cx="36" cy="36" r="19" fill="none" stroke="#1b2230" stroke-width="1" stroke-dasharray="2 2.4"/><circle cx="36" cy="10" r="3.4" fill="#a9874f"/></svg><h3>The seal</h3><p>The ring recalls a notary seal and the wax that closes a document: whatever leaves the firm has been reviewed and signed.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="paleta"><div class="w">
+ <div class="sh2 rv"><div><span class="num">02 · Palette</span><h2>Sober, <em>never gray.</em></h2></div><p>Robe navy for authority, sealing-wax red as the only accent and brass for the details people touch: plaques, seals and embossing. Tap a color to copy its code.</p></div>
+ <div class="pal rv">
+  <button class="sw" data-hex="#1B2230" style="background:#1b2230;color:#f3eee4"><i class="rl"></i><span class="cp">Copy</span><b>Robe Navy</b><span>#1B2230 · primary</span></button>
+  <button class="sw" data-hex="#8C2F2B" style="background:#8c2f2b;color:#f3eee4"><i class="rl"></i><span class="cp">Copy</span><b>Sealing Wax</b><span>#8C2F2B · accent</span></button>
+  <button class="sw" data-hex="#A9874F" style="background:#a9874f;color:#1b2230"><i class="rl"></i><span class="cp">Copy</span><b>Brass</b><span>#A9874F</span></button>
+  <button class="sw" data-hex="#56606E" style="background:#56606e;color:#f3eee4"><i class="rl"></i><span class="cp">Copy</span><b>Slate</b><span>#56606E</span></button>
+  <button class="sw" data-hex="#D9D3C7" style="background:#d9d3c7;color:#1b2230"><i class="rl"></i><span class="cp">Copy</span><b>Stone</b><span>#D9D3C7</span></button>
+  <button class="sw" data-hex="#F3EEE4" style="background:#f3eee4;color:#1b2230"><i class="rl"></i><span class="cp">Copy</span><b>Parchment</b><span>#F3EEE4</span></button>
+ </div>
+</div></section>
+
+<section class="s" id="tipografia"><div class="w">
+ <div class="sh2 rv"><div><span class="num">03 · Typography</span><h2>It reads like <em>a good contract.</em></h2></div><p>Newsreader, an editorial serif built for long reading, for headlines and the wordmark. Schibsted Grotesk for body copy and screens. Red Hat Mono for reference numbers, dates and case numbers. Type below to try it.</p></div>
+ <div class="typ">
+  <div class="tbox rv"><div class="nm"><span>Newsreader · Light / Italic</span><span>Headlines</span></div>
+   <div class="spec" id="sp">Legal certainty, <em>no fine print.</em></div>
+   <input id="tin" placeholder="Type here to try the typeface…" maxlength="60" aria-label="Try the typeface">
+   <div class="abc">Aa Bb Cc 0123 — <em>Aa Bb Cc &amp;</em></div>
+  </div>
+  <div class="tbox rv"><div class="nm"><span>Schibsted · Red Hat Mono</span><span>Body &amp; data</span></div>
+   <p style="font-size:16.5px;color:#454b56">We advise companies and families on entities, contracts, tax and commercial disputes. Every step is explained in plain English, with real dates.</p>
+   <div class="scale">
+    <div><span style="font:300 34px var(--fs);letter-spacing:-.02em">Headline</span><small>Newsreader 300</small></div>
+    <div><span style="font:italic 400 23px var(--fs)">Pull quote</span><small>Newsreader Italic</small></div>
+    <div><span style="font:600 16px var(--fb)">Subhead</span><small>Schibsted 600</small></div>
+    <div><span style="font:400 15.5px var(--fb)">Body text</span><small>Schibsted 400</small></div>
+    <div><span style="font:400 13px var(--fm)">Matter AV-2026-0412 · Dec 10</span><small>Red Hat Mono</small></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="versiones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">04 · Versions</span><h2>Steady on <em>any surface.</em></h2></div><p>Horizontal logo for the plaque, stationery and web; the monogram alone for seals, folders, the LinkedIn avatar and the client portal.</p></div>
+ <div class="ver">
+  <div class="vc h rv" style="background:var(--papel)"><svg viewBox="0 0 716 180" style="color:#1b2230"><use href="#logo"/></svg><span class="lab">Primary</span></div>
+  <div class="vc rv" style="background:#1b2230;color:#f3eee4"><svg viewBox="0 0 200 200" style="color:#f3eee4;--ac:#c0473f"><use href="#iso"/></svg><span class="lab">Reversed</span></div>
+  <div class="vc rv" style="background:#8c2f2b;color:#f3eee4"><svg viewBox="0 0 200 200" style="color:#f3eee4;--ac:#1b2230"><use href="#iso"/></svg><span class="lab">On sealing wax</span></div>
+  <div class="vc rv" style="background:linear-gradient(135deg,#cdb07a,#a9874f 55%,#8f703c);color:#1b2230"><svg viewBox="0 0 200 200" style="color:#2a2418;--ac:#2a2418"><use href="#iso"/></svg><span class="lab">Engraved brass</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="usos"><div class="w">
+ <div class="sh2 rv"><div><span class="num">05 · Don’ts</span><h2>Rules that <em>aren’t negotiable.</em></h2></div><p>Four rules that keep the brand serious on every document, no matter who applies it.</p></div>
+ <div class="wrong">
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#1b2230;transform:scaleX(1.45)"><use href="#iso"/></svg><span class="lab">Don’t distort</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#1f6fe0;--ac:#f5b700"><use href="#iso"/></svg><span class="lab">Don’t recolor</span></div>
+  <div class="wr rv" style="background:#56606e"><svg class="l" viewBox="0 0 200 200" style="color:#1b2230;--ac:#8c2f2b"><use href="#iso"/></svg><span class="lab" style="background:rgba(255,255,255,.85);padding:3px 6px;border-radius:3px">No low contrast</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#1b2230;overflow:visible"><use href="#iso" x="-6" y="-6" width="170" height="170"/><g transform="translate(142 128) rotate(-35) scale(.9)"><rect x="0" y="0" width="56" height="22" rx="3" fill="#7a4a24"/><rect x="22" y="22" width="9" height="52" fill="#7a4a24"/><rect x="-4" y="-2" width="7" height="26" rx="2" fill="#5a3518"/><rect x="53" y="-2" width="7" height="26" rx="2" fill="#5a3518"/></g></svg><span class="lab">No clichés</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="aplicaciones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">06 · Applications</span><h2>The brand, <em>in every case file.</em></h2></div><p>From the plaque at the entrance to the signature on every email: stationery, folders, the portal where clients track their matters, and LinkedIn.</p></div>
+ <div class="apps">
+
+  <div class="ap a-rc rv"><span class="tag">Reception · brass plaque</span>
+   <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&h=1000&fit=crop&q=80" alt="Office reception with a dark blue wall and a glass hallway">
+   <div class="plq"><i></i><i></i><i></i><i></i><svg viewBox="0 0 716 180" style="color:#1b2230;--ac:#1b2230;--sub:#3a3222"><use href="#logo"/></svg></div>
+  </div>
+
+  <div class="ap a-app rv"><span class="tag" style="background:rgba(243,238,228,.12);color:#ddd6c8">Client portal · try it</span>
+   <div class="phone"><div class="scr">
+    <span class="isl"></span>
+    <div class="hi"><span><svg viewBox="0 0 200 200" style="color:#1b2230"><use href="#iso"/></svg>Aldana <em>&amp;</em> Vértiz</span><small>My matters</small></div>
+    <h6>Hello again, <em>Mariana.</em></h6>
+    <div class="cases" id="cases">
+     <button class="on" data-i="0"><div><b>Corporation formation</b><small>AV-2026-0412</small></div><i class="dot"></i></button>
+     <button data-i="1"><div><b>Commercial lease</b><small>AV-2026-0388</small></div><i class="dot"></i></button>
+     <button data-i="2"><div><b>Commercial litigation</b><small>AV-2026-0291</small></div><i class="dot"></i></button>
+    </div>
+    <div class="trk"><div class="tt"><span>Matter progress</span><b id="pct">50%</b></div><div class="bar"><i id="pbar"></i></div><ol id="steps"></ol></div>
+    <div class="nxt"><small>Next step</small><b id="nxb">Signing &amp; notarization</b><span id="nxs">Thu, Dec 10 · 11:00 AM · Sofía Aldana</span></div>
+    <button class="go" id="go">Book a call with my attorney</button>
+   </div></div>
+  </div>
+
+  <div class="ap a-pap rv"><span class="tag">Stationery · letterhead, envelope &amp; cards</span>
+   <div class="desk">
+    <div class="env"><svg viewBox="0 0 716 180" style="color:#f3eee4;--ac:#cdb07a;--sub:#a9a397"><use href="#logo"/></svg><span class="seal"><svg viewBox="0 0 200 200" style="color:#f0d2c9;--ac:#f0d2c9"><use href="#iso"/></svg></span></div>
+    <div class="sheet">
+     <div class="lh"><svg viewBox="0 0 716 180" style="color:#1b2230"><use href="#logo"/></svg><small>Corporate<br>Tax<br>Litigation</small></div>
+     <div class="dt">Chicago, November 27, 2026</div>
+     <div class="to">Fictional Midwest Holdings, Inc.<br><span style="font-weight:400;color:#6b6f76">Attn: Board of Directors</span></div>
+     <div class="as">Opinion on the <em>shareholder agreement</em></div>
+     <p>Please find below our opinion on the draft shareholder agreement received on November 20, together with the changes we recommend before it is signed.</p>
+     <p>In short, we suggest tightening the exit provisions, the share valuation mechanism and the procedure for resolving deadlocks on the board.</p>
+     <div class="sg">Sofía Aldana</div>
+     <div class="sgn">Sofía Aldana, Esq. · Managing Partner</div>
+     <div class="ft"><span>aldanavertiz.example</span><span>Ref. AV-2026-0412</span></div>
+    </div>
+    <div class="bc f"><svg viewBox="0 0 200 200" style="color:#f3eee4;--ac:#c0473f"><use href="#iso"/></svg></div>
+    <div class="bc b"><svg class="mini" viewBox="0 0 200 200" style="color:#1b2230"><use href="#iso"/></svg><div><b>Andrés Vértiz</b><small>Partner · Tax law</small></div><div class="ct"><span>andres.vertiz@aldanavertiz.example</span><span>aldanavertiz.example</span></div></div>
+    <i class="pen"></i>
+   </div>
+  </div>
+
+  <div class="ap a-exp rv"><span class="tag">Case folder</span>
+   <svg class="fold" viewBox="0 -96 520 536" aria-label="Case folder with the Aldana &amp; Vértiz brand">
+    <!-- second folder behind -->
+    <g transform="translate(22 -92) rotate(-6 260 200)">
+     <path d="M24 70 H60 L78 46 H210 L228 70 H496 V380 H24 Z" fill="#8c2f2b"/>
+     <path d="M24 70 H496 V76 H24 Z" fill="#9c3934"/>
+     <text x="94" y="64" font-family="Red Hat Mono" font-size="10.5" letter-spacing="2" fill="#f0d2c9">AV-2026-0388</text>
+     <use href="#iso" x="420" y="92" width="54" height="54" style="color:#f0d2c9;--ac:#1b2230"/>
+    </g>
+    <!-- back panel with tab -->
+    <path d="M24 70 H170 L190 44 H330 L350 70 H496 V414 H24 Z" fill="#141a25"/>
+    <text x="206" y="64" font-family="Red Hat Mono" font-size="11" letter-spacing="2" fill="#cdb07a">AV-2026-0412</text>
+    <!-- papers -->
+    <g transform="rotate(-2 260 240)"><rect x="52" y="84" width="404" height="300" fill="#fbf9f4"/><rect x="76" y="108" width="150" height="5" fill="#d9d3c7"/><rect x="76" y="122" width="240" height="4" fill="#e6e1d7"/><rect x="76" y="133" width="210" height="4" fill="#e6e1d7"/></g>
+    <g transform="rotate(2.5 260 240)"><rect x="60" y="92" width="404" height="300" fill="#fff"/><rect x="330" y="104" width="110" height="4" fill="#e6e1d7"/></g>
+    <!-- front cover -->
+    <path d="M24 140 H496 V414 H24 Z" fill="#1b2230"/>
+    <path d="M24 140 H496 V146 H24 Z" fill="#232c3d"/>
+    <use href="#iso" x="52" y="168" width="64" height="64" style="color:#cdb07a;--ac:#c0473f"/>
+    <text x="128" y="196" font-family="Newsreader" font-size="24" fill="#f3eee4" letter-spacing="-.4">Aldana <tspan font-style="italic" fill="#e8a39a">&amp;</tspan> Vértiz</text>
+    <text x="129" y="218" font-family="Red Hat Mono" font-size="9.5" letter-spacing="2.6" fill="#a9a397">ATTORNEYS · CASE FILE</text>
+    <!-- label -->
+    <rect x="52" y="256" width="300" height="128" fill="#f3eee4"/>
+    <rect x="52" y="256" width="300" height="4" fill="#a9874f"/>
+    <g font-family="Red Hat Mono" font-size="9" letter-spacing="1.6" fill="#6b6f76">
+     <text x="68" y="282">CLIENT</text><text x="68" y="316">MATTER</text><text x="68" y="350">ATTORNEY</text><text x="232" y="350">OPENED</text>
+    </g>
+    <g font-family="Newsreader" font-size="16" fill="#1b2230">
+     <text x="68" y="300">Fictional Midwest Holdings</text><text x="68" y="334">Corporate · Shareholder agreement</text><text x="68" y="368">S. Aldana, Esq.</text><text x="232" y="368">11 · 03 · 2026</text>
+    </g>
+    <line x1="68" y1="306" x2="336" y2="306" stroke="#d9d3c7"/><line x1="68" y1="340" x2="336" y2="340" stroke="#d9d3c7"/>
+    <!-- wax seal sticker -->
+    <g transform="translate(424 318) rotate(-12)">
+     <path d="M0 -46 C14 -48 22 -40 34 -34 C46 -26 46 -12 46 0 C48 14 40 24 32 34 C22 46 10 46 0 46 C-14 48 -24 40 -34 32 C-46 22 -46 10 -46 0 C-48 -14 -40 -26 -32 -34 C-22 -44 -12 -44 0 -46Z" fill="#8c2f2b"/>
+     <circle r="34" fill="none" stroke="#6e2420" stroke-width="2"/>
+     <use href="#iso" x="-28" y="-28" width="56" height="56" style="color:#f0d2c9;--ac:#f0d2c9"/>
+    </g>
+    <text x="374" y="398" font-family="Red Hat Mono" font-size="9" letter-spacing="2.4" fill="#cdb07a">CONFIDENTIAL</text>
+   </svg>
+  </div>
+
+  <div class="ap a-li rv"><span class="tag">LinkedIn post</span>
+   <div class="li">
+    <div class="hd"><span class="av"><svg viewBox="0 0 200 200" style="color:#f3eee4;--ac:#c0473f"><use href="#iso"/></svg></span><div><b>Aldana &amp; Vértiz LLP</b><small>4,812 followers<br>2d · Edited</small></div><span class="fl">+ Follow</span></div>
+    <div class="tx">A shareholder agreement is signed in a day but used for years. These five clauses prevent most of the disputes we see at the firm. <span>…see more</span></div>
+    <div class="im"><img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=840&h=700&fit=crop&q=80" alt="Old library with books and busts">
+     <div class="cp"><small>Column · Corporate law</small><b>What the contract <em>doesn’t say</em> still binds you.</b><div class="lg"><svg viewBox="0 0 200 200" style="color:#f3eee4;--ac:#e8a39a"><use href="#iso"/></svg>Aldana <em>&amp;</em> Vértiz</div></div></div>
+    <div class="st"><span><i></i><i></i>186</span><span>24 comments · 31 reposts</span></div>
+    <div class="ac"><span><svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8c1.6 0 2.6 1.2 2.3 2.8L12.8 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>Like</span><span><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Comment</span><span><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/></svg>Repost</span></div>
+   </div>
+  </div>
+
+  <div class="ap a-ml rv"><span class="tag">Email signature</span>
+   <div class="ml">
+    <div class="bb"><i></i><i></i><i></i><span>New message</span></div>
+    <div class="hf"><div><span>To</span><span>board@fictionalholdings.example</span></div><div><span>Subject</span><span>Meeting minutes · shareholder agreement</span></div></div>
+    <div class="bd">
+     <p>Good afternoon,</p>
+     <p>Attached are the minutes from today’s meeting and the marked-up agreement. If you’re comfortable with the changes, we’ll schedule the signing and notarization for Thursday, December 10.</p>
+     <div class="sig"><span class="ic"><svg viewBox="0 0 200 200" style="color:#f3eee4;--ac:#c0473f"><use href="#iso"/></svg></span><div class="tx"><b>Sofía Aldana</b><small>Managing Partner · Corporate</small><div class="ln"><a>sofia.aldana@aldanavertiz.example</a><br>aldanavertiz.example · Chicago, IL</div></div></div>
+     <p class="disc">This message and its attachments are confidential and intended solely for the addressees. If you received it in error, please notify us and delete it.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="ap a-full rv"><span class="tag">Conference room · signage</span>
+   <img src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?w=1800&h=1000&fit=crop&q=80" alt="Conference room with a long table and tall windows">
+   <div class="sign"><svg viewBox="0 0 200 200" style="color:#f3eee4;--ac:#c0473f"><use href="#iso"/></svg><small>Floor 38 · Conference room</small><b>The <em>Constitution</em> Room</b>
+    <ul><li class="on"><span>Signing · shareholder agreement</span><span>11:00 AM</span></li><li><span>Quarterly tax review</span><span>1:30 PM</span></li><li><span>Hearing prep</span><span>5:00 PM</span></li></ul>
+   </div>
+  </div>
+
+ </div>
+</div></section>
+
+<section class="fin"><div class="w rv">
+ <svg viewBox="0 0 200 200" style="color:#f3eee4;--ac:#c0473f"><use href="#iso"/></svg>
+ <h2>A firm that looks <em>as serious as it works.</em></h2>
+ <p>Everything needed to apply the brand consistently at reception, on every document, in the portal and on social, no matter who is using it.</p>
+ <div class="del"><span>Monogram in SVG, PDF &amp; PNG</span><span>Brand guidelines</span><span>Letterhead stationery</span><span>Case folders</span><span>Signage</span><span>LinkedIn templates</span><span>Email signature</span><span>Client portal design</span></div>
+</div></section>
+
+<footer><div class="w"><span>Design sample · fictional law firm created for this portfolio</span><span>Photography: Unsplash</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mk=$('#mk');function play(){mk.classList.remove('play');void mk.getBoundingClientRect();setTimeout(()=>mk.classList.add('play'),60)}
+setTimeout(play,300);$('#replay').onclick=play;
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));$('#stage').classList.toggle('gr',b.dataset.v==='grid')});
+let tt;function toast(t,c){$('#toastt').textContent=t;$('#toasti').style.background=c;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2000)}
+$$('.sw').forEach(s=>s.onclick=()=>{const h=s.dataset.hex;try{navigator.clipboard&&navigator.clipboard.writeText(h).catch(()=>{})}catch(e){}toast(h+' copied',h)});
+const sp=$('#sp'),orig=sp.innerHTML;$('#tin').oninput=e=>{const v=e.target.value.trim();if(!v){sp.innerHTML=orig;return}sp.textContent=v};
+// client portal
+const C=[
+ {s:['Bylaws review','Signing & notarization','State filing','Minute book delivery'],n:1,nx:'Signing & notarization',d:'Thu, Dec 10 · 11:00 AM · Sofía Aldana',who:'my attorney'},
+ {s:['Draft review','Clause negotiation','Signing by the parties','Delivery & filing'],n:2,nx:'Signing by the parties',d:'Mon, Dec 7 · 5:00 PM · Andrés Vértiz',who:'my attorney'},
+ {s:['Complaint filed','Service of process','Preliminary hearing','Judgment'],n:2,nx:'Preliminary hearing',d:'Tue, Dec 15 · 10:00 AM · Court (remote)',who:'my attorney'}
+];
+let cur=0;
+function show(i){cur=i;const c=C[i];$('#steps').innerHTML=c.s.map((t,k)=>`<li class="${k<c.n?'ok':k===c.n?'now':''}">${t}</li>`).join('');
+ const p=Math.round((c.n+.5)/c.s.length*100);$('#pct').textContent=p+'%';$('#pbar').style.width=p+'%';$('#nxb').textContent=c.nx;$('#nxs').textContent=c.d;$('#go').textContent='Book a call with '+c.who}
+$$('#cases button').forEach(b=>b.onclick=()=>{$$('#cases button').forEach(x=>x.classList.toggle('on',x===b));show(+b.dataset.i)});
+show(0);
+$('#go').onclick=()=>toast('Call requested · we’ll confirm within minutes','#8c2f2b');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

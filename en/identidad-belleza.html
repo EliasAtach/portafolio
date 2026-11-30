@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nácar · Beauty Studio Brand Identity · Sample</title>
+<meta name="description" content="Brand identity for a beauty and skincare studio: animated logo, palette, typography, logo versions, misuse rules and applications across the salon, product line, booking app, gift card and social.">
+<meta name="theme-color" content="#2b1f22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ciruela:#2b1f22;--rosa:#e8c4c0;--nacar:#f6efe9;--oro:#b8925a;--salvia:#a3ad9b;--malva:#8c5a6a;--mut:#7d6c6a;--line:rgba(43,31,34,.13);--fs:'Cormorant',Georgia,serif;--fb:'Manrope',system-ui,sans-serif;--fm:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--nacar);color:var(--ciruela);font:400 16.5px/1.65 var(--fb);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.w{width:min(1260px,100% - 80px);margin:0 auto}
+em{font-family:var(--fs);font-style:italic;font-weight:400}
+.demo{background:var(--ciruela);color:var(--rosa);font:400 11.5px var(--fm);letter-spacing:.1em;text-align:center;padding:8px 14px;text-transform:uppercase}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,239,233,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.nav .brand{display:flex;align-items:center;gap:10px;font:500 24px var(--fs);letter-spacing:.06em}
+.nav .brand svg{width:30px;height:30px}
+.nav ul{display:flex;gap:2px;list-style:none}
+.nav ul a{font:500 13.5px var(--fb);padding:8px 14px;border-radius:99px;color:#6a5a58;transition:.25s}
+.nav ul a:hover{background:var(--ciruela);color:var(--nacar)}
+.lng{display:flex;align-items:center;gap:2px;font:400 11.5px var(--fm);letter-spacing:.08em;border:1px solid var(--line);border-radius:99px;padding:3px;flex-shrink:0}
+.lng a{padding:5px 10px;border-radius:99px;color:#6a5a58;transition:.25s}
+.lng a:hover{color:var(--ciruela)}
+.lng a[aria-current]{background:var(--ciruela);color:var(--nacar)}
+
+.hero{padding:80px 0 90px;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.eyb{font:400 12px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px}
+.eyb:before{content:"";width:30px;height:1px;background:var(--oro)}
+.hero h1{font:400 clamp(60px,8.4vw,140px)/.88 var(--fs);letter-spacing:-.03em;margin:24px 0 26px}
+.hero h1 em{color:var(--malva)}
+.hero p{font-size:18px;color:#5b4b4a;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chips span{font:400 12px var(--fm);border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:#6a5a58}
+.stage{position:relative;aspect-ratio:4/5;border-radius:240px 240px 32px 32px;background:linear-gradient(160deg,#f3dcd6,#e8c4c0 55%,#d9b0ab);display:grid;place-items:center;overflow:hidden;box-shadow:0 40px 80px -50px rgba(43,31,34,.5)}
+.stage .sheen{position:absolute;inset:-30%;background:conic-gradient(from 210deg,transparent,rgba(255,255,255,.55),transparent 30%,rgba(255,255,255,.3),transparent 60%);animation:rt 14s linear infinite;mix-blend-mode:soft-light}
+@keyframes rt{to{transform:rotate(360deg)}}
+.stage .mk{width:52%;position:relative;z-index:2;overflow:visible}
+.stage .grid-ov{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none;z-index:3}
+.stage.gr .grid-ov{opacity:1}
+.stage .ctl{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;z-index:4}
+.seg{display:flex;background:rgba(255,255,255,.5);border-radius:99px;padding:4px}
+.seg button{font:400 12px var(--fm);padding:7px 12px;border-radius:99px;color:#6a5a58}
+.seg button.on{background:var(--ciruela);color:var(--nacar)}
+.pill{font:400 12px var(--fm);padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.5);color:#6a5a58;transition:.25s}
+.pill:hover{background:var(--ciruela);color:#fff}
+/* logo anim: shell lines draw one by one, pearl appears */
+.mk .ln{fill:none;stroke:var(--ciruela);stroke-width:5;stroke-linecap:round;stroke-dasharray:160;stroke-dashoffset:160}
+.mk .sh{fill:none;stroke:var(--ciruela);stroke-width:6;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520;transition:stroke-dashoffset 1.4s cubic-bezier(.65,0,.35,1)}
+.mk .pr{transform-origin:100px 150px;transform:scale(0);transition:transform .8s 1.6s cubic-bezier(.3,1.5,.5,1)}
+.mk.play .sh{stroke-dashoffset:0}
+.mk.play .ln{transition:stroke-dashoffset .9s cubic-bezier(.65,0,.35,1);stroke-dashoffset:0}
+.mk.play .ln:nth-of-type(2){transition-delay:.5s}.mk.play .ln:nth-of-type(3){transition-delay:.62s}.mk.play .ln:nth-of-type(4){transition-delay:.74s}.mk.play .ln:nth-of-type(5){transition-delay:.86s}.mk.play .ln:nth-of-type(6){transition-delay:.98s}
+.mk.play .pr{transform:none}
+
+section.s{padding:110px 0;border-top:1px solid var(--line)}
+.sh2{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:50px}
+.sh2 h2{font:400 clamp(44px,5.4vw,82px)/.95 var(--fs);letter-spacing:-.02em}
+.sh2 h2 em{color:var(--malva)}
+.sh2 p{color:var(--mut);max-width:470px;justify-self:end}
+.num{font:400 12px var(--fm);color:var(--oro);letter-spacing:.14em;display:block;margin-bottom:14px;text-transform:uppercase}
+
+.cpt{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cpt div{background:#fffaf6;border:1px solid var(--line);border-radius:28px;padding:30px}
+.cpt svg{width:72px;height:72px;margin-bottom:22px}
+.cpt h3{font:500 28px/1.05 var(--fs);margin-bottom:8px}
+.cpt p{color:var(--mut);font-size:15.5px}
+
+.pal{display:grid;grid-template-columns:1.6fr 1.3fr 1fr 1fr 1fr 1fr;gap:10px}
+.sw{border-radius:120px 120px 22px 22px;min-height:270px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;position:relative;border:1px solid rgba(0,0,0,.05);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sw:hover{transform:translateY(-6px)}
+.sw b{font:500 26px var(--fs)}
+.sw span{font:400 11px var(--fm);opacity:.8;margin-top:2px;display:block}
+.sw .cp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0;transition:.3s;background:rgba(255,255,255,.35);padding:4px 10px;border-radius:99px;font:400 11px var(--fm)}
+.sw:hover .cp{opacity:1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);opacity:0;visibility:hidden;background:var(--ciruela);color:var(--nacar);padding:11px 18px 11px 11px;border-radius:99px;display:flex;align-items:center;gap:10px;font:600 13.5px var(--fb);z-index:90;transition:.45s cubic-bezier(.2,.8,.2,1)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast i{width:22px;height:22px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.35)}
+
+.typ{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.tbox{background:#fffaf6;border:1px solid var(--line);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.tbox .nm{display:flex;justify-content:space-between;font:400 11px var(--fm);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.spec{font:400 clamp(44px,5vw,76px)/.98 var(--fs);letter-spacing:-.02em;min-height:2em;word-break:break-word}
+.spec em{color:var(--malva)}
+.tbox input{font:400 15px var(--fb);padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--nacar);color:var(--ciruela);outline:none}
+.tbox input:focus{border-color:var(--ciruela)}
+.scale{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.scale small{font:400 11px var(--fm);color:var(--mut)}
+
+.ver{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vc{aspect-ratio:1;border-radius:26px;display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.vc svg{width:46%}
+.vc.h svg{width:82%}
+.vc .lab{position:absolute;left:16px;bottom:14px;font:400 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.wrong{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wr{aspect-ratio:1;border-radius:26px;display:grid;place-items:center;position:relative;background:#fffaf6;border:1px solid var(--line);overflow:hidden}
+.wr svg.l{width:46%}
+.wr:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),#c0392b calc(50% - 1px),#c0392b calc(50% + 1px),transparent calc(50% + 1px))}
+.wr .lab{position:absolute;left:16px;bottom:14px;font:400 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#a93226;z-index:2}
+
+.apps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.ap{border-radius:30px;overflow:hidden;position:relative;border:1px solid var(--line);background:#efe2da}
+.ap .tag{position:absolute;left:16px;top:16px;z-index:6;font:400 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,250,246,.95);color:var(--ciruela);padding:6px 11px;border-radius:99px}
+.ap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a-sl{grid-column:span 8;aspect-ratio:1.6;align-self:start}
+.a-bt{grid-column:span 4;aspect-ratio:900/1100;align-self:start}
+.a-bk{grid-column:span 5;background:var(--ciruela);padding:70px 20px 0;display:flex;justify-content:center;align-items:flex-end;min-height:540px}
+.a-gc{grid-column:span 7;background:var(--rosa);padding:70px 30px 34px;display:grid;place-items:center;min-height:540px}
+.a-ig{grid-column:span 6;background:#efe2da;padding:70px 30px 34px;display:grid;place-items:center}
+.a-tt{grid-column:span 6;background:var(--salvia);padding:70px 30px 34px;display:grid;place-items:center}
+
+/* salon sign covering the existing panel */
+.a-sl .sign{position:absolute;left:32%;top:52.2%;width:6.6%;aspect-ratio:.68;transform:translate(-50%,-50%);z-index:3;background:#f6efe9;border-radius:40px 40px 4px 4px;display:grid;place-items:center;box-shadow:0 0 0 2px #b8925a,0 8px 14px -6px rgba(0,0,0,.4)}
+.a-sl .sign svg{width:72%}
+/* bottle label */
+.a-bt .lbl{position:absolute;left:50.6%;top:55%;width:30%;aspect-ratio:.82;transform:translate(-50%,-50%);z-index:3;background:#f6efe9;border-radius:3px;padding:8% 6%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;box-shadow:inset -10px 0 14px -8px rgba(0,0,0,.18),inset 10px 0 14px -8px rgba(0,0,0,.08)}
+.a-bt .lbl svg{width:44%}
+.a-bt .lbl b{font:500 clamp(14px,1.5vw,22px)/1 var(--fs);letter-spacing:.14em}
+.a-bt .lbl small{font:400 clamp(6px,.55vw,8.5px)/1.5 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.a-bt .lbl i{display:block;width:36%;height:1px;background:var(--oro)}
+
+/* booking */
+.phone{width:100%;max-width:280px;aspect-ratio:9/18.5;border-radius:38px 38px 0 0;background:#0b0b0b;padding:9px 9px 0;box-shadow:0 -10px 60px -10px rgba(0,0,0,.6)}
+.phone .scr{width:100%;height:100%;border-radius:30px 30px 0 0;overflow:hidden;background:var(--nacar);padding:28px 16px 0}
+.phone .hi{display:flex;justify-content:space-between;align-items:center}
+.phone .hi svg{width:26px}
+.phone .hi small{font:400 10px var(--fm);color:var(--mut)}
+.phone h6{font:400 30px/1 var(--fs);margin:14px 0 12px}
+.phone h6 em{color:var(--malva)}
+.svc{display:grid;gap:7px}
+.svc button{display:flex;justify-content:space-between;align-items:center;background:#fffaf6;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;transition:.2s}
+.svc button b{font:600 13px var(--fb);display:block}
+.svc button small{font:400 10px var(--fm);color:var(--mut)}
+.svc button span{font:500 13px var(--fb)}
+.svc button.on{background:var(--ciruela);color:var(--nacar);border-color:var(--ciruela)}
+.svc button.on small{color:var(--rosa)}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:400 11px var(--fm);color:var(--mut)}
+.tot b{font:500 22px var(--fs);color:var(--ciruela)}
+.phone .go{margin-top:10px;width:100%;background:var(--malva);color:#fff;font:600 13px var(--fb);padding:12px;border-radius:14px}
+
+/* gift card */
+.gc{width:100%;max-width:440px;aspect-ratio:1.6;border-radius:18px;background:linear-gradient(135deg,#2b1f22,#4a3236);color:var(--nacar);padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 30px 60px -24px rgba(43,31,34,.6);transform:rotate(-4deg)}
+.gc:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.12) 45%,transparent 60%);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.gc .tp{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.gc .tp svg{width:46px}
+.gc .tp small{font:400 10px var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+.gc b{font:400 52px/1 var(--fs);position:relative}
+.gc b em{color:var(--rosa)}
+.gc .bt{display:flex;justify-content:space-between;font:400 10.5px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:#cdb6b0;position:relative}
+.gc2{position:absolute;width:62%;max-width:300px;aspect-ratio:1.6;border-radius:16px;background:#f6efe9;right:8%;bottom:10%;transform:rotate(6deg);box-shadow:0 20px 40px -20px rgba(0,0,0,.4);display:grid;place-items:center}
+.gc2 svg{width:60%}
+
+/* ig */
+.igp{width:100%;max-width:360px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(43,31,34,.5);font-family:var(--fb)}
+.igp .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;font:600 13px var(--fb)}
+.igp .hd .av{width:30px;height:30px;border-radius:50%;background:var(--rosa);display:grid;place-items:center}
+.igp .hd .av svg{width:20px}
+.igp .hd small{display:block;font:400 11px var(--fb);color:#888}
+.igp .sq{aspect-ratio:4/5;position:relative;overflow:hidden}
+.igp .sq img{width:100%;height:100%;object-fit:cover}
+.igp .sq .ov{position:absolute;inset:auto 0 0 0;padding:22px;background:linear-gradient(transparent,rgba(43,31,34,.85));color:var(--nacar)}
+.igp .sq .ov small{font:400 10px var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--rosa)}
+.igp .sq .ov b{display:block;font:400 34px/.95 var(--fs);margin-top:6px}
+.igp .sq .ov b em{color:var(--rosa)}
+.igp .tx{padding:10px 12px 12px;font-size:12.5px;line-height:1.45}
+
+/* tote */
+.tote{width:100%;max-width:340px}
+
+.fin{padding:140px 0 100px;text-align:center;background:var(--ciruela);color:var(--nacar)}
+.fin svg{width:90px;margin:0 auto 30px}
+.fin h2{font:400 clamp(48px,7vw,116px)/.92 var(--fs);letter-spacing:-.02em}
+.fin h2 em{color:var(--rosa)}
+.fin p{color:#c9b3ae;max-width:540px;margin:24px auto 0}
+.fin .del{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:34px}
+.fin .del span{font:400 12px var(--fm);border:1px solid rgba(246,239,233,.2);border-radius:99px;padding:8px 13px;color:#e2d0cb}
+footer{background:var(--ciruela);color:#9c8783;border-top:1px solid rgba(255,255,255,.08);padding:24px 0 32px;font:400 11.5px var(--fm)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+ .hero .w,.sh2,.typ{grid-template-columns:1fr}
+ .stage{max-width:460px;width:100%;margin:0 auto}
+ .sh2 p{justify-self:start}
+ .cpt{grid-template-columns:1fr}
+ .pal{grid-template-columns:repeat(3,1fr)}
+ .ver,.wrong{grid-template-columns:1fr 1fr}
+ .a-sl,.a-gc,.a-ig,.a-tt{grid-column:span 12}
+ .a-bt,.a-bk{grid-column:span 6}
+}
+@media (max-width:640px){
+ .w{width:calc(100% - 32px)}
+ .nav ul{display:none}
+ .hero{padding:50px 0 70px}
+ .hero p{font-size:16.5px}
+ section.s{padding:80px 0}
+ .pal{grid-template-columns:1fr 1fr}
+ .sw{min-height:170px}
+ .tbox{padding:22px}
+ .a-bt,.a-bk{grid-column:span 12}
+ .a-bk{min-height:520px}
+ .a-gc{min-height:420px;padding:62px 16px 26px}
+ .a-ig,.a-tt{padding:62px 16px 26px}
+ .fin{padding:100px 0 70px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"><i id="toasti"></i><span id="toastt"></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- symbol: shell with pearl -->
+  <symbol id="iso" viewBox="0 0 200 200">
+   <path d="M100 150 L36 92 C40 52 70 30 100 30 C130 30 160 52 164 92 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+   <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M100 150 L60 52"/><path d="M100 150 L80 36"/><path d="M100 150 L100 31"/><path d="M100 150 L120 36"/><path d="M100 150 L140 52"/></g>
+   <circle cx="100" cy="150" r="14" fill="var(--pearl,#b8925a)"/>
+  </symbol>
+  <symbol id="logo" viewBox="0 0 580 170">
+   <use href="#iso" x="0" y="0" width="170" height="170"/>
+   <text x="180" y="108" font-family="Cormorant" font-weight="500" font-size="96" letter-spacing="10" fill="currentColor">NÁCAR</text>
+   <text x="186" y="146" font-family="DM Mono" font-size="14" letter-spacing="5" fill="var(--sub,#7d6c6a)">BEAUTY STUDIO</text>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="demo">Design sample · fictional beauty studio</div>
+
+<nav class="nav"><div class="w">
+ <a class="brand" href="#top"><svg viewBox="0 0 200 200"><use href="#iso"/></svg>NÁCAR</a>
+ <ul><li><a href="#concepto">Concept</a></li><li><a href="#paleta">Palette</a></li><li><a href="#tipografia">Typography</a></li><li><a href="#versiones">Versions</a></li><li><a href="#aplicaciones">Applications</a></li></ul>
+ <span class="lng" role="group" aria-label="Language"><a href="../identidad-belleza.html" hreflang="es" lang="es">ES</a><a href="identidad-belleza.html" hreflang="en" aria-current="true">EN</a></span>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="w">
+  <div class="rv in">
+   <span class="eyb">Brand identity · Beauty &amp; skincare</span>
+   <h1>Beauty, <em>unhurried.</em></h1>
+   <p>Nácar is a Miami beauty studio for hair, nails, facials and makeup, with on-time appointments and its own product line. The name is Spanish for mother-of-pearl, the most delicate thing the sea makes: a soft glow, built layer by layer.</p>
+   <div class="chips"><span>Animated logo</span><span>Palette</span><span>Typography</span><span>Salon</span><span>Product line</span><span>Booking</span><span>Gift card</span><span>Social</span></div>
+  </div>
+  <div class="stage rv in" id="stage">
+   <div class="sheen"></div>
+   <svg class="mk" id="mk" viewBox="0 0 200 200" aria-label="Nácar symbol">
+    <path class="sh" d="M100 150 L36 92 C40 52 70 30 100 30 C130 30 160 52 164 92 Z"/>
+    <path class="ln" d="M100 150 L60 52"/><path class="ln" d="M100 150 L80 36"/><path class="ln" d="M100 150 L100 31"/><path class="ln" d="M100 150 L120 36"/><path class="ln" d="M100 150 L140 52"/>
+    <circle class="pr" cx="100" cy="150" r="14" fill="#f6efe9" stroke="#b8925a" stroke-width="3"/>
+   </svg>
+   <svg class="grid-ov" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="#2b1f22" stroke-width=".35" stroke-dasharray="2 2" transform="translate(48 73) scale(.52)"><line x1="100" y1="0" x2="100" y2="200"/><circle cx="100" cy="150" r="14"/><circle cx="100" cy="150" r="120"/><circle cx="100" cy="92" r="64"/><line x1="0" y1="92" x2="200" y2="92"/><line x1="0" y1="30" x2="200" y2="30"/><line x1="0" y1="150" x2="200" y2="150"/></g></svg>
+   <div class="ctl"><div class="seg"><button class="on" data-v="logo">Logo</button><button data-v="grid">Grid</button></div><button class="pill" id="replay">↻ Replay</button></div>
+  </div>
+ </div>
+</header>
+
+<section class="s" id="concepto"><div class="w">
+ <div class="sh2 rv"><div><span class="num">01 · Concept</span><h2>The pearl <em>inside the shell.</em></h2></div><p>Mother-of-pearl is what a shell builds, layer by layer, to protect what matters most. The experience is designed the same way: with patience, detail and care.</p></div>
+ <div class="cpt">
+  <div class="rv"><svg viewBox="0 0 72 72"><path d="M36 56 L12 34 C14 18 25 10 36 10 C47 10 58 18 60 34 Z" fill="none" stroke="#2b1f22" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>The shell</h3><p>A soft fan shape, feminine without being obvious. It shelters and embraces.</p></div>
+  <div class="rv"><svg viewBox="0 0 72 72"><g stroke="#2b1f22" stroke-width="2.5" stroke-linecap="round"><path d="M36 56 L22 20"/><path d="M36 56 L36 12"/><path d="M36 56 L50 20"/></g></svg><h3>The layers</h3><p>Each line is a service that adds up: hair, nails, skin and makeup, all under one roof.</p></div>
+  <div class="rv"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="14" fill="#f6efe9" stroke="#b8925a" stroke-width="3"/><circle cx="31" cy="31" r="3" fill="#fff"/></svg><h3>The pearl</h3><p>The gold dot is the client, the center of everything. In the app and on social it glows to celebrate every appointment.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="paleta"><div class="w">
+ <div class="sh2 rv"><div><span class="num">02 · Palette</span><h2>Shades of <em>skin and pearl.</em></h2></div><p>Deep plum for elegance, powder pink for warmth and soft gold as the accent. Tap a color to copy it.</p></div>
+ <div class="pal rv">
+  <button class="sw" data-hex="#2B1F22" style="background:#2b1f22;color:#f6efe9"><span class="cp">Copy</span><b>Plum</b><span>#2B1F22 · primary</span></button>
+  <button class="sw" data-hex="#E8C4C0" style="background:#e8c4c0;color:#2b1f22"><span class="cp">Copy</span><b>Powder Pink</b><span>#E8C4C0</span></button>
+  <button class="sw" data-hex="#B8925A" style="background:#b8925a;color:#fff"><span class="cp">Copy</span><b>Gold</b><span>#B8925A</span></button>
+  <button class="sw" data-hex="#8C5A6A" style="background:#8c5a6a;color:#fff"><span class="cp">Copy</span><b>Mauve</b><span>#8C5A6A</span></button>
+  <button class="sw" data-hex="#A3AD9B" style="background:#a3ad9b;color:#2b1f22"><span class="cp">Copy</span><b>Sage</b><span>#A3AD9B</span></button>
+  <button class="sw" data-hex="#F6EFE9" style="background:#f6efe9;color:#2b1f22"><span class="cp">Copy</span><b>Pearl</b><span>#F6EFE9</span></button>
+ </div>
+</div></section>
+
+<section class="s" id="tipografia"><div class="w">
+ <div class="sh2 rv"><div><span class="num">03 · Typography</span><h2>Elegant, <em>never cold.</em></h2></div><p>Cormorant, a high-contrast serif, for headlines and the wordmark. Manrope for body copy and prices: clean and easy to read on a phone. Type below to try it.</p></div>
+ <div class="typ">
+  <div class="tbox rv"><div class="nm"><span>Cormorant · Regular / Italic</span><span>Headlines</span></div>
+   <div class="spec" id="sp">Hydrating facial, <em>an hour for you.</em></div>
+   <input id="tin" placeholder="Type here to try the typeface…" maxlength="44">
+  </div>
+  <div class="tbox rv"><div class="nm"><span>Manrope · DM Mono</span><span>Body &amp; prices</span></div>
+   <p style="font-size:16.5px;color:#5b4b4a">Hair, nails, facials and makeup with our own products and on-time appointments. You arrive, we’re ready.</p>
+   <div class="scale">
+    <div><span style="font:400 34px var(--fs)">Headline</span><small>Cormorant 400</small></div>
+    <div><span style="font:italic 400 24px var(--fs)">Detail</span><small>Cormorant Italic</small></div>
+    <div><span style="font:400 15.5px var(--fb)">Body text</span><small>Manrope 400</small></div>
+    <div><span style="font:400 13px var(--fm)">Gel manicure · 60 min · $55</span><small>DM Mono</small></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="versiones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">04 · Versions</span><h2>From mirror <em>to packaging.</em></h2></div><p>Horizontal for the storefront, web and cards; the symbol alone for labels, embossed seals and the profile photo.</p></div>
+ <div class="ver">
+  <div class="vc h rv" style="background:#fffaf6"><svg viewBox="0 0 580 170" style="color:#2b1f22"><use href="#logo"/></svg><span class="lab">Primary</span></div>
+  <div class="vc rv" style="background:#2b1f22;color:#f6efe9"><svg viewBox="0 0 200 200" style="color:#f6efe9;--pearl:#e8c4c0"><use href="#iso"/></svg><span class="lab">Reversed</span></div>
+  <div class="vc rv" style="background:#e8c4c0"><svg viewBox="0 0 200 200" style="color:#2b1f22;--pearl:#f6efe9"><use href="#iso"/></svg><span class="lab">On pink</span></div>
+  <div class="vc rv" style="background:linear-gradient(135deg,#d8bd8e,#b8925a)"><svg viewBox="0 0 200 200" style="color:#fff3dc;--pearl:#fff3dc"><use href="#iso"/></svg><span class="lab">Gold foil stamp</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="usos"><div class="w">
+ <div class="sh2 rv"><div><span class="num">05 · Don’ts</span><h2>Handle <em>with care.</em></h2></div><p>Four rules that keep the brand elegant.</p></div>
+ <div class="wrong">
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#2b1f22;transform:scaleX(1.45)"><use href="#iso"/></svg><span class="lab">Don’t distort</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#ff2d95;--pearl:#00c2ff"><use href="#iso"/></svg><span class="lab">No neon colors</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#2b1f22;filter:drop-shadow(0 0 8px #ff00aa) drop-shadow(4px 6px 2px rgba(0,0,0,.5))"><use href="#iso"/></svg><span class="lab">No effects</span></div>
+  <div class="wr rv" style="background:#e8c4c0"><svg class="l" viewBox="0 0 200 200" style="color:#ddb6b1;--pearl:#e8c4c0"><use href="#iso"/></svg><span class="lab">No low contrast</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="aplicaciones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">06 · Applications</span><h2>The brand, <em>in every detail.</em></h2></div><p>The salon, the in-house product line, the booking app, the gift card, social media and the bag clients take home.</p></div>
+ <div class="apps">
+
+  <div class="ap a-sl rv"><span class="tag">Salon · wall sign</span>
+   <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=1600&h=1000&fit=crop&q=80" alt="Beauty salon with round mirrors">
+   <div class="sign"><svg viewBox="0 0 200 260" style="color:#2b1f22"><use href="#iso" x="10" y="0" width="180" height="180"/><text x="100" y="226" text-anchor="middle" font-family="Cormorant" font-weight="500" font-size="44" letter-spacing="5" fill="#2b1f22">NÁCAR</text></svg></div>
+  </div>
+
+  <div class="ap a-bt rv"><span class="tag">Product line</span>
+   <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900&h=1100&fit=crop&q=80" alt="Lotion bottle beside a towel and tulips">
+   <div class="lbl"><svg viewBox="0 0 200 200" style="color:#2b1f22"><use href="#iso"/></svg><b>NÁCAR</b><i></i><small>Body lotion<br>almond &amp; rose<br>16.9 fl oz</small></div>
+  </div>
+
+  <div class="ap a-bk rv"><span class="tag">Booking · try it</span>
+   <div class="phone"><div class="scr">
+    <div class="hi"><svg viewBox="0 0 200 200" style="color:#2b1f22"><use href="#iso"/></svg><small>Sat, Dec 6</small></div>
+    <h6>How will you <em>treat</em> yourself?</h6>
+    <div class="svc" id="svc">
+     <button class="on" data-p="55" data-m="60"><div><b>Gel manicure</b><small>60 min</small></div><span>$55</span></button>
+     <button data-p="140" data-m="75"><div><b>Hydrating facial</b><small>75 min</small></div><span>$140</span></button>
+     <button data-p="95" data-m="50"><div><b>Cut &amp; style</b><small>50 min</small></div><span>$95</span></button>
+     <button data-p="65" data-m="45"><div><b>Spa pedicure</b><small>45 min</small></div><span>$65</span></button>
+    </div>
+    <div class="tot"><span id="tm">60 min</span><b id="tp">$55</b></div>
+    <button class="go" id="go">Book · 11:00 AM</button>
+   </div></div>
+  </div>
+
+  <div class="ap a-gc rv"><span class="tag">Gift card</span>
+   <div style="position:relative;width:100%;max-width:520px;display:grid;place-items:center;padding:20px 0 60px">
+    <div class="gc"><div class="tp"><svg viewBox="0 0 200 200" style="color:#f6efe9;--pearl:#b8925a"><use href="#iso"/></svg><small>Gift card</small></div><b>A day <em>for you.</em></b><div class="bt"><span>Value $150</span><span>No. 0418</span></div></div>
+    <div class="gc2"><svg viewBox="0 0 580 170" style="color:#2b1f22"><use href="#logo"/></svg></div>
+   </div>
+  </div>
+
+  <div class="ap a-ig rv"><span class="tag">Instagram post</span>
+   <div class="igp">
+    <div class="hd"><span class="av"><svg viewBox="0 0 200 200" style="color:#2b1f22"><use href="#iso"/></svg></span><div>nacar.studio<small>Beauty studio · Miami</small></div></div>
+    <div class="sq"><img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=800&h=1000&fit=crop&q=80" alt="Hands with a manicure in soft shades">
+     <div class="ov"><small>New collection · winter</small><b>Shades that <em>embrace.</em></b></div></div>
+    <div class="tx"><b>nacar.studio</b> Six new shades for the season. Book in the app ✨</div>
+   </div>
+  </div>
+
+  <div class="ap a-tt rv"><span class="tag">Shopping bag</span>
+   <svg class="tote" viewBox="0 0 340 380" aria-label="Shopping bag with the Nácar brand">
+    <ellipse cx="170" cy="360" rx="130" ry="12" fill="#2b1f22" opacity=".15"/>
+    <path d="M120 110 C120 40 220 40 220 110" fill="none" stroke="#2b1f22" stroke-width="9"/>
+    <path d="M50 110 H290 L300 350 H40 Z" fill="#f6efe9"/>
+    <path d="M50 110 H290 L292 140 H48 Z" fill="#e8c4c0"/>
+    <use href="#iso" x="120" y="160" width="100" height="100" style="color:#2b1f22"/>
+    <text x="170" y="298" text-anchor="middle" font-family="Cormorant" font-weight="500" font-size="40" letter-spacing="6" fill="#2b1f22">NÁCAR</text>
+    <text x="170" y="322" text-anchor="middle" font-family="DM Mono" font-size="9.5" letter-spacing="3" fill="#7d6c6a">BEAUTY STUDIO</text>
+   </svg>
+  </div>
+
+ </div>
+</div></section>
+
+<section class="fin"><div class="w rv">
+ <svg viewBox="0 0 200 200" style="color:#f6efe9;--pearl:#b8925a"><use href="#iso"/></svg>
+ <h2>A brand that feels <em>like a little indulgence.</em></h2>
+ <p>Everything the brand needs to feel the same in the salon, on the bottle, in the app and in every gift.</p>
+ <div class="del"><span>Logo in SVG, PDF &amp; PNG</span><span>Brand guidelines</span><span>Product labels</span><span>Gift cards</span><span>Social templates</span><span>Booking app design</span><span>Signage</span></div>
+</div></section>
+
+<footer><div class="w"><span>Design sample · fictional beauty studio created for this portfolio</span><span>Photography: Unsplash</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mk=$('#mk');function play(){mk.classList.remove('play');void mk.getBoundingClientRect();setTimeout(()=>mk.classList.add('play'),60)}
+setTimeout(play,300);$('#replay').onclick=play;
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));$('#stage').classList.toggle('gr',b.dataset.v==='grid')});
+let tt;function toast(t,c){$('#toastt').textContent=t;$('#toasti').style.background=c;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),1900)}
+$$('.sw').forEach(s=>s.onclick=()=>{const h=s.dataset.hex;try{navigator.clipboard&&navigator.clipboard.writeText(h).catch(()=>{})}catch(e){}toast(h+' copied',h)});
+const sp=$('#sp'),orig=sp.innerHTML;$('#tin').oninput=e=>{const v=e.target.value.trim();if(!v){sp.innerHTML=orig;return}sp.textContent=v};
+function tot(){const on=$$('#svc button.on');const p=on.reduce((a,b)=>a+ +b.dataset.p,0),m=on.reduce((a,b)=>a+ +b.dataset.m,0);$('#tp').textContent='$'+p.toLocaleString('en-US');$('#tm').textContent=m+' min · '+on.length+(on.length===1?' service':' services')}
+$$('#svc button').forEach(b=>b.onclick=()=>{b.classList.toggle('on');if(!$$('#svc button.on').length)b.classList.add('on');tot()});tot();
+$('#go').onclick=()=>toast('Booked: Sat, Dec 6 · 11:00 AM','#e8c4c0');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp AI Orders · Sample</title>
+<meta name="description" content="Design sample: an AI assistant that turns WhatsApp texts, voice notes and photos into structured wholesale orders and a ready-to-print pick sheet.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e5e9f0;--bg:#f4f6fa;--green:#16a34a;--wa:#25d366;--wadark:#075e54;--amber:#f59e0b;--blue:#2563eb;--red:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:#0b1324;color:#cbd5e1;padding:22px 16px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:16px;margin:0 6px 24px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#25d366,#128c7e);display:grid;place-items:center}
+.side a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;font-weight:500}
+.side a.on{background:#1e293b;color:#fff}
+.side a em{font-style:normal;font-size:11px;font-weight:700;background:var(--amber);color:#111;border-radius:999px;padding:2px 8px}
+.side a em.g{background:#22c55e}
+.side .bot{margin-top:auto;background:#111c33;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.5}
+.side .bot b{color:#4ade80}
+.main{padding:24px 28px;display:grid;grid-template-columns:1fr 380px;gap:22px;align-items:start}
+.head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.head h1{font-size:22px;font-weight:800}
+.head p{color:var(--mut)}
+.hbtn{display:flex;gap:10px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px;display:inline-flex;gap:8px;align-items:center}
+.btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi span{color:var(--mut);font-size:12.5px;font-weight:500}
+.kpi b{display:block;font-size:28px;font-weight:800;margin:4px 0}
+.kpi small{font-size:12px;color:var(--green);font-weight:600}
+.kpi small.a{color:var(--amber)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card h3{font-size:15px;padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.card h3 span{font-size:12px;color:var(--mut);font-weight:500}
+table{width:100%;border-collapse:collapse}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);text-align:left;padding:10px 18px;background:#fafbfd;font-weight:600}
+td{padding:12px 18px;border-top:1px solid var(--line);vertical-align:top}
+td .c{font-weight:600}
+td .s{color:var(--mut);font-size:12.5px}
+.st{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ok{background:#dcfce7;color:#166534}.rev{background:#fef3c7;color:#92400e}.pend{background:#e0e7ff;color:#3730a3}
+.src{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:var(--mut)}
+.left{display:grid;gap:22px}
+.doubt{padding:14px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.doubt:first-of-type{border-top:0}
+.doubt .q{font-weight:600}
+.doubt .why{font-size:12.5px;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;background:#fff}
+.chip.g{border-color:#86efac;background:#f0fdf4;color:#166534}
+/* phone */
+.phone{background:#111;border-radius:40px;padding:12px;box-shadow:0 30px 60px -25px rgba(15,23,42,.5);position:sticky;top:20px}
+.scr{border-radius:30px;overflow:hidden;background:#efeae2;height:760px;display:flex;flex-direction:column}
+.wah{background:var(--wadark);color:#fff;padding:16px 16px 12px;display:flex;gap:10px;align-items:center}
+.av{width:38px;height:38px;border-radius:50%;background:#d1d5db;display:grid;place-items:center;font-weight:700;color:#374151}
+.wah b{display:block;font-size:15px}.wah small{opacity:.8;font-size:12px}
+.msgs{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px;overflow:hidden}
+.day{align-self:center;background:#fff;border-radius:8px;padding:4px 10px;font-size:11.5px;color:#54656f;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.m{max-width:82%;padding:8px 10px 6px;border-radius:10px;font-size:13.5px;line-height:1.4;box-shadow:0 1px 0 rgba(0,0,0,.08);position:relative}
+.m time{display:block;text-align:right;font-size:10.5px;color:#667781;margin-top:2px}
+.in{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px}
+.audio{display:flex;align-items:center;gap:8px;min-width:210px}
+.audio i{width:30px;height:30px;border-radius:50%;background:#00a884;display:grid;place-items:center}
+.wave{flex:1;height:22px;background:repeating-linear-gradient(90deg,#8696a0 0 2px,transparent 2px 5px);mask:linear-gradient(180deg,transparent 20%,#000 20% 80%,transparent 80%);opacity:.8}
+.tr{font-size:12px;color:#54656f;border-left:3px solid #00a884;padding-left:8px;margin-top:6px;font-style:italic}
+.sum b{display:block;margin-bottom:4px}
+.sum ul{margin:4px 0 2px 16px}
+.wbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;align-self:flex-end;width:82%}
+.wbtns span{background:#fff;border-radius:8px;text-align:center;padding:8px;color:#027eb5;font-weight:600;font-size:13px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.ai{align-self:center;background:#0b1324;color:#e2e8f0;font-size:11.5px;border-radius:999px;padding:5px 12px;display:flex;gap:6px;align-items:center}
+.ai b{color:#4ade80}
+.bar{background:#f0f2f5;padding:10px;display:flex;gap:8px;align-items:center}
+.bar div{flex:1;background:#fff;border-radius:20px;padding:10px 14px;color:#8696a0;font-size:13px}
+.chip{cursor:pointer;transition:.15s}.chip:hover{border-color:#94a3b8}
+.done{display:none;font-size:12.5px;font-weight:600;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:8px 10px}
+.doubt.ok .chips,.doubt.ok .why{display:none}.doubt.ok .done{display:block}.doubt.ok .q{color:var(--mut)}
+.more{display:block;padding:12px 18px;border-top:1px solid var(--line);font-weight:600;color:var(--blue);font-size:13px}
+.hoja td{padding:9px 18px}.hoja td:last-child{text-align:right;font-weight:700}
+.hoja .tot td{background:#fafbfd;font-weight:700}
+tr.flash td{animation:fl 1.2s}@keyframes fl{0%{background:#dcfce7}100%{background:transparent}}
+.demo{position:fixed;left:16px;bottom:16px;background:#111;color:#fff;font-size:12px;padding:8px 12px;border-radius:8px;opacity:.85}
+@media(max-width:900px){.ped tr:first-child{display:none}.ped tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line);padding:12px 16px;gap:4px 10px}.ped td{border:0;padding:0}.ped td:nth-child(2){grid-column:1/-1;grid-row:2}.ped td:nth-child(3){display:none}.ped td:nth-child(4){grid-column:2;grid-row:1}.hoja td,.hoja th{padding:9px 14px}.head h1{font-size:20px}.kpi b{font-size:24px}.app{grid-template-columns:1fr}.side{display:none}.main{grid-template-columns:1fr;padding:16px}.kpis{grid-template-columns:1fr 1fr}.phone{position:static}.hbtn{display:none}}
+
+/* ===== premium layer ===== */
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(37,211,102,.10),transparent 60%),radial-gradient(800px 500px at 30% 110%,rgba(37,99,235,.07),transparent 60%),#f3f5f9;-webkit-font-smoothing:antialiased}
+h1,h3,.kpi b,.logo{font-family:'Plus Jakarta Sans',Inter,sans-serif}
+.side{background:linear-gradient(180deg,#0b1324 0%,#0a1020 100%);position:relative;overflow:hidden;padding:24px 14px}
+.side:before{content:"";position:absolute;width:300px;height:300px;left:-120px;top:-120px;background:radial-gradient(closest-side,rgba(37,211,102,.25),transparent);pointer-events:none}
+.logo{font-size:17px;letter-spacing:-.01em;position:relative}
+.logo i{box-shadow:0 8px 20px -6px rgba(37,211,102,.7)}
+.side a{white-space:nowrap;font-size:13.5px;gap:10px;justify-content:flex-start;transition:.2s;color:#94a3b8;position:relative}
+.side a svg{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side a em{margin-left:auto}
+.side a:hover{background:rgba(255,255,255,.05);color:#fff}
+.side a.on{background:linear-gradient(90deg,rgba(37,211,102,.18),rgba(37,211,102,.04));color:#fff;box-shadow:inset 2px 0 0 #25d366}
+.side .bot{background:linear-gradient(160deg,rgba(37,211,102,.14),rgba(255,255,255,.03));border:1px solid rgba(37,211,102,.25);border-radius:16px;position:relative}
+.side .bot b{display:inline-flex;align-items:center;gap:8px}
+.side .bot b:before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.main{padding:28px 32px;gap:24px}
+.head h1{font-size:30px;letter-spacing:-.03em}
+.live{font-family:Inter,sans-serif;letter-spacing:0;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#166534;background:#dcfce7;border-radius:999px;padding:5px 12px;margin-left:12px;vertical-align:middle}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a;animation:pu 2s infinite}
+.btn{border-radius:12px;padding:10px 16px;transition:.2s;cursor:pointer}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px -12px rgba(15,23,42,.4)}
+.btn.p{background:linear-gradient(135deg,#0f172a,#1e293b)}
+.kpi{border-radius:20px;padding:20px 22px;position:relative;overflow:hidden;border:1px solid rgba(15,23,42,.06);box-shadow:0 1px 2px rgba(15,23,42,.04),0 20px 40px -30px rgba(15,23,42,.3);transition:.3s}
+.kpi:hover{transform:translateY(-3px)}
+.kpi b{font-size:38px;letter-spacing:-.04em;margin:8px 0 6px}
+.kpi .ki{position:absolute;right:18px;top:18px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#f1f5f9;color:#0f172a}
+.kpi .ki svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kpi svg.sp{position:absolute;right:0;bottom:0;width:55%;height:46px;opacity:.9}
+.kpi.hero{background:linear-gradient(140deg,#075e54 0%,#128c7e 55%,#25d366 130%);color:#fff;border:0;box-shadow:0 30px 60px -30px rgba(7,94,84,.8)}
+.kpi.hero span{color:rgba(255,255,255,.75)}.kpi.hero small{color:#bbf7d0}.kpi.hero .ki{background:rgba(255,255,255,.16);color:#fff}
+.kpi .ring{position:absolute;right:16px;bottom:14px;width:48px;height:48px}
+.card{border-radius:22px;border:1px solid rgba(15,23,42,.06);box-shadow:0 1px 2px rgba(15,23,42,.04),0 24px 48px -36px rgba(15,23,42,.35)}
+.card h3{font-size:16px;padding:18px 22px;letter-spacing:-.01em}
+th{padding:11px 22px}td{padding:14px 22px;transition:background .2s}
+tr:hover td{background:#fafcff}
+.doubt{padding:16px 22px}
+.chip{border-radius:10px;padding:7px 12px;transition:.2s}
+.chip:hover{transform:translateY(-1px);box-shadow:0 8px 16px -10px rgba(15,23,42,.35)}
+.hoja .ph{position:relative;height:120px;overflow:hidden}
+.hoja .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+.hoja .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,19,36,.85),rgba(11,19,36,.2))}
+.hoja .ph div{position:absolute;left:22px;bottom:16px;z-index:1;color:#fff}
+.hoja .ph b{display:block;font:800 20px 'Plus Jakarta Sans';letter-spacing:-.02em}
+.hoja .ph span{font-size:12.5px;opacity:.8}
+/* phone */
+.pwrap{position:sticky;top:20px}
+.pwrap:before{content:"";position:absolute;inset:8% -10% 8% -10%;background:radial-gradient(closest-side,rgba(37,211,102,.35),transparent);filter:blur(30px);z-index:-1}
+.phone{position:relative;background:linear-gradient(145deg,#3a3d44,#16181c 40%,#2b2e34);border-radius:52px;padding:11px;box-shadow:0 0 0 1.5px #55585f inset,0 50px 100px -30px rgba(15,23,42,.6)}
+.phone:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;border-radius:20px;z-index:3}
+.scr{border-radius:42px}
+.wah{padding:58px 16px 12px}
+.msgs>*{animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both}
+.msgs>*:nth-child(2){animation-delay:.3s}.msgs>*:nth-child(3){animation-delay:.9s}.msgs>*:nth-child(4){animation-delay:1.4s}.msgs>*:nth-child(5){animation-delay:1.9s}.msgs>*:nth-child(6){animation-delay:2.4s}.msgs>*:nth-child(7){animation-delay:2.9s}.msgs>*:nth-child(8){animation-delay:3.5s}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.shot .msgs>*{animation:none}
+@media(max-width:900px){body{overflow-x:hidden}.pwrap:before{inset:8% 0}.kpi .ki,.kpi .ring{display:none}.kpi svg.sp{width:70%;height:30px;opacity:.6}.main{padding:18px 16px}.kpi b{font-size:30px}.pwrap{position:static}.head h1{font-size:24px}.live{display:none}}
+/* lang switch */
+.app{overflow-x:clip}
+.side{padding-bottom:64px}
+.lsw{display:inline-flex;align-items:center;gap:2px;background:#fff;border:1px solid rgba(15,23,42,.08);border-radius:999px;padding:3px;font:600 11.5px Inter,sans-serif;letter-spacing:.04em;box-shadow:0 1px 2px rgba(15,23,42,.05);flex:0 0 auto}
+.lsw a,.lsw span{padding:4px 9px;border-radius:999px;color:var(--mut);text-decoration:none}
+.lsw a:hover{color:var(--ink)}
+.lsw span{background:var(--ink);color:#fff}
+.hr{display:flex;gap:12px;align-items:center}
+.nw,.hoja td.s,.hoja td:last-child,.btn{white-space:nowrap}
+.card h3{gap:14px}.card h3 span{text-align:right}
+@media(max-width:900px){.head{gap:12px;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side">
+  <div class="logo"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16v12H7l-3 3z"/></svg></i>Orders AI</div>
+  <a class="on"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>Today’s orders <em class="g">38</em></a>
+  <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/></svg>Open questions <em id="sB">3</em></a>
+  <a><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Conversations</a>
+  <a><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.3 2.6 3.5 5.5"/></svg>Customers</a>
+  <a><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8"/></svg>Products &amp; aliases</a>
+  <a><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg>Pick sheet</a>
+  <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1A2 2 0 1 1 7 5.3l.1.1a1.7 1.7 0 0 0 2.9-1.2V4a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4z"/></svg>Settings</a>
+  <div class="bot"><b>Bot is live</b><br>WhatsApp Cloud API connected<br>Last message: 2 min ago</div>
+ </aside>
+ <main class="main">
+  <div class="head"><div><h1>Today’s orders <span class="live">AI on duty</span></h1><p>Thursday · received 6 PM–8 AM</p></div>
+   <div class="hr"><div class="hbtn"><span class="btn">Export to Excel</span><span class="btn p">Print pick sheet</span></div><nav class="lsw" aria-label="Language"><a href="../pedidos-whatsapp-ia.html" hreflang="es" lang="es">ES</a><span aria-current="true">EN</span></nav></div></div>
+  <div class="kpis">
+   <div class="kpi hero"><span class="ki"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span>Orders received</span><b class="cnt" data-n="38">38</b><small>31 after hours</small><svg class="sp" viewBox="0 0 120 46" preserveAspectRatio="none"><defs><linearGradient id="gbbf7d0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bbf7d0" stop-opacity=".35"/><stop offset="1" stop-color="#bbf7d0" stop-opacity="0"/></linearGradient></defs><path d="M0 38 L15 33 L30 36 L45 26 L60 29 L75 18 L90 21 L105 10 L120 6 L120 46 L0 46Z" fill="url(#gbbf7d0)"/><path d="M0 38 L15 33 L30 36 L45 26 L60 29 L75 18 L90 21 L105 10 L120 6" fill="none" stroke="#bbf7d0" stroke-width="2"/></svg></div>
+   <div class="kpi"><span class="ki"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></span><span>Understood by AI</span><b id="kE" class="cnt" data-n="35">35</b><small>92% hands-free</small><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#e2e8f0" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-dasharray="86.7 94.2" transform="rotate(-90 18 18)"/></svg></div>
+   <div class="kpi"><span class="ki"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg></span><span>Needs human review</span><b id="kR">3</b><small class="a">Never guesses a detail</small></div>
+   <div class="kpi"><span class="ki"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Confirmed by customer</span><b class="cnt" data-n="33">33</b><small>via the ✅ Yes button</small><svg class="sp" viewBox="0 0 120 46" preserveAspectRatio="none"><defs><linearGradient id="g16a34a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a34a" stop-opacity=".35"/><stop offset="1" stop-color="#16a34a" stop-opacity="0"/></linearGradient></defs><path d="M0 38 L15 33 L30 36 L45 26 L60 29 L75 18 L90 21 L105 10 L120 6 L120 46 L0 46Z" fill="url(#g16a34a)"/><path d="M0 38 L15 33 L30 36 L45 26 L60 29 L75 18 L90 21 L105 10 L120 6" fill="none" stroke="#16a34a" stroke-width="2"/></svg></div>
+  </div>
+  <div class="left">
+   <div class="card ped"><h3>Structured orders <span>Updating live</span></h3>
+    <table><tr><th>Customer</th><th>Order as understood</th><th>Source</th><th>Status</th></tr>
+     <tr><td><div class="c">The Corner Tap</div><div class="s">10:47 PM</div></td><td>6 × Spring water 16.9 oz (24-pack)<br>6 × Cola 12 oz cans (case of 24) <span class="s">· +2 at 11:05 PM</span><br>2 × Lager 12 oz (case of 24)<br><span class="s">No amber ale · “the usual, minus the amber”</span></td><td><span class="src">🎤 Voice note</span></td><td><span class="st ok">Confirmed</span></td></tr>
+     <tr><td><div class="c">Marisol Kitchen</div><div class="s">11:10 PM</div></td><td>2 × Olive oil 1 gal<br>10 × Napkins 12×12 in (pack of 100)</td><td><span class="src">📷 Photo of list</span></td><td><span class="st ok">Confirmed</span></td></tr>
+     <tr><td><div class="c">Central Café</div><div class="s">6:02 AM</div></td><td>Same as yesterday → 3 × Whole milk 1 gal (case of 4), 2 × Sugar 4 lb</td><td><span class="src">💬 Text</span></td><td><span class="st pend">Awaiting ✅</span></td></tr>
+     <tr id="rH"><td><div class="c">Lakeview Hotel</div><div class="s">7:15 AM</div></td><td id="tH">“The usual towels, the big ones” → 40×60 or 35×70?</td><td><span class="src">💬 Text</span></td><td><span class="st rev" id="eH">Review</span></td></tr>
+    </table><a class="more">View all 38 orders →</a>
+   </div>
+   <div class="card"><h3>Open questions <span>AI flags anything unclear</span></h3>
+    <div class="doubt"><div class="q">Lakeview Hotel · “the big” towels</div><div class="why">They’ve ordered both sizes over the last 3 months (5 and 4 times).</div><div class="chips"><span class="chip g">40×60 (most recent)</span><span class="chip">35×70</span><span class="chip">Ask the customer</span></div><div class="done"></div></div>
+    <div class="doubt"><div class="q">Ruiz Market · noisy voice note</div><div class="why">Low-confidence transcription on the quantity: “fifteen or fifty?”</div><div class="chips"><span class="chip g">15 (their avg: 12–18)</span><span class="chip">50</span><span class="chip">Play voice note</span></div><div class="done"></div></div>
+    <div class="doubt"><div class="q">Sol Tavern · “one of the tap vermouth”</div><div class="why">No catalog item by that name. Closest thing they buy: Sweet vermouth 5 L jug.</div><div class="chips"><span class="chip g">It’s Sweet vermouth 5 L jug</span><span class="chip">Ask the customer</span></div><div class="done"></div></div>
+   </div>
+   <div class="card hoja"><div class="ph"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80&auto=format&fit=crop" alt="Distribution warehouse"><div><b>Ready for delivery</b><span>Totals by product to load the trucks</span></div></div><h3>Tomorrow’s pick sheet <span>Auto-built at 8 AM</span></h3>
+    <table><tr><th>Product</th><th>Pack</th><th style="text-align:right">Total</th></tr>
+     <tr><td>Spring water 16.9 oz</td><td class="s">24-pack</td><td>84</td></tr>
+     <tr><td>Cola 12 oz cans</td><td class="s">case of 24</td><td>47</td></tr>
+     <tr><td>Lager 12 oz</td><td class="s">case of 24</td><td>36</td></tr>
+     <tr><td>Whole milk 1 gal</td><td class="s">case of 4</td><td>29</td></tr>
+     <tr><td>Napkins 12×12 in</td><td class="s">pack of 100</td><td>22</td></tr>
+     <tr class="tot"><td colspan="3" style="white-space:normal"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left"><span>38 orders · 24 unique products</span><span class="btn" style="padding:5px 10px">Download Excel</span></div></td></tr>
+    </table></div>
+   </div>
+  <div class="pwrap"><div class="phone"><div class="scr">
+   <div class="wah"><div class="av">CT</div><div><b>The Corner Tap</b><small>online</small></div></div>
+   <div class="msgs">
+    <span class="day">TODAY</span>
+    <div class="m in"><div class="audio"><i><svg width="12" height="12" viewBox="0 0 10 10" fill="#fff"><path d="M2 1l7 4-7 4z"/></svg></i><div class="wave"></div><span style="font-size:11px;color:#667781">0:09</span></div>
+     <div class="tr">“Hey, send me the usual but skip the amber ale, I’ve still got some left.”</div><time>10:47 PM</time></div>
+    <span class="ai">AI · customer history · <b>97% confidence</b></span>
+    <div class="m out sum"><b>Here’s your order for tomorrow:</b>
+     <ul><li>6 × Spring water 16.9 oz <span class="nw">(24-pack)</span></li><li>4 × Cola 12 oz cans (case of 24)</li><li>2 × Lager 12 oz (case of 24)</li></ul>
+     <span style="color:#54656f;font-size:12.5px">Skipped: amber ale (as requested).</span><time>10:47 PM ✓✓</time></div>
+    <div class="wbtns"><span>✅ Yes</span><span>✏️ Edit</span></div>
+    <div class="m in">✅ Yes<time>10:48 PM</time></div>
+    <div class="m in">Oh and add 2 more cola please<time>11:05 PM</time></div>
+    <div class="m out">Done, updated: <b>6 × Cola 12 oz cans</b>. Your order goes out on tomorrow’s first route. 🚚<time>11:05 PM ✓✓</time></div>
+   </div>
+   <div class="bar"><div>Message</div></div>
+  </div></div></div>
+ </main>
+</div>
+<div class="demo">Design sample · fictional data</div>
+<script>
+let r=3,e=35;
+const msg={'40×60 (most recent)':'Resolved: 40×60. Saved as this customer’s “big” towels for next time.','35×70':'Resolved: 35×70. Saved as this customer’s “big” towels for next time.','15 (their avg: 12–18)':'Resolved: 15 units.','50':'Resolved: 50 units. Warehouse notified since it’s outside their average.','It’s Sweet vermouth 5 L jug':'Resolved: “tap vermouth” is now an alias for Sweet vermouth 5 L jug.','Ask the customer':'Sent: we asked the customer on WhatsApp. Their reply will show up here.','Play voice note':null};
+document.querySelectorAll('.doubt').forEach((d,i)=>d.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+ const t=c.textContent;if(msg[t]===null){c.textContent='▶ Playing… “fifteen cases”';return}
+ if(d.classList.contains('ok'))return;d.querySelector('.done').textContent='✓ '+msg[t];d.classList.add('ok');
+ if(!t.startsWith('Ask')){r--;e++;document.getElementById('kE').textContent=e}else r--;
+ document.getElementById('kR').textContent=r;document.getElementById('sB').textContent=r;
+ if(i==0&&!t.startsWith('Ask')){document.getElementById('tH').innerHTML='8 × Bath towel '+t.split(' ')[0]+' in (pack of 10) <span class="s">· resolved by you</span>';const x=document.getElementById('eH');x.className='st pend';x.textContent='Awaiting ✅';const row=document.getElementById('rH');row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash')}
+}));
+</script>
+<script>
+(function(){if(location.search.includes('shot')||navigator.webdriver){document.body.classList.add('shot');return}
+document.querySelectorAll('.cnt').forEach(n=>{const t=+n.dataset.n;let i=0;const f=()=>{i++;n.textContent=Math.round(t*i/40);if(i<40)requestAnimationFrame(f)};f()})})();
+</script>
+</body>
+</html>

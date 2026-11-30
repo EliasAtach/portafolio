@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alba Dental · Dental Clinic Brand Identity · Sample</title>
+<meta name="description" content="Brand identity for a dental clinic: animated logo, color palette, typography, logo versions, misuse rules, and applications across reception, scrubs, booking app, welcome kit, social media, and appointment card.">
+<meta name="theme-color" content="#0f3b3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--pino:#0f3b3a;--menta:#7fd3c0;--agua:#dff3ee;--perla:#f7f9f8;--coral:#ff8a6b;--arena:#efe9df;--mut:#5f716f;--line:rgba(15,59,58,.13);--fd:'Plus Jakarta Sans',system-ui,sans-serif;--fs:'Instrument Serif',Georgia,serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--perla);color:var(--pino);font:400 16.5px/1.6 var(--fd);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.w{width:min(1260px,100% - 80px);margin:0 auto}
+em{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.demo{background:var(--pino);color:var(--agua);font:400 11.5px var(--fm);letter-spacing:.08em;text-align:center;padding:8px 14px;text-transform:uppercase}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(247,249,248,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+.nav .brand{display:flex;align-items:center;gap:10px;font:700 19px var(--fd);letter-spacing:-.03em}
+.nav .brand svg{width:30px;height:30px}
+.nav ul{display:flex;gap:2px;list-style:none}
+.nav ul a{font:500 13.5px var(--fd);padding:8px 14px;border-radius:99px;color:#45605d;transition:.25s}
+.nav ul a:hover{background:var(--pino);color:#fff}
+
+.hero{padding:80px 0 90px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,var(--agua),transparent 65%);right:-20vw;top:-20vw}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative}
+.eyb{font:400 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px}
+.eyb:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--menta)}
+.hero h1{font:700 clamp(54px,7.4vw,120px)/.9 var(--fd);letter-spacing:-.055em;margin:26px 0}
+.hero h1 em{color:#1b8a77;font-size:1.08em}
+.hero p{font-size:18.5px;color:#3d5654;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chips span{font:400 12px var(--fm);border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:#45605d;background:#fff}
+.stage{position:relative;aspect-ratio:1;border-radius:40px;background:#fff;display:grid;place-items:center;border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(15,59,58,.5);overflow:hidden}
+.stage .sun{position:absolute;inset:16%;border-radius:50%;background:linear-gradient(180deg,var(--agua),#fff 70%)}
+.stage .mk{width:54%;position:relative;z-index:2;overflow:visible}
+.stage .grid-ov{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none;z-index:3}
+.stage.gr .grid-ov{opacity:1}
+.stage .ctl{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;z-index:4}
+.seg{display:flex;background:var(--agua);border-radius:99px;padding:4px}
+.seg button{font:400 12px var(--fm);padding:7px 12px;border-radius:99px;color:#45605d}
+.seg button.on{background:var(--pino);color:#fff}
+.pill{font:400 12px var(--fm);padding:8px 13px;border-radius:99px;background:var(--agua);color:#45605d;transition:.25s}
+.pill:hover{background:var(--coral);color:#fff}
+/* logo anim: tooth outline draws, sunrise arc rises, spark pops */
+.mk .tooth{fill:none;stroke:var(--pino);stroke-width:9;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:620;stroke-dashoffset:620;transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1)}
+.mk .rise{transform:translateY(30px);opacity:0;transition:transform 1s .9s cubic-bezier(.2,.8,.2,1),opacity .6s .9s}
+.mk .spark{transform-origin:150px 52px;transform:scale(0) rotate(-45deg);transition:transform .7s 1.6s cubic-bezier(.3,1.6,.5,1)}
+.mk.play .tooth{stroke-dashoffset:0}
+.mk.play .rise{transform:none;opacity:1}
+.mk.play .spark{transform:none}
+.mk.play .spark.tw{animation:tw 2.4s 2.4s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.7) rotate(20deg)}}
+
+section.s{padding:110px 0;border-top:1px solid var(--line)}
+.sh2{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:50px}
+.sh2 h2{font:700 clamp(40px,5vw,72px)/.94 var(--fd);letter-spacing:-.05em}
+.sh2 h2 em{color:#1b8a77}
+.sh2 p{color:var(--mut);max-width:470px;justify-self:end}
+.num{font:400 12px var(--fm);color:#1b8a77;letter-spacing:.12em;display:block;margin-bottom:14px;text-transform:uppercase}
+
+.cpt{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cpt div{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px}
+.cpt svg{width:72px;height:72px;margin-bottom:22px}
+.cpt h3{font:700 22px/1.15 var(--fd);letter-spacing:-.03em;margin-bottom:8px}
+.cpt p{color:var(--mut);font-size:15.5px}
+
+.pal{display:grid;grid-template-columns:1.6fr 1.3fr 1fr 1fr 1fr 1fr;gap:10px}
+.sw{border-radius:26px;min-height:250px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;position:relative;border:1px solid rgba(0,0,0,.05);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sw:hover{transform:translateY(-6px)}
+.sw b{font:700 20px var(--fd);letter-spacing:-.03em}
+.sw span{font:400 11px var(--fm);opacity:.8;margin-top:3px;display:block}
+.sw .cp{position:absolute;top:14px;right:14px;opacity:0;transition:.3s;background:rgba(255,255,255,.35);padding:3px 8px;border-radius:99px}
+.sw:hover .cp{opacity:1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);opacity:0;visibility:hidden;background:var(--pino);color:#fff;padding:11px 18px 11px 11px;border-radius:99px;display:flex;align-items:center;gap:10px;font:600 13.5px var(--fd);z-index:90;transition:.45s cubic-bezier(.2,.8,.2,1)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast i{width:22px;height:22px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.35)}
+
+.typ{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.tbox{background:#fff;border:1px solid var(--line);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.tbox .nm{display:flex;justify-content:space-between;font:400 11px var(--fm);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.spec{font:700 clamp(40px,4.4vw,66px)/.98 var(--fd);letter-spacing:-.05em;min-height:2em;word-break:break-word}
+.spec em{color:#1b8a77}
+.tbox input{font:400 15px var(--fd);padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--perla);color:var(--pino);outline:none}
+.tbox input:focus{border-color:var(--pino)}
+.scale{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.scale div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.scale small{font:400 11px var(--fm);color:var(--mut)}
+
+.ver{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vc{aspect-ratio:1;border-radius:26px;display:grid;place-items:center;position:relative;border:1px solid var(--line)}
+.vc svg{width:48%}
+.vc.h svg{width:82%}
+.vc .lab{position:absolute;left:16px;bottom:14px;font:400 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.wrong{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wr{aspect-ratio:1;border-radius:26px;display:grid;place-items:center;position:relative;background:#fff;border:1px solid var(--line);overflow:hidden}
+.wr svg.l{width:48%}
+.wr:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),#e2452a calc(50% - 1px),#e2452a calc(50% + 1px),transparent calc(50% + 1px))}
+.wr .lab{position:absolute;left:16px;bottom:14px;font:400 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#c8361e;z-index:2}
+
+.apps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.ap{border-radius:30px;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--agua)}
+.ap .tag{position:absolute;left:16px;top:16px;z-index:6;font:400 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.95);color:var(--pino);padding:6px 11px;border-radius:99px}
+.ap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a-rc{grid-column:span 8;aspect-ratio:1.6;align-self:start}
+.a-un{grid-column:span 4;align-self:stretch;min-height:420px}
+.a-app{grid-column:span 4;background:var(--pino);padding:70px 20px 0;display:flex;justify-content:center;align-items:flex-end;min-height:540px}
+.a-kit{grid-column:span 8;background:var(--arena);padding:60px 20px 20px;display:grid;place-items:center;min-height:540px}
+.a-ig{grid-column:span 6;background:var(--agua);padding:70px 30px 34px;display:grid;place-items:center}
+.a-ct{grid-column:span 6;background:var(--coral);padding:70px 30px 34px;display:grid;place-items:center}
+
+/* reception wall sign over clinic photo */
+.a-rc .wall{position:absolute;left:58.5%;top:27%;width:20%;transform:translate(-50%,-50%);z-index:3;background:rgba(255,255,255,.88);border-radius:10px;padding:2.2% 2.4%;box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}
+.a-rc .wall svg{width:100%}
+.a-rc .vinyl{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:2}
+/* scrubs */
+.a-un .emb{position:absolute;left:62.8%;top:65%;width:24%;aspect-ratio:1.55;transform:translate(-50%,-50%) rotate(-3deg);z-index:3;background:#6b82e2;border-radius:30%;box-shadow:0 0 14px 12px #6b82e2;display:grid;place-items:center;padding:4%}
+.a-un .emb svg{width:100%;opacity:.95;filter:drop-shadow(0 1px 0 rgba(0,0,0,.18))}
+
+/* app */
+.phone{width:100%;max-width:280px;aspect-ratio:9/18.5;border-radius:38px 38px 0 0;background:#0a0a0a;padding:9px 9px 0;box-shadow:0 -10px 60px -10px rgba(0,0,0,.6)}
+.phone .scr{width:100%;height:100%;border-radius:30px 30px 0 0;overflow:hidden;background:var(--perla);padding:30px 16px 0;font-family:var(--fd)}
+.phone .hi{display:flex;justify-content:space-between;align-items:center}
+.phone .hi svg{width:28px}
+.phone .hi small{font:400 10px var(--fm);color:var(--mut)}
+.phone h6{font:700 22px/1.05 var(--fd);letter-spacing:-.04em;margin:16px 0 12px}
+.phone h6 em{color:#1b8a77}
+.phone .nx{background:var(--pino);color:#fff;border-radius:18px;padding:14px;display:grid;gap:4px}
+.phone .nx small{font:400 9.5px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--menta)}
+.phone .nx b{font:700 16px var(--fd)}
+.phone .nx span{font-size:11.5px;opacity:.8}
+.phone .cal{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:14px 0}
+.phone .cal button{border-radius:12px;background:#fff;border:1px solid var(--line);padding:6px 0;font:600 13px var(--fd);display:grid;justify-items:center;gap:1px;transition:.2s}
+.phone .cal button small{font:400 9px var(--fm);color:var(--mut)}
+.phone .cal button.on{background:var(--menta);border-color:var(--menta)}
+.phone .hrs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.phone .hrs button{border-radius:10px;border:1px solid var(--line);background:#fff;font:500 11.5px var(--fm);padding:7px 0;transition:.2s}
+.phone .hrs button.on{background:var(--pino);color:#fff;border-color:var(--pino)}
+.phone .hrs button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+.phone .go{margin-top:12px;width:100%;background:var(--coral);color:#fff;font:700 13px var(--fd);padding:12px;border-radius:14px}
+
+/* kit */
+.kit{width:100%;max-width:680px}
+
+/* ig */
+.igp{width:100%;max-width:360px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,59,58,.5);font-family:var(--fd)}
+.igp .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;font:600 13px var(--fd)}
+.igp .hd .av{width:30px;height:30px;border-radius:50%;background:var(--agua);display:grid;place-items:center}
+.igp .hd .av svg{width:20px}
+.igp .hd small{display:block;font:400 11px var(--fd);color:#888}
+.igp .sq{aspect-ratio:4/5;position:relative;overflow:hidden;background:var(--agua)}
+.igp .sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.igp .sq .ov{position:absolute;left:14px;right:14px;bottom:14px;background:#fff;border-radius:18px;padding:16px}
+.igp .sq .ov small{font:400 10px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#1b8a77}
+.igp .sq .ov b{display:block;font:700 22px/1.05 var(--fd);letter-spacing:-.04em;margin-top:6px}
+.igp .sq .ov b em{color:#1b8a77}
+.igp .tx{padding:10px 12px 12px;font-size:12.5px;line-height:1.45}
+
+/* appointment card */
+.ac{width:100%;max-width:420px;aspect-ratio:1.7;border-radius:20px;background:#fff;display:grid;grid-template-columns:1fr 1.2fr;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.ac .l{background:var(--pino);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:20px}
+.ac .l svg{width:52px}
+.ac .l b{font:700 18px/1.1 var(--fd);letter-spacing:-.03em}
+.ac .l b em{color:var(--menta)}
+.ac .r{padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.ac .r small{font:400 9.5px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ac .r .ln{border-bottom:1px dashed #c8d4d2;padding:6px 0;font:500 13px var(--fd)}
+.ac .r .ln span{font:400 10px var(--fm);color:var(--mut);display:block}
+
+.fin{padding:140px 0 100px;text-align:center;background:var(--pino);color:#fff}
+.fin svg{width:100px;margin:0 auto 30px}
+.fin h2{font:700 clamp(44px,6.6vw,104px)/.92 var(--fd);letter-spacing:-.055em}
+.fin h2 em{color:var(--menta)}
+.fin p{color:#a7c7c2;max-width:540px;margin:24px auto 0}
+.fin .del{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:34px}
+.fin .del span{font:400 12px var(--fm);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:8px 13px;color:#d4e8e4}
+footer{background:var(--pino);color:#7fa29d;border-top:1px solid rgba(255,255,255,.08);padding:24px 0 32px;font:400 11.5px var(--fm)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.lang{display:flex;align-items:center;gap:2px;font:500 11px var(--fm);letter-spacing:.08em;border:1px solid var(--line);border-radius:99px;padding:3px;background:#fff;flex:none}
+.lang a,.lang b{padding:5px 10px;border-radius:99px;font-weight:500;transition:.25s}
+@media (min-width:641px) and (max-width:1020px){.nav ul a{padding:8px 8px;font-size:12.5px}}
+.lang a{color:#45605d}
+.lang a:hover{background:var(--agua)}
+.lang b{background:var(--pino);color:#fff}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+ .hero .w,.sh2,.typ{grid-template-columns:1fr}
+ .stage{max-width:520px;width:100%}
+ .sh2 p{justify-self:start}
+ .cpt{grid-template-columns:1fr}
+ .pal{grid-template-columns:repeat(3,1fr)}
+ .ver,.wrong{grid-template-columns:1fr 1fr}
+ .a-rc,.a-kit,.a-ig,.a-ct{grid-column:span 12}
+ .a-un,.a-app{grid-column:span 6}
+}
+@media (max-width:640px){
+ .w{width:calc(100% - 32px)}
+ .nav ul{display:none}
+ .hero{padding:50px 0 70px}
+ .hero p{font-size:16.5px}
+ section.s{padding:80px 0}
+ .pal{grid-template-columns:1fr 1fr}
+ .sw{min-height:150px}
+ .tbox{padding:22px}
+ .a-un,.a-app{grid-column:span 12}
+ .a-un{min-height:0;aspect-ratio:.9}
+ .a-app{min-height:520px}
+ .a-kit{min-height:0;padding:56px 8px 10px}
+ .a-ig,.a-ct{padding:62px 16px 26px}
+ .fin{padding:100px 0 70px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"><i id="toasti"></i><span id="toastt"></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- symbol: tooth with sunrise inside and spark -->
+  <symbol id="iso" viewBox="0 0 200 200">
+   <path d="M100 52 C82 36 44 34 40 70 C36 102 52 120 56 150 C60 176 80 178 84 152 C88 132 92 122 100 122 C108 122 112 132 116 152 C120 178 140 176 144 150 C148 120 164 102 160 70 C156 34 118 36 100 52 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
+   <path d="M68 104 A32 32 0 0 1 132 104 Z" fill="var(--sun,#7fd3c0)"/>
+   <path d="M150 34 L154 48 L168 52 L154 56 L150 70 L146 56 L132 52 L146 48 Z" fill="var(--sp,#ff8a6b)"/>
+  </symbol>
+  <symbol id="logo" viewBox="0 0 560 160">
+   <use href="#iso" x="0" y="0" width="160" height="160"/>
+   <text x="172" y="100" font-family="Plus Jakarta Sans" font-weight="700" font-size="76" letter-spacing="-4" fill="currentColor">alba</text>
+   <text x="342" y="100" font-family="Instrument Serif" font-style="italic" font-size="78" fill="var(--sub2,#1b8a77)">dental</text>
+   <text x="176" y="138" font-family="JetBrains Mono" font-size="14" letter-spacing="4" fill="var(--sub,#5f716f)">SMILES THAT RISE &amp; SHINE</text>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="demo">Design sample · fictional dental clinic</div>
+
+<nav class="nav"><div class="w">
+ <a class="brand" href="#top"><svg viewBox="0 0 200 200"><use href="#iso"/></svg>alba dental</a>
+ <ul><li><a href="#concepto">Concept</a></li><li><a href="#paleta">Palette</a></li><li><a href="#tipografia">Typography</a></li><li><a href="#versiones">Versions</a></li><li><a href="#aplicaciones">Applications</a></li></ul>
+ <div class="lang" aria-label="Language"><a href="../identidad-dental.html" hreflang="es" lang="es">ES</a><b aria-current="true">EN</b></div>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="w">
+  <div class="rv in">
+   <span class="eyb">Brand identity · Dental clinic</span>
+   <h1>A trip to the dentist, <em>minus the fear.</em></h1>
+   <p>Alba Dental is a general, orthodontic, and cosmetic dentistry practice in Austin, Texas. Its brand had to do the opposite of what people expect from a dentist: feel calm, bright, and warm from the very first text.</p>
+   <div class="chips"><span>Animated logo</span><span>Palette</span><span>Typography</span><span>Reception</span><span>Scrubs</span><span>Booking app</span><span>Welcome kit</span><span>Social</span></div>
+  </div>
+  <div class="stage rv in" id="stage">
+   <div class="sun"></div>
+   <svg class="mk" id="mk" viewBox="0 0 200 200" aria-label="Alba Dental symbol">
+    <defs><clipPath id="tc"><path d="M100 52 C82 36 44 34 40 70 C36 102 52 120 56 150 C60 176 80 178 84 152 C88 132 92 122 100 122 C108 122 112 132 116 152 C120 178 140 176 144 150 C148 120 164 102 160 70 C156 34 118 36 100 52 Z"/></clipPath></defs>
+    <g clip-path="url(#tc)"><path class="rise" d="M68 104 A32 32 0 0 1 132 104 Z" fill="#7fd3c0"/></g>
+    <path class="tooth" d="M100 52 C82 36 44 34 40 70 C36 102 52 120 56 150 C60 176 80 178 84 152 C88 132 92 122 100 122 C108 122 112 132 116 152 C120 178 140 176 144 150 C148 120 164 102 160 70 C156 34 118 36 100 52 Z"/>
+    <path class="spark tw" d="M150 34 L154 48 L168 52 L154 56 L150 70 L146 56 L132 52 L146 48 Z" fill="#ff8a6b"/>
+   </svg>
+   <svg class="grid-ov" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#1b8a77" stroke-width=".4" stroke-dasharray="2 2" transform="translate(46 46) scale(.54)"><line x1="100" y1="0" x2="100" y2="200"/><line x1="0" y1="96" x2="200" y2="96"/><circle cx="100" cy="96" r="38"/><circle cx="70" cy="72" r="30"/><circle cx="130" cy="72" r="30"/><line x1="0" y1="52" x2="200" y2="52"/><line x1="0" y1="122" x2="200" y2="122"/><rect x="40" y="34" width="120" height="142"/></g></svg>
+   <div class="ctl"><div class="seg"><button class="on" data-v="logo">Logo</button><button data-v="grid">Grid</button></div><button class="pill" id="replay">↻ Replay</button></div>
+  </div>
+ </div>
+</header>
+
+<section class="s" id="concepto"><div class="w">
+ <div class="sh2 rv"><div><span class="num">01 · Concept</span><h2>A tooth at <em>first light.</em></h2></div><p>“Alba” means the first light of dawn. The symbol places a rising sun inside a tooth: a fresh start, with a healthy smile.</p></div>
+ <div class="cpt">
+  <div class="rv"><svg viewBox="0 0 72 72"><path d="M36 20 C29 14 16 14 14 27 C13 38 19 45 20 55 C22 64 29 64 30 55 C31 48 33 44 36 44 C39 44 41 48 42 55 C43 64 50 64 52 55 C53 45 59 38 58 27 C56 14 43 14 36 20 Z" fill="none" stroke="#0f3b3a" stroke-width="3.5" stroke-linejoin="round"/></svg><h3>The tooth</h3><p>A soft, rounded line with no clinical edges. Instantly recognizable, even at the smallest sizes.</p></div>
+  <div class="rv"><svg viewBox="0 0 72 72"><path d="M14 46 A22 22 0 0 1 58 46 Z" fill="#7fd3c0"/><line x1="8" y1="46" x2="64" y2="46" stroke="#0f3b3a" stroke-width="3"/></svg><h3>The sunrise</h3><p>The mint half-circle is a rising sun: light, calm, and a new beginning.</p></div>
+  <div class="rv"><svg viewBox="0 0 72 72"><path d="M36 10 L41 31 L62 36 L41 41 L36 62 L31 41 L10 36 L31 31 Z" fill="#ff8a6b"/></svg><h3>The spark</h3><p>The coral sparkle is a fresh, clean smile. On social and in the app, it celebrates every finished treatment.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="paleta"><div class="w">
+ <div class="sh2 rv"><div><span class="num">02 · Palette</span><h2>Fresh, <em>never cold.</em></h2></div><p>Deep pine green builds trust; mint and aqua bring freshness; coral adds human warmth. None of that hospital white and blue. Tap a color to copy it.</p></div>
+ <div class="pal rv">
+  <button class="sw" data-hex="#0F3B3A" style="background:#0f3b3a;color:#fff"><span class="cp">Copy</span><b>Pine</b><span>#0F3B3A · primary</span></button>
+  <button class="sw" data-hex="#7FD3C0" style="background:#7fd3c0;color:#0f3b3a"><span class="cp">Copy</span><b>Mint</b><span>#7FD3C0</span></button>
+  <button class="sw" data-hex="#FF8A6B" style="background:#ff8a6b;color:#fff"><span class="cp">Copy</span><b>Coral</b><span>#FF8A6B</span></button>
+  <button class="sw" data-hex="#DFF3EE" style="background:#dff3ee;color:#0f3b3a"><span class="cp">Copy</span><b>Aqua</b><span>#DFF3EE</span></button>
+  <button class="sw" data-hex="#EFE9DF" style="background:#efe9df;color:#0f3b3a"><span class="cp">Copy</span><b>Sand</b><span>#EFE9DF</span></button>
+  <button class="sw" data-hex="#F7F9F8" style="background:#f7f9f8;color:#0f3b3a"><span class="cp">Copy</span><b>Pearl</b><span>#F7F9F8</span></button>
+ </div>
+</div></section>
+
+<section class="s" id="tipografia"><div class="w">
+ <div class="sh2 rv"><div><span class="num">03 · Typography</span><h2>Clear and <em>friendly.</em></h2></div><p>Plus Jakarta Sans does the heavy lifting: rounded, modern, and highly legible on screens. Instrument Serif Italic for the words that should feel gentle. Type below to try it.</p></div>
+ <div class="typ">
+  <div class="tbox rv"><div class="nm"><span>Plus Jakarta Sans · Bold</span><span>Headlines</span></div>
+   <div class="spec" id="sp">Your cleaning, <em>pain-free.</em></div>
+   <input id="tin" placeholder="Type here to test the typeface…" maxlength="44">
+  </div>
+  <div class="tbox rv"><div class="nm"><span>Jakarta · Instrument · Mono</span><span>Body &amp; data</span></div>
+   <p style="font-size:16.5px;color:#3d5654">General dentistry, clear aligners, and cosmetic care for the whole family, with straight answers and no surprise bills.</p>
+   <div class="scale">
+    <div><span style="font:700 30px var(--fd);letter-spacing:-.05em">Headline</span><small>Jakarta 700</small></div>
+    <div><span style="font:italic 400 24px var(--fs)">A warm word</span><small>Instrument Italic</small></div>
+    <div><span style="font:400 15.5px var(--fd)">Body copy</span><small>Jakarta 400</small></div>
+    <div><span style="font:400 13px var(--fm)">Thu Dec 4 · 10:30 AM</span><small>JetBrains Mono</small></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="versiones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">04 · Versions</span><h2>Always <em>recognizable.</em></h2></div><p>Horizontal lockup for signage, web, and stationery; the symbol alone for the app, social, scrubs, and the welcome kit.</p></div>
+ <div class="ver">
+  <div class="vc h rv" style="background:#fff"><svg viewBox="0 0 560 160" style="color:#0f3b3a"><use href="#logo"/></svg><span class="lab">Primary</span></div>
+  <div class="vc rv" style="background:#0f3b3a;color:#fff"><svg viewBox="0 0 200 200" style="color:#fff"><use href="#iso"/></svg><span class="lab">Reversed</span></div>
+  <div class="vc rv" style="background:#7fd3c0;color:#0f3b3a"><svg viewBox="0 0 200 200" style="color:#0f3b3a;--sun:#fff"><use href="#iso"/></svg><span class="lab">On mint</span></div>
+  <div class="vc rv" style="background:#efe9df"><svg viewBox="0 0 200 200" style="color:#0f3b3a;--sun:#0f3b3a;--sp:#0f3b3a"><use href="#iso"/></svg><span class="lab">One color</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="usos"><div class="w">
+ <div class="sh2 rv"><div><span class="num">05 · Don’ts</span><h2>Keep it <em>smiling.</em></h2></div><p>Four rules so the brand looks the same in the office, in the app, and in every message.</p></div>
+ <div class="wrong">
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#0f3b3a;transform:scaleX(1.5)"><use href="#iso"/></svg><span class="lab">Don’t stretch</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#1d4fc4;--sun:#4f8ef7;--sp:#1d4fc4"><use href="#iso"/></svg><span class="lab">No hospital blue</span></div>
+  <div class="wr rv" style="background:#7fd3c0"><svg class="l" viewBox="0 0 200 200" style="color:#8fdccb;--sun:#7fd3c0;--sp:#9ae2d2"><use href="#iso"/></svg><span class="lab">No low contrast</span></div>
+  <div class="wr rv"><svg class="l" viewBox="0 0 200 200" style="color:#0f3b3a;transform:rotate(180deg)"><use href="#iso"/></svg><span class="lab">Don’t flip</span></div>
+ </div>
+</div></section>
+
+<section class="s" id="aplicaciones"><div class="w">
+ <div class="sh2 rv"><div><span class="num">06 · Applications</span><h2>The brand, <em>at every visit.</em></h2></div><p>From the lobby sign to the booking app, every touchpoint feels equally at ease.</p></div>
+ <div class="apps">
+
+  <div class="ap a-rc rv"><span class="tag">Office · wall sign</span>
+   <img src="https://images.unsplash.com/photo-1609207825181-52d3214556dd?w=1600&h=1000&fit=crop&q=80" alt="Bright dental office">
+   <div class="wall"><svg viewBox="0 0 560 160" style="color:#0f3b3a"><use href="#logo"/></svg></div>
+  </div>
+
+  <div class="ap a-un rv"><span class="tag">Embroidered scrubs</span>
+   <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=900&h=1100&fit=crop&q=80" alt="Dental specialist in scrubs">
+   <div class="emb"><svg viewBox="0 0 200 250" style="color:#fff;--sun:#dff3ee;--sp:#fff"><use href="#iso" x="30" y="0" width="140" height="140"/><text x="100" y="186" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="40" fill="#fff" letter-spacing="-1">alba</text><text x="100" y="226" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="36" fill="#dff3ee">dental</text></svg></div>
+  </div>
+
+  <div class="ap a-app rv"><span class="tag">Booking app · try it</span>
+   <div class="phone"><div class="scr">
+    <div class="hi"><svg viewBox="0 0 200 200" style="color:#0f3b3a"><use href="#iso"/></svg><small>Hi, Danielle</small></div>
+    <h6>When can we <em>see you?</em></h6>
+    <div class="nx"><small>Next visit</small><b id="nxd">Thu Dec 4 · 10:30 AM</b><span>Teeth cleaning · Suite 2</span></div>
+    <div class="cal" id="cal"><button><small>Mon</small>1</button><button><small>Tue</small>2</button><button><small>Wed</small>3</button><button class="on"><small>Thu</small>4</button><button><small>Fri</small>5</button></div>
+    <div class="hrs" id="hrs"><button>9:00 AM</button><button class="on">10:30 AM</button><button disabled>12:00 PM</button><button>1:30 PM</button><button disabled>4:00 PM</button><button>5:30 PM</button></div>
+    <button class="go" id="go">Confirm visit</button>
+   </div></div>
+  </div>
+
+  <div class="ap a-kit rv"><span class="tag">Welcome kit</span>
+   <svg class="kit" viewBox="0 0 680 420" aria-label="Welcome kit with toothbrush, toothpaste, and box">
+    <ellipse cx="340" cy="390" rx="300" ry="18" fill="#0f3b3a" opacity=".12"/>
+    <!-- box -->
+    <path d="M60 170 L250 120 L420 170 L230 220 Z" fill="#7fd3c0"/>
+    <path d="M60 170 L230 220 V380 L60 330 Z" fill="#dff3ee"/>
+    <path d="M230 220 L420 170 V330 L230 380 Z" fill="#0f3b3a"/>
+    <g transform="translate(60 170) skewY(16.4)"><use href="#iso" x="40" y="22" width="90" height="90" style="color:#0f3b3a"/><text x="36" y="140" font-family="Plus Jakarta Sans" font-weight="700" font-size="22" letter-spacing="-1" fill="#0f3b3a">welcome</text></g>
+    <g transform="translate(230 220) skewY(-14.7)"><text x="30" y="62" font-family="Instrument Serif" font-style="italic" font-size="34" fill="#7fd3c0">alba</text><text x="30" y="88" font-family="JetBrains Mono" font-size="10" letter-spacing="2.4" fill="#dff3ee">CARE KIT</text><path d="M150 36 L153 46 L163 49 L153 52 L150 62 L147 52 L137 49 L147 46 Z" fill="#ff8a6b"/></g>
+    <!-- toothpaste -->
+    <g transform="rotate(-8 520 260)"><path d="M440 236 H600 L620 252 V268 L600 284 H440 Z" fill="#fff" stroke="#c9d8d5" stroke-width="2"/><rect x="600" y="248" width="34" height="24" rx="4" fill="#ff8a6b"/><path d="M440 236 V284" stroke="#0f3b3a" stroke-width="10"/><use href="#iso" x="456" y="240" width="40" height="40" style="color:#0f3b3a"/><text x="502" y="267" font-family="Plus Jakarta Sans" font-weight="700" font-size="18" letter-spacing="-.5" fill="#0f3b3a">alba</text><text x="548" y="267" font-family="Instrument Serif" font-style="italic" font-size="18" fill="#1b8a77">fresh</text></g>
+    <!-- toothbrush -->
+    <g transform="rotate(14 520 340)"><rect x="410" y="330" width="210" height="16" rx="8" fill="#0f3b3a"/><rect x="590" y="322" width="40" height="32" rx="6" fill="#dff3ee"/><g fill="#7fd3c0"><rect x="594" y="304" width="4" height="20"/><rect x="601" y="304" width="4" height="20"/><rect x="608" y="304" width="4" height="20"/><rect x="615" y="304" width="4" height="20"/><rect x="622" y="304" width="4" height="20"/></g><text x="430" y="342.5" font-family="JetBrains Mono" font-size="9" letter-spacing="2" fill="#7fd3c0">ALBA · SOFT</text></g>
+    <!-- card -->
+    <g transform="rotate(-4 560 120)"><rect x="470" y="70" width="170" height="104" rx="10" fill="#ff8a6b"/><text x="488" y="112" font-family="Plus Jakarta Sans" font-weight="700" font-size="17" fill="#fff">Welcome</text><text x="488" y="134" font-family="Plus Jakarta Sans" font-weight="700" font-size="17" fill="#fff">to Alba!</text><text x="488" y="158" font-family="JetBrains Mono" font-size="8.5" letter-spacing="1.2" fill="#fff">YOUR FIRST CLEANING IS ON US</text></g>
+   </svg>
+  </div>
+
+  <div class="ap a-ig rv"><span class="tag">Instagram post</span>
+   <div class="igp">
+    <div class="hd"><span class="av"><svg viewBox="0 0 200 200" style="color:#0f3b3a"><use href="#iso"/></svg></span><div>albadental<small>Dental clinic · Austin, TX</small></div></div>
+    <div class="sq"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=800&h=1000&fit=crop&q=80" alt="Person putting in a clear aligner">
+     <div class="ov"><small>Clear aligners</small><b>No one notices. <em>You will.</em></b></div></div>
+    <div class="tx"><b>albadental</b> Clear aligners with a free consultation. Book right from the app ✨</div>
+   </div>
+  </div>
+
+  <div class="ap a-ct rv"><span class="tag">Appointment card</span>
+   <div class="ac">
+    <div class="l"><svg viewBox="0 0 200 200" style="color:#fff"><use href="#iso"/></svg><b>No rush. <em>We’ll be ready.</em></b></div>
+    <div class="r"><small>Your next visit</small><div class="ln"><span>Date</span>Thu, Dec 4</div><div class="ln"><span>Time</span>10:30 AM</div><div class="ln"><span>Treatment</span>Teeth cleaning</div></div>
+   </div>
+  </div>
+
+ </div>
+</div></section>
+
+<section class="fin"><div class="w rv">
+ <svg viewBox="0 0 200 200" style="color:#fff"><use href="#iso"/></svg>
+ <h2>A practice patients <em>look forward to.</em></h2>
+ <p>Everything the brand needs to feel the same at the front desk, in the chair, in the app, and in every reminder.</p>
+ <div class="del"><span>Logo in SVG, PDF &amp; PNG</span><span>Brand guidelines</span><span>Signage</span><span>Scrubs</span><span>Social templates</span><span>Booking app design</span><span>Welcome kit</span></div>
+</div></section>
+
+<footer><div class="w"><span>Design sample · fictional dental clinic created for this portfolio</span><span>Photography: Unsplash</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mk=$('#mk');function play(){mk.classList.remove('play');void mk.getBoundingClientRect();setTimeout(()=>mk.classList.add('play'),60)}
+setTimeout(play,300);$('#replay').onclick=play;
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));$('#stage').classList.toggle('gr',b.dataset.v==='grid')});
+let tt;function toast(t,c){$('#toastt').textContent=t;$('#toasti').style.background=c;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),1900)}
+$$('.sw').forEach(s=>s.onclick=()=>{const h=s.dataset.hex;try{navigator.clipboard&&navigator.clipboard.writeText(h)}catch(e){}toast(h+' copied',h)});
+const sp=$('#sp'),orig=sp.innerHTML;$('#tin').oninput=e=>{const v=e.target.value.trim();if(!v){sp.innerHTML=orig;return}sp.textContent=v};
+const D=['Mon','Tue','Wed','Thu','Fri'];let day=3,hr='10:30 AM';
+function upd(){$('#nxd').textContent=`${D[day]} Dec ${day+1} · ${hr}`}
+$$('#cal button').forEach((b,i)=>b.onclick=()=>{$$('#cal button').forEach(x=>x.classList.toggle('on',x===b));day=i;upd()});
+$$('#hrs button').forEach(b=>b.onclick=()=>{if(b.disabled)return;$$('#hrs button').forEach(x=>x.classList.toggle('on',x===b));hr=b.textContent;upd()});
+$('#go').onclick=()=>toast(`Visit confirmed: ${D[day]}, Dec ${day+1} at ${hr}`,'#7fd3c0');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

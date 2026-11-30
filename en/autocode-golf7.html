@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarPlay for the VW Golf Mk7 · Design Sample</title>
+<meta name="description" content="Unlock Apple CarPlay and Android Auto on your Golf Mk7’s factory screen. No new head unit, no shop visit: activate it at home with a guided video call in under 10 minutes.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--bg2:#0a0b0f;--card:#101218;--line:rgba(255,255,255,.1);--txt:#f5f5f7;--mut:#86868b;--acc:#2997ff;--acc2:#0071e3;--cy:#5ac8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none;cursor:pointer}
+h1,h2,h3,h4,.disp{font-family:'Space Grotesk',sans-serif;letter-spacing:-.035em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);background:rgba(0,0,0,.55);border-bottom:1px solid var(--line)}
+nav .wrap{height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:9px;letter-spacing:-.02em}.logo b{font-weight:500}.logo i{width:26px;height:26px;border-radius:7px;background:#fff;display:grid;place-items:center}
+nav .l{display:flex;gap:30px;color:#c7c7cc;font-size:13.5px}
+nav .l a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc2);color:#fff;font-weight:600;padding:12px 22px;border-radius:999px;font-size:15px;transition:.25s;border:0;font-family:inherit}
+.btn:hover{background:var(--acc);transform:translateY(-1px)}
+.btn.sm{padding:8px 16px;font-size:13px}
+.lnk{color:var(--acc);font-size:16px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.lnk:hover{text-decoration:underline}
+.hero{padding:130px 0 0;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:50%;top:260px;width:1300px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(41,151,255,.28),rgba(41,151,255,.05) 60%,transparent);filter:blur(20px);pointer-events:none}
+.chip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:7px 14px;border-radius:999px;font-size:13px;color:#c7c7cc}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+h1{font-size:clamp(46px,6.4vw,104px);line-height:.92;margin:26px auto 22px;font-weight:700;max-width:1100px}
+h1 .gr{display:block;background:linear-gradient(90deg,#5ac8fa 0%,#2997ff 40%,#a78bfa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#a1a1a6;font-size:clamp(17px,1.6vw,22px);max-width:700px;margin:0 auto;line-height:1.45}
+.lead b{color:#fff;font-weight:600}
+.row{display:flex;gap:22px;margin-top:34px;justify-content:center;align-items:center;flex-wrap:wrap}
+.rating{display:inline-flex;gap:10px;align-items:center;margin-top:28px;color:var(--mut);font-size:14px}
+.rating b{color:#ffd166;letter-spacing:2px}
+.stage{perspective:1600px;margin-top:64px;position:relative}
+.screen{position:relative;max-width:1100px;margin:0 auto;border-radius:30px;overflow:hidden;transform:rotateX(var(--rx,22deg)) scale(var(--sc,.92));transform-origin:50% 0;box-shadow:0 80px 160px -40px rgba(41,151,255,.45),0 0 0 1px rgba(255,255,255,.12);will-change:transform;transition:transform .1s linear}
+.screen img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.screen .hl{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.7))}
+.float{position:absolute;display:flex;gap:12px;align-items:center;background:rgba(20,22,30,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px 16px;font-size:13px;text-align:left;box-shadow:0 20px 50px -20px rgba(0,0,0,.8);animation:fl 6s ease-in-out infinite}
+.float b{display:block;font-size:14px}.float span{color:#a1a1a6}
+.float .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:0 0 38px}
+.f1{left:-2%;top:22%}.f2{right:-2%;top:48%;animation-delay:-3s}.f3{left:8%;bottom:8%;animation-delay:-1.5s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.brands{padding:70px 0 30px;text-align:center;color:var(--mut);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.mq{overflow:hidden;margin-top:22px;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.mq .tr{display:flex;gap:64px;width:max-content;animation:mq 32s linear infinite}
+.mq span{font:700 26px 'Space Grotesk';color:#5a5a60;letter-spacing:-.02em;text-transform:none;white-space:nowrap}
+@keyframes mq{to{transform:translateX(calc(-50% - 32px))}}
+section{padding:130px 0;position:relative}
+.ey{color:var(--acc);font-size:14px;font-weight:600;letter-spacing:.02em}
+h2{font-size:clamp(38px,5.4vw,80px);line-height:1;margin:14px 0 18px;font-weight:700}
+h2 .m{color:var(--mut)}
+.sub{color:#a1a1a6;font-size:clamp(17px,1.4vw,21px);max-width:640px}
+.c{text-align:center}.c .sub{margin:0 auto}
+.ba{position:relative;margin-top:56px;border-radius:30px;overflow:hidden;aspect-ratio:16/8;user-select:none;cursor:ew-resize;border:1px solid var(--line);touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .bef{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.ba .bef img{filter:grayscale(.3) brightness(.85)}
+.ba .ln{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;transform:translateX(-1px);box-shadow:0 0 20px rgba(255,255,255,.6)}
+.ba .kn{position:absolute;top:50%;left:var(--p,50%);width:56px;height:56px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 10px 30px rgba(0,0,0,.5);font-weight:700}
+.ba .tg{position:absolute;top:22px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;backdrop-filter:blur(12px);background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18)}
+.ba .tg.a{left:22px}.ba .tg.b{right:22px;background:rgba(0,113,227,.75)}
+.bal{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.bal>div{border-radius:24px;border:1px solid var(--line);padding:26px 28px;background:var(--bg2)}
+.bal>div.after{background:linear-gradient(160deg,rgba(41,151,255,.14),var(--bg2));border-color:rgba(41,151,255,.35)}
+.bal h4{font-size:20px;margin-bottom:10px}
+.bal li{list-style:none;padding:8px 0;color:var(--mut);font-size:15.5px;display:flex;gap:10px}
+.bal li:before{content:"–";color:#555}
+.bal .after li{color:#e5e5ea}.bal .after li:before{content:"✓";color:var(--acc)}
+.chk{margin-top:56px;border-radius:32px;padding:40px;background:linear-gradient(160deg,#0d1424,#07090f);border:1px solid rgba(41,151,255,.25);box-shadow:0 60px 120px -60px rgba(41,151,255,.5);position:relative;overflow:hidden}
+.chk:before{content:"";position:absolute;right:-200px;top:-200px;width:500px;height:500px;border-radius:50%;background:radial-gradient(closest-side,rgba(41,151,255,.25),transparent)}
+.prog{display:flex;gap:8px;margin-bottom:28px;position:relative}
+.prog i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.prog i:after{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:.5s}
+.prog i.on:after{transform:none}
+.fs{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:14px;align-items:end;position:relative}
+.f label{display:block;font-size:12.5px;color:#a1a1a6;margin-bottom:8px;font-weight:600}
+.f select{width:100%;appearance:none;background:rgba(255,255,255,.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2386868b'/%3E%3C/svg%3E") right 16px center no-repeat;border:1px solid rgba(255,255,255,.14);color:var(--txt);font:500 15.5px Inter,sans-serif;padding:16px 38px 16px 16px;border-radius:14px;cursor:pointer;transition:.2s}
+.f select option{background:#111}
+.f select:hover{border-color:rgba(41,151,255,.6)}
+.f select:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fs .btn{height:54px;padding:0 28px;justify-content:center}
+.res{margin-top:22px;display:flex;gap:16px;align-items:center;border-radius:18px;padding:18px 20px;background:rgba(48,209,88,.1);border:1px solid rgba(48,209,88,.35);font-size:15.5px;position:relative;animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
+.res .i{width:40px;height:40px;border-radius:50%;background:#30d158;display:grid;place-items:center;flex:0 0 40px;color:#000;font-weight:800}
+.res b{color:#30d158}
+.res.no{background:rgba(255,159,10,.1);border-color:rgba(255,159,10,.4)}.res.no .i{background:#ff9f0a}.res.no b{color:#ff9f0a}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.st{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:34px 30px;position:relative;overflow:hidden;transition:.4s cubic-bezier(.2,.8,.2,1)}
+.st:hover{transform:translateY(-6px);border-color:rgba(41,151,255,.4)}
+.st .n{font:700 110px/1 'Space Grotesk';position:absolute;right:16px;top:6px;background:linear-gradient(180deg,rgba(41,151,255,.35),transparent 80%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.05em}
+.st .ic{width:50px;height:50px;border-radius:14px;background:rgba(41,151,255,.14);color:var(--acc);display:grid;place-items:center;margin-bottom:60px;position:relative}
+.st h4{font-size:24px;margin-bottom:8px}
+.st p{color:var(--mut);font-size:15.5px}
+.golf{padding:0 0 40px;position:relative;background:#000}
+.golf .pic{position:relative;height:clamp(440px,52vw,760px);overflow:hidden}
+.golf .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(var(--gs,1.12));will-change:transform}
+.golf .pic:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 35%)}
+.golf .wrap{position:relative;z-index:2;margin-top:-40px}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:1px solid rgba(255,255,255,.2)}
+.specs div{padding:24px 20px 0 0}
+.specs b{display:block;font:700 clamp(34px,3.6vw,54px)/1 'Space Grotesk';letter-spacing:-.03em}
+.specs span{color:#c7c7cc;font-size:14.5px}
+.rev{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin-top:56px}
+.rv{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;transition:.3s}
+.rv:hover{border-color:rgba(255,255,255,.25)}
+.rv.big{background:linear-gradient(160deg,#0e1a33,#07090f);border-color:rgba(41,151,255,.3)}
+.rv .s{color:#ffd166;letter-spacing:3px;font-size:14px}
+.rv p{font:500 21px/1.35 'Space Grotesk';letter-spacing:-.015em;margin-top:14px}
+.rv.big p{font-size:30px}
+.rv .who{display:flex;gap:12px;align-items:center;color:var(--mut);font-size:13.5px}
+.rv .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
+.g{display:flex;align-items:center;gap:14px;margin-top:30px;color:#a1a1a6;font-size:14px;justify-content:center}
+.g b{font:700 40px 'Space Grotesk';color:#fff}
+.faq{max-width:860px;margin:56px auto 0}
+details{border-bottom:1px solid var(--line);padding:24px 4px}
+summary{font:600 20px 'Space Grotesk';cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:0 0 32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font:400 22px Inter;transition:.3s}
+details[open] summary:after{transform:rotate(45deg);background:var(--acc2)}
+details p{color:#a1a1a6;margin-top:12px;font-size:16px;max-width:720px}
+.price{position:relative;border-radius:36px;padding:70px 60px;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;background:radial-gradient(800px 400px at 90% 0%,rgba(90,200,250,.45),transparent 60%),linear-gradient(120deg,#003a80,#0071e3 60%,#2997ff)}
+.price h2{margin:8px 0 14px;font-size:clamp(34px,4.4vw,60px)}
+.price .p{font:700 clamp(64px,8vw,110px)/1 'Space Grotesk';letter-spacing:-.05em}
+.price .p small{font:500 18px Inter;opacity:.8;letter-spacing:0;margin-left:6px}
+.price ul{list-style:none;margin:20px 0 28px;display:grid;gap:8px;font-size:15.5px}
+.price li:before{content:"✓  ";font-weight:700}
+.price .btn{background:#fff;color:#000;padding:16px 30px;font-size:16px}
+.price .btn:hover{background:#e8f2ff}
+footer{padding:44px 0;color:var(--mut);font-size:13px;border-top:1px solid var(--line);margin-top:110px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wa{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:30;box-shadow:0 10px 30px -8px rgba(37,211,102,.6);transition:.25s}
+.wa:hover{transform:scale(1.08)}
+.fade{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}.fade.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+.hero .wrap>*{animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+.hero .wrap>*:nth-child(2){animation-delay:.08s}.hero .wrap>*:nth-child(3){animation-delay:.16s}.hero .wrap>*:nth-child(4){animation-delay:.24s}.hero .wrap>*:nth-child(5){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.nr{display:flex;align-items:center;gap:12px}
+.lng{display:flex;align-items:center;gap:2px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:3px;font-size:12px;font-weight:600;letter-spacing:.04em}
+.lng a{padding:5px 10px;border-radius:999px;color:#c7c7cc;transition:.2s}
+.lng a:hover{color:#fff}
+.lng a[aria-current]{background:#fff;color:#000}
+@media(max-width:900px){
+ nav .l{display:none}
+ .bal,.steps,.rev{grid-template-columns:1fr}
+ .fs{grid-template-columns:1fr}
+ .specs{grid-template-columns:1fr 1fr;gap:10px}
+ .price{grid-template-columns:1fr;padding:44px 28px}
+ .price>div:last-child{text-align:left!important}
+ .float{display:none}
+}
+@media(max-width:600px){
+ .wrap{padding:0 20px}
+ section{padding:90px 0}
+ .hero{padding-top:110px}
+ .ba{aspect-ratio:4/5}
+ .chk{padding:24px;border-radius:26px}
+ .golf .pic img{object-position:52% 60%}
+ .rv.big p{font-size:24px}
+ .stage{margin-top:44px}.screen{border-radius:18px}
+ .st .ic{margin-bottom:34px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo"><i><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 12 Q7 11 14 3 Q10 9 3 13Z" fill="#05070d"/></svg></i><span>Auto<b>code</b></span></div><div class="l"><a href="#check">Compatibility</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a>Track your order</a></div><div class="nr"><span class="lng" role="group" aria-label="Language"><a href="../autocode-golf7.html" hreflang="es" lang="es">ES</a><a href="autocode-golf7.html" hreflang="en" aria-current="true">EN</a></span><a class="btn sm" href="#check">Check my car</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+ <span class="chip"><i></i>VW Golf Mk7 · 2015–2021 · Discover Media</span>
+ <h1>CarPlay and Android Auto. <span class="gr">In your Golf Mk7.</span></h1>
+ <p class="lead">We unlock a feature your car <b>already has from the factory</b>. No new screen, no extra wiring, no trip to the shop: you activate it yourself at home, guided over video call, in under 10 minutes.</p>
+ <div class="row"><a class="btn" href="#check">Check compatibility</a><a class="lnk" href="#how">See how it works ›</a></div>
+ <div class="rating"><b>★★★★★</b> 6,000+ drivers · 300 five-star Google reviews</div>
+</div>
+ <div class="stage wrap"><div class="screen" id="scr"><img src="https://images.unsplash.com/photo-1759489239510-d0401888d9b0?w=2000&q=80&auto=format&fit=crop" alt="Factory Volkswagen screen running CarPlay"><div class="hl"></div></div>
+  <div class="float f1"><div class="ic" style="background:#30d158"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l7 19-7-4-7 4z"/></svg></div><div><b>Google Maps · 12 min</b><span>On your car’s screen</span></div></div>
+  <div class="float f2"><div class="ic" style="background:#1db954"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#000"/><path d="M7 9.5c3.5-1 7-.6 10 1M7.5 12.5c3-.8 5.8-.4 8.5 1M8 15.3c2.4-.6 4.6-.3 6.7.8" stroke="#1db954" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div><div><b>Spotify</b><span>From your steering wheel controls</span></div></div>
+  <div class="float f3"><div class="ic" style="background:#25d366"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></div><div><b>Messages by voice</b><span>“Hey Siri, read my messages”</span></div></div>
+ </div>
+</header>
+
+<div class="brands">Works with factory screens from<div class="mq"><div class="tr"><span>Volkswagen</span><span>Audi</span><span>Mercedes-Benz</span><span>Porsche</span><span>Bentley</span><span>Lamborghini</span><span>Volkswagen R</span><span>Volkswagen</span><span>Audi</span><span>Mercedes-Benz</span><span>Porsche</span><span>Bentley</span><span>Lamborghini</span><span>Volkswagen R</span></div></div></div>
+
+<section style="padding-bottom:60px"><div class="wrap">
+ <div class="c fade"><span class="ey">Before and after</span><h2>Same screen. <span class="m">Whole new car.</span></h2><p class="sub">Slide to see the difference.</p></div>
+ <div class="ba fade" id="ba"><img src="https://images.unsplash.com/photo-1759489239510-d0401888d9b0?w=1800&q=80&auto=format&fit=crop" alt="After: CarPlay on the factory screen"><div class="bef"><img src="https://images.unsplash.com/photo-1719645580984-7bdec515c7ca?w=1800&q=80&auto=format&fit=crop" alt="Before: dashboard without CarPlay"></div><span class="tg a">Before</span><span class="tg b">With AutoCode</span><div class="ln"></div><div class="kn">‹ ›</div></div>
+ <div class="bal">
+  <div class="fade"><h4>Before · Stock Golf Mk7</h4><ul><li>Outdated built-in navigation</li><li>No Spotify or messages on screen</li><li>Phone stuck in a dash mount</li></ul></div>
+  <div class="after fade d1"><h4>After · With AutoCode</h4><ul><li>Google Maps and Waze on your car’s screen</li><li>Spotify, messages and hands-free calls</li><li>All from the steering wheel, Siri or Google</li></ul></div>
+ </div>
+</div></section>
+
+<section id="check" style="padding-top:70px"><div class="wrap">
+ <div class="c fade"><span class="ey">Compatibility</span><h2>Find out in 20 seconds.</h2><p class="sub">Pick your car and we’ll tell you instantly if it’s compatible. Not sure? Text us 2 photos of your menu screen.</p></div>
+ <div class="chk fade">
+  <div class="prog"><i class="on" id="p1"></i><i id="p2"></i><i id="p3"></i></div>
+  <div class="fs">
+   <div class="f"><label for="cb">1 · Make</label><select id="cb"><option>Volkswagen</option><option>Audi</option><option>Mercedes-Benz</option><option>Porsche</option></select></div>
+   <div class="f"><label for="cm">2 · Model and year</label><select id="cm"><option>Golf Mk7 · 2017</option><option>Golf Mk7.5 · 2019</option><option>Golf Mk7 · 2015</option><option>Golf Mk6 · 2012</option></select></div>
+   <div class="f"><label for="cs">3 · Screen</label><select id="cs"><option>Discover Media</option><option>Discover Pro</option><option>Composition Media</option><option>Composition Colour</option></select></div>
+   <a class="btn" id="cgo">Check</a>
+  </div>
+  <div class="res" id="cres"><span class="i">✓</span><span><b>Compatible!</b> Your Golf Mk7 can run Apple CarPlay and Android Auto on its factory screen. Your kit ships within 1–2 business days.</span></div>
+ </div>
+</div></section>
+
+<section id="how" style="padding-top:40px"><div class="wrap">
+ <div class="fade"><span class="ey">How it works</span><h2>Three steps. <span class="m">Zero shop visits.</span></h2></div>
+ <div class="steps">
+  <div class="st fade"><span class="n">01</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div><h4>Check by text</h4><p>Send us 2 photos of your menu screen and we’ll confirm your unit is compatible.</p></div>
+  <div class="st fade d1"><span class="n">02</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div><h4>Get your kit</h4><p>Free 2-day shipping anywhere in the continental US.</p></div>
+  <div class="st fade d2"><span class="n">03</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></div><h4>Activate over video</h4><p>A technician walks you through it step by step. You’re done in under 10 minutes.</p></div>
+ </div>
+</div></section>
+
+<section class="golf" id="golf"><div class="pic"><img id="gimg" src="https://images.unsplash.com/photo-1572811298797-9eecadf6cb24?w=2000&q=80&auto=format&fit=crop" alt="White Volkswagen Golf Mk7"></div><div class="wrap fade">
+ <span class="ey" style="color:#5ac8fa">Built for the Golf Mk7</span><h2>Your car already had it.<br>It just needed unlocking.</h2>
+ <div class="specs"><div><b>&lt;10 min</b><span>to activate</span></div><div><b>2-day</b><span>shipping nationwide</span></div><div><b>0</b><span>screens replaced</span></div><div><b>6,000+</b><span>drivers</span></div></div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+ <div class="c fade"><span class="ey">Reviews</span><h2>Straight from our customers.</h2></div>
+ <div class="rev">
+  <div class="rv big fade"><div><span class="s">★★★★★</span><p>“A 7-minute video call and done. I had no idea my Golf could do this.”</p></div><div class="who"><span class="av" style="background:#0071e3">JM</span>Customer · 2016 Golf Mk7</div></div>
+  <div class="rv fade d1"><div><span class="s">★★★★★</span><p>“The kit showed up the next day and they walked me through every step.”</p></div><div class="who"><span class="av" style="background:#bf5af2">LR</span>Customer · 2018 Golf Mk7</div></div>
+  <div class="rv fade d2"><div><span class="s">★★★★★</span><p>“Wireless Android Auto, working perfectly.”</p></div><div class="who"><span class="av" style="background:#ff9f0a">AP</span>Customer · 2019 Golf GTI Autobahn</div></div>
+ </div>
+ <div class="g fade"><b>5★</b><span>300 Google reviews</span></div>
+</div></section>
+
+<section id="faq" style="padding-top:20px"><div class="wrap">
+ <div class="c fade"><span class="ey">FAQ</span><h2>Everything you’re wondering.</h2></div>
+ <div class="faq fade">
+  <details open><summary>Do I need to go to a shop?</summary><p>No. The kit ships to your door and a technician guides you over video call.</p></details>
+  <details><summary>Does it work with iPhone and Android?</summary><p>Yes. Apple CarPlay for iPhone and Android Auto for Android, on the same screen.</p></details>
+  <details><summary>Do I have to replace the screen?</summary><p>No. The feature is unlocked on your car’s factory screen.</p></details>
+  <details><summary>What if my screen isn’t compatible?</summary><p>Text us 2 photos of your menu screen and we’ll confirm within minutes, before you buy.</p></details>
+ </div>
+</div></section>
+
+<div class="wrap"><div class="price fade"><div><span class="ey" style="color:#fff;opacity:.85">One flat price</span><h2>Unlock CarPlay in your Golf Mk7.</h2><ul><li>Kit with free 2-day shipping</li><li>Guided activation over video call</li><li>Questions answered by text</li></ul><a class="btn">Order now</a></div><div style="text-align:right"><div class="p">$XXX<small>one-time</small></div></div></div></div>
+
+<footer><div class="wrap"><span>Design sample · fictional brand · reusable template by make, model and service · copy and pricing are illustrative</span><span>Auto<b>code</b></span></div></footer>
+<a class="wa" aria-label="Text us"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+<script>
+const shot=navigator.webdriver||location.search.includes('shot');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.fade').forEach(el=>shot?el.classList.add('in'):io.observe(el));
+const scr=document.getElementById('scr'),gimg=document.getElementById('gimg'),golf=document.getElementById('golf');
+function sc(){const r=scr.getBoundingClientRect(),k=Math.min(1,Math.max(0,1-(r.top-80)/(innerHeight*.75)));scr.style.setProperty('--rx',(22*(1-k)).toFixed(2)+'deg');scr.style.setProperty('--sc',(.92+.08*k).toFixed(3));
+ const g=golf.getBoundingClientRect();if(g.top<innerHeight&&g.bottom>0){const t=1-(g.top+g.height)/(innerHeight+g.height);gimg.style.setProperty('--gs',(1.15-.15*t).toFixed(3))}}
+if(shot){scr.style.setProperty('--rx','0deg');scr.style.setProperty('--sc','1')}else{addEventListener('scroll',sc,{passive:true});sc()}
+const ba=document.getElementById('ba');let drag=false;
+function mv(x){const r=ba.getBoundingClientRect();ba.style.setProperty('--p',Math.min(96,Math.max(4,(x-r.left)/r.width*100))+'%')}
+ba.addEventListener('pointerdown',e=>{drag=true;mv(e.clientX)});addEventListener('pointerup',()=>drag=false);ba.addEventListener('pointermove',e=>{if(drag||e.pointerType=='mouse')mv(e.clientX)});
+['cb','cm','cs'].forEach((id,i)=>document.getElementById(id).addEventListener('change',()=>{for(let k=0;k<=Math.min(2,i+1);k++)document.getElementById('p'+(k+1)).classList.add('on')}));
+document.getElementById('cgo').onclick=()=>{const m=document.getElementById('cm').value,b=document.getElementById('cb').value,s=document.getElementById('cs').value,r=document.getElementById('cres');
+ ['p1','p2','p3'].forEach(p=>document.getElementById(p).classList.add('on'));
+ const no=/Mk6/.test(m)||/Composition Colour/.test(s);const n=m.split(' ·')[0];
+ r.className='res'+(no?' no':'');void r.offsetWidth;
+ r.innerHTML=no?`<span class="i">?</span><span><b>Let’s check it together.</b> Text us 2 photos of your ${n}’s menu screen and we’ll confirm within minutes.</span>`:`<span class="i">✓</span><span><b>Compatible!</b> Your ${b} ${n} with ${s} can run Apple CarPlay and Android Auto on its factory screen. Your kit ships within 1–2 business days.</span>`};
+</script>
+</body>
+</html>

@@ -36,6 +36,10 @@ em,.it{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:-.
 .nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .nav a.cta{background:var(--ink);color:var(--bg)}
 .nav a.cta:hover{background:var(--ac);color:#fff}
+.nav .lng{display:flex;align-items:center;gap:2px;margin-left:2px;padding:3px;border-radius:99px;border:1px solid var(--line)}
+.nav .lng a{font:500 10.5px/1 var(--fm);letter-spacing:.08em;padding:7px 8px;color:var(--mut)}
+.nav .lng a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.nav .lng a[aria-current]{background:rgba(242,239,232,.14);color:var(--ink)}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:8px;box-shadow:0 0 0 0 rgba(255,90,44,.6);animation:pu 2s infinite;vertical-align:middle}
 @keyframes pu{70%{box-shadow:0 0 0 9px rgba(255,90,44,0)}100%{box-shadow:0 0 0 0 rgba(255,90,44,0)}}
 
@@ -299,6 +303,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;fon
  .nav{top:12px;gap:2px;padding:5px}
  .nav a{padding:8px 11px;font-size:12.5px}
  .nav a.hm{display:none}
+ .nav .lng a{padding:7px 7px;font-size:10px}
  .hero{padding:120px 0 40px}
  .hero h1{font-size:clamp(40px,12.4vw,64px)}
  .hrow{flex-direction:column;align-items:flex-start;gap:26px;margin-top:30px}
@@ -370,6 +375,7 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;fon
   <a href="#proyectos">Proyectos</a>
   <a href="#marcas">Marcas</a>
   <a href="#proyectos" class="cta">Explorar ↓</a>
+  <span class="lng" role="group" aria-label="Idioma"><a href="index.html" hreflang="es" aria-current="true">ES</a><a href="en/index.html" hreflang="en" lang="en">EN</a></span>
 </nav>
 
 <header class="hero" id="top">
