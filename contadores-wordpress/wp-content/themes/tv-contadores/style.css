@@ -1,0 +1,94 @@
+/*
+Theme Name: Torres & Varela Contadores
+Template: twentytwentyfive
+Description: Tema hijo de muestra (marca y datos ficticios).
+Version: 1.0
+Text Domain: tv-contadores
+*/
+
+:root { --tv-ease: cubic-bezier(.2,.7,.2,1); }
+
+body { -webkit-font-smoothing: antialiased; }
+
+/* Header */
+.tv-header { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px); background: color-mix(in srgb, var(--wp--preset--color--base) 86%, transparent); border-bottom: 1px solid var(--wp--preset--color--line); }
+.tv-brand { display:flex; align-items:center; gap:.7rem; text-decoration:none; color: var(--wp--preset--color--ink); }
+.tv-brand .tv-mark { width:38px; height:38px; border-radius:50%; background: var(--wp--preset--color--forest); color: var(--wp--preset--color--gold); display:grid; place-items:center; font-family: var(--wp--preset--font-family--literata); font-size:15px; letter-spacing:.02em; }
+.tv-brand strong { font-family: var(--wp--preset--font-family--literata); font-weight:500; font-size:1.2rem; letter-spacing:-.01em; display:block; line-height:1.1 }
+.tv-brand small { font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color: var(--wp--preset--color--muted); }
+.tv-header .wp-block-navigation a { font-weight:500; font-size:.95rem; }
+.tv-header .wp-block-navigation a:hover { color: var(--wp--preset--color--forest); }
+
+/* Buttons */
+.wp-block-button__link { transition: transform .25s var(--tv-ease), background .25s, color .25s; }
+.wp-block-button__link:hover { transform: translateY(-2px); }
+.is-style-outline .wp-block-button__link { border-width:1px !important; }
+
+/* Eyebrow */
+.tv-eyebrow { font-size:.72rem !important; letter-spacing:.22em; text-transform:uppercase; font-weight:600; }
+
+/* Hero */
+.tv-hero { min-height: 92vh; }
+.tv-hero h1 { text-wrap: balance; }
+.tv-hero em, .tv-accent em, h2 em { font-style: italic; color: var(--wp--preset--color--gold); font-weight:400; }
+.tv-hero .tv-glass { background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 18px; }
+.tv-stat-num { font-family: var(--wp--preset--font-family--literata); font-size: clamp(2rem, 3.2vw, 3rem) !important; line-height:1 !important; letter-spacing:-.02em; }
+
+/* Logos strip */
+.tv-logos p { font-family: var(--wp--preset--font-family--literata); font-size:1.15rem; color: var(--wp--preset--color--muted); opacity:.85; white-space:nowrap; }
+
+/* Service cards */
+.tv-card { border:1px solid var(--wp--preset--color--line); border-radius:20px; transition: transform .35s var(--tv-ease), box-shadow .35s, border-color .35s; height:100%; }
+.tv-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px rgba(18,51,47,.35); border-color: transparent; }
+.tv-num { font-family: var(--wp--preset--font-family--literata); color: var(--wp--preset--color--gold); font-size:.95rem !important; }
+.tv-price { border-top:1px solid var(--wp--preset--color--line); padding-top:1rem; }
+
+/* Images */
+.tv-round img, .tv-round { border-radius: 22px; overflow:hidden; }
+.tv-portrait img { aspect-ratio: 4/5; object-fit: cover; border-radius: 20px; width:100%; }
+.tv-blog .wp-block-post-featured-image img { aspect-ratio: 16/10; object-fit: cover; border-radius: 16px; transition: transform .6s var(--tv-ease); }
+.tv-blog .wp-block-post-featured-image { overflow:hidden; border-radius:16px; }
+.tv-blog li:hover .wp-block-post-featured-image img { transform: scale(1.04); }
+.tv-blog .wp-block-post-title a { text-decoration:none; }
+
+/* Steps */
+.tv-step { border-top:1px solid var(--wp--preset--color--line); padding-top:1.2rem; }
+
+/* Quote */
+.tv-quote p { font-family: var(--wp--preset--font-family--literata); text-wrap: balance; }
+
+/* Contact form */
+.tv-form { display:grid; gap:1rem; }
+.tv-form .tv-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.tv-form label { display:block; font-size:.8rem; font-weight:600; letter-spacing:.04em; margin-bottom:.35rem; color: var(--wp--preset--color--ink); }
+.tv-form input, .tv-form select, .tv-form textarea { width:100%; box-sizing:border-box; font: inherit; font-size:1rem; padding:.85rem 1rem; border:1px solid var(--wp--preset--color--line); border-radius:12px; background:#fff; color: var(--wp--preset--color--ink); }
+.tv-form input:focus, .tv-form select:focus, .tv-form textarea:focus { outline:2px solid var(--wp--preset--color--gold); outline-offset:1px; border-color:transparent; }
+.tv-form button { justify-self:start; background: var(--wp--preset--color--forest); color:#fff; border:0; border-radius:999px; padding:1rem 1.8rem; font: inherit; font-weight:600; cursor:pointer; transition: transform .25s var(--tv-ease); }
+.tv-form button:hover { transform: translateY(-2px); }
+.tv-form .tv-note { font-size:.8rem; color: var(--wp--preset--color--muted); }
+.tv-ok { background: #E7EFE9; border:1px solid #BFD5C6; color: var(--wp--preset--color--forest); padding:1.1rem 1.3rem; border-radius:14px; }
+
+/* Demo pill */
+.tv-demo-pill { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60; background: var(--wp--preset--color--ink); color:#fff; font-size:12px; padding:7px 14px; border-radius:999px; opacity:.88; pointer-events:none; }
+
+@media (max-width: 781px) {
+  .tv-form .tv-row { grid-template-columns:1fr; }
+  .tv-hero { min-height: 88vh; }
+  .tv-header .tv-cta { display:none; }
+}
+
+/* Ajustes tras revisión */
+.tv-quote { font-family: var(--wp--preset--font-family--literata) !important; }
+.tv-brand .tv-mark { width:40px; height:40px; font-size:12.5px; letter-spacing:0; }
+footer.wp-block-template-part, .wp-site-blocks > footer { margin-top:0 !important; }
+.wp-site-blocks > main, main.wp-block-group { margin-bottom:0 !important; }
+footer .wp-block-columns p { font-size:.95rem; }
+footer a[href^="mailto"] { white-space:nowrap; }
+.tv-form select { -webkit-appearance:none; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2312332F' stroke-width='1.6' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 1rem center; padding-right:2.6rem; }
+/* Menú móvil: sin backdrop-filter (rompe el overlay fijo) */
+.tv-header { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; background: var(--wp--preset--color--base) !important; }
+.tv-header .wp-block-navigation__responsive-container.is-menu-open { background: var(--wp--preset--color--base) !important; padding: 2rem 1.5rem; }
+.tv-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item a { font-family: var(--wp--preset--font-family--literata); font-size: 2rem; }
+.tv-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 1.2rem; }
+.tv-demo-pill { white-space:nowrap; }
+@media (max-width: 781px) { .tv-demo-pill { font-size:11px; padding:6px 12px; } }
