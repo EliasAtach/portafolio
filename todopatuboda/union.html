@@ -497,6 +497,60 @@ body::before{content:"";position:fixed;inset:0;background:rgba(255,253,248,.72);
 @keyframes flyR{from{opacity:0;transform:translate(-160px,40px) rotate(-12deg)}}
 @keyframes flyL{from{opacity:0;transform:translate(160px,40px) rotate(12deg)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
+/* ===== Teléfono tipo WhatsApp real ===== */
+.wa2 .scr{display:flex;flex-direction:column;background:#efeae2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23d9cfc1' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 18c-3-4-10-1-7 5l7 6 7-6c3-6-4-9-7-5z'/%3E%3Ccircle cx='86' cy='22' r='7'/%3E%3Ccircle cx='92' cy='22' r='7'/%3E%3Cpath d='M55 50l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z'/%3E%3Cpath d='M14 76h18v14H14zM14 76l9 7 9-7'/%3E%3Cpath d='M78 70c6 0 10 4 10 9s-4 9-10 9c-2 0-4 0-5-1l-5 2 1-5c-1-1-1-3-1-5 0-5 4-9 10-9z'/%3E%3Cpath d='M44 100c0-5 8-5 8 0v6h-8z M48 94v-4'/%3E%3Cpath d='M100 104l6-10 6 10z'/%3E%3Ccircle cx='60' cy='12' r='2'/%3E%3Ccircle cx='36' cy='46' r='2'/%3E%3Ccircle cx='108' cy='56' r='2'/%3E%3C/svg%3E") 0 0/120px}
+.wa2 .sb{display:flex;align-items:center;justify-content:space-between;height:34px;padding:6px 20px 0 24px;background:#008069;color:#fff;font:600 12px var(--sans);flex:none}
+.wa2 .sb .isl{width:74px;height:20px;border-radius:12px;background:#050505;margin-top:-2px}
+.wa2 .sbi{display:flex;gap:5px;align-items:center}
+.wa2 .bat{width:22px;height:11px;border-radius:3px;box-shadow:inset 0 0 0 1.3px rgba(255,255,255,.75);padding:2px;display:flex}
+.wa2 .bat i{flex:.8;background:#fff;border-radius:1px}
+.wa2 .wa-top{padding:6px 10px 10px;background:#008069;gap:8px;flex:none;align-items:center}
+.wa2 .wa-top .bk{flex:none;opacity:.95}
+.wa2 .wa-top .av{width:32px;height:32px;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
+.wa2 .wa-top .nm{flex:1;min-width:0}
+.wa2 .wa-top .nm b{display:flex;align-items:center;gap:4px;font:600 13px var(--sans);white-space:nowrap}
+.wa2 .wa-top .nm small{font:400 10.5px var(--sans);opacity:.85}
+.wa2 .ics{display:flex;gap:16px;align-items:center;flex:none;padding-right:2px}
+.wa2 .chat{flex:1;padding:8px 9px 6px;gap:5px;overflow:hidden}
+.wa2 .day{align-self:center;padding:3px 10px;border-radius:7px;background:#fff;color:#54656f;font:500 10px var(--sans);box-shadow:0 1px .5px rgba(11,20,26,.13);margin:2px 0}
+.wa2 .sys{align-self:center;max-width:90%;padding:5px 9px;border-radius:7px;background:#ffeecd;color:#54656f;font:400 9.5px/1.35 var(--sans);text-align:center;margin-bottom:4px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.wa2 .bub{position:relative;border-radius:0 8px 8px 8px;box-shadow:0 1px .5px rgba(11,20,26,.13);padding:4px}
+.wa2 .bub::before{content:"";position:absolute;left:-7px;top:0;border:0 solid transparent;border-width:0 8px 9px 0;border-right-color:#fff}
+.wa2 .bub+.bub{border-radius:8px}.wa2 .bub+.bub::before{display:none}
+.wa2 .bub>p{font:400 11px/1.42 var(--sans);color:#111b21;padding:3px 5px 2px}
+.wa2 .tm{float:right;margin:6px 0 -3px 10px;font:400 9px var(--sans);color:#667781;display:inline-flex;gap:3px;align-items:center}
+.wa2 .tm.on-img{position:absolute;right:10px;bottom:9px;margin:0;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.wa2 .rs{margin:4px -4px -4px;border-top:1px solid #e9edef}
+.wa2 .rs button{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;border-top:1px solid #e9edef;color:#027eb5;font:500 11.5px var(--sans)}
+.wa2 .rs button:first-child{border-top:0}
+.wa2 .me-w{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end}
+.wa2 .me{position:relative;background:#d9fdd3;border-radius:8px 0 8px 8px;padding:6px 10px;font:400 12px var(--sans);color:#111b21;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.wa2 .me::after{content:"";position:absolute;right:-7px;top:0;border:0 solid transparent;border-width:9px 8px 0 0;border-top-color:#d9fdd3;font-size:0}
+.wa2 .me-w>.tm{float:none;margin:2px 2px 0 0;opacity:0;transition:opacity .4s .3s}
+.wa2 .me.show+.tm{opacity:1}
+.wa2 .wa-in{display:flex;align-items:center;gap:6px;padding:6px 7px 10px;flex:none}
+.wa2 .wa-in .box{flex:1;display:flex;align-items:center;gap:8px;height:36px;padding:0 11px;border-radius:99px;background:#fff;color:#8696a0;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.wa2 .wa-in .box span{flex:1;font:400 12.5px var(--sans)}
+.wa2 .wa-in .mic{width:36px;height:36px;border-radius:50%;background:#00a884;display:grid;place-items:center;flex:none}
+
+/* ===== Ronda 4 (Elias): logo, alineación, plan completo, botón WhatsApp ===== */
+@media (min-width:761px){.hdr .logo{font-size:33px}}
+@media (min-width:1001px){
+ .live .w{align-items:stretch}
+ .live .w>.rv:first-child{display:flex;flex-direction:column}
+ .live .wa-row{flex:1;align-items:end}
+ .live .dash{display:flex;flex-direction:column}
+ .live .feed{flex:1;max-height:none;align-content:start}
+ .live .dash .btn{margin-top:20px!important}
+ .mem .w{align-items:stretch}
+ .mem .scan{height:auto;min-height:580px}
+ .plan.hi,.plan.hi:hover{transform:none}
+ .plan.hi:hover{transform:translateY(-8px)}
+}
+.fab{background:var(--navy)!important;box-shadow:inset 0 0 0 1.5px var(--gold-l),0 18px 40px -14px rgba(15,23,43,.6)!important}
+.fab b{background:transparent!important;color:#25d366!important}
+.fab::before{background:rgba(201,171,110,.55)!important}
+
 /* ===== Ronda 2 unión (revisor) ===== */
 .lt:not(.hero){background:rgba(255,253,248,.5)!important}
 .coll.lt{background:linear-gradient(180deg,rgba(255,253,248,.5),rgba(244,238,226,.9) 12%,rgba(244,238,226,.9) 88%,rgba(255,253,248,.5))!important}
@@ -606,14 +660,19 @@ footer.dk,footer{box-shadow:none}
    <span class="tagl">Por WhatsApp</span>
    <h2 class="h2">Así le llega a <span class="sc">cada invitado</span></h2>
    <div class="wa-row">
-    <div class="phonef"><div class="scr">
-     <div class="wa-top"><span class="av">ש</span><div><b>TodoPaTuBoda</b><small>en línea</small></div></div>
+    <div class="phonef wa2"><div class="scr">
+     <div class="sb"><b>19:00</b><i class="isl"></i><span class="sbi"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 2.2c2.1 0 4 .8 5.4 2.1l1.1-1.1A9.2 9.2 0 0 0 7.5.6 9.2 9.2 0 0 0 1 3.2l1.1 1.1a7.6 7.6 0 0 1 5.4-2.1zm0 3.2c1.2 0 2.3.5 3.1 1.2l1.1-1.1a6 6 0 0 0-8.4 0l1.1 1.1c.8-.7 1.9-1.2 3.1-1.2zm0 3.2c-.4 0-.8.2-1.1.5L7.5 10.2l1.1-1.1a1.5 1.5 0 0 0-1.1-.5z"/></svg><span class="bat"><i></i></span></span></div>
+     <div class="wa-top"><svg class="bk" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg><span class="av">ש</span><div class="nm"><b>TodoPaTuBoda <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#25d366" d="m12 1 2.6 2.1 3.3-.4 1.2 3.1 3.1 1.2-.4 3.3L23 12l-2.1 2.6.4 3.3-3.1 1.2-1.2 3.1-3.3-.4L12 23l-2.6-2.1-3.3.4-1.2-3.1-3.1-1.2.4-3.3L1 12l2.1-2.6-.4-3.3 3.1-1.2 1.2-3.1 3.3.4z"/><path d="m7.5 12.2 3 3 6-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>en línea</small></div><span class="ics"><svg width="20" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="1" y="1" width="14" height="12" rx="3"/><path d="m15 5.5 6-3.5v10l-6-3.5z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span></div>
      <div class="chat">
-      <div class="bub"><div class="inv" data-w="150" style="background-image:url(https://todopatuboda.com/fondos/19.webp)"></div></div>
-      <div class="bub"><p><b>Shalom, Sara Levy.</b><br>Moisés y Esther Cohen tienen el honor de invitarle a la Boda de <b data-k="novios">Yaakov &amp; Rajel</b>.<br>Domingo 15 de noviembre · 19:00<br>Salón Jardín Real<br>Su presencia nos honraría.</p>
-       <div class="rs"><button data-rsvp="Asistiré">Asistiré</button><button data-rsvp="No podré asistir">No podré asistir</button><button data-demo-inv="19">Ver invitación</button></div></div>
-      <div class="me" data-reply>Asistiré</div>
-     </div></div></div>
+      <div class="day">Hoy</div>
+      <div class="sys">🔒 Los mensajes están cifrados de extremo a extremo.</div>
+      <div class="bub"><div class="inv" data-w="150" style="background-image:url(https://todopatuboda.com/fondos/19.webp)"></div><span class="tm on-img">19:00</span></div>
+      <div class="bub"><p><b>Shalom, Sara Levy.</b><br>Moisés y Esther Cohen tienen el honor de invitarle a la Boda de <b data-k="novios">Yaakov &amp; Rajel</b>.<br>Domingo 15 de noviembre · 19:00<br>Salón Jardín Real<br>Su presencia nos honraría.<span class="tm">19:00</span></p>
+       <div class="rs"><button data-rsvp="Asistiré"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/></svg>Asistiré</button><button data-rsvp="No podré asistir"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/></svg>No podré asistir</button><button data-demo-inv="19"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Ver invitación</button></div></div>
+      <div class="me-w"><div class="me" data-reply>Asistiré</div><span class="tm">19:02 <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#53bdeb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m1 6 3 3 6-7"/><path d="m6 9 1 0 6-7"/></svg></span></div>
+     </div>
+     <div class="wa-in"><div class="box"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" stroke-linecap="round"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg><span>Mensaje</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m20 11-8 8a5 5 0 0 1-7-7l8-8a3.3 3.3 0 0 1 5 5l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><span class="mic"><svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span></div>
+    </div></div>
     <div class="wl">
      <div><b>01</b>El bot envía la invitación a cada invitado, con su nombre</div>
      <div><b>02</b>Confirman con un toque, sin abrir enlaces</div>
