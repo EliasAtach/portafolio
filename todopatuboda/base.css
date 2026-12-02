@@ -144,3 +144,5 @@ button{background:none;border:0;cursor:pointer}
 .mbar .btn{flex:1;--h:50px;padding:0 14px;font-size:11.5px}
 .mbar .btn i{display:none}
 @media (max-width:760px){.mbar{display:flex}.fab{bottom:84px;padding:0 8px;height:56px}.fab span{display:none}}
+.mdl-box{color:var(--ink)}
+.mdl-box .logo .lg-a{color:var(--gold-d)}.mdl-box .logo .lg-b{color:var(--navy)}
