@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TodoPaTuBoda · Editorial</title>
+<meta name="description" content="Invitaciones elegantes por WhatsApp: el bot las manda una por una, los invitados confirman con un toque y ves en vivo quién viene.">
+<meta name="theme-color" content="#16203a">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@400;500;600;700&family=Pinyon+Script&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+body{background:var(--ivory)}
+.w{width:min(1280px,100% - 64px)}
+.serif{font-family:var(--serif)}
+
+/* Header */
+.hdr{position:fixed;inset:0 0 auto;z-index:100;color:var(--ivory);transition:.45s var(--ease)}
+.hdr .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:92px;transition:height .45s var(--ease)}
+.hdr nav{display:flex;gap:4px}
+.hdr nav a{padding:10px 14px;font:600 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+.hdr nav a:hover{opacity:1;color:var(--gold-l)}
+.hdr .logo{font-size:30px}
+.hdr .logo .lg-a{color:var(--gold-l)}.hdr .logo .lg-b{color:var(--ivory)}
+.hdr .acts{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+.lng{display:flex;gap:2px}
+.lng button{height:30px;min-width:34px;font:600 11px var(--sans);opacity:.6;border-radius:6px}
+.lng button.on{opacity:1;box-shadow:inset 0 -2px 0 var(--gold-l)}
+.hdr.scrolled{background:rgba(255,253,248,.94);backdrop-filter:blur(16px);color:var(--navy);box-shadow:0 1px 0 var(--line)}
+.hdr.scrolled .w{height:72px}
+.hdr.scrolled .logo .lg-a{color:var(--gold-d)}.hdr.scrolled .logo .lg-b{color:var(--navy)}
+.hdr.scrolled .btn-ol{color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.hdr.scrolled .btn-ol:hover{background:var(--navy);color:var(--ivory)}
+.menu-t{display:none;width:48px;height:48px;border-radius:50%;background:var(--gold-l);color:var(--navy);font-size:20px}
+.mnav{display:none}
+
+/* Hero editorial a sangre */
+.hero{position:relative;height:100svh;min-height:680px;overflow:hidden;color:var(--ivory)}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);animation:hz 2.6s var(--ease) forwards}
+@keyframes hz{to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,43,.88) 0%,rgba(15,23,43,.55) 45%,rgba(15,23,43,.1) 75%),linear-gradient(0deg,rgba(15,23,43,.7),transparent 40%)}
+.hero .w{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.hero .eyebrow{color:var(--gold-l)}
+.hero h1{font:300 clamp(48px,6.6vw,104px)/.98 var(--serif);letter-spacing:-.015em;max-width:11.5em;margin:24px 0 28px}
+.hero h1 .sc{display:inline-block;font:400 1.08em/1 var(--script);color:var(--gold-l);letter-spacing:0;padding:0 .08em}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:inline-block;transform:translateY(110%);animation:up 1.2s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero .lead{font-size:19px;max-width:30em;opacity:.9;margin-bottom:38px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .free{margin-top:22px;font:500 13px var(--sans);letter-spacing:.06em;color:var(--gold-x)}
+.hero-card{position:absolute;right:6%;bottom:12%;z-index:3;width:250px;rotate:4deg;animation:fl 7s ease-in-out infinite}
+.hero-card .inv{border-radius:8px;box-shadow:0 40px 80px -20px rgba(0,0,0,.6)}
+.hero-card span{position:absolute;left:-30px;top:30px;padding:10px 16px;border-radius:99px;background:var(--ivory);color:var(--navy);font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);rotate:-4deg}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.scroll{position:absolute;left:50%;bottom:26px;z-index:3;translate:-50% 0;font:600 10px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-x);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll::after{content:"";width:1px;height:46px;background:linear-gradient(var(--gold-l),transparent);animation:sl 2s infinite}
+@keyframes sl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Banda de cifras */
+.band{background:var(--navy);color:var(--ivory);padding:34px 0}
+.band .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.band div div{padding:0 26px;border-left:1px solid rgba(201,171,110,.25)}
+.band div div:first-child{border:0;padding-left:0}
+.band b{display:block;font:300 48px/1 var(--serif);color:var(--gold-l)}
+.band span{font:600 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+
+/* Encabezados editoriales */
+.sec{padding:140px 0}
+.kick{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.kick::before{content:attr(data-n);font:italic 400 18px var(--serif);color:var(--gold)}
+.kick::after{content:"";flex:0 0 60px;height:1px;background:var(--gold)}
+.h2{font:300 clamp(44px,5.6vw,88px)/1 var(--serif);letter-spacing:-.015em;color:var(--navy)}
+.h2 .sc{font:400 1.05em/1 var(--script);color:var(--gold-d);letter-spacing:0}
+.lede{font:400 italic 24px/1.4 var(--serif);color:var(--mut);max-width:28em;margin-top:22px}
+
+/* Cómo funciona: pegajoso */
+.how{display:grid;grid-template-columns:1fr 1.1fr;gap:90px;align-items:start}
+.how .stick{position:sticky;top:120px}
+.how .stick .btn{margin-top:38px}
+.how .ph{margin-top:44px;border-radius:200px 200px 10px 10px;overflow:hidden;aspect-ratio:4/4.6;max-width:380px;box-shadow:0 40px 80px -40px rgba(27,19,16,.6)}
+.how .ph img{width:100%;height:100%;object-fit:cover}
+.hstep{display:grid;grid-template-columns:110px 1fr;gap:26px;padding:48px 0;border-top:1px solid var(--line)}
+.hstep:last-child{border-bottom:1px solid var(--line)}
+.hstep b{font:300 96px/.8 var(--serif);color:transparent;-webkit-text-stroke:1px var(--gold);transition:.6s var(--ease)}
+.hstep:hover b{color:var(--gold-l)}
+.hstep h3{font:400 36px/1.1 var(--serif);color:var(--navy);margin-bottom:12px}
+.hstep p{font-size:17px;color:var(--mut);max-width:26em}
+
+/* Colección horizontal */
+.coll{background:var(--cream);overflow:hidden}
+.coll .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:46px}
+[data-chips]{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+[data-grid]{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,22vw,300px);gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 32px 40px;margin:0 -32px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+[data-grid] .card{scroll-snap-align:start}
+.arrows{display:flex;gap:10px}
+.arrows button{width:60px;height:60px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--navy);color:var(--navy);font-size:20px;transition:.3s}
+.arrows button:hover{background:var(--navy);color:var(--gold-l)}
+.upload{display:flex;align-items:center;gap:30px;justify-content:space-between;margin-top:30px;padding-top:34px;border-top:1px solid var(--line)}
+.upload p{font:400 italic 26px/1.3 var(--serif);color:var(--navy)}
+.upload p span{display:block;font:400 normal 15px var(--sans);color:var(--mut);margin-top:6px}
+
+/* WhatsApp */
+.wa{background:var(--navy);color:var(--ivory);overflow:hidden}
+.wa .w{display:grid;grid-template-columns:1.1fr .9fr;gap:90px;align-items:center}
+.wa .h2{color:var(--ivory)}.wa .h2 .sc{color:var(--gold-l)}
+.wa .kick::before{color:var(--gold-l)}.wa .kick::after{background:var(--gold-l)}
+.wsteps{margin:44px 0;counter-reset:s}
+.wsteps p{position:relative;padding:22px 0 22px 70px;border-top:1px solid rgba(201,171,110,.22);font:400 24px/1.3 var(--serif)}
+.wsteps p::before{counter-increment:s;content:"0" counter(s);position:absolute;left:0;top:26px;font:600 12px var(--sans);letter-spacing:.2em;color:var(--gold-l)}
+.live{display:inline-flex;align-items:center;gap:18px;padding:18px 26px 18px 20px;border-radius:99px;background:rgba(255,253,248,.06);box-shadow:inset 0 0 0 1px rgba(201,171,110,.35);margin-bottom:30px}
+.live b{font:400 46px/1 var(--serif);color:var(--gold-l)}
+.live small{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.dot{width:10px;height:10px;border-radius:50%;background:#4ade80;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%,100%{box-shadow:0 0 0 12px rgba(74,222,128,0)}}
+.phonef{position:relative;width:min(330px,100%);margin:0 auto;border-radius:46px;padding:11px;background:#0a0a0a;box-shadow:0 70px 120px -40px rgba(0,0,0,.8),inset 0 0 0 2px #2a2a2a;rotate:-3deg}
+.phonef::before{content:"";position:absolute;inset:-60px;z-index:-1;background:radial-gradient(circle,rgba(201,171,110,.35),transparent 65%)}
+.scr{border-radius:36px;overflow:hidden;background:#efeae2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1' fill='%23d6ccbf'/%3E%3C/svg%3E");height:620px;display:flex;flex-direction:column;color:#111}
+.wa-top{display:flex;align-items:center;gap:10px;padding:40px 16px 12px;background:#075e54;color:#fff}
+.wa-top .av{width:36px;height:36px;border-radius:50%;background:var(--ivory);display:grid;place-items:center;font:500 18px 'Frank Ruhl Libre';color:var(--gold-d)}
+.wa-top b{display:block;font:600 14px var(--sans)}.wa-top small{font-size:11px;opacity:.8}
+.chat{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.bub{align-self:flex-start;max-width:88%;background:#fff;border-radius:4px 14px 14px 14px;padding:6px;opacity:0;transform:translateY(16px);transition:.6s var(--ease)}
+.play .bub{opacity:1;transform:none}.play .bub:nth-child(2){transition-delay:.7s}
+.bub .inv{border-radius:8px;width:236px}
+.bub p{font:400 12.5px/1.45 var(--sans);padding:8px 6px 2px}
+.rs{display:grid;margin-top:6px}
+.rs button{height:36px;border-top:1px solid #eee;color:#0b7fb5;font:600 13px var(--sans)}
+.me{align-self:flex-end;background:#d9fdd3;border-radius:14px 4px 14px 14px;padding:8px 12px;font:500 13px var(--sans);opacity:0;transform:translateY(10px);transition:.5s var(--ease)}
+.me.show{opacity:1;transform:none}
+.me::after{content:"  11:02 ✓✓";font-size:10px;color:#53bdeb}
+
+/* Por qué: revista */
+.mag{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
+.mi{position:relative;overflow:hidden;border-radius:6px;color:var(--ivory);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:34px;isolation:isolate}
+.mi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.mi::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,23,43,0) 30%,rgba(15,23,43,.88))}
+.mi:hover img{transform:scale(1.07)}
+.mi .tag{align-self:flex-start;padding:7px 12px;border-radius:99px;font:700 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;background:rgba(255,253,248,.14);backdrop-filter:blur(8px);color:var(--gold-x);box-shadow:inset 0 0 0 1px rgba(233,223,200,.35)}
+.mi h4{font:400 32px/1.1 var(--serif);margin:14px 0 10px}
+.mi p{font-size:15px;opacity:.88;max-width:30em}
+.m1{grid-column:span 7;min-height:560px}.m1 h4{font-size:48px}
+.m2{grid-column:span 5;min-height:560px}
+.m3,.m4,.m5{grid-column:span 4}
+.m6{grid-column:span 12;min-height:380px}
+.m6 h4{font-size:42px}
+
+/* Recuerdos */
+.mem .w{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.polas{position:relative;height:600px}
+.pola{position:absolute;width:62%;padding:12px 12px 52px;background:#fff;box-shadow:0 30px 60px -24px rgba(27,19,16,.45);transition:.6s var(--ease)}
+.pola img{width:100%;aspect-ratio:1;object-fit:cover}
+.pola em{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 24px var(--script);color:var(--gold-d);font-style:normal}
+.p1{left:0;top:0;rotate:-7deg}.p2{right:0;top:12%;rotate:6deg}.p3{left:16%;bottom:0;rotate:-2deg}
+.polas:hover .p1{rotate:-12deg;translate:-20px 0}.polas:hover .p2{rotate:10deg;translate:20px 0}
+.mst{margin:38px 0;display:grid;gap:30px}
+.mst>div{display:grid;grid-template-columns:60px 1fr;gap:20px}
+.mst b{font:300 54px/.9 var(--serif);color:var(--gold)}
+.mst h4{font:400 26px var(--serif);color:var(--navy);margin-bottom:6px}
+.mst p{color:var(--mut);font-size:15px}
+.note{font:italic 400 21px var(--serif);color:var(--navy);margin-bottom:28px;padding-left:20px;border-left:2px solid var(--gold)}
+
+/* Precios: tabla editorial */
+.pr{background:var(--cream)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--navy);margin-top:70px}
+.plan{display:flex;flex-direction:column;padding:44px 38px 40px;border-right:1px solid var(--line);transition:background .5s}
+.plan:last-child{border:0}
+.plan:hover{background:var(--ivory)}
+.plan .eyebrow{margin-bottom:18px}
+.plan h3{font:400 40px/1 var(--serif);color:var(--navy)}
+.plan .d{color:var(--mut);font-size:15px;margin:16px 0 28px;min-height:7.5em}
+.price{font:300 76px/1 var(--serif);color:var(--navy);letter-spacing:-.02em}
+.price small{font:600 12px var(--sans);letter-spacing:.16em;color:var(--gold-d);margin-left:6px}
+.plan ul{list-style:none;margin:30px 0 36px;flex:1}
+.plan li{padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;display:flex;gap:12px}
+.plan li::before{content:"—";color:var(--gold)}
+.plan .btn{width:100%}
+.plan.hi{background:var(--navy);color:var(--ivory);margin-top:-30px;padding-top:74px;border-radius:0 0 4px 4px;position:relative}
+.plan.hi::before{content:"Todo incluido";position:absolute;top:28px;left:38px;font:700 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-l)}
+.plan.hi h3,.plan.hi .price{color:var(--ivory)}
+.plan.hi .d{color:rgba(255,253,248,.72)}
+.plan.hi li{border-color:rgba(201,171,110,.22)}
+.plan.hi .eyebrow{display:none}
+.custom{display:grid;grid-template-columns:1.3fr 1fr;margin-top:70px;border-radius:6px;overflow:hidden;background:var(--navy);color:var(--ivory)}
+.custom div{padding:54px}
+.custom h3{font:300 46px/1.05 var(--serif);margin:12px 0}
+.custom .eyebrow{color:var(--gold-l)}
+.custom p{opacity:.82}
+.custom .btn{margin-top:28px}
+.custom img{width:100%;height:100%;object-fit:cover;min-height:320px}
+
+/* FAQ */
+.faqw{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px}
+.faqw .faq-q{font-size:25px}
+
+/* Crear */
+.crear{position:relative;color:var(--ivory);overflow:hidden;padding:140px 0}
+.crear>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.crear::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,43,.92) 40%,rgba(15,23,43,.45))}
+.crear .w{position:relative;display:grid;grid-template-columns:1fr 480px;gap:80px;align-items:center}
+.crear .h2{color:var(--ivory)}.crear .h2 .sc{color:var(--gold-l)}
+.crear .lede{color:var(--gold-x)}
+.form{background:var(--ivory);color:var(--ink);border-radius:8px;padding:46px 40px;box-shadow:0 50px 100px -30px rgba(0,0,0,.6)}
+.form h3{font:400 34px/1.1 var(--serif);color:var(--navy);margin:10px 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.seg button{height:42px;padding:0 15px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font:500 13.5px var(--sans);color:var(--navy);background:#fff;transition:.25s}
+.seg button.on{background:var(--navy);color:var(--ivory);box-shadow:none}
+.form .btn{margin-top:26px}
+.form .help{font-size:12.5px;color:var(--mut);margin-top:10px}
+.form h3,.form p.mut{text-align:left}
+
+footer{background:var(--navy2);color:var(--ivory);padding:90px 0 40px}
+footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;align-items:start}
+footer .logo{font-size:44px}
+footer .logo .lg-a{color:var(--gold-l)}footer .logo .lg-b{color:var(--ivory)}
+footer h5{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-l);margin-bottom:16px}
+footer a{display:block;padding:5px 0;opacity:.82}
+footer a:hover{opacity:1;color:var(--gold-l)}
+footer small{grid-column:1/-1;padding-top:30px;border-top:1px solid rgba(201,171,110,.2);opacity:.6;font-size:13px}
+footer p{font:italic 400 22px var(--serif);opacity:.85;margin-top:14px;max-width:18em}
+
+@media (max-width:1050px){
+ .hdr .w{grid-template-columns:auto 1fr}
+ .hdr nav{display:none}
+ .hdr .acts .btn-ol,.hdr .acts .btn-g{display:none}
+ .menu-t{display:block}
+ .mnav{display:flex;position:fixed;inset:0;z-index:99;flex-direction:column;justify-content:center;align-items:center;gap:22px;background:var(--navy);opacity:0;pointer-events:none;transition:.4s}
+ .menu-open .mnav{opacity:1;pointer-events:auto}
+ .mnav a:not(.btn){font:300 40px var(--serif);color:var(--ivory)}
+ .how,.wa .w,.mem .w,.crear .w,.faqw{grid-template-columns:1fr;gap:50px}
+ .how .stick{position:static}.how .ph{display:none}
+ .hero-card{display:none}
+ .band .w{grid-template-columns:1fr 1fr;gap:24px 0}.band div div:nth-child(3){border:0;padding-left:0}
+ .mag>*{grid-column:span 12!important;min-height:380px!important}
+ .plans{grid-template-columns:1fr}.plan{border-right:0;border-bottom:1px solid var(--line)}.plan.hi{margin:0}
+ .custom{grid-template-columns:1fr}
+ .coll .top{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:640px){
+ .w{width:calc(100% - 32px)}
+ .lng{display:none}
+ .sec{padding:90px 0}
+ .hero h1{font-size:48px}
+ .hero .lead{font-size:17px}
+ .hero .cta .btn{width:100%}
+ .hstep{grid-template-columns:70px 1fr;padding:34px 0}.hstep b{font-size:64px}.hstep h3{font-size:28px}
+ [data-chips]{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 30px;padding:4px 16px;scrollbar-width:none}.chip{flex:none}
+ [data-grid]{grid-auto-columns:62vw;margin:0 -16px;padding:10px 16px 30px}
+ .arrows{display:none}
+ .upload{flex-direction:column;align-items:flex-start}
+ .polas{height:420px}
+ .mi{padding:26px}.m1 h4,.m6 h4{font-size:34px}
+ .custom div{padding:34px 24px}
+ .form{padding:34px 22px}
+ .crear{padding:90px 0}
+ footer .w{grid-template-columns:1fr}
+ .faqw .faq-q{font-size:20px}
+}
+.hdr .logo{color:var(--ivory)}.hdr.scrolled .logo{color:var(--navy)}footer .logo{color:var(--ivory)}
+</style>
+</head>
+<body>
+<div class="prog"></div>
+<header class="hdr">
+ <div class="w">
+  <nav><a href="#como">Cómo funciona</a><a href="#coleccion">Diseños</a><a href="#precios">Precios</a></nav>
+  <a href="#" data-logo aria-label="TodoPaTuBoda"></a>
+  <div class="acts">
+   <div class="lng"><button data-lang="es" class="on">ES</button><button data-lang="he">עב</button><button data-lang="en">EN</button></div>
+   <a href="#" class="btn btn-ol btn-sm" data-login>Entrar</a>
+   <a href="#crear" class="btn btn-g btn-sm">Crear mi invitación</a>
+   <button class="menu-t" aria-label="Menú">☰</button>
+  </div>
+ </div>
+</header>
+<div class="mnav"><a href="#como">Cómo funciona</a><a href="#coleccion">Diseños</a><a href="#precios">Precios</a><a href="#" class="btn btn-ol" data-login>Entrar</a><a href="#crear" class="btn btn-g btn-lg">Crear mi invitación <i>→</i></a></div>
+
+<section class="hero">
+ <div class="bg"><img src="https://images.unsplash.com/photo-1723832348140-a2d9eb1753b1?auto=format&fit=crop&w=2200&q=80" alt="Salón de boda iluminado"></div>
+ <div class="w">
+  <p class="eyebrow">Invitaciones y organización de tu boda</p>
+  <h1><span class="ln"><span>Tu invitación llega</span></span><span class="ln"><span>por WhatsApp, con el</span></span><span class="ln"><span><span class="sc">nombre</span> de cada invitado</span></span></h1>
+  <p class="lead">Ellos confirman con un toque y tú ves en vivo quién viene. Mesas, regalos y fotos en el mismo lugar.</p>
+  <div class="cta"><a href="#crear" class="btn btn-g btn-lg">Crear mi invitación <i>→</i></a><a href="#coleccion" class="btn btn-ol btn-lg">Ver los diseños</a></div>
+  <p class="free">✦ Diseñarla es gratis · Pagas solo al mandarla</p>
+ </div>
+ <button class="hero-card" data-demo-inv="45" aria-label="Probar diseño"><span>Pruébala ✎</span></button>
+ <div class="scroll">Descubre</div>
+</section>
+
+<div class="band"><div class="w">
+ <div><b data-to="56">0</b><span>Diseños de fondo</span></div>
+ <div><b data-to="800">0</b><span>Invitaciones por evento</span></div>
+ <div><b>1 toque</b><span>Para confirmar</span></div>
+ <div><b>ES · עב · EN</b><span>Tres idiomas</span></div>
+</div></div>
+
+<section class="sec" id="como">
+ <div class="w how">
+  <div class="stick rv">
+   <p class="kick eyebrow" data-n="I.">Cómo funciona</p>
+   <h2 class="h2">Así de <span class="sc">sencillo</span></h2>
+   <p class="lede">Cuatro pasos, y el resto lo hace el bot por ti.</p>
+   <a href="#crear" class="btn btn-p btn-lg">Empezar gratis <i>→</i></a>
+   <div class="ph"><img src="https://images.unsplash.com/photo-1521520368710-3ab197656d60?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy"></div>
+  </div>
+  <div>
+   <div class="hstep rv"><b>01</b><div><h3>Elige un diseño</h3><p>56 diseños de fondo o sube la invitación que ya tienes.</p></div></div>
+   <div class="hstep rv"><b>02</b><div><h3>Escribe sobre la invitación</h3><p>Tocas cualquier texto y lo cambias ahí mismo. Letras, colores, todo.</p></div></div>
+   <div class="hstep rv"><b>03</b><div><h3>Sube a tus invitados</h3><p>Pega tu lista o un Excel. Nombre y WhatsApp.</p></div></div>
+   <div class="hstep rv"><b>04</b><div><h3>El bot hace el resto</h3><p>Manda, recibe respuestas, recuerda, agradece y junta las fotos de todos.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec coll" id="coleccion" data-collection>
+ <div class="w">
+  <div class="top">
+   <div class="rv"><p class="kick eyebrow" data-n="II.">La colección</p><h2 class="h2">Diseños para <span class="sc">cada boda</span></h2><p class="lede">Elige una colección. Todo se puede cambiar: textos, letras y colores. Toca uno y escribe tus nombres.</p></div>
+   <div class="arrows"><button data-sc="-1" aria-label="Anterior">←</button><button data-sc="1" aria-label="Siguiente">→</button></div>
+  </div>
+  <div data-chips></div>
+  <div data-grid></div>
+  <div class="upload rv"><p>¿Ya tienes tu invitación hecha por otro diseñador?<span>También puedes subirla y la mandamos igual.</span></p><a href="#crear" class="btn btn-p btn-lg">Subir mi invitación <i>↑</i></a></div>
+ </div>
+</section>
+
+<section class="sec wa on-dark" data-wa>
+ <div class="w">
+  <div class="rv">
+   <p class="kick eyebrow" data-n="III.">Por WhatsApp</p>
+   <h2 class="h2">Así le llega a <span class="sc">cada invitado</span></h2>
+   <div class="wsteps"><p>El bot envía la invitación a cada invitado, con su nombre</p><p>Confirman con un toque, sin abrir enlaces</p><p>Tú lo ves al instante en tu panel</p></div>
+   <div class="live"><span class="dot"></span><b data-count>127</b><small>Confirmados</small></div><br>
+   <a href="https://todopatuboda.com/i/gme88ut2" target="_blank" rel="noopener" class="btn btn-g btn-lg">Ver una invitación de ejemplo <i>↗</i></a>
+  </div>
+  <div class="phonef rv" style="--rd:.15s">
+   <div class="scr">
+    <div class="wa-top"><span class="av">ש</span><div><b>TodoPaTuBoda</b><small>en línea</small></div></div>
+    <div class="chat">
+     <div class="bub"><div class="inv" style="background-image:url(https://todopatuboda.com/fondos/19.webp);aspect-ratio:4/3.2"></div></div>
+     <div class="bub"><p><b>Shalom, Sara Levy.</b><br>Moisés y Esther Cohen tienen el honor de invitarle a la Boda de <b>Yaakov &amp; Rajel</b>.<br><br>Domingo 15 de noviembre · 19:00<br>Salón Jardín Real<br><br>Su presencia nos honraría.</p>
+      <div class="rs"><button data-rsvp="Asistiré">Asistiré</button><button data-rsvp="No podré asistir">No podré asistir</button><button data-demo-inv="19">Ver invitación</button></div></div>
+     <div class="me" data-reply>Asistiré</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="porque">
+ <div class="w">
+  <div class="rv" style="margin-bottom:70px"><p class="kick eyebrow" data-n="IV.">Por qué TodoPaTuBoda</p><h2 class="h2">Tú <span class="sc">disfruta</span> tu boda</h2><p class="lede">Nosotros nos encargamos de lo que más trabajo da.</p></div>
+  <div class="mag">
+   <article class="mi m1 rv"><img src="https://images.unsplash.com/photo-1596751303335-ca42b3ca50c1?auto=format&fit=crop&w=1400&q=80" alt="" loading="lazy"><span class="tag">Incluido en todos los planes</span><h4>Olvídate de perseguir confirmaciones</h4><p>El bot manda cada invitación, le recuerda a quien no contesta y tú ves en vivo quién viene y cuántos. Sin una sola llamada.</p></article>
+   <article class="mi m2 rv" style="--rd:.1s"><img src="https://images.unsplash.com/photo-1764731080480-58b18e519bd9?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="tag">Plan completo</span><h4>Una invitación con el nombre de cada invitado</h4><p>Cada familia recibe la suya, con su nombre, por WhatsApp. Se siente personal, no un mensaje masivo.</p></article>
+   <article class="mi m3 rv"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="tag">A la medida</span><h4>La puerta sin filas ni listas de papel</h4><p>Cada invitado trae su pase con QR. Lo escanean, ven su mesa al instante y tú sabes quién ya llegó.</p></article>
+   <article class="mi m4 rv" style="--rd:.1s"><img src="https://images.unsplash.com/photo-1677768061409-3d4fbd0250d1?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="tag">A la medida</span><h4>Las mesas en minutos, no en semanas</h4><p>Acomodo automático por familias, con mejitzá si la hay, y letreros listos para mandar a imprimir.</p></article>
+   <article class="mi m5 rv" style="--rd:.2s"><img src="https://images.unsplash.com/photo-1622398925373-3f91b1e275f5?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="tag">Plan completo</span><h4>Los regalos directo a tu cuenta</h4><p>Cada regalo llega por transferencia con su propio sello. Se confirman solos y cada invitado recibe su "gracias".</p></article>
+   <article class="mi m6 rv"><img src="https://images.unsplash.com/photo-1627293509201-cd0c780043e6?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy"><span class="tag">Plan completo</span><h4>Todas las fotos de tu boda en un lugar</h4><p>Los invitados suben sus fotos con un link y al final recibes tu libro de recuerdos listo para imprimir.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec mem" style="padding-top:40px">
+ <div class="w">
+  <div class="polas rv">
+   <div class="pola p1"><img src="https://images.unsplash.com/photo-1665072462642-f51a6b108f9a?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy"><em>¡Mazal tov!</em></div>
+   <div class="pola p2"><img src="https://images.unsplash.com/photo-1635341108990-9201f2f48625?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy"><em>La pista</em></div>
+   <div class="pola p3"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy"><em>Para siempre</em></div>
+  </div>
+  <div class="rv" style="--rd:.15s">
+   <p class="kick eyebrow" data-n="V.">Plan Recuerdos</p>
+   <h2 class="h2" style="font-size:clamp(40px,4.4vw,64px)">Un QR para recoger los <span class="sc">recuerdos</span> de tu boda</h2>
+   <p class="lede" style="font-size:20px">Ideal si ya tienes tu invitación impresa y lo único que quieres es juntar todas las fotos, videos y mensajes de tus invitados en un solo lugar.</p>
+   <div class="mst">
+    <div><b>1</b><div><h4>Imprimes el QR</h4><p>En la invitación, en un cartel en la entrada del salón o en las mesas. El QR lo pones donde quieras — también te servimos un PDF listo para imprimir.</p></div></div>
+    <div><b>2</b><div><h4>Los invitados escanean</h4><p>Desde su celular, suben las fotos y videos que tomaron en la boda y escriben una beraja o un mensaje para ustedes. Todo en hebreo o español, sin apps ni cuentas.</p></div></div>
+    <div><b>3</b><div><h4>Ustedes reciben un link privado</h4><p>Un solo link, solo para los novios, con todas las fotos, videos y mensajes recopilados. Puedes entrar cuando quieras — días o semanas después — y descargar todo.</p></div></div>
+   </div>
+   <p class="note">Sin invitaciones por WhatsApp. Sin cosas que configurar. Solo tu QR y listo.</p>
+   <a href="#crear" class="btn btn-p btn-lg">Quiero mi QR · $1,500 <i>→</i></a>
+  </div>
+ </div>
+</section>
+
+<section class="sec pr" id="precios">
+ <div class="w">
+  <div class="rv"><p class="kick eyebrow" data-n="VI.">Precios</p><h2 class="h2">Un solo pago <span class="sc">por evento</span></h2><p class="lede">Abrir tu cuenta y diseñar es gratis. Eliges tu plan cuando vayas a mandar las invitaciones.</p></div>
+  <div class="plans">
+   <div class="plan rv"><p class="eyebrow">Solo recuerdos</p><h3>Plan Recuerdos</h3><p class="d">Un QR que imprimes en tu invitación o pones en el salón. Los invitados lo escanean, suben sus fotos y videos, y escriben un mensaje para los novios. Tú recibes un link privado con todo recopilado para descargar cuando quieras.</p>
+    <div class="price">$1,500<small>MXN</small></div>
+    <ul><li>Un QR imprimible para invitación, carteles o mesas del salón</li><li>Álbum donde los invitados suben fotos y videos desde su celular</li><li>Muro de berajot donde escriben sus deseos para los novios</li><li>Link privado solo para los novios: ver y descargar todo</li><li>Página elegante en hebreo o español con tu imagen de fondo</li></ul>
+    <a href="#crear" class="btn btn-o btn-lg">Empezar gratis</a></div>
+   <div class="plan rv" style="--rd:.1s"><p class="eyebrow">Invitaciones</p><h3>Plan Básico</h3><p class="d">Mandamos tu invitación digital por WhatsApp, uno por uno, y recibimos las confirmaciones por ti.</p>
+    <div class="price">$4,500<small>MXN</small></div>
+    <ul><li>Nuestros 56 diseños de invitación (o sube la tuya)</li><li>Hasta 400 invitaciones por WhatsApp</li><li>Bot de WhatsApp que manda cada invitación una por una</li><li>Confirmaciones en tiempo real</li><li>Recordatorio y mensaje del día del evento</li></ul>
+    <a href="#crear" class="btn btn-p btn-lg">Empezar gratis <i>→</i></a></div>
+   <div class="plan hi on-dark rv" style="--rd:.2s"><p class="eyebrow">Todo</p><h3>Plan Completo</h3><p class="d">Todo junto: mandamos las invitaciones, organizamos la boda contigo y recogemos las fotos y bendiciones de todos.</p>
+    <div class="price">$7,500<small>MXN</small></div>
+    <ul><li>Todo lo del Plan Básico y del Plan Recuerdos</li><li>Hasta 800 invitaciones por WhatsApp</li><li>Invitación con el nombre de cada invitado</li><li>Mesa de regalos por SPEI con conciliación automática</li><li>Tu familia o tu organizadora te ayudan desde su celular</li></ul>
+    <a href="#crear" class="btn btn-g btn-lg">Empezar gratis <i>→</i></a></div>
+  </div>
+  <div class="custom rv">
+   <div><p class="eyebrow">¿Más que esto?</p><h3>¿Necesitas algo personalizado?</h3><p>Más de 800 invitaciones, diseño exclusivo con nuestro equipo, varias fiestas de la boda, pase con QR, libro de recuerdos, video resumen y concierge por WhatsApp.</p><a href="https://wa.me/525621300083" target="_blank" rel="noopener" class="btn btn-wa btn-lg">Cotizar por WhatsApp <i style="background:rgba(255,255,255,.2)">↗</i></a></div>
+   <img src="https://images.unsplash.com/photo-1763414902882-4e9d4f8e6275?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="faq">
+ <div class="w faqw">
+  <div class="rv"><p class="kick eyebrow" data-n="VII.">Preguntas frecuentes</p><h2 class="h2">Lo que la gente <span class="sc">nos pregunta</span></h2><a href="https://wa.me/525621300083" target="_blank" rel="noopener" class="btn btn-o btn-lg" style="margin-top:36px">Escríbenos por WhatsApp</a></div>
+  <div data-faq class="rv"></div>
+ </div>
+</section>
+
+<section class="crear" id="crear">
+ <img src="https://images.unsplash.com/photo-1570112008549-e4181988109f?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy">
+ <div class="w">
+  <div class="rv"><p class="kick eyebrow" data-n="VIII." style="color:var(--gold-l)">Empieza gratis</p><h2 class="h2">Tu boda empieza <span class="sc">aquí</span></h2><p class="lede">Abre tu cuenta, diseña sin pagar nada y mándala cuando estés lista.</p></div>
+  <div class="form rv" data-signup style="--rd:.15s">
+   <form>
+    <h3>¿Qué celebras?</h3>
+    <div class="seg"><button class="on">Boda</button><button>Bar Mitzvá</button><button>Bat Mitzvá</button><button>Otra simjá</button><button>Otra celebración</button></div>
+    <label class="lbl">Tu nombre</label><input class="field" name="nombre" placeholder="Nombre y apellido" required>
+    <label class="lbl">Tu WhatsApp</label>
+    <div class="phone"><select aria-label="País"><option>🇲🇽 +52</option><option>🇮🇱 +972</option><option>🇺🇸 +1</option></select><input inputmode="tel" placeholder="55 1234 5678" required></div>
+    <p class="help">Con este número abres tu cuenta: desde ella creas tus eventos u organizas los de otros. Nunca lo compartimos.</p>
+    <button class="btn btn-p btn-lg btn-full">Crear mi cuenta y empezar <i>→</i></button>
+    <p class="tiny" style="text-align:center">¿Ya tienes cuenta? <a href="#" data-login>Entrar</a></p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="w">
+  <div><span data-logo></span><p>Invitaciones y organización de tu boda.</p></div>
+  <div><h5>Explora</h5><a href="#como">Cómo funciona</a><a href="#coleccion">Diseños</a><a href="#precios">Precios</a></div>
+  <div><h5>Tu cuenta</h5><a href="#" data-login>Entrar</a><a href="#crear">Crear mi invitación</a><a href="https://todopatuboda.com/privacy" target="_blank" rel="noopener">Privacidad</a></div>
+  <small>Hecho con cariño en México</small>
+ </div>
+</footer>
+
+<a class="fab" href="https://wa.me/525621300083" target="_blank" rel="noopener"><b>✆</b><span>¿Dudas?</span></a>
+<div class="mbar"><a class="wa" href="https://wa.me/525621300083" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a><a href="#" class="btn btn-o" data-login>Entrar</a><a href="#crear" class="btn btn-p">Crear invitación</a></div>
+<script src="app.js"></script>
+<script>
+document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const g=document.querySelector('[data-grid]');g.scrollBy({left:+b.dataset.sc*g.clientWidth*.8,behavior:'smooth'})}));
+document.querySelector('.hero-card').insertAdjacentHTML('afterbegin',TPB.invHTML(45));
+addEventListener('scroll',()=>{const i=document.querySelector('.hero .bg');if(scrollY<innerHeight)i.style.transform=`translateY(${scrollY*.3}px)`},{passive:true});
+</script>
+</body>
+</html>
