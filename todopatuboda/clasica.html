@@ -244,6 +244,53 @@ footer small{color:var(--mut)}
  .f1,.f2{display:none}
  .faq-q{font-size:19px}
 }
+
+@media (max-width:640px){
+ .hero{min-height:auto;padding:96px 0 56px}
+ .hero .w{gap:36px}
+ .hero-t{order:-1}
+ .hero h1{font-size:40px;margin:14px 0 4px}
+ .hero .lead{font-size:16px;margin:16px auto 26px}
+ .arch{max-width:270px}
+ .arch-logo .logo{font-size:26px}
+ .orn{width:80px}
+ .trust{flex-wrap:nowrap;margin-top:32px;padding-top:20px}
+ .trust div{flex:1;padding:0 6px;border-left:1px solid var(--line)!important}
+ .trust div:first-child{border:0!important}
+ .trust b{font-size:26px}.trust span{font-size:9px;letter-spacing:.12em}
+ .hd{margin-bottom:40px}
+ .hd h2{font-size:38px}
+ .steps{grid-template-columns:1fr;gap:16px}
+ .step{display:grid;grid-template-columns:64px 1fr;gap:2px 16px;text-align:left;padding:18px;border-radius:18px;background:rgba(255,253,248,.85);box-shadow:inset 0 0 0 1px var(--line)}
+ .step .num{grid-row:span 2;width:56px;height:56px;margin:0;font-size:22px;box-shadow:inset 0 0 0 1px var(--gold)}
+ .step h3{font-size:22px;margin:4px 0 2px}
+ .step p{font-size:14px}
+ .wa .w{gap:44px}
+ .phonef{width:290px;border-radius:40px;padding:10px}
+ .scr{height:540px;border-radius:31px}
+ .bub .inv{width:200px}
+ .wa-steps{margin:24px 0}
+ .wa-steps div{padding:14px 16px;gap:14px}
+ .wa-steps p{font-size:17px;padding-top:6px}
+ .wa-steps b{width:38px;height:38px;font-size:17px}
+ .live{padding:18px;gap:14px}.live b{font-size:44px}
+ .wa .btn,.mem .btn{width:100%}
+ .collage{height:340px}
+ .qr{width:84px;height:84px;padding:7px}
+ .mem .w{gap:40px}
+ .msteps>div{grid-template-columns:44px 1fr;gap:14px}
+ .msteps b{width:44px;height:44px;font-size:19px}
+ .plan{padding:32px 24px 26px}
+ .plan .d{min-height:0}
+ .price{font-size:48px}
+ .crear{padding-top:30px}
+ .crear .w{border-radius:24px}
+ .crear .ph{min-height:240px}
+ .crear .ph p{font-size:32px;left:22px;right:22px;bottom:22px}
+ .form h2{font-size:32px}
+ .seg button{height:40px;padding:0 13px;font-size:13px}
+ footer{padding:60px 0 30px}
+}
 </style>
 </head>
 <body>
@@ -440,7 +487,7 @@ footer small{color:var(--mut)}
 </footer>
 
 <a class="fab" href="https://wa.me/525621300083" target="_blank" rel="noopener"><b>✆</b><span>¿Dudas?</span></a>
-<div class="mbar"><a href="#" class="btn btn-o" data-login>Entrar</a><a href="#crear" class="btn btn-p">Crear mi invitación</a></div>
+<div class="mbar"><a class="wa" href="https://wa.me/525621300083" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a><a href="#" class="btn btn-o" data-login>Entrar</a><a href="#crear" class="btn btn-p">Crear invitación</a></div>
 <script src="app.js"></script>
 </body>
 </html>

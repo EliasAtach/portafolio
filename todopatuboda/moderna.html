@@ -286,6 +286,49 @@ footer small{color:rgba(255,253,248,.5)}
  .crear .l{padding:40px 26px;min-height:420px}.form{padding:38px 22px}
  footer .logo{font-size:40px}
 }
+
+@media (max-width:640px){
+ .hero{min-height:auto;padding:104px 0 40px}
+ .pill{font-size:10px;letter-spacing:.1em;padding:6px 12px 6px 6px}
+ .hero h1{font-size:40px;margin:20px 0 18px}
+ .hero .lead{font-size:16px;margin-bottom:26px}
+ .free{gap:10px 18px;margin-top:20px;font-size:13px}
+ .fan{height:360px;margin-top:10px}
+ .fan .cd{width:190px;margin:-135px 0 0 -95px}
+ .chipf{padding:10px 14px;gap:10px}.chipf b{font-size:22px}
+ .k1{left:0;bottom:0}.k2{right:0;top:0}
+ .h2{font-size:36px}
+ .hd{margin-bottom:36px}
+ .st{padding:24px 22px}
+ .st .ic{margin-bottom:16px;width:48px;height:48px}
+ .live .w{gap:40px}
+ .wa-row{gap:28px}
+ .phonef{width:270px}
+ .scr{height:470px}
+ .bub .inv{width:200px}
+ .dash{padding:18px;border-radius:22px}
+ .dash-h b{font-size:14px}
+ .kpi small{font-size:9px;letter-spacing:.08em}
+ .fi{padding:9px 10px;font-size:13px;gap:10px}
+ .fi em{font-size:10px;padding:4px 8px}
+ .bx{padding:24px;border-radius:22px}
+ .bx.ph{min-height:330px}
+ .bx h4{font-size:24px;margin-top:28px}
+ .b1 h4{font-size:30px}
+ .mem .w{gap:40px}
+ .qrc{left:16px;bottom:16px;right:16px;padding:12px;gap:12px}.qrc svg{width:70px;height:70px}.qrc b{font-size:18px}
+ .beam{left:16px;width:96px;bottom:16px}
+ .mst>div{padding:16px;gap:14px;grid-template-columns:42px 1fr}.mst b{width:42px;height:42px}
+ .mem .btn{width:100%}
+ .plan{padding:30px 22px 24px}
+ .plan .d{min-height:0}
+ .price{font-size:50px}
+ .badge{top:-13px;right:auto;left:50%;translate:-50% 0}
+ .crear .w{border-radius:26px}
+ .seg button{height:40px;padding:0 13px;font-size:13px}
+ .faqw{gap:30px}
+ .faqw .faq-q{font-size:17px}
+}
 </style>
 </head>
 <body class="on-dark">
@@ -480,7 +523,7 @@ footer small{color:rgba(255,253,248,.5)}
 </footer>
 
 <a class="fab" href="https://wa.me/525621300083" target="_blank" rel="noopener"><b>✆</b><span>¿Dudas?</span></a>
-<div class="mbar"><a href="#" class="btn btn-o" data-login>Entrar</a><a href="#crear" class="btn btn-p">Crear mi invitación</a></div>
+<div class="mbar"><a class="wa" href="https://wa.me/525621300083" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a><a href="#" class="btn btn-o" data-login>Entrar</a><a href="#crear" class="btn btn-p">Crear invitación</a></div>
 <script src="app.js"></script>
 <script>
 document.querySelectorAll('.fan .cd').forEach(b=>b.innerHTML=TPB.invHTML(+b.dataset.demoInv));

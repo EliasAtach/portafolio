@@ -146,3 +146,24 @@ button{background:none;border:0;cursor:pointer}
 @media (max-width:760px){.mbar{display:flex}.fab{bottom:84px;padding:0 8px;height:56px}.fab span{display:none}}
 .mdl-box{color:var(--ink)}
 .mdl-box .logo .lg-a{color:var(--gold-d)}.mdl-box .logo .lg-b{color:var(--navy)}
+
+/* ===== Ajustes de celular ===== */
+.w>*,.w>*>*{min-width:0}
+.mbar .wa{flex:0 0 50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;font-size:22px;box-shadow:0 8px 18px -8px rgba(37,211,102,.8)}
+@media (max-width:760px){
+ .fab{display:none}
+ .mbar{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));padding:6px;gap:6px}
+ .mbar .btn{letter-spacing:.06em;font-size:11px;padding:0 10px}
+ .btn{white-space:normal;text-align:center;line-height:1.2}
+ .btn-lg{--h:58px;padding:0 24px;font-size:12.5px;letter-spacing:.1em}
+ .eyebrow{letter-spacing:.2em;font-size:11px}
+ .mdl{padding:0;place-items:end center}
+ .mdl-box{border-radius:24px 24px 0 0;width:100%;max-height:92dvh;padding:34px 20px calc(24px + env(safe-area-inset-bottom))}
+ .mdl.wide .mdl-box{padding:26px 18px 24px}
+ .mdl h3{font-size:28px}
+ .code input{width:56px;height:62px}
+ .faq-q{padding:20px 0;gap:14px}
+ .faq-q i{width:32px;height:32px}
+ .phone{grid-template-columns:104px 1fr;gap:8px}
+ body{padding-bottom:76px}
+}
