@@ -109,8 +109,10 @@ section{position:relative}
 /* HERO */
 .hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
 .hero__media{position:absolute;inset:0}
-.hero__media img{width:100%;height:100%;object-fit:cover;object-position:62% 40%;transform:scale(1.08);animation:heroZoom 2.6s var(--ease) forwards}
-@keyframes heroZoom{to{transform:scale(1)}}
+.hero__media{overflow:hidden}
+.hero__media img{width:100%;height:100%;object-fit:cover;object-position:62% 40%;transform-origin:62% 45%;animation:heroIn 2.2s var(--ease) both,kenburns 24s ease-in-out 2.2s infinite alternate;will-change:transform}
+@keyframes heroIn{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+@keyframes kenburns{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-2%,-1.5%,0)}}
 .hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,15,.55) 0%,rgba(10,20,15,.05) 30%,rgba(10,20,15,.25) 52%,rgba(10,20,15,.9) 100%)}
 .hero__in{position:relative;z-index:2;width:100%;padding-top:calc(var(--nav-h) + 40px);padding-bottom:36px}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);font-size:.8rem;font-weight:600}
@@ -189,19 +191,40 @@ section{position:relative}
 .method{background:var(--ink);color:var(--cream);overflow:hidden}
 .method .lead{color:rgba(245,239,228,.7)}
 .method .h2 em{color:var(--honey)}
-.method__grid{display:grid;gap:40px}
+.method__grid{display:grid;gap:36px;grid-template-areas:"head" "side" "steps"}
+.method__head{grid-area:head}.method__side{grid-area:side;display:grid;gap:18px}.steps{grid-area:steps}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:26px 0;border-top:1px solid rgba(245,239,228,.14);position:relative}
-.step:last-child{border-bottom:1px solid rgba(245,239,228,.14)}
+.step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:26px 0;border-top:2px solid rgba(245,239,228,.16);position:relative}
+.step:last-child{border-bottom:2px solid rgba(245,239,228,.16)}
 .step__n{font-family:var(--serif);font-style:italic;font-size:2.4rem;line-height:1;color:var(--honey);font-weight:300}
 .step h3{margin:4px 0 6px;font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
 .step p{margin:0;color:rgba(245,239,228,.7);font-size:.95rem}
-.step__bar{position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--honey);transition:width 1.2s var(--ease)}
-.step.is-in .step__bar{width:100%}
-.method__media{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3}
+.step__bar{position:absolute;left:0;top:-2px;height:3px;width:0;border-radius:3px;background:linear-gradient(90deg,var(--honey),var(--clay));box-shadow:0 0 14px rgba(233,181,92,.55);transition:width .9s var(--ease) .15s}
+.step__bar::after{content:"";position:absolute;right:-4px;top:-3.5px;width:10px;height:10px;border-radius:50%;background:var(--honey);box-shadow:0 0 0 4px rgba(233,181,92,.25);opacity:0;transition:opacity .3s .9s}
+.step.is-in .step__bar{width:100%}.step.is-in .step__bar::after{opacity:1}
+.step__n{transition:color .4s}.step:not(.is-in) .step__n{color:rgba(245,239,228,.3)}
+.ba{position:relative;aspect-ratio:16/10;border-radius:var(--radius);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;background:var(--ink-2);cursor:ew-resize}
+.ba__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba__after{filter:saturate(1.05)}
+.ba__before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0);will-change:clip-path}
+.ba__before img{filter:grayscale(.85) contrast(1.08) brightness(.9)}
+.ba__line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35);pointer-events:none}
+.ba__knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--clay);display:flex;align-items:center;justify-content:center;gap:0;color:#fff;box-shadow:0 8px 22px -6px rgba(0,0,0,.5),0 0 0 5px rgba(255,255,255,.25);transition:transform .3s var(--ease)}
+.ba__knob svg{width:16px;height:16px}
+.ba:hover .ba__knob,.ba.is-drag .ba__knob{transform:translate(-50%,-50%) scale(1.1)}
+.ba__tag{position:absolute;top:12px;padding:7px 11px;border-radius:12px;font-size:.78rem;font-weight:800;line-height:1.15;color:#fff;background:rgba(10,20,15,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none;transition:opacity .3s}
+.ba__tag small{display:block;font-weight:600;font-size:.7rem;opacity:.85}
+.ba__tag--l{left:12px}.ba__tag--r{right:12px;text-align:right;background:rgba(216,105,58,.88)}
+.ba__range{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.ba__range:focus-visible+*{outline:none}
+.ba:has(.ba__range:focus-visible){outline:2px solid var(--honey);outline-offset:3px}
+.ba__tag{z-index:2}
+.ba__cap{margin:10px 0 0;font-size:.8rem;color:rgba(245,239,228,.6);text-align:center}
+.method__media{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/10}
 .method__media img{width:100%;height:100%;object-fit:cover}
-.method__note{position:absolute;right:14px;top:14px;background:var(--honey);color:var(--ink);border-radius:16px;padding:14px 16px;max-width:200px;font-weight:700;font-size:.85rem;line-height:1.35;transform:rotate(3deg)}
-.method__note b{display:block;font-family:var(--serif);font-size:2rem;font-weight:500;line-height:1}
+.method__note{position:absolute;right:12px;bottom:12px;background:var(--honey);color:var(--ink);border-radius:14px;padding:10px 12px;max-width:160px;font-weight:700;font-size:.74rem;line-height:1.3;transform:rotate(3deg)}
+.method__note b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:500;line-height:1}
+@media (min-width:860px){.method__note{top:14px;bottom:auto;right:14px;max-width:200px;font-size:.85rem;padding:14px 16px}.method__note b{font-size:2rem}}
 
 /* QUIZ */
 .quiz{background:var(--paper)}
@@ -384,9 +407,9 @@ section{position:relative}
 .m-cta .btn{min-height:44px;padding:0 18px;font-size:.88rem}
 
 /* REVEAL */
-.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:var(--d,0s)}
 .rv.is-in{opacity:1;transform:none}
-.rv-img{clip-path:inset(12% 0 0 0 round var(--radius));transition:clip-path 1.3s var(--ease)}
+.rv-img{clip-path:inset(8% 0 0 0 round var(--radius));transition:clip-path .7s var(--ease),opacity .5s var(--ease),transform .5s var(--ease)}
 .rv-img.is-in{clip-path:inset(0 0 0 0 round var(--radius))}
 
 /* ---------- TABLET ---------- */
@@ -407,6 +430,11 @@ section{position:relative}
   .m-cta{display:none}
 }
 /* ---------- DESKTOP ---------- */
+@media (min-width:860px) and (max-width:1023px){
+  .method__grid{grid-template-columns:1fr 1fr;gap:0 40px;align-items:start;grid-template-areas:"head side" "steps side";grid-template-rows:auto 1fr}
+  .method__side{position:sticky;top:80px}
+  .steps{margin-top:30px}
+}
 @media (min-width:1024px){
   :root{--gutter:40px;--nav-h:88px}
   .section{padding:130px 0}
@@ -431,8 +459,10 @@ section{position:relative}
   .card{grid-column:span 2}
   .card:nth-child(4),.card:nth-child(5){grid-column:span 3}
   .card:nth-child(4) .card__media,.card:nth-child(5) .card__media{aspect-ratio:16/8}
-  .method__grid{grid-template-columns:1fr 1fr;gap:90px;align-items:start}
-  .method__media{position:sticky;top:120px;aspect-ratio:4/5}
+  .method__grid{grid-template-columns:1fr 1fr;gap:0 80px;align-items:start;grid-template-areas:"head side" "steps side";grid-template-rows:auto 1fr}
+  .method__side{position:sticky;top:96px;gap:20px}
+  .method__media{aspect-ratio:16/10}
+  .steps{margin-top:36px}
   .step{grid-template-columns:90px 1fr;padding:34px 0}
   .step__n{font-size:3.2rem}
   .step h3{font-size:1.4rem}
@@ -619,7 +649,7 @@ section{position:relative}
         </div>
       </article>
       <article class="card rv" style="--d:.16s" data-cat="edu" id="p-avanzada">
-        <div class="card__media"><img src="https://images.unsplash.com/photo-1546815708-410983510897?w=900&q=80&auto=format&fit=crop" alt="Perro haciendo zigzag entre postes de agility" loading="lazy"><span class="card__tag">Nivel 2</span><span class="card__num">03</span></div>
+        <div class="card__media"><img src="https://images.unsplash.com/photo-1764377720157-b10acb5c32a9?w=900&q=80&auto=format&fit=crop" alt="Perro negro saltando una barra de agility" loading="lazy"><span class="card__tag">Nivel 2</span><span class="card__num">03</span></div>
         <div class="card__body">
           <h3>Obediencia avanzada</h3>
           <p>Control a distancia, sin correa y con distracciones reales. Incluye introducción a agility.</p>
@@ -652,21 +682,34 @@ section{position:relative}
 <!-- METHOD -->
 <section class="section method" id="metodo">
   <div class="wrap method__grid">
-    <div>
+    <div class="method__head">
       <span class="eyebrow rv" style="color:var(--honey)">El método Huella</span>
-      <h2 class="h2 rv" style="--d:.08s">Cuatro pasos, <em>cero</em> castigos.</h2>
-      <p class="lead rv" style="--d:.16s">Trabajamos con la motivación natural de tu perro. Cada etapa se mide y se comparte contigo.</p>
-      <ol class="steps" style="margin-top:40px">
-        <li class="step rv"><i class="step__bar"></i><span class="step__n">01</span><div><h3>Evaluación</h3><p>45 minutos para conocer su carácter, historial y lo que tú esperas. Sales con un diagnóstico claro.</p></div></li>
-        <li class="step rv"><i class="step__bar"></i><span class="step__n">02</span><div><h3>Plan a la medida</h3><p>Definimos objetivos medibles y el programa ideal: grupal, individual o a domicilio.</p></div></li>
-        <li class="step rv"><i class="step__bar"></i><span class="step__n">03</span><div><h3>Entrenamiento</h3><p>Sesiones cortas, dinámicas y con premio. Tú participas para que lo aprendido se quede en casa.</p></div></li>
-        <li class="step rv"><i class="step__bar"></i><span class="step__n">04</span><div><h3>Seguimiento</h3><p>Revisión a los 30 y 90 días, videos de repaso y comunidad de familias Huella.</p></div></li>
-      </ol>
+      <h2 class="h2 rv">Cuatro pasos, <em>cero</em> castigos.</h2>
+      <p class="lead rv">Trabajamos con la motivación natural de tu perro. Cada etapa se mide y se comparte contigo.</p>
     </div>
-    <div class="method__media rv rv-img">
-      <img src="https://images.unsplash.com/photo-1620325698009-4163b8f6d501?w=1000&q=80&auto=format&fit=crop" alt="Cachorro border collie jugando con una pelota verde" loading="lazy">
-      <div class="method__note"><b>92%</b>de nuestros perros cumple su objetivo en el primer programa</div>
+    <div class="method__side">
+      <div class="method__media rv rv-img">
+        <img src="https://images.unsplash.com/photo-1620325698009-4163b8f6d501?w=1000&q=80&auto=format&fit=crop" alt="Cachorro border collie jugando con una pelota verde" loading="lazy">
+        <div class="method__note"><b>92%</b>de nuestros perros cumple su objetivo en el primer programa</div>
+      </div>
+      <div class="ba-wrap rv">
+        <div class="ba" id="ba" style="--pos:50%">
+          <img class="ba__img ba__after" src="https://images.unsplash.com/photo-1600352712371-15fd49ca42b5?w=1000&q=80&auto=format&fit=crop" alt="Después: perro tranquilo con collar azul esperando en el sendero" loading="lazy" draggable="false">
+          <div class="ba__before"><img class="ba__img" src="https://images.unsplash.com/photo-1555265626-8ed04bde01a1?w=1000&q=80&auto=format&fit=crop" alt="Antes: perro tirando de su correa negra" loading="lazy" draggable="false"></div>
+          <div class="ba__line" aria-hidden="true"><span class="ba__knob"><svg><use href="#chev-l"/></svg><svg><use href="#chev-r"/></svg></span></div>
+          <span class="ba__tag ba__tag--l">Antes<small>Jala la correa</small></span>
+          <span class="ba__tag ba__tag--r">Después<small>Paseo en calma</small></span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después del programa de paseo">
+        </div>
+        <p class="ba__cap">Arrastra para comparar · Programa de obediencia básica, semana 1 vs. semana 8</p>
+      </div>
     </div>
+    <ol class="steps">
+      <li class="step rv"><i class="step__bar"></i><span class="step__n">01</span><div><h3>Evaluación</h3><p>45 minutos para conocer su carácter, historial y lo que tú esperas. Sales con un diagnóstico claro.</p></div></li>
+      <li class="step rv"><i class="step__bar"></i><span class="step__n">02</span><div><h3>Plan a la medida</h3><p>Definimos objetivos medibles y el programa ideal: grupal, individual o a domicilio.</p></div></li>
+      <li class="step rv"><i class="step__bar"></i><span class="step__n">03</span><div><h3>Entrenamiento</h3><p>Sesiones cortas, dinámicas y con premio. Tú participas para que lo aprendido se quede en casa.</p></div></li>
+      <li class="step rv"><i class="step__bar"></i><span class="step__n">04</span><div><h3>Seguimiento</h3><p>Revisión a los 30 y 90 días, videos de repaso y comunidad de familias Huella.</p></div></li>
+    </ol>
   </div>
 </section>
 
@@ -749,7 +792,7 @@ section{position:relative}
       <figure class="g-item tall rv" data-full="https://images.unsplash.com/photo-1539692443065-f8a9c4af6b5b?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1539692443065-f8a9c4af6b5b?w=700&q=80&auto=format&fit=crop" alt="Perro saliendo de un túnel de agility" loading="lazy"><figcaption>Túneles de agility<i><svg><use href="#plus"/></svg></i></figcaption></figure>
       <figure class="g-item rv" style="--d:.06s" data-full="https://images.unsplash.com/photo-1597854600485-0a9c28d2a762?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1597854600485-0a9c28d2a762?w=700&q=80&auto=format&fit=crop" alt="Perro sobre una barra de entrenamiento amarilla y azul" loading="lazy"><figcaption>Circuito de equilibrio<i><svg><use href="#plus"/></svg></i></figcaption></figure>
       <figure class="g-item rv" style="--d:.12s" data-full="https://images.unsplash.com/photo-1631516378357-f87aa5d25769?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1631516378357-f87aa5d25769?w=700&q=80&auto=format&fit=crop" alt="Perro saltando una valla amarilla" loading="lazy"><figcaption>Saltos y vallas<i><svg><use href="#plus"/></svg></i></figcaption></figure>
-      <figure class="g-item wide rv" data-full="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1100&q=80&auto=format&fit=crop" alt="Cuatro perros juntos en el área verde" loading="lazy"><figcaption>Zona de socialización<i><svg><use href="#plus"/></svg></i></figcaption></figure>
+      <figure class="g-item wide rv" data-full="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1100&q=80&auto=format&fit=crop" alt="Dos perros corriendo juntos por un camino de tierra" loading="lazy"><figcaption>Zona de socialización<i><svg><use href="#plus"/></svg></i></figcaption></figure>
       <figure class="g-item rv" style="--d:.06s" data-full="https://images.unsplash.com/photo-1601758123927-4f7acc7da589?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1601758123927-4f7acc7da589?w=700&q=80&auto=format&fit=crop" alt="Perro descansando en una cama blanca" loading="lazy"><figcaption>Suites de descanso<i><svg><use href="#plus"/></svg></i></figcaption></figure>
       <figure class="g-item tall rv" style="--d:.12s" data-full="https://images.unsplash.com/photo-1514373941175-0a141072bbc8?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1514373941175-0a141072bbc8?w=700&q=80&auto=format&fit=crop" alt="Perro saltando sobre el pasto" loading="lazy"><figcaption>Jardín de juego libre<i><svg><use href="#plus"/></svg></i></figcaption></figure>
       <figure class="g-item rv" data-full="https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=700&q=80&auto=format&fit=crop" alt="Juguete de goma rojo para perro sobre fondo turquesa" loading="lazy"><figcaption>Enriquecimiento<i><svg><use href="#plus"/></svg></i></figcaption></figure>
@@ -953,13 +996,17 @@ section{position:relative}
   $$('a',mm).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 
   /* Reveal */
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.15});
+  /* 60ms stagger between sibling reveals (overrides inline --d) */
+  const groups=new Map();
+  $$('.rv').forEach(el=>{const k=el.parentElement;const i=groups.get(k)||0;groups.set(k,i+1);el.style.setProperty('--d',(Math.min(i,6)*0.06)+'s')});
   $$('.rv,.step').forEach(el=>reduce?el.classList.add('is-in'):io.observe(el));
 
   /* Counters */
   const fmt=n=>n.toLocaleString('es-MX');
-  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count;cio.unobserve(el);if(reduce)return;const t0=performance.now(),d=1600;const tick=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=fmt(v);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.5});
-  $$('[data-count]').forEach(el=>cio.observe(el));
+  const run=el=>{const end=+el.dataset.count,t0=performance.now(),d=1800;const tick=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=fmt(v);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+  /* hero counters count up on load */
+  $$('[data-count]').forEach(el=>{if(reduce)return;el.textContent='0';setTimeout(()=>run(el),850)});
 
   /* Program filters */
   $$('.chip').forEach(ch=>ch.addEventListener('click',()=>{
@@ -973,12 +1020,24 @@ section{position:relative}
   const prog=$('#fProg');
   $$('[data-program]').forEach(a=>a.addEventListener('click',()=>{prog.value=a.dataset.program}));
 
+  /* BEFORE / AFTER */
+  const ba=$('#ba');if(ba){const rg=$('.ba__range',ba);let raf;
+    const set=v=>{v=Math.max(0,Math.min(100,v));ba.style.setProperty('--pos',v+'%');rg.value=v};
+    rg.addEventListener('input',()=>set(+rg.value));
+    const fromX=x=>{const r=ba.getBoundingClientRect();return (x-r.left)/r.width*100};
+    ba.addEventListener('pointerdown',e=>{ba.classList.add('is-drag');set(fromX(e.clientX));ba.setPointerCapture&&ba.setPointerCapture(e.pointerId)});
+    ba.addEventListener('pointermove',e=>{if(!ba.classList.contains('is-drag'))return;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>set(fromX(e.clientX)))});
+    ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>ba.addEventListener(ev,()=>ba.classList.remove('is-drag')));
+    /* hint sweep the first time it enters the viewport */
+    const bio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;bio.disconnect();if(reduce)return;const t0=performance.now();const sweep=t=>{if(ba.classList.contains('is-drag'))return;const p=Math.min(1,(t-t0)/1600);set(50+Math.sin(p*Math.PI*2)*18);if(p<1)requestAnimationFrame(sweep)};setTimeout(()=>requestAnimationFrame(sweep),400)},{threshold:.5});
+    bio.observe(ba);}
+
   /* QUIZ */
   const U=id=>`https://images.unsplash.com/photo-${id}?w=900&q=80&auto=format&fit=crop`;
   const PROGRAMS={
     cachorros:{t:'Cachorros',p:'Está en la etapa perfecta para aprender. En 6 semanas trabajamos socialización, mordida suave y rutinas de casa para que crezca seguro y equilibrado.',m:['6 semanas','Grupo de 6','Desde $3,200 MXN'],img:'1600804340584-c7db2eacf0bf'},
     basica:{t:'Obediencia básica',p:'Comandos confiables y paseos sin tirones. Ideal para que la convivencia diaria sea fácil, en casa y en la calle.',m:['8 semanas','2 sesiones/sem','Desde $4,500 MXN'],img:'1531531534025-0b78da954d21'},
-    avanzada:{t:'Obediencia avanzada',p:'Control a distancia, trabajo sin correa e introducción a agility. Para perros que ya dominan lo básico y quieren un nuevo reto.',m:['10 semanas','Grupo de 4','Desde $5,900 MXN'],img:'1546815708-410983510897'},
+    avanzada:{t:'Obediencia avanzada',p:'Control a distancia, trabajo sin correa e introducción a agility. Para perros que ya dominan lo básico y quieren un nuevo reto.',m:['10 semanas','Grupo de 4','Desde $5,900 MXN'],img:'1764377720157-b10acb5c32a9'},
     conducta:{t:'Modificación de conducta',p:'Lo que describes merece un plan individual. Nuestra etóloga evalúa el origen de la conducta y diseña sesiones a domicilio con seguimiento semanal.',m:['12 semanas','1 a 1','Desde $6,800 MXN'],img:'1683444066011-bb456c79d79d'},
     guarderia:{t:'Guardería con entrenamiento',p:'Mientras trabajas o viajas, tu perro juega supervisado y repasa sus comandos cada día. Llega a casa cansado y más educado.',m:['Lun a Dom','Reporte diario','Desde $380 MXN/día'],img:'1581888227599-779811939961'}
   };

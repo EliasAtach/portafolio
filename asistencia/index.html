@@ -109,7 +109,7 @@ svg{display:block}
 .phone .btns i{position:absolute;right:-3px;width:4px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#2a2e30,#5a6064)}
 .phone .btns i:nth-child(1){top:150px;height:70px}
 .phone .btns i:nth-child(2){top:240px;height:44px}
-.screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#0b1211;color:#e8efec;isolation:isolate;font-size:14px}
+.screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;overflow:clip;background:#0b1211;color:#e8efec;isolation:isolate;font-size:14px}
 .punch{position:absolute;top:12px;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#050707;box-shadow:0 0 0 2px #121918 inset,0 0 0 1px #1d2423;z-index:30}
 .punch:after{content:"";position:absolute;top:3px;left:3px;width:4px;height:4px;border-radius:50%;background:#1b2c40}
 .sbar{position:absolute;top:0;left:0;right:0;height:38px;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0;font-size:12.5px;font-weight:550;z-index:25;color:#e8efec;pointer-events:none}
@@ -526,6 +526,7 @@ tbody tr.me td:first-child{box-shadow:inset 3px 0 0 var(--lime2)}
   .dr-hd{border-radius:24px 24px 0 0}
   .dr-hd:before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--line2)}
 }
+@media (max-width:600px){.top{position:relative}.snav{top:0}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -567,7 +568,7 @@ tbody tr.me td:first-child{box-shadow:inset 3px 0 0 var(--lime2)}
         </ol>
         <div class="photo-card">
           <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1000&q=75" alt="Interior de un centro de distribución" loading="lazy" onerror="this.remove()">
-          <div><b>CEDIS Vallejo · Azcapotzalco, CDMX</b><small>Geocerca de 120 m · 3 accesos · 2 turnos</small><div class="stats"><span>64 colaboradores</span><span>98.2% sincronizado</span></div></div>
+          <div><b>CEDIS Vallejo · Azcapotzalco, CDMX</b><small>Geocerca de 120 m · 3 accesos · 2 turnos</small><div class="stats"><span>15 colaboradores</span><span>98.2% sincronizado</span></div></div>
         </div>
       </div>
 
@@ -588,7 +589,7 @@ tbody tr.me td:first-child{box-shadow:inset 3px 0 0 var(--lime2)}
                 <h2 class="login-title">Hola de nuevo.<br><em>Marca tu jornada.</em></h2>
                 <p class="login-sub">Ingresa con tu número de empleado.</p>
                 <label class="fld"><span>No. de empleado</span><input id="lg-id" value="GN-0427" inputmode="text"></label>
-                <label class="fld"><span>PIN</span><input id="lg-pin" type="password" value="4821" inputmode="numeric" maxlength="6"></label>
+                <label class="fld"><span>PIN</span><input id="lg-pin" type="text" value="4821" inputmode="numeric" maxlength="6" autocomplete="off" style="-webkit-text-security:disc;text-security:disc;letter-spacing:.3em"></label>
                 <button class="pbtn" type="submit" id="lg-btn"><span class="lbl">Entrar</span><span class="spin"></span></button>
                 <button class="pbtn ghost" type="button" id="lg-bio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 11v3a7 7 0 0 0 1.5 4.5M8.5 13.5a10 10 0 0 0 1.3 5.3M5.5 10a6.5 6.5 0 0 1 13 0v2.5M15.5 13v1.5a10 10 0 0 0 .6 3.4M8.6 7.2a4.5 4.5 0 0 1 7.9 2.9"/></svg>Usar huella digital</button>
                 <p class="legal">Aviso de privacidad · Datos biométricos tratados conforme a la LFPDPPP</p>
@@ -770,7 +771,7 @@ tbody tr.me td:first-child{box-shadow:inset 3px 0 0 var(--lime2)}
         </div>
 
         <div class="kpis">
-          <div class="card kpi"><div class="k-top">Presentes<span class="k-ic" style="background:var(--okbg);color:var(--em)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5 9-10"/></svg></span></div>
+          <div class="card kpi"><div class="k-top">Presentes / programados<span class="k-ic" style="background:var(--okbg);color:var(--em)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5 9-10"/></svg></span></div>
             <div class="k-val"><span data-k="pres">0</span><small id="k-tot">/ 0</small></div><div class="bar"><i id="k-presbar" style="width:0;background:var(--ok)"></i></div><div class="k-foot"><span class="delta up" id="k-presd">+0%</span>vs. semana pasada</div></div>
           <div class="card kpi"><div class="k-top">Retardos<span class="k-ic" style="background:var(--latebg);color:var(--latetx)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></span></div>
             <div class="k-val"><span data-k="late">0</span><small id="k-latep">0%</small></div><div class="bar"><i id="k-latebar" style="width:0;background:var(--late)"></i></div><div class="k-foot">Promedio <b class="mono" id="k-latem" style="font-weight:500;color:var(--ink)">0 min</b> tarde</div></div>
@@ -1028,6 +1029,7 @@ function setFlowStep(i){
 }
 async function startFlow(mode){
   app.mode=mode;flowAbort=false;
+  $('#ptoast').classList.remove('show');
   if(mode==='out'&&minOfDay(srv())<toMin('15:55')){const t=new Date(srv());t.setHours(16,3,10,0);base=new Date(base.getTime()+(t-srv()));tick();admin.refresh();ptoast('Demo: reloj adelantado al fin del turno (16:03)')}
   $$('.st').forEach(s=>s.classList.remove('on','out'));
   const cam=$('#cam');cam.classList.remove('ok','lmk');
@@ -1140,8 +1142,9 @@ const admin=(()=>{
     $('#tBody').innerHTML=list.length?list.map(x=>rowHTML(x,flash&&x.r.inMin!=null&&!prevKeys.has(x.e.id)&&prevKeys.size>0)).join(''):'<tr><td colspan="8" class="empty">No hay registros con estos filtros.</td></tr>';
     prevKeys=keys;
     const pres=rows.filter(x=>x.r.inMin!=null).length;
-    $('#tSub').textContent=F.date===TODAY?`${pres} de ${rows.length} colaboradores han marcado entrada`:`Registros del ${dfLong.format(parseISO(F.date))}`;
-    $('#tFoot').textContent=`Mostrando ${list.length} registro${list.length===1?'':'s'}`;
+    const plant=base().length;
+    $('#tSub').textContent=(F.date===TODAY?`${pres} de ${rows.length} programados hoy han marcado entrada`:`${pres} de ${rows.length} programados el ${dfDM.format(parseISO(F.date))} registraron entrada`)+(plant!==rows.length?` · plantilla ${plant}`:'');
+    $('#tFoot').textContent=`Mostrando ${list.length} de ${rows.length} programados`+(plant!==rows.length?` (${plant-rows.length} en descanso)`:'');
     $('#navCnt').textContent=pres;
   }
   let kpiPrev={pres:0,late:0,abs:0,hrs:0};
@@ -1309,7 +1312,7 @@ const admin=(()=>{
   }));
 
   /* side nav active */
-  $$('#snav a').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();$$('#snav a').forEach(x=>x.classList.toggle('on',x===a));const t=$(a.getAttribute('href'));const off=window.innerWidth<1100?170:90;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:'smooth'});if(a.dataset.hint==='emp')setTimeout(()=>$('#fEmp').focus({preventScroll:true}),500)}));
+  $$('#snav a').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();$$('#snav a').forEach(x=>x.classList.toggle('on',x===a));const t=$(a.getAttribute('href'));const off=window.innerWidth<=600?64:window.innerWidth<1100?170:90;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:'smooth'});if(a.dataset.hint==='emp')setTimeout(()=>$('#fEmp').focus({preventScroll:true}),500)}));
 
   function show(){
     if(!inited){inited=true;renderShifts();refresh(false,true);requestAnimationFrame(()=>initCharts());scheduleLive()}
