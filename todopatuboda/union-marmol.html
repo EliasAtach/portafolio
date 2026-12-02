@@ -533,23 +533,15 @@ body::before{content:"";position:fixed;inset:0;background:rgba(255,253,248,.72);
 .wa2 .wa-in .box span{flex:1;font:400 12.5px var(--sans)}
 .wa2 .wa-in .mic{width:36px;height:36px;border-radius:50%;background:#00a884;display:grid;place-items:center;flex:none}
 
-/* ===== Ronda 4 (Elias): logo, alineación, plan completo, botón WhatsApp ===== */
+/* ===== Ronda 4b (Elias): logo, alineación superior, plan completo ===== */
 @media (min-width:761px){.hdr .logo{font-size:33px}}
 @media (min-width:1001px){
- .live .w{align-items:stretch}
- .live .w>.rv:first-child{display:flex;flex-direction:column}
- .live .wa-row{flex:1;align-items:end}
- .live .dash{display:flex;flex-direction:column}
- .live .feed{flex:1;max-height:none;align-content:start}
- .live .dash .btn{margin-top:20px!important}
- .mem .w{align-items:stretch}
- .mem .scan{height:auto;min-height:580px}
+ .live .w,.mem .w{align-items:start}
+ .live .dash{margin-top:9px}
+ .mem .scan{margin-top:10px}
  .plan.hi,.plan.hi:hover{transform:none}
  .plan.hi:hover{transform:translateY(-8px)}
 }
-.fab{background:var(--navy)!important;box-shadow:inset 0 0 0 1.5px var(--gold-l),0 18px 40px -14px rgba(15,23,43,.6)!important}
-.fab b{background:transparent!important;color:#25d366!important}
-.fab::before{background:rgba(201,171,110,.55)!important}
 
 /* ===== Ronda 2 unión (revisor) ===== */
 .lt:not(.hero){background:rgba(255,253,248,.5)!important}
@@ -804,7 +796,7 @@ document.querySelectorAll("[data-mini]").forEach(e=>e.innerHTML=TPB.invHTML(+e.d
 // Feed en vivo del panel
 const names=[['Sara Levy','SL',1],['David Cohen','DC',1],['Ester Mizrahi','EM',1],['Rafael Dabbah','RD',0],['Raquel Harari','RH',1],['Isaac Chayo','IC',1],['Miriam Safdie','MS',1],['Alberto Btesh','AB',0],['Linda Sacal','LS',1],['Jaime Kassin','JK',1]];
 const feed=document.getElementById('feed');let k=0;
-function add(n){const d=document.createElement('div');d.className='fi';d.innerHTML=`<span class="av">${n[1]}</span>${n[0]}<em class="${n[2]?'':'no'}">${n[2]?'Asistirá':'No podrá'}</em>`;feed.prepend(d);while(feed.children.length>(innerWidth>1000?8:5))feed.lastChild.remove()}
+function add(n){const d=document.createElement('div');d.className='fi';d.innerHTML=`<span class="av">${n[1]}</span>${n[0]}<em class="${n[2]?'':'no'}">${n[2]?'Asistirá':'No podrá'}</em>`;feed.prepend(d);while(feed.children.length>5)feed.lastChild.remove()}
 for(let i=0;i<4;i++)add(names[k++%names.length]);
 setInterval(()=>{if(document.hidden)return;add(names[k++%names.length])},3200);
 document.querySelectorAll('[data-rsvp]').forEach(b=>b.addEventListener('click',()=>{[...feed.children].forEach(r=>{if(r.textContent.includes('Sara Levy'))r.remove()});add(['Sara Levy','SL',b.dataset.rsvp==='Asistiré'?1:0]);const r=feed.firstChild;r.style.boxShadow='inset 0 0 0 1.5px var(--gold-l)';setTimeout(()=>r.style.boxShadow='',1800)}));
