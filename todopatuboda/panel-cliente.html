@@ -771,6 +771,33 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 
 .sheet .ni.sh>span:nth-child(2){text-align:start;flex:1}
 .wph{direction:ltr}
+
+/* ronda 3 */
+.toast.on{pointer-events:auto}
+.fprev{transition:opacity .3s,transform .3s}
+.fprev.hide{opacity:0;transform:translateY(16px);pointer-events:none}
+[dir=rtl] .page :is(p,small,b,.tg,.lg2 div,.js b,.js small,.hd small,code,.bubble,.qm .meta,.gst .n,.pp,.inc){unicode-bidi:plaintext}
+@media (max-width:980px){
+ .page.pg-diseno{padding-bottom:180px}
+ .gst{grid-template-columns:auto 1fr auto;column-gap:12px;row-gap:2px}
+ .gst .ini{grid-row:1/4;align-self:start}
+ .gst .n{display:contents}
+ .gst .n b{grid-column:2/4;grid-row:1}
+ .gst .n small{grid-column:2;grid-row:2;align-self:center}
+ .gst .pill{grid-column:3;grid-row:2;justify-self:end;height:22px;font-size:9px;padding:0 9px}
+ .gst .pp{grid-column:2/4;grid-row:3}
+ .gst .pp:empty{display:none}
+ .gst .cg{grid-column:2/4;grid-row:3;justify-self:start;margin-top:6px}
+ .cp{flex-wrap:wrap;border-radius:18px;padding:12px}
+ .cp code{flex:1 1 100%;margin-bottom:6px}
+ .cp .btn{flex:1}
+ .wb .im{aspect-ratio:16/11}
+ .jr,.mt,.dkc{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ .cdn .mini{display:flex;margin-top:0;flex-direction:column;gap:2px;align-items:flex-start}
+}
+
+.wph .body{-webkit-mask-image:linear-gradient(transparent,#000 46px);mask-image:linear-gradient(transparent,#000 46px)}
+@media (max-width:980px){.wph .scr{height:580px}}
 </style>
 </head>
 <body>
@@ -863,17 +890,17 @@ let L='es';
 const T={
 es:{g1:'Tu boda',g2:'Plan Completo',inicio:'Inicio',diseno:'Diseño',invitados:'Invitados',envio:'Envío y pago',regalos:'Regalos',compartir:'Compartir',berajot:'Berajot',equipo:'Equipo',mas:'Más',
  s_inicio:'Todo lo de tu boda, en un vistazo',s_diseno:'Tu invitación, como la quieres',s_invitados:'Tu lista y quién viene',s_envio:'Cómo y cuándo les llega',s_regalos:'Tu mesa de regalos por SPEI',s_compartir:'QR, álbum y berajot del evento',s_berajot:'Lo que te escribieron',s_equipo:'Quién te ayuda',
- hola:'Hola,',faltan:'días',falta1:'día',verinv:'Ver invitación',sigue:'Lo que sigue',vendran:'Personas vendrán',familias:'Familias confirmaron',sinresp:'Sin respuesta',nopodran:'No podrán ir',respuestas:'Respuestas',parte:'A qué parte vienen',mensajes:'Mensajes de tus invitados',contestar:'Contestar',seguimiento:'Seguimiento de tu evento',publica:'Tu invitación pública',copiar:'Copiar',siguiente:'Siguiente',guardar:'Guardar',duda:'¿Dudas?',escribenos:'Escríbenos por WhatsApp',
+ hola:'Hola,',paratu:'para tu boda',faltan:'días',falta1:'día',verinv:'Ver invitación',sigue:'Lo que sigue',vendran:'Personas vendrán',familias:'Familias confirmaron',sinresp:'Sin respuesta',nopodran:'No podrán ir',respuestas:'Respuestas',parte:'A qué parte vienen',mensajes:'Mensajes de tus invitados',contestar:'Contestar',seguimiento:'Seguimiento de tu evento',publica:'Tu invitación pública',copiar:'Copiar',siguiente:'Siguiente',guardar:'Guardar',duda:'¿Dudas?',escribenos:'Escríbenos por WhatsApp',
  datos:'Datos del evento',plantilla:'Plantilla',colores:'Colores, fondo y marco',agregar:'Agregar invitados',lista:'Tu lista',recordar:'Recordar a quienes no han contestado',asi:'Así le va a llegar a tus invitados',prueba:'Mandarme una prueba a mi WhatsApp',cuando:'¿Cuándo se mandan?',planpago:'Plan y pago',aque:'Al confirmar, el bot pregunta a qué viene',
  metas:'¿Para qué pueden regalar?',quien:'Quién tiene acceso',daracc:'Dar acceso',muro:'Muro de berajot',modo:'Modo recuerdos',opciones:'Opciones',asilo:'Así lo ven los invitados',guarda:'Guarda este link: es la llave de tu panel.',guarda2:'También te lo mandamos por WhatsApp.',yalo:'Ya lo guardé',copiarl:'Copiar link'},
 he:{g1:'החתונה שלכם',g2:'חבילה מלאה',inicio:'ראשי',diseno:'עיצוב',invitados:'מוזמנים',envio:'שליחה ותשלום',regalos:'מתנות',compartir:'שיתוף',berajot:'ברכות',equipo:'צוות',mas:'עוד',
  s_inicio:'כל החתונה במבט אחד',s_diseno:'ההזמנה שלכם, בדיוק כמו שרציתם',s_invitados:'הרשימה ומי מגיע',s_envio:'איך ומתי זה מגיע',s_regalos:'רשימת מתנות ב-SPEI',s_compartir:'QR, אלבום וברכות',s_berajot:'מה שכתבו לכם',s_equipo:'מי עוזר לכם',
- hola:'שלום,',faltan:'ימים',falta1:'יום',verinv:'צפייה בהזמנה',sigue:'מה הלאה',vendran:'אנשים יגיעו',familias:'משפחות אישרו',sinresp:'ללא תשובה',nopodran:'לא יגיעו',respuestas:'תשובות',parte:'לאיזה חלק מגיעים',mensajes:'הודעות מהמוזמנים',contestar:'לענות',seguimiento:'מעקב האירוע',publica:'ההזמנה הציבורית',copiar:'העתקה',siguiente:'הבא',guardar:'שמירה',duda:'שאלות?',escribenos:'כתבו לנו בוואטסאפ',
+ hola:'שלום,',paratu:'לחתונה',faltan:'ימים',falta1:'יום',verinv:'צפייה בהזמנה',sigue:'מה הלאה',vendran:'אנשים יגיעו',familias:'משפחות אישרו',sinresp:'ללא תשובה',nopodran:'לא יגיעו',respuestas:'תשובות',parte:'לאיזה חלק מגיעים',mensajes:'הודעות מהמוזמנים',contestar:'לענות',seguimiento:'מעקב האירוע',publica:'ההזמנה הציבורית',copiar:'העתקה',siguiente:'הבא',guardar:'שמירה',duda:'שאלות?',escribenos:'כתבו לנו בוואטסאפ',
  datos:'פרטי האירוע',plantilla:'תבנית',colores:'צבעים, רקע ומסגרת',agregar:'הוספת מוזמנים',lista:'הרשימה שלכם',recordar:'תזכורת למי שלא ענה',asi:'כך זה יגיע למוזמנים',prueba:'שלחו לי ניסיון לוואטסאפ',cuando:'מתי זה נשלח?',planpago:'חבילה ותשלום',aque:'אחרי אישור, הבוט שואל לאיזה חלק',
  metas:'למה אפשר לתת מתנה?',quien:'למי יש גישה',daracc:'מתן גישה',muro:'קיר הברכות',modo:'מצב זכרונות',opciones:'אפשרויות',asilo:'כך המוזמנים רואים',guarda:'שמרו את הקישור: הוא המפתח לפאנל.',guarda2:'שלחנו אותו גם בוואטסאפ.',yalo:'שמרתי',copiarl:'העתקת קישור'},
 en:{g1:'Your wedding',g2:'Full Plan',inicio:'Home',diseno:'Design',invitados:'Guests',envio:'Sending & payment',regalos:'Gifts',compartir:'Share',berajot:'Blessings',equipo:'Team',mas:'More',
  s_inicio:'Your whole wedding at a glance',s_diseno:'Your invitation, your way',s_invitados:'Your list and who is coming',s_envio:'How and when it arrives',s_regalos:'Your SPEI gift registry',s_compartir:'QR, album and blessings',s_berajot:'What your guests wrote',s_equipo:'Who helps you',
- hola:'Hello,',faltan:'days',falta1:'day',verinv:'View invitation',sigue:'What’s next',vendran:'People coming',familias:'Families confirmed',sinresp:'No reply',nopodran:'Can’t make it',respuestas:'Replies',parte:'Which part they attend',mensajes:'Messages from your guests',contestar:'Reply',seguimiento:'Event timeline',publica:'Your public invitation',copiar:'Copy',siguiente:'Next',guardar:'Save',duda:'Questions?',escribenos:'Message us on WhatsApp',
+ hola:'Hello,',paratu:'until your wedding',faltan:'days',falta1:'day',verinv:'View invitation',sigue:'What’s next',vendran:'People coming',familias:'Families confirmed',sinresp:'No reply',nopodran:'Can’t make it',respuestas:'Replies',parte:'Which part they attend',mensajes:'Messages from your guests',contestar:'Reply',seguimiento:'Event timeline',publica:'Your public invitation',copiar:'Copy',siguiente:'Next',guardar:'Save',duda:'Questions?',escribenos:'Message us on WhatsApp',
  datos:'Event details',plantilla:'Template',colores:'Colors, background and frame',agregar:'Add guests',lista:'Your list',recordar:'Remind those who haven’t replied',asi:'How your guests will get it',prueba:'Send a test to my WhatsApp',cuando:'When is it sent?',planpago:'Plan & payment',aque:'After confirming, the bot asks which part',
  metas:'What can they give towards?',quien:'Who has access',daracc:'Give access',muro:'Blessings wall',modo:'Memories mode',opciones:'Options',asilo:'What guests see',guarda:'Save this link: it is the key to your panel.',guarda2:'We also sent it to you on WhatsApp.',yalo:'Saved it',copiarl:'Copy link'}
 };
@@ -924,7 +951,7 @@ V.inicio=()=>{const r=pct(EV.conf+EV.no,EV.inv);return `
  <div class="card3" style="background-image:url(${F(EV.fondo)})"></div>
  <div><div class="k">${EV.fecha} · ${EV.heb}</div><h2>${t('hola')} <span class="sc">Daniel y Sofía</span></h2><p>Boda · Jupá · ${EV.templo} y ${EV.salon}</p>
   <div class="tags"><span class="tg ok">${ic('check',13,2.6)}Invitaciones enviadas</span><span class="tg">${ic('star',13)}Plan Completo</span><span class="tg">${ic('usuarios',13)}<bdi>${EV.inv} familias</bdi></span></div></div>
- <div class="cdn"><b data-cnt="${EV.left}">${EV.left}</b><small>${EV.left===1?t('falta1'):t('faltan')}<br>para tu boda</small><div class="mini"><span><b>264</b> h</span><span>·</span><span><b>${r}%</b> respondió</span></div></div>
+ <div class="cdn"><b data-cnt="${EV.left}">${EV.left}</b><small>${EV.left===1?t('falta1'):t('faltan')}<br>${t('paratu')}</small><div class="mini"><span><b>264</b> h</span><span>·</span><span><b>${r}%</b> respondió</span></div></div>
 </section>
 
 <div class="card" style="margin-top:20px"><div class="hd"><h3>${t('sigue')}</h3><small>4 de 7 listos</small></div>
@@ -1150,6 +1177,7 @@ function go(k,opt={}){if(!V[k])k='inicio';CUR=k;page.className='page pg-'+k;page
  document.querySelectorAll('#sheet [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===k));document.getElementById('toast').classList.remove('on');
  if(!opt.keep)scrollTo({top:0});closeAll();bind();try{history.replaceState(null,'','#'+k)}catch(e){}}
 function bind(){
+ const fp=document.querySelector('.fprev');if(fp&&'IntersectionObserver' in window){const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));fp.classList.toggle('hide',vis.size>0)});[document.getElementById('inv'),...page.querySelectorAll('.nxt')].forEach(x=>x&&io.observe(x))}
  page.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,sm=el.querySelector('small');const sh=sm?sm.outerHTML:'';const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/1100);el.innerHTML=Math.round(to*(1-Math.pow(1-p,3)))+sh;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
  page.querySelectorAll('[data-b]').forEach(i=>i.addEventListener('input',()=>{const p=document.querySelector(`[data-p="${i.dataset.b}"]`);if(p)p.textContent=i.value||'—';saving()}));
  const cl=document.getElementById('cl');if(cl)cl.oninput=()=>{document.getElementById('clv').textContent=cl.value+'%';document.getElementById('inv').style.setProperty('--cl',cl.value/100);saving()};
@@ -1163,7 +1191,7 @@ let svt;function saving(){const m=document.getElementById('svm');if(m){m.textCon
 const scrim=document.getElementById('scrim'),sheet=document.getElementById('sheet'),mdl=document.getElementById('mdl');
 function closeAll(){scrim.classList.remove('on');sheet.classList.remove('on');mdl.classList.remove('on')}
 function modal(h){document.getElementById('mbox').innerHTML=h;mdl.classList.add('on')}
-let tt,UNDO=null;function toast(x,u){UNDO=u||null;const e=document.getElementById('toast');e.innerHTML=`<span style="color:var(--gold-l)">${ic('check',16,2.6)}</span><span>${x}</span>${u?'<button class="undo" data-act="undo">Deshacer</button>':''}`;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+let tt,UNDO=null;function toast(x,u){UNDO=u||null;const e=document.getElementById('toast');e.innerHTML=`<span style="color:var(--gold-l)">${ic('check',16,2.6)}</span><span>${x}</span>${u?'<button class="undo" data-act="undo">Deshacer</button>':''}`;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),u?5200:2600)}
 
 document.addEventListener('click',ev=>{
  const lb=ev.target.closest('.lang [data-l]:not([data-ml])');if(lb){L=lb.dataset.l;document.documentElement.lang=L;document.documentElement.dir=L==='he'?'rtl':'ltr';renderNav();go(CUR,{keep:1});return}
