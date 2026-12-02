@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TodoPaTuBoda · Administración</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f172b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700;800&family=Pinyon+Script&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy:#16203a;--navy2:#0f172b;--navy3:#24304f;
+ --gold:#a8874a;--gold-l:#c9ab6e;--gold-d:#7d5f28;--gold-x:#e9dfc8;
+ --ivory:#fffdf8;--sand:#f4eee2;--ink:#1b1310;--mut:#6a6455;--line:rgba(125,95,40,.18);
+ --ok:#2f9e6b;--ok-b:rgba(47,158,107,.12);--warn:#c98a1b;--warn-b:rgba(201,138,27,.14);--bad:#c2453d;--bad-b:rgba(194,69,61,.12);--info:#3b6fd1;--info-b:rgba(59,111,209,.1);
+ --serif:'Cormorant Garamond',Georgia,serif;--sans:Montserrat,system-ui,sans-serif;--script:'Pinyon Script',cursive;
+ --ease:cubic-bezier(.2,.7,.1,1);--sb:272px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 14px/1.55 var(--sans);color:var(--ink);background:var(--ivory) url(https://todopatuboda.com/marca/marmol.jpg) center/1400px fixed;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:rgba(255,253,248,.86);z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+svg{flex:none}
+::selection{background:var(--gold-l);color:var(--navy)}
+
+/* ===== Sidebar ===== */
+.sb{position:fixed;inset:0 auto 0 0;width:var(--sb);z-index:50;display:flex;flex-direction:column;background:var(--navy2);color:var(--ivory);isolation:isolate;overflow:hidden;box-shadow:inset -1px 0 0 rgba(201,171,110,.25)}
+.sb::before{content:"";position:absolute;inset:0;z-index:-1;background:url(https://todopatuboda.com/marca/marmol.jpg) center/900px;filter:invert(1) grayscale(1) contrast(2.6) brightness(1.1) sepia(1) saturate(2.4) hue-rotate(-8deg);mix-blend-mode:screen;opacity:.38;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35) 45%,#000);mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35) 45%,#000)}
+.sb::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 40% at 0 0,rgba(201,171,110,.16),transparent 70%),radial-gradient(60% 30% at 100% 100%,rgba(201,171,110,.1),transparent 70%)}
+.brand{padding:28px 26px 22px;border-bottom:1px solid rgba(201,171,110,.18)}
+.brand .lg{font:500 27px/1 var(--serif);letter-spacing:.005em;color:var(--ivory)}
+.brand .sc{display:block;font:400 26px/1 var(--script);color:var(--gold-l);margin-top:6px}
+.nav{flex:1;overflow-y:auto;padding:14px 14px 10px;scrollbar-width:none}
+.grp{font:700 9.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(233,223,200,.45);padding:16px 12px 8px}
+.ni{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;font:500 13.5px var(--sans);color:rgba(255,253,248,.74);transition:.25s var(--ease)}
+.ni svg{opacity:.8}
+.ni:hover{background:rgba(255,253,248,.06);color:var(--ivory)}
+.ni.on{background:linear-gradient(90deg,rgba(201,171,110,.22),rgba(201,171,110,.06));color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(201,171,110,.28)}
+.ni.on::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--gold-l)}
+.ni.on svg{opacity:1;color:var(--gold-l)}
+.ni .bd{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--gold-l);color:var(--navy);font:800 10.5px/20px var(--sans);text-align:center}
+.ni .bd.r{background:#e0685f;color:#fff}
+.wa-card{margin:10px 16px 18px;padding:16px;border-radius:16px;background:rgba(255,253,248,.05);box-shadow:inset 0 0 0 1px rgba(201,171,110,.22)}
+.wa-card .t{display:flex;align-items:center;gap:8px;font:600 12px var(--sans)}
+.wa-card small{display:block;color:rgba(255,253,248,.6);font-size:11px;margin:4px 0 10px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pl 2s infinite}
+@keyframes pl{70%,100%{box-shadow:0 0 0 9px rgba(74,222,128,0)}}
+.bar{height:6px;border-radius:9px;background:rgba(255,253,248,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:var(--v);border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transform-origin:left;animation:grow 1.4s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}}
+
+/* ===== Main ===== */
+.main{margin-left:var(--sb);min-height:100vh;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;padding:18px 40px;background:rgba(255,253,248,.82);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 var(--line)}
+.top h1{font:500 30px/1.1 var(--serif);color:var(--navy);letter-spacing:-.005em}
+.top .sub{font:500 12px var(--sans);color:var(--mut);margin-top:2px}
+.top .sp{flex:1}
+.srch{display:flex;align-items:center;gap:8px;height:42px;width:260px;padding:0 14px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--mut)}
+.srch input{border:0;outline:0;background:none;flex:1;font-size:13px;color:var(--ink);min-width:0}
+.srch kbd{font:600 10px var(--sans);padding:2px 6px;border-radius:6px;background:var(--sand);color:var(--mut)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:.3s var(--ease);overflow:hidden}
+.btn-p{background:var(--navy);color:var(--ivory);box-shadow:0 12px 24px -12px rgba(15,23,43,.7)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 18px 30px -14px rgba(15,23,43,.8)}
+.btn-g{background:linear-gradient(135deg,#e3cc96,var(--gold-l) 45%,var(--gold));color:var(--navy);box-shadow:0 12px 26px -12px rgba(168,135,74,.8)}
+.btn-g:hover{transform:translateY(-2px)}
+.btn-g::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:sh 4s infinite}
+@keyframes sh{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+.btn-o{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn-o:hover{background:var(--navy);color:var(--ivory)}
+.btn-s{height:34px;padding:0 14px;font-size:10.5px}
+.btn-ok{background:var(--ok);color:#fff;box-shadow:0 10px 20px -10px rgba(47,158,107,.8)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold-l);font:600 15px var(--serif);box-shadow:0 0 0 2px var(--ivory),0 0 0 3.5px var(--gold-l)}
+.page{padding:32px 40px 60px;flex:1}
+.view{display:none;animation:vin .6s var(--ease)}
+.view.on{display:block}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+
+/* Cards / grid */
+.g{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g21{grid-template-columns:1.6fr 1fr}
+.card{position:relative;background:#fff;border-radius:22px;padding:24px;box-shadow:0 1px 0 var(--line),0 24px 50px -34px rgba(27,19,16,.35),inset 0 0 0 1px rgba(125,95,40,.08)}
+.card h3{font:500 22px/1.2 var(--serif);color:var(--navy)}
+.card .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.card .hd small{font:500 12px var(--sans);color:var(--mut)}
+.lk{font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d);display:inline-flex;gap:6px;align-items:center}
+.lk:hover{color:var(--navy)}
+.kpi{overflow:hidden;transition:.4s var(--ease)}
+.kpi:hover{transform:translateY(-4px)}
+.kpi .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#f3e8cc,var(--gold-x));color:var(--gold-d)}
+.kpi .lb{font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-top:18px}
+.kpi .v{font:600 38px/1.05 var(--serif);color:var(--navy);margin-top:6px;white-space:nowrap;font-variant-numeric:lining-nums}
+.kpi .v small{font:600 13px var(--sans);color:var(--mut);margin-left:4px}
+.kpi .dl{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:3px 9px;border-radius:99px;font:700 11px var(--sans);background:var(--ok-b);color:var(--ok)}
+.kpi .spk{position:absolute;right:18px;top:20px;width:110px;height:42px}
+.kpi.dk{background:var(--navy);color:var(--ivory);isolation:isolate}
+.kpi.dk::before{content:"";position:absolute;inset:0;z-index:-1;background:url(https://todopatuboda.com/marca/marmol.jpg) center/700px;filter:invert(1) grayscale(1) contrast(2.6) brightness(1.1) sepia(1) saturate(2.4) hue-rotate(-8deg);mix-blend-mode:screen;opacity:.35}
+.kpi.dk .v{color:var(--ivory)}.kpi.dk .lb{color:rgba(255,253,248,.6)}.kpi.dk .ic{background:rgba(201,171,110,.2);color:var(--gold-l)}
+.ring{position:absolute;right:20px;top:20px}
+
+/* Hello band */
+.hello{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
+.hello h2{font:500 34px/1.1 var(--serif);color:var(--navy)}
+.hello h2 .sc{font:400 1.15em/1 var(--script);color:var(--gold-d)}
+.state{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:99px;background:var(--ok-b);color:var(--ok);font:700 12px var(--sans);box-shadow:inset 0 0 0 1px rgba(47,158,107,.25)}
+
+/* Attention cards */
+.att{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;background:var(--ivory);box-shadow:inset 0 0 0 1px var(--line);transition:.3s var(--ease)}
+.att+.att{margin-top:12px}
+.att:hover{box-shadow:inset 0 0 0 1px var(--gold-l),0 14px 30px -20px rgba(27,19,16,.4)}
+.att .ai{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.att .ai.w{background:var(--warn-b);color:var(--warn)}.att .ai.b{background:var(--bad-b);color:var(--bad)}.att .ai.i{background:var(--info-b);color:var(--info)}
+.att b{display:block;font:600 14.5px var(--sans);color:var(--navy)}
+.att p{font-size:13px;color:var(--mut);margin-top:3px}
+.att .ac{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.att .amt{margin-left:auto;font:600 24px var(--serif);color:var(--navy);white-space:nowrap}
+
+/* Feed */
+.feed{display:grid;gap:4px;max-height:430px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.fi{display:flex;gap:12px;align-items:flex-start;padding:10px 6px;border-radius:12px;animation:fin .7s var(--ease)}
+@keyframes fin{from{opacity:0;transform:translateY(-12px);background:rgba(201,171,110,.18)}}
+.fi .d{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;font:700 11px var(--sans)}
+.fi .d.ok{background:var(--ok-b);color:var(--ok)}.fi .d.no{background:var(--bad-b);color:var(--bad)}.fi .d.pay{background:var(--warn-b);color:var(--warn)}.fi .d.in{background:var(--info-b);color:var(--info)}
+.fi p{font-size:13px;line-height:1.4}.fi p b{font-weight:600;color:var(--navy)}
+.fi small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+
+/* Upcoming */
+.up{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.up:first-of-type{border-top:0}
+.dt{width:54px;height:58px;border-radius:14px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--navy);color:var(--ivory)}
+.dt b{font:600 22px/1 var(--serif);color:var(--gold-l)}.dt small{font:700 9px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.up .n{font:600 13.5px var(--sans);color:var(--navy)}
+.up .m{font-size:12px;color:var(--mut)}
+.up .pr{margin-left:auto;width:120px}
+.up .pr small{display:flex;justify-content:space-between;font:600 11px var(--sans);color:var(--mut);margin-bottom:5px}
+.pbar{height:6px;border-radius:9px;background:var(--sand);overflow:hidden}
+.pbar i{display:block;height:100%;width:var(--v);border-radius:9px;background:linear-gradient(90deg,var(--ok),#5cc493);transform-origin:left;animation:grow 1.4s var(--ease) both}
+
+/* Toolbar / chips / table */
+.tb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:36px;padding:0 15px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:600 12px var(--sans);color:var(--mut);display:inline-flex;align-items:center;gap:8px;transition:.25s}
+.chip span{font-size:10.5px;padding:1px 7px;border-radius:99px;background:var(--sand)}
+.chip:hover{color:var(--navy)}
+.chip.on{background:var(--navy);color:var(--ivory);box-shadow:none}.chip.on span{background:var(--gold-l);color:var(--navy)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0}
+.tbl th{text-align:left;font:700 9.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);padding:0 14px 12px;white-space:nowrap}
+.tbl td{padding:14px;border-top:1px solid var(--line);vertical-align:middle;font-size:13px}
+.tbl tbody tr{transition:background .2s;cursor:pointer}
+.tbl tbody tr:hover{background:rgba(244,238,226,.6)}
+.tbl .who{display:flex;align-items:center;gap:12px}
+.ini{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--serif);flex:none;background:var(--gold-x);color:var(--gold-d)}
+.who b{display:block;font:600 13.5px var(--sans);color:var(--navy)}
+.who small{font-size:11.5px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:99px;font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-ok{background:var(--ok-b);color:var(--ok)}.p-w{background:var(--warn-b);color:var(--warn)}.p-b{background:var(--bad-b);color:var(--bad)}.p-i{background:var(--info-b);color:var(--info)}.p-n{background:var(--sand);color:var(--mut)}
+.plan{display:inline-block;padding:4px 10px;border-radius:8px;font:700 10.5px var(--sans);background:var(--sand);color:var(--gold-d)}
+.plan.c{background:var(--navy);color:var(--gold-l)}
+.mini-pr{display:flex;align-items:center;gap:10px;min-width:150px}
+.mini-pr .pbar{flex:1}
+.mini-pr small{font:600 11.5px var(--sans);color:var(--mut);white-space:nowrap}
+.acts{display:flex;gap:6px}
+.ib{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);background:#fff;transition:.2s}
+.ib:hover{color:var(--ivory);background:var(--navy);box-shadow:none}
+.mono{font-variant-numeric:tabular-nums}
+.amt{font:600 17px var(--serif);color:var(--navy);white-space:nowrap}
+.tscroll{overflow-x:auto;margin:0 -24px;padding:0 24px}
+
+/* Drawer */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(15,23,43,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.4s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(560px,100%);background:var(--ivory);box-shadow:-30px 0 80px -20px rgba(15,23,43,.5);transform:translateX(105%);transition:transform .55s var(--ease);display:flex;flex-direction:column}
+.drw.on{transform:none}
+.dh{position:relative;padding:28px 28px 24px;background:var(--navy2);color:var(--ivory);isolation:isolate;overflow:hidden}
+.dh::before{content:"";position:absolute;inset:0;z-index:-1;background:url(https://todopatuboda.com/marca/marmol.jpg) center/800px;filter:invert(1) grayscale(1) contrast(2.6) brightness(1.1) sepia(1) saturate(2.4) hue-rotate(-8deg);mix-blend-mode:screen;opacity:.4}
+.dh .x{position:absolute;right:18px;top:18px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,253,248,.1);color:var(--ivory)}
+.dh .x:hover{background:var(--gold-l);color:var(--navy)}
+.dh .row{display:flex;gap:18px;align-items:center}
+.dh .inv{width:88px;aspect-ratio:3/4;border-radius:10px;background:center/cover;box-shadow:0 18px 30px -12px rgba(0,0,0,.7),0 0 0 1px rgba(201,171,110,.4);flex:none}
+.dh .k{font:700 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l)}
+.dh h3{font:500 28px/1.1 var(--serif);margin:6px 0 4px}
+.dh p{font-size:12.5px;color:rgba(255,253,248,.7)}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.dstats div{padding:12px;border-radius:14px;background:rgba(255,253,248,.06);box-shadow:inset 0 0 0 1px rgba(201,171,110,.2)}
+.dstats b{display:block;font:600 26px/1 var(--serif);color:var(--gold-l)}
+.dstats small{font:700 9px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,253,248,.65)}
+.dtabs{display:flex;gap:4px;padding:14px 22px 0;border-bottom:1px solid var(--line);background:#fff}
+.dtabs button{padding:12px 14px;font:600 12.5px var(--sans);color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.dtabs button.on{color:var(--navy);border-color:var(--gold)}
+.db{flex:1;overflow-y:auto;padding:20px 24px}
+.gl{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.gl:first-child{border-top:0}
+.gl .n{flex:1;font:500 13.5px var(--sans)}
+.gl .n small{display:block;font-size:11.5px;color:var(--mut)}
+.df{display:flex;gap:8px;padding:16px 24px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.df .btn{flex:1}
+
+/* Messages log */
+.msg{display:flex;gap:14px;padding:14px 4px;border-top:1px solid var(--line)}
+.msg:first-child{border-top:0}
+.msg .dir{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.msg .dir.out{background:var(--navy);color:var(--gold-l)}.msg .dir.in{background:#e7f8ec;color:#1a8f4a}
+.msg .bd{flex:1;min-width:0}
+.msg .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--mut)}
+.msg .meta b{font:600 12.5px var(--sans);color:var(--navy)}
+.tag{font:700 9.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--sand);color:var(--gold-d)}
+.bubble{margin-top:7px;display:inline-block;max-width:100%;padding:9px 13px;border-radius:4px 14px 14px 14px;background:#fff;box-shadow:0 1px 0 var(--line),inset 0 0 0 1px var(--line);font-size:13px}
+.msg.o .bubble{background:#e9f8e4;box-shadow:inset 0 0 0 1px rgba(47,158,107,.15);border-radius:14px 4px 14px 14px}
+.ticks{display:inline-flex;align-items:center;gap:4px;font:700 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+
+/* Charts */
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:600 11.5px var(--sans);color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.funnel{display:grid;gap:10px}
+.fu{display:grid;grid-template-columns:130px 1fr 60px;align-items:center;gap:12px;font:600 12.5px var(--sans)}
+.fu .tr{height:34px;border-radius:10px;background:var(--sand);overflow:hidden}
+.fu .tr i{display:flex;align-items:center;justify-content:flex-end;padding-right:10px;height:100%;width:var(--v);border-radius:10px;background:linear-gradient(90deg,var(--navy3),var(--navy));color:var(--gold-l);font:700 12px var(--sans);transform-origin:left;animation:grow 1.4s var(--ease) both}
+.fu span:last-child{text-align:right;color:var(--mut)}
+
+/* WhatsApp */
+.mode{position:relative;padding:20px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:.3s var(--ease)}
+.mode:hover{box-shadow:inset 0 0 0 1px var(--gold-l)}
+.mode.on{background:var(--navy);color:var(--ivory);box-shadow:0 24px 40px -24px rgba(15,23,43,.8),inset 0 0 0 1.5px var(--gold-l)}
+.mode .rd{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;float:right}
+.mode.on .rd{box-shadow:inset 0 0 0 2px var(--gold-l)}.mode.on .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold-l)}
+.mode b{display:block;font:600 15px var(--sans);margin:12px 0 6px}
+.mode p{font-size:12.5px;color:var(--mut)}.mode.on p{color:rgba(255,253,248,.72)}
+.mode .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--sand);color:var(--gold-d)}
+.mode.on .ic{background:rgba(201,171,110,.2);color:var(--gold-l)}
+.gauge{display:flex;flex-direction:column;align-items:center}
+.gauge b{font:600 30px var(--serif);color:var(--navy);margin-top:-46px}
+.gauge small{font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.hs{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-size:13px}
+.hs:first-child{border-top:0}
+.hs span{color:var(--mut)}
+
+/* Forms */
+.fld{display:grid;gap:7px;margin-bottom:16px}
+.fld label{font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.inp{height:48px;padding:0 16px;border-radius:14px;border:0;outline:0;background:var(--ivory);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;transition:.2s;width:100%}
+.inp:focus{box-shadow:inset 0 0 0 1.5px var(--gold),0 0 0 4px rgba(201,171,110,.18);background:#fff}
+textarea.inp{height:96px;padding:14px 16px;resize:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.det{border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);background:var(--ivory)}
+.det summary{list-style:none;cursor:pointer;padding:16px 18px;font:600 13.5px var(--sans);display:flex;justify-content:space-between;align-items:center;color:var(--navy)}
+.det summary::-webkit-details-marker{display:none}
+.det[open] summary svg{rotate:180deg}
+.det .in{padding:0 18px 16px;font-size:13px;color:var(--mut)}
+.det+.det{margin-top:10px}
+
+/* Audit timeline */
+.tl{position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold-l),var(--line))}
+.te{position:relative;padding:0 0 22px}
+.te::before{content:"";position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--gold-l)}
+.te.k::before{background:var(--gold-l)}
+.te .h{font-size:11.5px;color:var(--mut)}
+.te p{font-size:13.5px;margin-top:2px}.te p b{color:var(--navy);font-weight:600}
+.te code{font:600 11px var(--sans);padding:2px 7px;border-radius:6px;background:var(--sand);color:var(--gold-d)}
+
+/* How it works */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.how .card{padding:28px}
+.how .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#f3e8cc,var(--gold-x));color:var(--gold-d);margin-bottom:18px}
+.how .card.dk{background:var(--navy);color:var(--ivory);isolation:isolate;overflow:hidden}
+.how .card.dk::before{content:"";position:absolute;inset:0;z-index:-1;background:url(https://todopatuboda.com/marca/marmol.jpg) center/700px;filter:invert(1) grayscale(1) contrast(2.6) brightness(1.1) sepia(1) saturate(2.4) hue-rotate(-8deg);mix-blend-mode:screen;opacity:.35}
+.how .card.dk h3{color:var(--ivory)}.how .card.dk .ic{background:rgba(201,171,110,.2);color:var(--gold-l)}
+.how ol{list-style:none;counter-reset:s;display:grid;gap:12px;margin-top:16px}
+.how li{counter-increment:s;display:flex;gap:12px;font-size:13.5px}
+.how li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font:700 11px var(--sans);background:var(--sand);color:var(--gold-d)}
+.how .dk li::before{background:var(--gold-l);color:var(--navy)}
+.how .dk li{color:rgba(255,253,248,.85)}
+
+/* Empty state */
+.empty{text-align:center;padding:56px 20px}
+.empty .stack{position:relative;width:220px;height:170px;margin:0 auto 26px}
+.empty .stack div{position:absolute;top:0;width:118px;aspect-ratio:3/4;border-radius:10px;background:center/cover;box-shadow:0 24px 40px -18px rgba(27,19,16,.5),0 0 0 4px #fff}
+.empty .stack div:nth-child(1){left:6px;rotate:-12deg}.empty .stack div:nth-child(2){left:51px;z-index:2;top:-10px}.empty .stack div:nth-child(3){left:96px;rotate:12deg}
+.empty h3{font:500 28px var(--serif);color:var(--navy)}
+.empty p{color:var(--mut);max-width:30em;margin:8px auto 22px}
+
+/* Modal */
+.mdl{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(15,23,43,.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s}
+.mdl.on{opacity:1;pointer-events:auto}
+.mdl .box{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--ivory);border-radius:26px;padding:30px;box-shadow:0 50px 100px -30px rgba(15,23,43,.7);transform:translateY(20px) scale(.97);transition:.4s var(--ease)}
+.mdl.on .box{transform:none}
+.mdl h3{font:500 28px var(--serif);color:var(--navy);margin-bottom:4px}
+.mdl .sub{color:var(--mut);margin-bottom:22px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:28px;z-index:120;translate:-50% 20px;opacity:0;padding:13px 20px;border-radius:99px;background:var(--navy);color:var(--ivory);font:600 13px var(--sans);box-shadow:0 20px 40px -14px rgba(15,23,43,.7),inset 0 0 0 1px rgba(201,171,110,.35);transition:.4s var(--ease);display:flex;gap:10px;align-items:center;pointer-events:none}
+.toast.on{opacity:1;translate:-50% 0}
+
+/* Mobile */
+.mtop{display:none}
+.bnav{display:none}
+.sheet{display:none}
+@media (max-width:1180px){.g4{grid-template-columns:repeat(2,1fr)}.srch{display:none}}
+@media (max-width:980px){
+ .sb{display:none}
+ .main{margin-left:0}
+ .top{display:none}
+ .mtop{display:flex;position:sticky;top:0;z-index:40;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--navy2);color:var(--ivory);isolation:isolate;overflow:hidden}
+ .mtop::before{content:"";position:absolute;inset:0;z-index:-1;background:url(https://todopatuboda.com/marca/marmol.jpg) center/700px;filter:invert(1) grayscale(1) contrast(2.6) brightness(1.1) sepia(1) saturate(2.4) hue-rotate(-8deg);mix-blend-mode:screen;opacity:.35}
+ .mtop .lg{font:500 21px/1 var(--serif)}
+ .mtop .sc{font:400 19px/1 var(--script);color:var(--gold-l);margin-left:6px}
+ .mtop .sp{flex:1}
+ .mtop .ib{background:rgba(255,253,248,.08);color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(201,171,110,.3)}
+ .page{padding:20px 16px calc(110px + env(safe-area-inset-bottom))}
+ .ptitle{display:block!important}
+ .g2,.g3,.g21,.how{grid-template-columns:1fr}
+ .g4{grid-template-columns:1fr 1fr;gap:12px}
+ .card{padding:18px;border-radius:18px}
+ .kpi .v{font-size:28px}.kpi .spk,.kpi .ring{display:none}.kpi .lb{margin-top:12px;font-size:9px;letter-spacing:.12em}
+ .kpi .ic{width:36px;height:36px}
+ .hello{flex-direction:column;align-items:flex-start;gap:10px}
+ .hello h2{font-size:28px}
+ .att{flex-wrap:wrap}.att .amt{margin-left:60px;font-size:22px}
+ .up .pr{width:90px}
+ .tscroll{margin:0 -18px;padding:0 18px}
+ .tbl.rsp thead{display:none}
+ .tbl.rsp tr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:14px 0;border-top:1px solid var(--line)}
+ .tbl.rsp td{border:0;padding:0}
+ .tbl.rsp td.hm{display:none}
+ .tbl.rsp td.full{grid-column:1/-1}
+ .bnav{display:flex;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:60;padding:7px;border-radius:24px;background:rgba(15,23,43,.94);backdrop-filter:blur(14px);box-shadow:0 20px 40px -14px rgba(15,23,43,.7),inset 0 0 0 1px rgba(201,171,110,.3)}
+ .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:16px;font:600 9.5px var(--sans);letter-spacing:.04em;color:rgba(255,253,248,.62);position:relative}
+ .bnav button.on{background:rgba(201,171,110,.18);color:var(--gold-l)}
+ .bnav .bd{position:absolute;top:3px;right:calc(50% - 20px);min-width:16px;height:16px;border-radius:99px;background:#e0685f;color:#fff;font:800 9px/16px var(--sans);padding:0 4px}
+ .sheet{display:block;position:fixed;inset:auto 0 0 0;z-index:95;max-height:80vh;overflow:auto;padding:12px 16px calc(20px + env(safe-area-inset-bottom));background:var(--ivory);border-radius:26px 26px 0 0;box-shadow:0 -30px 60px -20px rgba(15,23,43,.5);transform:translateY(105%);transition:transform .45s var(--ease)}
+ .sheet.on{transform:none}
+ .sheet .hnd{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+ .sheet .grp{color:var(--mut);padding:12px 6px 6px}
+ .sheet .ni{color:var(--ink);font-size:15px;padding:13px 10px}
+ .sheet .ni svg{color:var(--gold-d)}
+ .sheet .ni.on{background:var(--sand);box-shadow:none}
+ .sheet .ni.on::before{display:none}
+ .sheet .acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+ .drw{width:100%;top:auto;height:92vh;border-radius:26px 26px 0 0;transform:translateY(105%)}
+ .drw.on{transform:none}
+ .dh{border-radius:26px 26px 0 0}
+ .dh h3{font-size:24px}
+ .row2{grid-template-columns:1fr}
+ .fu{grid-template-columns:96px 1fr 44px;font-size:11.5px}
+ .mdl{place-items:end center;padding:0}
+ .mdl .box{border-radius:26px 26px 0 0;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+ .toast{bottom:96px}
+}
+@media (max-width:980px){.whg{grid-template-columns:1fr!important;justify-items:center;gap:10px!important}.whg>div:last-child{width:100%}.hs{gap:12px;flex-wrap:wrap}}
+.ptitle{display:none;margin-bottom:18px}
+.ptitle h1{font:500 30px/1.1 var(--serif);color:var(--navy)}
+.ptitle p{font-size:12.5px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<aside class="sb">
+ <div class="brand"><div class="lg">TodoPaTuBoda</div><span class="sc">Administración</span></div>
+ <nav class="nav" id="nav"></nav>
+ <div class="wa-card">
+  <div class="t"><span class="live-dot"></span>WhatsApp conectado</div>
+  <small>API oficial de Meta · calidad buena</small>
+  <div style="display:flex;justify-content:space-between;font:600 11px var(--sans);color:rgba(255,253,248,.7);margin-bottom:6px"><span>Hoy</span><span><b style="color:var(--gold-l)">540</b> / 1,000</span></div>
+  <div class="bar"><i style="--v:54%"></i></div>
+ </div>
+</aside>
+
+<div class="main">
+ <header class="top">
+  <div><h1 id="ttl">Hoy</h1><div class="sub" id="tsub">Miércoles 2 de diciembre</div></div>
+  <div class="sp"></div>
+  <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="Buscar evento, cliente o teléfono"><kbd>⌘K</kbd></label>
+  <button class="btn btn-o" data-act="sim"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Simulador WhatsApp</button>
+  <button class="btn btn-g" data-act="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Revisar ahora</button>
+  <div class="av">A</div>
+ </header>
+ <div class="mtop"><span class="lg">TodoPaTuBoda</span><span class="sc">Admin</span><span class="sp"></span><button class="ib" data-act="check" aria-label="Revisar ahora"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button><button class="ib" data-act="sim" aria-label="Simulador"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></button></div>
+
+ <main class="page" id="page"></main>
+</div>
+
+<nav class="bnav" id="bnav"></nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"></div>
+<aside class="drw" id="drw"></aside>
+<div class="mdl" id="mdl"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const I={
+ hoy:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+ eventos:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ pagos:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>',
+ mensajes:'<path d="M4 5h16v11H9l-5 4z"/>',
+ usuarios:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 14.3c3 .2 5.5 2 5.5 5"/>',
+ invitaciones:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ numeros:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ whatsapp:'<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.3 2 2 4.2 5 5.2l1-1.4-1.8-.9-.8.8c-1-.5-1.8-1.3-2.3-2.3l.8-.8-.9-1.8z"/>',
+ auditoria:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+ config:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ ayuda:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/>',
+ mas:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+ check:'<path d="m5 12 5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ down:'<path d="M12 4v12M6 11l6 6 6-6M5 20h14"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',warn:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',bank:'<path d="M3 10h18L12 4zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+ retry:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
+ meta:'<path d="M3 15c0-5 2.5-9 5-9 3.5 0 5.5 9 9 9 2 0 4-1.5 4-4.5S19.5 6 17 6c-3.5 0-5.5 9-9 9-2.5 0-5-1.5-5-4.5"/>',
+ lab:'<path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3"/>',
+ fam:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',you:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',gear:'<path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="4"/>',
+ send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',chev:'<path d="m6 9 6 6 6-6"/>'
+};
+const ic=(n,s=18,w=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[n]||''}</svg>`;
+const NAV=[
+ ['Día a día',[['hoy','Hoy','hoy',2],['eventos','Eventos','eventos'],['pagos','Pagos','pagos',1],['mensajes','Mensajes','mensajes']]],
+ ['Clientes',[['usuarios','Usuarios','usuarios'],['invitaciones','Invitaciones sueltas','invitaciones']]],
+ ['Negocio',[['numeros','Números','numeros']]],
+ ['Sistema',[['whatsapp','WhatsApp','whatsapp'],['auditoria','Auditoría','auditoria'],['config','Configuración','config'],['ayuda','Cómo funciona','ayuda']]]
+];
+const TITLES={hoy:['Hoy','Miércoles 2 de diciembre · todo bajo control'],eventos:['Eventos','Todas las bodas y fiestas, en un lugar'],pagos:['Pagos','Lo que entra, lo que falta y lo que hay que confirmar'],mensajes:['Mensajes','Todo lo que manda y recibe el bot'],usuarios:['Usuarios','Personas que han entrado con su WhatsApp'],invitaciones:['Invitaciones sueltas','Diseños para descargar, sin invitados ni plan'],numeros:['Números','Cómo va el negocio'],whatsapp:['WhatsApp','Con qué manda el bot y qué tan sano está tu número'],auditoria:['Auditoría','Quién hizo qué y cuándo'],config:['Configuración','Cobro, acceso y conexiones'],ayuda:['Cómo funciona','El sistema hace casi todo solo']};
+const F=n=>`https://todopatuboda.com/fondos/${n}.webp`;
+const money=n=>'$'+n.toLocaleString('es-MX');
+const EV=[
+ {id:1,n:'Daniel & Sofía',t:'Boda · Jupá',plan:'Completo',org:'Daniel Cohen',tel:'55 •••• 4821',f:'13 dic',d:'13',m:'DIC',left:11,inv:180,conf:132,no:9,st:'ENVIADO',fondo:19,lang:'ES'},
+ {id:2,n:'Isaac & Rebeca',t:'Boda · Jupá',plan:'Completo',org:'Rebeca Mizrahi',tel:'55 •••• 1937',f:'20 dic',d:'20',m:'DIC',left:18,inv:240,conf:96,no:14,st:'ENVIADO',fondo:47,lang:'ES · עב'},
+ {id:3,n:'Moisés & Ester',t:'Boda · Jupá',plan:'Básico',org:'Ester Harari',tel:'55 •••• 7310',f:'10 ene',d:'10',m:'ENE',left:39,inv:320,conf:118,no:21,st:'ENVIADO',fondo:38,lang:'ES'},
+ {id:4,n:'Jaime & Raquel',t:'Boda · Jupá',plan:'Completo',org:'Jaime Btesh',tel:'55 •••• 5562',f:'24 ene',d:'24',m:'ENE',left:53,inv:273,conf:89,no:6,st:'ENVIADO',fondo:22,lang:'עב'},
+ {id:5,n:'Alberto & Linda',t:'Boda · Jupá',plan:'—',org:'Linda Sacal',tel:'55 •••• 0284',f:'7 feb',d:'7',m:'FEB',left:67,inv:0,conf:0,no:0,st:'PREPARANDO',fondo:33,lang:'ES'},
+ {id:6,n:'Familia Dabbah',t:'Bar Mitzvá',plan:'Recuerdos',org:'Rafael Dabbah',tel:'55 •••• 6619',f:'14 feb',d:'14',m:'FEB',left:74,inv:0,conf:0,no:0,st:'POR PAGAR',fondo:50,lang:'ES'}
+];
+const PAY=[
+ {f:'1 dic · 11:33',c:'Daniel Cohen',e:'Daniel & Sofía',p:'Completo',a:7500,ref:'SJ2554',via:'SPEI · Banamex',st:'APROBADO'},
+ {f:'1 dic · 18:02',c:'Jaime Btesh',e:'Jaime & Raquel',p:'Completo',a:7500,ref:'SJ6120',via:'SPEI · BBVA',st:'POR CONFIRMAR'},
+ {f:'22 nov · 21:13',c:'Rebeca Mizrahi',e:'Isaac & Rebeca',p:'Completo',a:7500,ref:'SJ5138',via:'SPEI · Banamex',st:'APROBADO'},
+ {f:'19 nov · 15:55',c:'Rafael Dabbah',e:'Familia Dabbah',p:'Recuerdos',a:1500,ref:'STMWO39',via:'Tarjeta · Stripe',st:'POR PAGAR'},
+ {f:'19 nov · 13:44',c:'Ester Harari',e:'Moisés & Ester',p:'Básico',a:4500,ref:'SJ4410',via:'SPEI · Santander',st:'APROBADO'},
+ {f:'12 nov · 10:20',c:'Linda Sacal',e:'Alberto & Linda',p:'—',a:0,ref:'—',via:'—',st:'BORRADOR'}
+];
+const MSG=[
+ {h:'1:08',o:1,tel:'55 •••• 3318',who:'Miriam M.',ty:'rsvp_reply',tx:'¡Listo, Miriam! Ya quedó tu confirmación. ¡Nos vemos ahí! 📍 Salón Jardín Real',st:'LEÍDO'},
+ {h:'1:08',o:0,tel:'55 •••• 3318',who:'Miriam M.',ty:'button',tx:'🕯️ A todo',st:'RECIBIDO'},
+ {h:'11:20',o:1,tel:'55 •••• 9042',who:'Tía Ruthy H.',ty:'faq',tx:'Aquí puedes ver y subir las fotos de la boda 📸',st:'LEÍDO'},
+ {h:'11:20',o:0,tel:'55 •••• 9042',who:'Tía Ruthy H.',ty:'text',tx:'¿Dónde subo las fotos?',st:'RECIBIDO'},
+ {h:'10:50',o:1,tel:'55 •••• 2275',who:'Miriam S.',ty:'rsvp_reply',tx:'¡Perfecto! Anotamos 2 personas para la jupá y la cena.',st:'ENTREGADO'},
+ {h:'9:23',o:1,tel:'55 •••• 6601',who:'Eduardo F.',ty:'invitation',tx:'Shalom, Eduardo. Daniel & Sofía tienen el honor de invitarte…',st:'FALLIDO'},
+ {h:'9:21',o:1,tel:'55 •••• 1180',who:'Sara L.',ty:'reminder',tx:'Te recordamos que faltan 3 días para la boda de Isaac & Rebeca ✨',st:'LEÍDO'}
+];
+const USR=[['Daniel Cohen','55 •••• 4821',1,'hace 2 h','4 nov'],['Rebeca Mizrahi','55 •••• 1937',1,'ayer','8 nov'],['Ester Harari','55 •••• 7310',1,'hace 3 días','12 nov'],['Jaime Btesh','55 •••• 5562',1,'hace 5 h','19 nov'],['Linda Sacal','55 •••• 0284',1,'hace 6 días','25 nov'],['Rafael Dabbah','55 •••• 6619',1,'hace 12 días','19 nov'],['Equipo · soporte','55 •••• 0083',0,'hoy','1 nov']];
+const stp=s=>({APROBADO:'p-ok',ENVIADO:'p-ok','POR CONFIRMAR':'p-w',PREPARANDO:'p-i','POR PAGAR':'p-w',BORRADOR:'p-n',LEÍDO:'p-ok',ENTREGADO:'p-i',RECIBIDO:'p-n',FALLIDO:'p-b'}[s]||'p-n');
+const inits=n=>n.split(/[ &]+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('');
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+/* nav */
+const navHTML=(cls='')=>NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([k,l,i,b])=>`<button class="ni" data-go="${k}">${ic(i)}<span>${l}</span>${b?`<span class="bd${k==='hoy'?' r':''}">${b}</span>`:''}</button>`).join('')).join('');
+document.getElementById('nav').innerHTML=navHTML();
+const BN=[['hoy','Hoy','hoy',2],['eventos','Eventos','eventos'],['pagos','Pagos','pagos',1],['mensajes','Mensajes','mensajes'],['mas','Más','mas']];
+document.getElementById('bnav').innerHTML=BN.map(([k,l,i,b])=>`<button data-${k==='mas'?'act="more"':'go="'+k+'"'}>${ic(i,20)}${l}${b?`<span class="bd">${b}</span>`:''}</button>`).join('');
+document.getElementById('sheet').innerHTML='<div class="hnd"></div>'+navHTML()+`<div class="acts2"><button class="btn btn-o btn-s" data-act="sim">Simulador</button><button class="btn btn-g btn-s" data-act="check">Revisar ahora</button></div>`;
+
+/* sparkline / charts */
+function spark(vals,c='#a8874a'){const w=110,h=42,mx=Math.max(...vals),mn=Math.min(...vals);const p=vals.map((v,i)=>[i*w/(vals.length-1),h-4-(v-mn)/(mx-mn||1)*(h-10)]);const d=p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');return `<svg class="spk" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="sg${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".3"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w} ${h} L0 ${h}Z" fill="url(#sg${c.slice(1)})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.6s .2s var(--ease) forwards"/></svg>`}
+function ring(v,size=56,c='#2f9e6b',track='#efe7d6'){const r=size/2-5,C=2*Math.PI*r;return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${track}" stroke-width="6"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/100)}" transform="rotate(-90 ${size/2} ${size/2})" style="transition:stroke-dashoffset 1.4s var(--ease)"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat" font-weight="700" font-size="${size/4.6}" fill="#16203a">${v}%</text></svg>`}
+const st=document.createElement('style');st.textContent='@keyframes dr{to{stroke-dashoffset:0}}';document.head.append(st);
+function bars(){const m=['Jul','Ago','Sep','Oct','Nov','Dic'],v=[0,0,1500,4500,15000,7500],mx=16000,W=560,H=220,bw=46;let g='';for(let i=0;i<=4;i++){const y=20+i*(H-50)/4;g+=`<line x1="40" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(125,95,40,.14)" stroke-dasharray="3 4"/><text x="32" y="${y+4}" text-anchor="end" font-size="10" font-family="Montserrat" fill="#6a6455">${Math.round((mx-mx*i/4)/1000)}k</text>`}
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ab6e"/><stop offset="1" stop-color="#a8874a"/></linearGradient><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24304f"/><stop offset="1" stop-color="#16203a"/></linearGradient></defs>${g}${v.map((x,i)=>{const h=Math.max(3,x/mx*(H-50)),X=70+i*((W-90)/6),Y=H-30-h;return `<rect x="${X}" y="${Y}" width="${bw}" height="${h}" rx="9" fill="url(#${i===5?'bg1':'bg2'})" style="transform-origin:${X}px ${H-30}px;animation:gy 1.2s ${i*.08}s var(--ease) both"/>${x?`<text x="${X+bw/2}" y="${Y-8}" text-anchor="middle" font-size="11" font-weight="700" font-family="Montserrat" fill="#16203a">${x>=1000?(x/1000)+'k':x}</text>`:''}<text x="${X+bw/2}" y="${H-10}" text-anchor="middle" font-size="11" font-family="Montserrat" fill="#6a6455">${m[i]}</text>`}).join('')}</svg>`}
+st.textContent+='@keyframes gy{from{transform:scaleY(0)}}';
+function donut(){const d=[['Enviado',4,'#16203a'],['Preparando',1,'#c9ab6e'],['Por pagar',1,'#e3cc96']],T=6,r=70,C=2*Math.PI*r;let off=0;return `<svg viewBox="0 0 200 200" width="180" height="180">${d.map(([n,v,c])=>{const l=C*v/T;const s=`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${c}" stroke-width="26" stroke-dasharray="${l-3} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;off+=l;return s}).join('')}<text x="100" y="96" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="40" fill="#16203a">6</text><text x="100" y="120" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="9" letter-spacing="2" fill="#6a6455">EVENTOS</text></svg><div class="legend" style="flex-direction:column;gap:8px">${d.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} · ${v}</span>`).join('')}</div>`}
+function line(){const v=[12,40,95,160,230,300,360,410,435],W=560,H=200,mx=500;const p=v.map((x,i)=>[40+i*(W-60)/(v.length-1),H-30-x/mx*(H-50)]);const d=p.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join(' ');return `<svg class="chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9e6b" stop-opacity=".25"/><stop offset="1" stop-color="#2f9e6b" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3].map(i=>`<line x1="40" x2="${W-20}" y1="${20+i*(H-50)/3}" y2="${20+i*(H-50)/3}" stroke="rgba(125,95,40,.14)" stroke-dasharray="3 4"/>`).join('')}<path d="${d} L${p[p.length-1][0]} ${H-30} L40 ${H-30}Z" fill="url(#lg1)"/><path d="${d}" fill="none" stroke="#2f9e6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.8s var(--ease) forwards"/>${p.map((q,i)=>i===p.length-1?`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="#fff" stroke="#2f9e6b" stroke-width="3"/><text x="${q[0]-10}" y="${q[1]-14}" text-anchor="end" font-family="Montserrat" font-weight="700" font-size="12" fill="#16203a">435 confirmados</text>`:'').join('')}${['24 nov','26','28','30','2 dic'].map((t,i)=>`<text x="${40+i*(W-60)/4}" y="${H-8}" text-anchor="middle" font-size="10.5" font-family="Montserrat" fill="#6a6455">${t}</text>`).join('')}</svg>`}
+function gauge(){return `<div class="gauge"><svg width="200" height="116" viewBox="0 0 200 116"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#c2453d"/><stop offset=".5" stop-color="#c98a1b"/><stop offset="1" stop-color="#2f9e6b"/></linearGradient></defs><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#efe7d6" stroke-width="16" stroke-linecap="round"/><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="animation:gd 1.6s .2s var(--ease) forwards"/><g style="transform-origin:100px 100px;rotate:-90deg;animation:nd 1.6s .2s var(--ease) forwards"><path d="M100 100 L100 34" stroke="#16203a" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="8" fill="#16203a"/></g></svg><b>Buena</b><small>Calidad del número</small></div>`}
+st.textContent+='@keyframes gd{to{stroke-dashoffset:12}}@keyframes nd{to{rotate:62deg}}';
+
+/* views */
+const V={};
+V.hoy=()=>`
+<div class="hello"><div><h2>Buenas noches, <span class="sc">equipo</span></h2><p style="color:var(--mut);margin-top:4px">El sistema está trabajando solo. Si algo necesita de ti, aparece aquí.</p></div><span class="state"><span class="live-dot"></span>Todo en orden · revisado hace 2 min</span></div>
+<div class="g g4">
+ <div class="card kpi dk"><div class="ic">${ic('pagos',20)}</div>${spark([0,1500,4500,6000,7500,7500,15000],'#c9ab6e')}<div class="lb">Ingresos este mes</div><div class="v">${money(15000)}</div><span class="dl" style="background:rgba(201,171,110,.2);color:var(--gold-l)">▲ 2 bodas pagadas</span></div>
+ <div class="card kpi"><div class="ic">${ic('eventos',20)}</div>${spark([1,2,2,3,4,5,6])}<div class="lb">Eventos activos</div><div class="v">6<small>/ 4 enviados</small></div><span class="dl">▲ 1 esta semana</span></div>
+ <div class="card kpi"><div class="ic">${ic('usuarios',20)}</div>${ring(43)}<div class="lb">Confirmados</div><div class="v">435<small>/ 1,013</small></div><span class="dl">▲ 38 hoy</span></div>
+ <div class="card kpi"><div class="ic">${ic('mensajes',20)}</div>${spark([120,180,150,240,210,260,283],'#2f9e6b')}<div class="lb">Mensajes hoy</div><div class="v">283</div><span class="dl">97% entregados</span></div>
+</div>
+<div class="g g21" style="margin-top:20px">
+ <div class="card"><div class="hd"><h3>Necesita tu atención</h3><small>2 pendientes</small></div>
+  <div class="att"><div class="ai w">${ic('bank',22)}</div><div style="flex:1;min-width:0"><b>Confirma el pago de Jaime Btesh</b><p>SPEI · BBVA · referencia SJ6120 · Jaime & Raquel · Plan Completo. Revisa en tu banco que llegó el monto exacto.</p><div class="ac"><button class="btn btn-ok btn-s" data-act="paid">${ic('check',14,2.6)}Sí llegó</button><button class="btn btn-o btn-s" data-go="pagos">Ver pago</button></div></div><div class="amt">${money(7500)}</div></div>
+  <div class="att"><div class="ai b">${ic('warn',22)}</div><div style="flex:1"><b>134 mensajes no se entregaron (24 h)</b><p>El sistema los reintenta solo y ya avisó a cada familia para que corrija los números. No necesitas hacer nada.</p><div class="ac"><button class="btn btn-o btn-s" data-go="mensajes" data-f="FALLIDO">Ver cuáles</button></div></div></div>
+  <div class="att"><div class="ai i">${ic('whatsapp',22)}</div><div style="flex:1"><b>WhatsApp hoy: 540 de 1,000 personas</b><p>Te quedan 460 personas en las próximas 24 h. Meta sube tu límite solo si la calidad sigue en verde.</p><div class="bar" style="background:var(--sand);margin-top:12px"><i style="--v:54%"></i></div></div></div>
+ </div>
+ <div class="card"><div class="hd"><h3>Actividad en vivo</h3><span class="state" style="padding:6px 12px 6px 9px;font-size:10.5px"><span class="live-dot"></span>En vivo</span></div><div class="feed" id="feed"></div></div>
+</div>
+<div class="card" style="margin-top:20px"><div class="hd"><h3>Próximos eventos</h3><button class="lk" data-go="eventos">Ver todos ${ic('arrow',14,2)}</button></div>
+ ${EV.slice(0,4).map(e=>`<div class="up" data-ev="${e.id}" style="cursor:pointer"><div class="dt"><b>${e.d}</b><small>${e.m}</small></div><div style="min-width:0"><div class="n">${e.n}</div><div class="m">${e.t} · faltan ${e.left} días · <span class="plan${e.plan==='Completo'?' c':''}">${e.plan}</span></div></div><div class="pr"><small><span>Confirmados</span><span>${pct(e.conf,e.inv)}%</span></small><div class="pbar"><i style="--v:${pct(e.conf,e.inv)}%"></i></div></div></div>`).join('')}
+</div>`;
+
+V.eventos=()=>`
+<div class="tb"><div class="chips" data-chips="ev">${[['Todos',6],['Enviado',4],['Preparando',1],['Por pagar',1]].map(([n,c],i)=>`<button class="chip${i?'':' on'}" data-fl="${i?n.toUpperCase():''}">${n}<span>${c}</span></button>`).join('')}</div><span style="flex:1"></span><button class="btn btn-g" data-act="newev">${ic('plus',15,2.4)}Crear evento</button></div>
+<div class="card"><div class="tscroll"><table class="tbl rsp" id="evt"><thead><tr><th>Evento</th><th>Plan</th><th>Organiza</th><th>Fecha</th><th>Confirmados</th><th>Estado</th><th></th></tr></thead><tbody>
+${EV.map(e=>`<tr data-ev="${e.id}" data-st="${e.st}"><td><div class="who"><div class="ini" style="background:center/cover url(${F(e.fondo)});color:transparent;border-radius:9px;width:38px;height:48px">.</div><div><b>${e.n}</b><small>${e.t} · ${e.lang}</small></div></div></td><td class="hm"><span class="plan${e.plan==='Completo'?' c':''}">${e.plan}</span></td><td class="hm"><div class="who"><div><b style="font-weight:500">${e.org}</b><small>${e.tel}</small></div></div></td><td><b style="font-weight:600;color:var(--navy)">${e.f}</b><div style="font-size:11.5px;color:var(--mut)">faltan ${e.left} días</div></td><td class="full">${e.inv?`<div class="mini-pr"><div class="pbar"><i style="--v:${pct(e.conf,e.inv)}%"></i></div><small>${e.conf} / ${e.inv}</small></div>`:'<small style="color:var(--mut)">Aún sin invitados</small>'}</td><td><span class="pill ${stp(e.st)}">${e.st}</span></td><td class="hm"><div class="acts"><button class="ib" title="Ver invitación">${ic('eye',16)}</button><button class="ib" title="Descargar">${ic('down',16)}</button></div></td></tr>`).join('')}
+</tbody></table></div></div>`;
+
+V.pagos=()=>`
+<div class="g g3" style="margin-bottom:20px">
+ <div class="card kpi dk"><div class="ic">${ic('check',20,2.4)}</div><div class="lb">Cobrado total</div><div class="v">${money(19500)}</div><span class="dl" style="background:rgba(201,171,110,.2);color:var(--gold-l)">3 pagos aprobados</span></div>
+ <div class="card kpi"><div class="ic">${ic('bank',20)}</div><div class="lb">Por confirmar</div><div class="v">${money(7500)}</div><span class="dl" style="background:var(--warn-b);color:var(--warn)">1 transferencia</span></div>
+ <div class="card kpi"><div class="ic">${ic('pagos',20)}</div><div class="lb">Por pagar</div><div class="v">${money(1500)}</div><span class="dl" style="background:var(--sand);color:var(--mut)">1 evento</span></div>
+</div>
+<div class="tb"><div class="chips">${['Todos','Aprobado','Por confirmar','Por pagar'].map((n,i)=>`<button class="chip${i?'':' on'}" data-pf="${i?n.toUpperCase():''}">${n}</button>`).join('')}</div><span style="flex:1"></span><button class="btn btn-p" data-act="manual">${ic('plus',15,2.4)}Registrar pago a mano</button></div>
+<div class="card"><div class="tscroll"><table class="tbl rsp" id="pyt"><thead><tr><th>Cliente</th><th>Evento</th><th>Plan</th><th>Monto</th><th>Referencia</th><th>Estado</th><th></th></tr></thead><tbody>
+${PAY.map(p=>`<tr data-st="${p.st}"><td><div class="who"><div class="ini">${inits(p.c)}</div><div><b>${p.c}</b><small>${p.f}</small></div></div></td><td class="hm">${p.e}</td><td class="hm"><span class="plan${p.p==='Completo'?' c':''}">${p.p}</span></td><td><span class="amt">${p.a?money(p.a):'—'}</span></td><td class="hm"><b style="font-weight:600" class="mono">${p.ref}</b><div style="font-size:11.5px;color:var(--mut)">${p.via}</div></td><td><span class="pill ${stp(p.st)}">${p.st}</span></td><td class="full" style="text-align:right">${p.st==='POR CONFIRMAR'?`<button class="btn btn-ok btn-s" data-act="paid">${ic('check',14,2.6)}Sí llegó</button>`:''}</td></tr>`).join('')}
+</tbody></table></div></div>`;
+
+V.mensajes=()=>`
+<div class="g g4" style="margin-bottom:20px">
+ <div class="card kpi"><div class="lb" style="margin:0">Enviados hoy</div><div class="v">214</div></div>
+ <div class="card kpi"><div class="lb" style="margin:0">Recibidos hoy</div><div class="v">69</div></div>
+ <div class="card kpi"><div class="lb" style="margin:0">Leídos</div><div class="v">88%</div></div>
+ <div class="card kpi"><div class="lb" style="margin:0">Sin entregar</div><div class="v" style="color:var(--bad)">134</div></div>
+</div>
+<div class="tb"><div class="chips">${[['Todos',''],['Enviados','o'],['Recibidos','i'],['Sin entregar','FALLIDO']].map(([n,v],i)=>`<button class="chip${i?'':' on'}" data-mf="${v}">${n}</button>`).join('')}</div></div>
+<div class="card" id="msgs">${MSG.map(m=>`<div class="msg ${m.o?'o':''}" data-o="${m.o?'o':'i'}" data-st="${m.st}"><div class="dir ${m.o?'out':'in'}">${m.o?ic('send',16):ic('mensajes',16)}</div><div class="bd"><div class="meta"><b>${m.who}</b><span>${m.tel}</span><span class="tag">${m.ty}</span><span style="margin-left:auto">${m.h}</span></div><div class="bubble">${m.tx}</div><div style="margin-top:6px"><span class="ticks" style="color:${m.st==='FALLIDO'?'var(--bad)':m.st==='LEÍDO'?'#3b9ae1':'var(--mut)'}">${m.st==='FALLIDO'?'⚠':m.o?'✓✓':'•'} ${m.st}${m.st==='FALLIDO'?' · reintentando':''}</span></div></div></div>`).join('')}</div>`;
+
+V.usuarios=()=>`
+<div class="hello" style="margin-bottom:20px"><div><h2>7 personas <span class="sc">han entrado</span></h2><p style="color:var(--mut)">Entraron con su WhatsApp al menos una vez.</p></div></div>
+<div class="card"><div class="tscroll"><table class="tbl rsp"><thead><tr><th>Nombre</th><th>WhatsApp</th><th>Eventos</th><th>Última entrada</th><th>Registro</th></tr></thead><tbody>
+${USR.map(u=>`<tr><td><div class="who"><div class="ini">${inits(u[0])}</div><div><b>${u[0]}</b><small class="hm2">${u[1]}</small></div></div></td><td class="hm mono">${u[1]}</td><td>${u[2]?`<span class="pill p-i">${u[2]} evento</span>`:'<span class="pill p-n">—</span>'}</td><td class="hm">${u[3]}</td><td class="hm">${u[4]}</td></tr>`).join('')}
+</tbody></table></div></div>`;
+
+V.invitaciones=()=>`
+<div class="card empty"><div class="stack"><div style="background-image:url(${F(19)})"></div><div style="background-image:url(${F(47)})"></div><div style="background-image:url(${F(38)})"></div></div><h3>Todavía no hay invitaciones sueltas</h3><p>Diseñas, descargas el JPG y listo. Sin invitados, sin WhatsApp, sin plan. Ideal para quien solo quiere su invitación.</p><button class="btn btn-g" data-act="newinv">${ic('plus',15,2.4)}Nueva invitación</button></div>`;
+
+V.numeros=()=>`
+<div class="g g4">
+ <div class="card kpi dk"><div class="lb" style="margin:0">Ingresos este mes</div><div class="v">${money(15000)}</div><span class="dl" style="background:rgba(201,171,110,.2);color:var(--gold-l)">▲ vs. noviembre</span></div>
+ <div class="card kpi"><div class="lb" style="margin:0">Ingresos totales</div><div class="v">${money(28500)}</div></div>
+ <div class="card kpi"><div class="lb" style="margin:0">Eventos pagados</div><div class="v">4<small>/ 6 creados</small></div></div>
+ <div class="card kpi"><div class="lb" style="margin:0">Conversión</div><div class="v">67%</div><span class="dl">borrador → pagado</span></div>
+</div>
+<div class="g g21" style="margin-top:20px">
+ <div class="card"><div class="hd"><h3>Ingresos por mes</h3><div class="legend"><span><i style="background:#16203a"></i>Meses anteriores</span><span><i style="background:#c9ab6e"></i>Este mes</span></div></div>${bars()}</div>
+ <div class="card"><div class="hd"><h3>Eventos por estado</h3></div><div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center">${donut()}</div></div>
+</div>
+<div class="g g2" style="margin-top:20px">
+ <div class="card"><div class="hd"><h3>Confirmaciones</h3><small>Últimos 9 días</small></div>${line()}</div>
+ <div class="card"><div class="hd"><h3>De la cuenta a la boda</h3><small>Embudo</small></div><div class="funnel">${[['Crean cuenta',100,'7'],['Diseñan',86,'6'],['Suben invitados',71,'5'],['Pagan',57,'4'],['Envían',57,'4']].map(([n,v,c])=>`<div class="fu"><span>${n}</span><div class="tr"><i style="--v:${v}%">${c}</i></div><span>${v}%</span></div>`).join('')}</div></div>
+</div>`;
+
+V.whatsapp=()=>`
+<div class="card" style="margin-bottom:20px"><div class="hd"><h3>¿Con qué manda el bot?</h3><small>Solo uno a la vez</small></div>
+<div class="g g3">
+ <div class="mode" data-mode><span class="rd"></span><div class="ic">${ic('qr',20)}</div><b>Número propio (QR)</b><p>Desde un WhatsApp normal vinculado con QR. Sin cuenta de Meta; el invitado contesta escribiendo 1 o 2.</p></div>
+ <div class="mode on" data-mode><span class="rd"></span><div class="ic">${ic('meta',20)}</div><b>API oficial de Meta <span class="pill p-ok" style="margin-left:6px;vertical-align:2px">Activo</span></b><p>Botones de verdad y sin riesgo de bloqueo. Requiere Meta Business y plantillas aprobadas.</p></div>
+ <div class="mode" data-mode><span class="rd"></span><div class="ic">${ic('lab',20)}</div><b>Simulador</b><p>No sale nada a internet. Los mensajes se ven en el simulador. Solo para probar.</p></div>
+</div></div>
+<div class="g g21">
+ <div class="card"><div class="hd"><h3>Salud de tu número</h3><span class="state" style="padding:6px 12px 6px 9px;font-size:10.5px"><span class="live-dot"></span>Conectado</span></div>
+  <div style="display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center" class="whg">${gauge()}<div>
+   <div class="hs"><span>Número</span><b class="mono">55 •••• 0083 · Todo Pa Tu Boda</b></div>
+   <div class="hs"><span>Estado</span><span class="pill p-ok">Conectado · podemos mandar</span></div>
+   <div class="hs"><span>Límite actual (tier)</span><b>1,000 personas / 24 h</b></div>
+   <div class="hs"><span>Usado hoy</span><b>540 · quedan 460</b></div>
+  </div></div>
+  <div class="bar" style="background:var(--sand);margin-top:18px;height:10px"><i style="--v:54%"></i></div>
+  <p style="font-size:12.5px;color:var(--mut);margin-top:12px">Meta te sube de límite sola a los pocos días si usas al menos la mitad y la calidad sigue en verde o amarillo. Si baja a rojo, pausa los envíos: el sistema te avisará en «Hoy».</p>
+ </div>
+ <div class="card"><div class="hd"><h3>Mensaje de prueba</h3></div><p style="font-size:13px;color:var(--mut);margin-bottom:16px">Manda un mensaje a tu propio número para comprobar que todo sale bien.</p>
+  <div class="fld"><label>WhatsApp</label><input class="inp" value="+52 55 •••• 0083"></div>
+  <div class="fld"><label>Mensaje</label><textarea class="inp">Hola 👋 Este es un mensaje de prueba de TodoPaTuBoda.</textarea></div>
+  <button class="btn btn-p" style="width:100%" data-act="test">${ic('send',15)}Enviar prueba</button></div>
+</div>`;
+
+V.auditoria=()=>`
+<div class="g g3" style="margin-bottom:20px">
+ <div class="card kpi"><div class="ic">${ic('usuarios',20)}</div><div class="lb">Personas registradas</div><div class="v">7</div></div>
+ <div class="card kpi"><div class="ic">${ic('lock',20)}</div><div class="lb">Entradas con éxito</div><div class="v">6</div></div>
+ <div class="card kpi dk"><div class="ic">${ic('eventos',20)}</div><div class="lb">Cambios en eventos</div><div class="v">69</div></div>
+</div>
+<div class="tb"><div class="chips">${['Todo','Registros','Entradas','Cambios'].map((n,i)=>`<button class="chip${i?'':' on'}">${n}</button>`).join('')}</div></div>
+<div class="card"><div class="tl">${[
+ ['Hoy · 1:08','Miriam M.','confirmó asistencia','rsvp_yes','Daniel & Sofía',1],
+ ['Ayer · 20:12','Daniel Cohen','editó un invitado','guest_edit','Daniel & Sofía',0],
+ ['Ayer · 18:02','Jaime Btesh','registró su pago por SPEI','payment_submit','Jaime & Raquel',1],
+ ['Ayer · 10:47','Daniel Cohen','entró con su WhatsApp','login','—',0],
+ ['30 nov · 16:20','Rebeca Mizrahi','subió 240 invitados desde Excel','guests_import','Isaac & Rebeca',0],
+ ['25 nov · 15:04','Linda Sacal','creó su cuenta','signup','Alberto & Linda',1]
+].map(([h,w,a,c,e,k])=>`<div class="te${k?' k':''}"><div class="h">${h}</div><p><b>${w}</b> ${a} <code>${c}</code></p><div class="h">${e}</div></div>`).join('')}</div></div>`;
+
+V.config=()=>`
+<div class="g g2">
+ <div class="card"><div class="hd"><h3>Datos de cobro (SPEI)</h3></div><p style="font-size:13px;color:var(--mut);margin:-8px 0 18px">Es lo que ven tus clientes para transferirte en la mesa de regalos y al pagar su plan.</p>
+  <div class="fld"><label>Nombre del titular</label><input class="inp" value="Todo Pa Tu Boda S.A. de C.V."></div>
+  <div class="row2"><div class="fld"><label>Banco</label><input class="inp" value="Banamex"></div><div class="fld"><label>WhatsApp de soporte</label><input class="inp" value="+52 55 •••• 0083"></div></div>
+  <div class="fld"><label>CLABE (18 dígitos)</label><input class="inp mono" value="002 180 •••• •••• 4471"></div>
+  <button class="btn btn-p" data-act="save">Guardar cambios</button></div>
+ <div>
+  <div class="card"><div class="hd"><h3>Estado de las conexiones</h3><span class="pill p-ok">Todo conectado</span></div>
+   ${[['db','Base de datos','Postgres','Conectada'],['whatsapp','WhatsApp','Meta Cloud API','Conectado'],['bank','Verificación de pagos','Manual · tú apruebas','Activa'],['link','URL pública','todopatuboda.com','En línea'],['meta','Webhook para Meta','Recibiendo mensajes','Activo']].map(([i,n,d,s])=>`<div class="hs"><span style="display:flex;gap:12px;align-items:center;color:var(--ink)"><span class="ini" style="border-radius:11px">${ic(i,17)}</span><span><b style="font-weight:600;color:var(--navy)">${n}</b><br><small style="color:var(--mut)">${d}</small></span></span><span class="pill p-ok">${s}</span></div>`).join('')}
+  </div>
+  <div class="card" style="margin-top:20px"><div class="hd"><h3>Contraseña del panel</h3></div>
+   <div class="row2"><div class="fld"><label>Nueva contraseña</label><input class="inp" type="password" placeholder="Larga y única"></div><div class="fld"><label>Repítela</label><input class="inp" type="password"></div></div>
+   <button class="btn btn-o" data-act="save">${ic('lock',15)}Cambiar contraseña</button></div>
+ </div>
+</div>
+<div class="card" style="margin-top:20px"><div class="hd"><h3>Plantillas de WhatsApp</h3><small>Avanzado</small></div>
+ ${[['Invitación','Shalom, {nombre}. {familia} tienen el honor de invitarte…'],['Confirmación','¡Listo, {nombre}! Ya quedó tu confirmación.'],['Recordatorio (3 días antes)','Te recordamos que faltan 3 días para la boda de {novios} ✨'],['Ubicación el día del evento','Hoy es el gran día 🎉 Aquí está la ubicación: {lugar}']].map(([n,t])=>`<details class="det"><summary>${n}${ic('chev',16)}</summary><div class="in">${t}</div></details>`).join('')}
+</div>`;
+
+V.ayuda=()=>`
+<div class="how">
+ <div class="card"><div class="ic">${ic('fam',24)}</div><h3>Lo que hace la familia</h3><ol><li>Crea su cuenta con su WhatsApp y elige qué celebra.</li><li>Diseña su invitación o sube la suya.</li><li>Carga su lista de invitados o pega un Excel.</li><li>Elige cuándo se mandan y su plan.</li><li>Transfiere por SPEI el monto exacto que le da el sistema.</li></ol></div>
+ <div class="card dk"><div class="ic">${ic('you',24)}</div><h3>Lo que te toca a ti</h3><ol><li>Cuando llegue el aviso (o lo veas en «Hoy»), revisa en tu banco que llegó el monto exacto.</li><li>Toca «Sí llegó». Listo.</li><li>También aparece en «Hoy» si el WhatsApp se desconecta o si una familia que ya pagó lleva días sin terminar.</li></ol><button class="btn btn-g btn-s" style="margin-top:22px" data-go="hoy">Ir a Hoy ${ic('arrow',14,2)}</button></div>
+ <div class="card"><div class="ic">${ic('gear',24)}</div><h3>Lo que hace el sistema solo</h3><ol><li>Le recuerda a la familia lo que le falta y que pague.</li><li>Manda cada invitación por WhatsApp, una por una.</li><li>Recibe las confirmaciones y pregunta cuántos van.</li><li>Reintenta las que fallan y avisa a la familia.</li><li>Recuerda a quien no contesta (3 días antes).</li><li>Manda la ubicación el día del evento.</li></ol></div>
+</div>`;
+
+/* router */
+const page=document.getElementById('page');
+function go(k,opt={}){if(!V[k])k='hoy';page.innerHTML=`<div class="ptitle"><h1>${TITLES[k][0]}</h1><p>${TITLES[k][1]}</p></div><div class="view on">${V[k]()}</div>`;document.getElementById('ttl').textContent=TITLES[k][0];document.getElementById('tsub').textContent=TITLES[k][1];document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===k&&(b.classList.contains('ni')||b.parentElement.id==='bnav')));if(!opt.keep)scrollTo({top:0});closeAll();if(k==='hoy')startFeed();try{history.replaceState(null,'','#'+k)}catch(e){}if(opt.f){const b=[...page.querySelectorAll('[data-mf]')].find(x=>x.dataset.mf===opt.f);b&&b.click()}}
+/* feed */
+let ft;const FD=[['ok','MM','<b>Miriam M.</b> confirmó · 2 personas','Daniel & Sofía · hace un momento'],['pay','$','<b>Jaime Btesh</b> registró su pago SPEI','Plan Completo · $7,500'],['ok','EF','<b>Eduardo F.</b> confirmó · 4 personas','Isaac & Rebeca'],['no','SL','<b>Sara L.</b> no podrá asistir','Moisés & Ester'],['in','RM','<b>Rebeca M.</b> subió 12 invitados','Isaac & Rebeca'],['ok','DA','<b>David A.</b> confirmó · 3 personas','Jaime & Raquel'],['ok','LS','<b>Linda S.</b> confirmó · 2 personas','Daniel & Sofía'],['in','TR','<b>Tía Ruthy</b> subió 8 fotos','Plan Recuerdos'],['ok','YH','<b>Yosef H.</b> confirmó · 5 personas','Moisés & Ester']];
+function startFeed(){clearInterval(ft);const f=document.getElementById('feed');if(!f)return;let k=0;const add=()=>{const d=FD[k++%FD.length];const e=document.createElement('div');e.className='fi';e.innerHTML=`<span class="d ${d[0]}">${d[1]}</span><div><p>${d[2]}</p><small>${d[3]}</small></div>`;f.prepend(e);while(f.children.length>7)f.lastChild.remove()};for(let i=0;i<5;i++)add();ft=setInterval(()=>{if(!document.hidden&&document.getElementById('feed'))add()},3400)}
+/* drawer */
+const scrim=document.getElementById('scrim'),drw=document.getElementById('drw'),sheet=document.getElementById('sheet'),mdl=document.getElementById('mdl');
+function closeAll(){scrim.classList.remove('on');drw.classList.remove('on');sheet.classList.remove('on');mdl.classList.remove('on')}
+const GN=['Sara Levy','David Cohen','Ester Mizrahi','Rafael Dabbah','Raquel Harari','Isaac Chayo','Miriam Safdie','Alberto Btesh'];
+function openEv(id){const e=EV.find(x=>x.id==id);if(!e)return;const p=pct(e.conf,e.inv);
+ drw.innerHTML=`<div class="dh"><button class="x" data-act="close" aria-label="Cerrar">${ic('x',18,2.2)}</button><div class="row"><div class="inv" style="background-image:url(${F(e.fondo)})"></div><div><div class="k">${e.t} · ${e.f}</div><h3>${e.n}</h3><p>Organiza ${e.org} · ${e.tel}</p><div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill ${stp(e.st)}" style="background:rgba(255,253,248,.1)">${e.st}</span><span class="plan c">Plan ${e.plan}</span></div></div></div>
+ <div class="dstats"><div><b>${e.inv}</b><small>Invitados</small></div><div><b>${e.conf}</b><small>Confirmados</small></div><div><b>${e.left}</b><small>Días faltan</small></div></div></div>
+ <div class="dtabs"><button class="on" data-dt="i">Invitados</button><button data-dt="p">Pago</button><button data-dt="m">Mensajes</button></div>
+ <div class="db" id="dbody"></div>
+ <div class="df"><button class="btn btn-o btn-s">${ic('eye',15)}Invitación</button><button class="btn btn-o btn-s">${ic('down',15)}Descargar</button><button class="btn btn-p btn-s">Abrir su panel</button></div>`;
+ const body=document.getElementById('dbody');
+ const tabs={i:()=>e.inv?`<div style="display:flex;align-items:center;gap:18px;margin-bottom:16px">${ring(p,74).replace('class="ring"','')}<div><b style="font:600 20px var(--serif);color:var(--navy)">${p}% confirmó</b><p style="font-size:12.5px;color:var(--mut)">${e.conf} sí · ${e.no} no · ${e.inv-e.conf-e.no} sin contestar</p></div></div>`+GN.map((g,i)=>{const s=i%5===3?['No podrá','p-b']:i%4===2?['Sin contestar','p-n']:['Asistirá','p-ok'];return `<div class="gl"><div class="ini">${inits(g)}</div><div class="n">${g}<small>${1+i%4} personas</small></div><span class="pill ${s[1]}">${s[0]}</span></div>`}).join(''):`<div class="empty" style="padding:30px 0"><h3 style="font-size:22px">Aún sin invitados</h3><p>La familia todavía no sube su lista. El sistema ya le recordó.</p></div>`,
+  p:()=>{const py=PAY.find(x=>x.e===e.n);return py?`<div class="hs"><span>Plan</span><b>${py.p}</b></div><div class="hs"><span>Monto</span><b class="amt">${py.a?money(py.a):'—'}</b></div><div class="hs"><span>Referencia</span><b class="mono">${py.ref}</b></div><div class="hs"><span>Vía</span><b>${py.via}</b></div><div class="hs"><span>Estado</span><span class="pill ${stp(py.st)}">${py.st}</span></div>${py.st==='POR CONFIRMAR'?`<button class="btn btn-ok" style="width:100%;margin-top:16px" data-act="paid">${ic('check',15,2.6)}Sí llegó</button>`:''}`:'<p style="color:var(--mut)">Sin pagos.</p>'},
+  m:()=>MSG.slice(0,4).map(m=>`<div class="msg ${m.o?'o':''}"><div class="dir ${m.o?'out':'in'}">${m.o?ic('send',15):ic('mensajes',15)}</div><div class="bd"><div class="meta"><b>${m.who}</b><span class="tag">${m.ty}</span><span style="margin-left:auto">${m.h}</span></div><div class="bubble">${m.tx}</div></div></div>`).join('')};
+ const show=k=>{body.innerHTML=tabs[k]();drw.querySelectorAll('[data-dt]').forEach(b=>b.classList.toggle('on',b.dataset.dt===k))};show('i');
+ drw.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>show(b.dataset.dt));
+ scrim.classList.add('on');drw.classList.add('on')}
+function modal(h){document.getElementById('mbox').innerHTML=h;scrim.classList.remove('on');mdl.classList.add('on')}
+let tt;function toast(t){const e=document.getElementById('toast');e.innerHTML=`<span style="color:var(--gold-l)">${ic('check',16,2.6)}</span>${t}`;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+
+document.addEventListener('click',ev=>{
+ const g=ev.target.closest('[data-go]');if(g){ev.preventDefault();go(g.dataset.go,{f:g.dataset.f});return}
+ const r=ev.target.closest('[data-ev]');if(r){openEv(r.dataset.ev);return}
+ const fl=ev.target.closest('[data-fl]');if(fl){fl.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===fl));document.querySelectorAll('#evt tbody tr').forEach(t=>t.style.display=!fl.dataset.fl||t.dataset.st===fl.dataset.fl?'':'none');return}
+ const pf=ev.target.closest('[data-pf]');if(pf){pf.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===pf));document.querySelectorAll('#pyt tbody tr').forEach(t=>t.style.display=!pf.dataset.pf||t.dataset.st===pf.dataset.pf?'':'none');return}
+ const mf=ev.target.closest('[data-mf]');if(mf){mf.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===mf));const v=mf.dataset.mf;document.querySelectorAll('#msgs .msg').forEach(t=>t.style.display=!v||t.dataset.o===v||t.dataset.st===v?'':'none');return}
+ const md=ev.target.closest('[data-mode]');if(md){md.parentElement.querySelectorAll('.mode').forEach(c=>c.classList.toggle('on',c===md));toast('En la muestra no cambia nada real');return}
+ const c=ev.target.closest('.chip');if(c&&!c.dataset.fl){c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c))}
+ const a=ev.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;
+ if(k==='close'){closeAll();return}
+ if(k==='more'){scrim.classList.add('on');sheet.classList.add('on');return}
+ if(k==='check'){a.querySelector('svg')&&a.querySelector('svg').animate([{rotate:'0deg'},{rotate:'360deg'}],{duration:900,easing:'cubic-bezier(.2,.7,.1,1)'});toast('Todo revisado · sin pendientes nuevos');return}
+ if(k==='sim'){toast('El simulador abre en una pestaña aparte');return}
+ if(k==='paid'){const row=a.closest('tr,.att');toast('Pago aprobado · el plan de Jaime & Raquel quedó activo');if(row){row.style.transition='.5s';row.style.opacity='.35'}document.querySelectorAll('.ni[data-go="pagos"] .bd,.bnav [data-go="pagos"] .bd').forEach(b=>b.remove());return}
+ if(k==='manual'){modal(`<h3>Registrar pago a mano</h3><p class="sub">Para cuando un cliente te pagó por fuera. Su plan se activa al instante.</p><div class="fld"><label>Evento</label><select class="inp">${EV.map(e=>`<option>${e.n}</option>`).join('')}</select></div><div class="row2"><div class="fld"><label>Plan</label><select class="inp"><option>Completo · $7,500</option><option>Básico · $4,500</option><option>Recuerdos · $1,500</option></select></div><div class="fld"><label>Referencia</label><input class="inp" placeholder="SJ0000"></div></div><div style="display:flex;gap:10px;margin-top:6px"><button class="btn btn-o" style="flex:1" data-act="close">Cancelar</button><button class="btn btn-g" style="flex:1" data-act="saveclose">Registrar</button></div>`);return}
+ if(k==='newev'){modal(`<h3>Crear evento para un cliente</h3><p class="sub">Créalo con su número y queda guardado en su cuenta.</p><div class="fld"><label>WhatsApp del cliente</label><input class="inp" placeholder="+52 55 1234 5678"></div><div class="row2"><div class="fld"><label>Qué celebra</label><select class="inp"><option>Boda · Jupá</option><option>Bar Mitzvá</option><option>Bat Mitzvá</option><option>Otro</option></select></div><div class="fld"><label>Fecha</label><input class="inp" type="date"></div></div><div class="fld"><label>Nombres</label><input class="inp" placeholder="Daniel & Sofía"></div><div style="display:flex;gap:10px;margin-top:6px"><button class="btn btn-o" style="flex:1" data-act="close">Cancelar</button><button class="btn btn-g" style="flex:1" data-act="saveclose">Crear evento</button></div>`);return}
+ if(k==='newinv'){toast('Abre el editor de invitaciones');return}
+ if(k==='test'){toast('Prueba enviada · revisa tu WhatsApp');return}
+ if(k==='save'){toast('Cambios guardados');return}
+ if(k==='saveclose'){closeAll();toast('Listo, guardado');return}
+});
+scrim.addEventListener('click',closeAll);
+mdl.addEventListener('click',e=>{if(e.target===mdl)closeAll()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+go((location.hash||'#hoy').slice(1));
+})();
+</script>
+</body>
+</html>
