@@ -796,7 +796,7 @@ document.querySelectorAll("[data-mini]").forEach(e=>e.innerHTML=TPB.invHTML(+e.d
 // Feed en vivo del panel
 const names=[['Sara Levy','SL',1],['David Cohen','DC',1],['Ester Mizrahi','EM',1],['Rafael Dabbah','RD',0],['Raquel Harari','RH',1],['Isaac Chayo','IC',1],['Miriam Safdie','MS',1],['Alberto Btesh','AB',0],['Linda Sacal','LS',1],['Jaime Kassin','JK',1]];
 const feed=document.getElementById('feed');let k=0;
-function add(n){const d=document.createElement('div');d.className='fi';d.innerHTML=`<span class="av">${n[1]}</span>${n[0]}<em class="${n[2]?'':'no'}">${n[2]?'Asistirá':'No podrá'}</em>`;feed.prepend(d);while(feed.children.length>5)feed.lastChild.remove()}
+function add(n){const d=document.createElement('div');d.className='fi';d.innerHTML=`<span class="av">${n[1]}</span>${n[0]}<em class="${n[2]?'':'no'}">${n[2]?'Asistirá':'No podrá'}</em>`;feed.prepend(d);while(feed.children.length>(innerWidth>1000?8:5))feed.lastChild.remove()}
 for(let i=0;i<4;i++)add(names[k++%names.length]);
 setInterval(()=>{if(document.hidden)return;add(names[k++%names.length])},3200);
 document.querySelectorAll('[data-rsvp]').forEach(b=>b.addEventListener('click',()=>{[...feed.children].forEach(r=>{if(r.textContent.includes('Sara Levy'))r.remove()});add(['Sara Levy','SL',b.dataset.rsvp==='Asistiré'?1:0]);const r=feed.firstChild;r.style.boxShadow='inset 0 0 0 1.5px var(--gold-l)';setTimeout(()=>r.style.boxShadow='',1800)}));
