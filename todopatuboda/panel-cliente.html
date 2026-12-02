@@ -720,6 +720,57 @@ input[type=range]{width:100%;accent-color:var(--gold)}
  .wph{width:280px}.wph .scr{height:520px}
  .mt button{flex:none}
 }
+
+/* ronda 2 */
+.q3 .qrw svg{width:96px;height:96px}
+.planc .dkc .chip{background:rgba(255,253,248,.08);color:rgba(255,253,248,.8);box-shadow:inset 0 0 0 1px rgba(201,171,110,.3)}
+.planc .dkc .chip.on{background:var(--gold-l);color:var(--navy);box-shadow:none}
+.albc{display:flex;gap:16px;align-items:center}
+.next.fix{margin-top:22px;background:#fff;box-shadow:inset 0 0 0 1px rgba(194,69,61,.3)}
+.next.fix+.next{margin-top:12px}
+.row2{align-items:start}
+.fprev{display:none}
+.lk.mo{display:none}
+.gst .cg{grid-column:auto}
+.gst{grid-template-columns:auto 1fr auto auto auto}
+.bj p{padding-right:34px}.bj p[dir=rtl]{padding-right:0;padding-left:34px}
+.bj:has(p[dir=rtl])::before{right:auto;left:18px}
+.nw{white-space:nowrap}
+.toast{max-width:calc(100% - 32px);display:flex;align-items:center;gap:10px}
+.toast .undo{color:var(--gold-l);font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-left:6px;padding:4px 8px;border-radius:8px;background:rgba(201,171,110,.15)}
+.sh-h{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.sh-h b{display:block;font:500 20px var(--serif);color:var(--navy)}.sh-h small{font-size:11.5px;color:var(--mut)}
+.sheet .ni.sh{gap:14px;padding:11px 8px}
+.sheet .ni.sh .si{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--sand);flex:none}
+.sheet .ni.sh b{display:block;font:600 14.5px var(--sans);color:var(--navy)}.sheet .ni.sh small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
+.sheet .ni.sh>svg:last-child{margin-left:auto;rotate:-90deg;color:var(--mut)}
+.sheet .ni.sh.on{background:var(--sand)}
+.sheet .ni.sh.on .si{background:var(--navy);color:var(--gold-l)}
+@media (max-width:980px){
+ .hero{grid-template-columns:84px 1fr;text-align:left;gap:16px 16px;padding:22px 18px}
+ .hero .card3{width:84px;margin:0;align-self:start}
+ .hero h2{font-size:24px;margin-top:6px}.hero h2 .sc{font-size:36px}
+ .hero .k{font-size:9px;letter-spacing:.16em}
+ .hero p{font-size:12px}
+ .hero .tags{justify-content:flex-start;grid-column:1/-1;margin-top:0}
+ .hero>div:nth-child(2) .tags{display:none}
+ .cdn{grid-column:1/-1}
+ .tbtn{height:auto;min-height:44px;white-space:normal;line-height:1.35;padding:10px 18px}
+ .albc{flex-wrap:wrap}.albc>div:nth-child(2){flex:1 1 calc(100% - 64px)}.albc .btn{width:100%}
+ .fprev{display:flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:55;height:44px;padding:0 16px;border-radius:99px;background:var(--gold-l);color:var(--navy);font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 14px 28px -10px rgba(15,23,43,.6)}
+ .fu2.clip .s:nth-child(n+7){display:none}
+ .lk.mo{display:inline-flex;margin-top:4px}
+ .gst{grid-template-columns:auto 1fr;row-gap:6px}
+ .gst .pp{grid-column:2;grid-row:auto}
+ .gst .pill{grid-column:2;grid-row:auto;justify-self:start}
+ .gst .cg{grid-column:2;justify-self:start}
+ .plans .pl3.cur{order:-1}
+ .toast{bottom:96px;font-size:12px;line-height:1.35;border-radius:16px}
+ .tpl[style]{grid-template-columns:repeat(6,1fr)!important}
+}
+
+.sheet .ni.sh>span:nth-child(2){text-align:start;flex:1}
+.wph{direction:ltr}
 </style>
 </head>
 <body>
@@ -804,7 +855,7 @@ Object.assign(I,{
 const F=n=>`https://todopatuboda.com/fondos/${n}.webp`;
 const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=70`;
 const money=n=>'$'+n.toLocaleString('es-MX');
-const inits=n=>n.split(/[ &]+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('');
+const inits=n=>n.split(/[ &]+/).filter(w=>w&&!/^(y|de|del|la|el)$/i.test(w)).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 
 /* ---------- i18n (menú, títulos y botones) ---------- */
@@ -852,7 +903,7 @@ const BADGE={invitados:EV.err};
 function renderNav(){
  document.getElementById('nav').innerHTML=NAV.map(([g,items])=>`<div class="grp">${t(g)}</div>`+items.map(([k,i])=>`<button class="ni" data-go="${k}">${ic(i)}<span>${t(k)}</span>${BADGE[k]?`<span class="bd">${BADGE[k]}</span>`:''}</button>`).join('')).join('');
  document.getElementById('bnav').innerHTML=[['inicio','home'],['diseno','pen'],['invitados','usuarios'],['envio','send'],['mas','mas']].map(([k,i])=>`<button ${k==='mas'?'data-act="more"':`data-go="${k}"`}>${ic(i,20)}${t(k)}${BADGE[k]?`<span class="bd">${BADGE[k]}</span>`:''}</button>`).join('');
- document.getElementById('sheet').innerHTML='<div class="hnd"></div>'+`<div class="grp">${t('g2')}</div>`+NAV[1][1].map(([k,i])=>`<button class="ni" data-go="${k}">${ic(i)}<span>${t(k)}</span></button>`).join('')+`<div class="acts2"><button class="btn btn-o btn-s" data-act="inv">${ic('eye',15)}${t('verinv')}</button><button class="btn btn-s" style="background:#25d366;color:#fff" data-act="help">${ic('wa',15)}${t('duda')}</button></div>`;
+ const DS={regalos:'Tu mesa de regalos por SPEI',compartir:'QR, álbum y opciones',berajot:'Lo que te escribieron',equipo:'Quién te ayuda'};document.getElementById('sheet').innerHTML='<div class="hnd"></div>'+`<div class="sh-h"><div><b>TodoPaTuBoda</b><small>Daniel & Sofía · 13 dic</small></div><div class="lang">${[['es','ES'],['he','עב'],['en','EN']].map(([k,l])=>`<button data-l="${k}" class="${k===L?'on':''}">${l}</button>`).join('')}</div></div><div class="grp">${t('g2')}</div>`+NAV[1][1].map(([k,i])=>`<button class="ni sh" data-go="${k}"><span class="si">${ic(i,19)}</span><span><b>${t(k)}</b><small>${L==='es'?DS[k]:t('s_'+k)}</small></span>${ic('chev',16)}</button>`).join('')+`<div class="acts2"><button class="btn btn-o btn-s" data-act="inv">${ic('eye',15)}${t('verinv')}</button><button class="btn btn-s" style="background:#25d366;color:#fff" data-act="help">${ic('wa',15)}${t('duda')}</button></div>`;
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 }
@@ -872,13 +923,14 @@ V.inicio=()=>{const r=pct(EV.conf+EV.no,EV.inv);return `
 <section class="hero">
  <div class="card3" style="background-image:url(${F(EV.fondo)})"></div>
  <div><div class="k">${EV.fecha} · ${EV.heb}</div><h2>${t('hola')} <span class="sc">Daniel y Sofía</span></h2><p>Boda · Jupá · ${EV.templo} y ${EV.salon}</p>
-  <div class="tags"><span class="tg ok">${ic('check',13,2.6)}Invitaciones enviadas</span><span class="tg">${ic('star',13)}Plan Completo</span><span class="tg">${ic('usuarios',13)}${EV.inv} familias</span></div></div>
+  <div class="tags"><span class="tg ok">${ic('check',13,2.6)}Invitaciones enviadas</span><span class="tg">${ic('star',13)}Plan Completo</span><span class="tg">${ic('usuarios',13)}<bdi>${EV.inv} familias</bdi></span></div></div>
  <div class="cdn"><b data-cnt="${EV.left}">${EV.left}</b><small>${EV.left===1?t('falta1'):t('faltan')}<br>para tu boda</small><div class="mini"><span><b>264</b> h</span><span>·</span><span><b>${r}%</b> respondió</span></div></div>
 </section>
 
 <div class="card" style="margin-top:20px"><div class="hd"><h3>${t('sigue')}</h3><small>4 de 7 listos</small></div>
  <div class="jr" style="--w:58%"><span class="bar2"></span>${[['Diseño','21 nov','ok','pen'],['Invitados','320 familias','ok','usuarios'],['Pago','Plan Completo','ok','pagos'],['Envío','1 dic','ok','send'],['Recordatorio','10 dic','nx','bell'],['El gran día','13 dic','','heart'],['Álbum','Después','','img']].map(([b,s,c,i])=>`<div class="js ${c}"><div class="d">${c==='ok'?ic('check',18,2.8):ic(i,18)}</div><b>${b}</b><small>${s}</small></div>`).join('')}</div>
- <div class="next"><div class="ni2">${ic('bell',20)}</div><p><b>El 10 de diciembre el bot le recuerda a quien no ha contestado</b>Son ${EV.sin} familias. Lo hace solo, con un mensaje amable y nunca de noche ni en Shabat. No tienes que hacer nada.</p><button class="btn btn-g btn-s" data-go="invitados">Ver quién falta ${ic('arrow',14,2)}</button></div>
+ <div class="next fix"><div class="ni2" style="background:var(--bad-b);color:var(--bad)">${ic('warn',20)}</div><p><b>${EV.err} números tienen un error</b>A esas familias no les llegó la invitación. Corrígelos y el bot se las manda solo.</p><button class="btn btn-p btn-s" data-go="invitados" data-gfx="err">Corregir ${ic('arrow',14,2)}</button></div>
+ <div class="next"><div class="ni2">${ic('bell',20)}</div><p><b>El 10 de diciembre el bot le recuerda a quien no ha contestado</b>Son ${EV.sin} familias. Lo hace solo, con un mensaje amable y nunca de noche ni en Shabat.</p><button class="btn btn-g btn-s" data-go="invitados">Ver quién falta ${ic('arrow',14,2)}</button></div>
 </div>
 
 <div class="g g4 kp" style="margin-top:20px">
@@ -903,7 +955,7 @@ V.inicio=()=>{const r=pct(EV.conf+EV.no,EV.inv);return `
 
 <div class="g g2" style="margin-top:20px">
  <div class="card"><div class="hd"><h3>${t('seguimiento')}</h3><small>Lo que tiene fecha lo hace el bot solo</small></div>
-  <div class="fu2">${TL.map(([b,s,c,a])=>`<div class="s ${c}"><b>${b}${a?'<span class="auto">Automático</span>':''}</b><small>${c==='nx'?'Próximo · ':''}${s}</small></div>`).join('')}</div>
+  <div class="fu2 clip" id="fu2">${TL.map(([b,s,c,a])=>`<div class="s ${c}"><b>${b}${a?'<span class="auto">Automático</span>':''}</b><small>${c==='nx'?'Próximo · ':''}${s}</small></div>`).join('')}</div><button class="lk mo" data-act="allfu">Ver todo el seguimiento ${ic('chev',14,2)}</button>
  </div>
  <div>
   <div class="card planc"><div class="hd"><h3>Plan Completo activo</h3><span class="pill p-ok" style="background:rgba(74,222,128,.15);color:#a7f3c4">Pagado</span></div>
@@ -917,9 +969,9 @@ V.inicio=()=>{const r=pct(EV.conf+EV.no,EV.inv);return `
 </div>
 ${nxt('diseno')}`};
 
-const TPL=[19,47,38,22,33,50,5,12,27,41,8,55];
+const TPL=[19,47,38,22,33,50,5,12,27,41,8,55];const CAT={'Todas':TPL,'Boda':[19,47,38,22,33,50,12,27],'Bar Mitzvá':[5,41,8,55],'Bat Mitzvá':[22,33,12,50],'Otros eventos':[27,41,55]};const BG=['#f6f0e4','#efe6d3','#e9eef0','#f3e3e0','#16203a'];
 const LC=['#3c3122','#16203a','#7d5f28','#5b3a3a','#2f4a3e'],DC=['#a8874a','#c9ab6e','#7d5f28','#8a9a8a','#b08a8a'];
-let D={tpl:19,lc:0,dc:0,m:1,cl:0};
+let D={tpl:19,lc:0,dc:0,m:1,cl:0,b1:0,b2:1,ty:2};
 V.diseno=()=>`
 <div class="dz">
  <div>
@@ -942,19 +994,20 @@ V.diseno=()=>`
   <details class="card acc"><summary><span class="n">2</span><h3>${t('plantilla')}</h3><small>56 diseños</small>${ic('chev',18)}</summary><div class="bd2">
    <p style="font-size:12.5px;color:var(--mut);margin-bottom:14px">El bot la manda tal cual y tu página toma sus colores. Llena los datos y listo.</p>
    <div class="opts3"><button class="pri" data-act="tpl">${ic('spark',20)}Diseñar una aquí</button><button data-act="up">${ic('img',20)}Cambiar imagen</button><button data-act="up">${ic('vid',20)}Subir video</button></div>
-   <div class="chips" style="margin-top:18px">${['Todas','Boda','Bar Mitzvá','Bat Mitzvá','Otros eventos'].map((n,i)=>`<button class="chip${i?'':' on'}">${n}</button>`).join('')}</div>
+   <div class="chips" style="margin-top:18px">${Object.keys(CAT).map((n,i)=>`<button class="chip${i?'':' on'}" data-cat="${n}">${n}<span>${CAT[n].length}</span></button>`).join('')}</div>
    <div class="tpl">${TPL.map(n=>`<button data-tpl="${n}" class="${n===D.tpl?'on':''}" style="background-image:url(${F(n)})" aria-label="Diseño ${n}"></button>`).join('')}</div>
   </div></details>
 
   <details class="card acc"><summary><span class="n">3</span><h3>${t('colores')}</h3><small>A tu gusto</small>${ic('chev',18)}</summary><div class="bd2">
-   <div class="g3c"><div class="fld"><label>Letra</label><div class="sw" data-sw="lc">${LC.map((c,i)=>`<button style="background:${c}" class="${i===D.lc?'on':''}" data-i="${i}"></button>`).join('')}</div></div>
+   <div class="g3c"><div class="fld"><label>Fondo</label><div class="sw" data-sw="b1">${BG.map((c,i)=>`<button style="background:${c}" class="${i===D.b1?'on':''}" data-i="${i}"></button>`).join('')}</div></div><div class="fld"><label>Fondo 2 (degradado)</label><div class="sw" data-sw="b2">${BG.map((c,i)=>`<button style="background:${c}" class="${i===D.b2?'on':''}" data-i="${i}"></button>`).join('')}</div></div><div class="fld"><label>Letra</label><div class="sw" data-sw="lc">${LC.map((c,i)=>`<button style="background:${c}" class="${i===D.lc?'on':''}" data-i="${i}"></button>`).join('')}</div></div>
    <div class="fld"><label>Detalles</label><div class="sw" data-sw="dc">${DC.map((c,i)=>`<button style="background:${c}" class="${i===D.dc?'on':''}" data-i="${i}"></button>`).join('')}</div></div>
-   <div class="fld"><label>Tipo de fondo</label><div class="seg" data-seg><button>Liso</button><button>Degradado</button><button class="on">Imagen</button></div></div></div>
+   </div><div class="fld"><label>Tipo de fondo</label><div class="seg" data-ty>${['Liso','Degradado','Imagen'].map((n,i)=>`<button class="${i===D.ty?'on':''}" data-i="${i}">${n}</button>`).join('')}</div></div>
    <div class="fld"><label>Aclarar la imagen para leer mejor · <span id="clv">0%</span></label><input type="range" min="0" max="60" value="0" id="cl"></div>
    <div class="fld"><label>Marco</label><div class="frms">${['Sin marco','Fino','Doble','Arco'].map((n,i)=>`<button class="f${i}${i===D.m?' on':''}" data-m="${i}"><i></i>${n}</button>`).join('')}</div></div>
   </div></details>
   ${nxt('invitados')}
  </div>
+ <button class="fprev" data-act="inv">${ic('eye',16)}<span id="svm">Ver cómo queda</span></button>
  <aside class="prev"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span class="subh" style="margin:0;flex:1">Así se ve</span><button class="lk" data-act="inv" style="margin-left:12px">${ic('ext',14)}Pantalla completa</button></div>
   <div class="inv" id="inv" data-m="${D.m}" style="background-image:url(${F(D.tpl)});--ic:${LC[D.lc]};--dc:${DC[D.dc]}"><div class="veil"></div><div class="frm"></div><div class="ct">
    <div class="hb">קול ששון וקול שמחה קול חתן וקול כלה</div>
@@ -992,7 +1045,7 @@ V.invitados=()=>`
 </div>
 ${nxt('envio')}`;
 function glist(){const q=(document.getElementById('gq')||{}).value||'';const L2=GS.filter(g=>(!GF||(GF==='pen'?(g[4]==='pen'||g[4]==='ley'):g[4]===GF))&&g[0].toLowerCase().includes(q.toLowerCase()));
- return L2.length?L2.map(([n,tel,p,pi,s])=>`<div class="gst"><div class="ini">${inits(n)}</div><div class="n"><b>${n}</b><small>${tel}</small></div><span class="pp">${s==='si'?`<em>${PART[pi][0]}</em>${p} ${p===1?'persona':'personas'}`:''}</span><span class="pill ${ST[s][1]}">${ST[s][0]}</span></div>`).join(''):`<div class="empty" style="padding:30px 0"><p>No hay invitados con ese filtro.</p></div>`}
+ return L2.length?L2.map(([n,tel,p,pi,s])=>`<div class="gst"><div class="ini">${inits(n)}</div><div class="n"><b>${n}</b><small>${tel}</small></div><span class="pp">${s==='si'?`<em>${PART[pi][0]}</em>${p} ${p===1?'persona':'personas'}`:''}</span><span class="pill ${ST[s][1]}">${ST[s][0]}</span>${s==='err'?`<button class="btn btn-p btn-s cg" data-act="fix">Corregir</button>`:''}</div>`).join(''):`<div class="empty" style="padding:30px 0"><p>No hay invitados con ese filtro.</p></div>`}
 
 let MT='inv',ML='es';
 const PO=[[0,1],[1,1],[2,1],[3,0]];
@@ -1006,12 +1059,13 @@ V.envio=()=>`
  <div>
   <div class="card"><div class="hd"><h3>${t('aque')}</h3></div><p style="font-size:12.5px;color:var(--mut);margin:-6px 0 16px">Elige las opciones que quieres ofrecerle al invitado. El bot le manda estos botones después de que confirme «sí asisto».</p>
    ${PART.slice(0,4).map(([e,n,s],i)=>tog(e,n,s,PO[i][1])).join('')}
-   <button class="btn btn-o" style="width:100%;margin-top:16px" data-act="test">${ic('wa',15)}${t('prueba')}</button>
+   <button class="btn btn-o tbtn" style="width:100%;margin-top:16px" data-act="test">${ic('wa',15)}${t('prueba')}</button>
    <p style="font-size:11.5px;color:var(--mut);margin-top:10px">Cuando alguien toca «Ahí estaré», el bot le pregunta cuántos van y le manda la ubicación.</p></div>
   <div class="card" style="margin-top:20px"><div class="hd"><h3>${t('cuando')}</h3></div>
    <div class="sent"><span class="e">${ic('check',22,2.6)}</span><div><b>Tus invitaciones ya salieron</b><small>Martes 1 de diciembre, 15:18 · ${EV.inv} familias</small></div></div>
+   <details class="det" style="margin-top:14px"><summary>Horario para invitados nuevos${ic('chev',16)}</summary><div class="in"><div class="chips" style="margin-bottom:12px">${['Mañana 11:00','El domingo 11:00','En cuanto se confirme el pago'].map((n,i)=>`<button class="chip${i?'':' on'}">${n}</button>`).join('')}</div><div class="row2"><div class="fld"><label>Día</label><input class="inp" value="Jueves 3 de diciembre"></div><div class="fld"><label>Hora</label><input class="inp" value="11:00"></div></div><button class="btn btn-p btn-s" data-act="save">Guardar horario</button></div></details>
    <div class="note" style="margin-top:14px">${ic('clock',16)}<span>El bot solo manda mensajes de 9:00 a 22:00, para no molestar de noche. Y nunca en Shabat ni Yom Tov.</span></div></div>
-  <div class="card" style="margin-top:20px;display:flex;gap:16px;align-items:center"><div class="ini" style="width:48px;height:48px;border-radius:14px;background:var(--ok-b);color:var(--ok)">${ic('img',22)}</div><div style="flex:1"><div class="k" style="font:700 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ok)">✓ Álbum activo</div><b style="font:500 19px var(--serif);color:var(--navy)">Fotos y berajot del evento</b><p style="font-size:12px;color:var(--mut)">La invitación les muestra un QR grande para subir fotos y escribirles una beraja.</p></div><button class="btn btn-o btn-s" data-go="compartir">Ir a Compartir</button></div>
+  <div class="card albc" style="margin-top:20px"><div class="ini" style="width:48px;height:48px;border-radius:14px;background:var(--ok-b);color:var(--ok)">${ic('img',22)}</div><div style="flex:1"><div class="k" style="font:700 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ok)">✓ Álbum activo</div><b style="font:500 19px var(--serif);color:var(--navy)">Fotos y berajot del evento</b><p style="font-size:12px;color:var(--mut)">La invitación les muestra un QR grande para subir fotos y escribirles una beraja.</p></div><button class="btn btn-o btn-s" data-go="compartir">Ir a Compartir</button></div>
  </div>
 </div>
 <div class="card" style="margin-top:20px"><div class="hd"><h3>${t('planpago')}</h3><small>Diseñar y preparar todo es gratis</small></div>
@@ -1022,11 +1076,11 @@ V.envio=()=>`
 </div>
 ${nxt('regalos')}`;
 function phone(){const tx=MSGS[MT][ML],rtl=ML==='he';const b=ML==='he'?['אגיע','לא אוכל להגיע','צפייה בהזמנה']:ML==='en'?['I’ll be there','Can’t make it','View invitation']:['Ahí estaré','No podré asistir','Ver invitación'];
- return `<div class="wph"><div class="scr"><div class="sbar"><span>19:00</span><span class="isl"></span><span>●●● ▮</span></div>
+ return `<div class="wph" dir="ltr"><div class="scr"><div class="sbar"><span>19:00</span><span class="isl"></span><span>●●● ▮</span></div>
  <div class="hd2">${ic('arrow',18,2)}<span class="a">ש</span><div style="flex:1"><b>TodoPaTuBoda <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25d366"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></b><small>en línea</small></div></div>
- <div class="body"><span class="day">Hoy</span>
-  ${MT==='inv'?`<div class="wb" ${rtl?'dir="rtl"':''}><span class="im" style="background-image:url(${F(D.tpl)})"></span>${waTxt(tx)}<span class="tm">11:00</span></div><div class="wbtn"><button>↩︎ ${b[0]}</button><button>↩︎ ${b[1]}</button><button>↗ ${b[2]}</button></div><div class="wbo">${b[0]}<span class="tm">11:04 <i>✓✓</i></span></div>`
-  :`<div class="wb" ${rtl?'dir="rtl"':''}>${MT==='gra'?`<span class="im" style="background-image:url(${U('photo-1570112008549-e4181988109f')});aspect-ratio:4/3"></span>`:''}${waTxt(tx)}<span class="tm">11:00</span></div>${MT==='rec'?`<div class="wbtn"><button>↩︎ ${b[0]}</button><button>↩︎ ${b[1]}</button></div>`:''}${MT==='vis'?`<div class="wbtn"><button>📍 Templo</button><button>📍 Salón</button></div>`:''}`}
+ <div class="body" dir="ltr"><span class="day">Hoy</span>
+  ${MT==='inv'?`<div class="wb" dir="${rtl?'rtl':'ltr'}"><span class="im" style="background-image:url(${F(D.tpl)})"></span>${waTxt(tx)}<span class="tm">11:00</span></div><div class="wbtn"><button>↩︎ ${b[0]}</button><button>↩︎ ${b[1]}</button><button>↗ ${b[2]}</button></div><div class="wbo">${b[0]}<span class="tm">11:04 <i>✓✓</i></span></div>`
+  :`<div class="wb" dir="${rtl?'rtl':'ltr'}">${MT==='gra'?`<span class="im" style="background-image:url(${U('photo-1570112008549-e4181988109f')});aspect-ratio:4/3"></span>`:''}${waTxt(tx)}<span class="tm">11:00</span></div>${MT==='rec'?`<div class="wbtn"><button>↩︎ ${b[0]}</button><button>↩︎ ${b[1]}</button></div>`:''}${MT==='vis'?`<div class="wbtn"><button>📍 Templo</button><button>📍 Salón</button></div>`:''}`}
  </div><div class="ft"><span>Mensaje</span><i>${ic('send',16)}</i></div></div></div>`}
 
 V.regalos=()=>`
@@ -1043,12 +1097,14 @@ V.compartir=()=>`
 <div class="g g2">
  <div>
   <div class="card planc"><div class="qrb"><div class="qrw">${qr(11)}<span class="lg3">ש</span></div><div><div style="font:700 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-l)">Un código para todo</div><h3 style="font-size:26px;margin:6px 0">Para la invitación impresa o el salón</h3><p style="font-size:12.5px;color:rgba(255,253,248,.72)">Los invitados lo escanean y suben fotos o escriben una beraja. Sin apps.</p>
-   <div class="chips" style="margin:14px 0">${['Invitación impresa','Cartel del salón','Mesas'].map((n,i)=>`<button class="chip${i?'':' on'}" style="${i?'background:rgba(255,253,248,.08);color:rgba(255,253,248,.8);box-shadow:inset 0 0 0 1px rgba(201,171,110,.3)':''}">${n}</button>`).join('')}</div>
+   <div class="chips dkc" style="margin:14px 0">${['Invitación impresa','Cartel del salón','Mesas'].map((n,i)=>`<button class="chip${i?'':' on'}">${n}</button>`).join('')}</div>
    <button class="btn btn-g" data-act="qr">${ic('down',15)}Descargar QR</button></div></div></div>
   <div class="card" style="margin-top:20px"><div class="hd"><h3>${t('opciones')}</h3></div>
+   <div class="subh">Preset rápido</div><div class="seg" data-seg style="margin-bottom:18px"><button class="on">Invitación con álbum</button><button>Solo QR del salón</button><button>Todo privado</button></div>
    ${[['✉️','Sobre «Toca para abrir»','Antes de la invitación aparece un sobre animado',1],['⏳','Ocultar la cuenta regresiva','Agranda la imagen. Ideal para QR impreso',0],['🤍','Berajot','Los invitados escriben un deseo desde la invitación',1],['📖','Berajot públicas','Todos leen las berajot de los demás',0],['📷','Subir fotos antes del evento','Útil para la jupá o el shabat jatán',0],['🔒','Fotos privadas','Solo los novios ven las fotos',0]].map(([e,b,s,o])=>tog(e,b,s,o)).join('')}
   </div>
   <div class="card" style="margin-top:20px"><div class="hd"><h3>Textos del álbum</h3></div>
+   <div class="fld"><label>Imagen de fondo</label><div class="tpl" style="grid-template-columns:repeat(6,1fr);margin-top:0">${[19,47,38,22,33,50].map(n=>`<button data-abg="${n}" class="${n===D.tpl?'on':''}" style="background-image:url(${F(n)})" aria-label="Fondo ${n}"></button>`).join('')}</div><small style="font-size:11.5px;color:var(--mut)">Se ve detrás del contenido en la invitación, el álbum y el muro.</small></div>
    <div class="fld"><label>Título</label><input class="inp" data-ab="t" value="אלבום תמונות" style="font-family:'Frank Ruhl Libre',serif;font-size:16px" dir="rtl"></div>
    <div class="fld"><label>Subtítulo</label><input class="inp" data-ab="s" value="שתפו את החתן והכלה מהרגעים היפים באירוע" style="font-family:'Frank Ruhl Libre',serif;font-size:15px" dir="rtl"></div>
    <button class="btn btn-p" data-act="save">Guardar textos</button>
@@ -1057,7 +1113,7 @@ V.compartir=()=>`
   </div>
  </div>
  <div class="prev"><div class="subh">${t('asilo')}</div>
-  <div class="wph"><div class="scr" style="background:#fff"><div class="alb" style="background-image:url(${F(D.tpl)})"><div style="font:700 9px var(--sans);letter-spacing:.24em;color:var(--gold-d)">DANIEL & SOFÍA · 13.12.26</div><h5 id="abt">אלבום תמונות</h5><p id="abs">שתפו את החתן והכלה מהרגעים היפים באירוע</p>
+  <div class="wph"><div class="scr" style="background:#fff"><div class="alb" id="albp" style="background-image:url(${F(D.tpl)})"><div style="font:700 9px var(--sans);letter-spacing:.24em;color:var(--gold-d)">DANIEL & SOFÍA · 13.12.26</div><h5 id="abt">אלבום תמונות</h5><p id="abs">שתפו את החתן והכלה מהרגעים היפים באירוע</p>
    <div class="ph3">${['photo-1562050344-f7ad946cee35','photo-1622398925373-3f91b1e275f5','photo-1677768061409-3d4fbd0250d1','photo-1723832348140-a2d9eb1753b1','photo-1519225421980-715cb0215aed','photo-1570112008549-e4181988109f'].map(p=>`<i style="background-image:url(${U(p)})"></i>`).join('')}</div>
    <button>📷 Subir fotos y videos</button><button class="o">🤍 Escribir una beraja</button></div></div></div>
   <p style="text-align:center;font-size:11.5px;color:var(--mut);margin-top:14px">Se actualiza cada vez que guardas un cambio.</p>
@@ -1073,9 +1129,9 @@ ${nxt('equipo')}`;
 let RL=1;
 V.equipo=()=>`
 <div class="g g2">
- <div class="card"><div class="hd"><h3>${t('quien')}</h3><small>${TEAM.length} personas</small></div>
+ <div class="card"><div class="hd"><h3>${t('quien')}</h3><small id="tmc">${TEAM.length} personas</small></div>
   <p style="font-size:12.5px;color:var(--mut);margin:-6px 0 10px">Cada quien entra con su WhatsApp y ve este evento en «Mis eventos». Puedes quitarle el acceso cuando quieras.</p>
-  <div id="tm">${TEAM.map(([n,r,tel,k])=>`<div class="mem"><div class="ini">${inits(n)}</div><div class="n"><b>${n}</b><small>${r} · ${tel}</small></div><span class="plan${k==='Familia'?' c':''}">${k}</span></div>`).join('')}</div>
+  <div id="tm">${TEAM.map(([n,r,tel,k])=>`<div class="mem"><div class="ini">${inits(n)}</div><div class="n"><b>${n}</b><small>${r} · <span class="nw">${tel}</span></small></div><span class="plan${k==='Familia'?' c':''}">${k}</span></div>`).join('')}</div>
  </div>
  <div class="card"><div class="hd"><h3>${t('daracc')}</h3></div>
   <div class="row2"><div class="fld"><label>Nombre</label><input class="inp" id="tn" placeholder="Ej. Tía Vicky"></div><div class="fld"><label>WhatsApp</label><input class="inp" placeholder="55 1234 5678"></div></div>
@@ -1090,7 +1146,8 @@ const page=document.getElementById('page');let CUR='inicio';
 function go(k,opt={}){if(!V[k])k='inicio';CUR=k;page.className='page pg-'+k;page.innerHTML=`<div class="ptitle"><h1>${t(k)}</h1><p>${t('s_'+k)}</p></div><div class="view on">${V[k]()}</div>`;
  document.getElementById('ttl').textContent=t(k);document.getElementById('tsub').textContent=t('s_'+k);
  document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===k&&(b.classList.contains('ni')||b.parentElement.id==='bnav')));
- if(['regalos','compartir','berajot','equipo'].includes(k)){const m=document.querySelector('#bnav [data-act="more"]');m&&m.classList.add('on')}
+ {const m=document.querySelector('#bnav [data-act="more"]');m&&m.classList.toggle('on',['regalos','compartir','berajot','equipo'].includes(k))}
+ document.querySelectorAll('#sheet [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===k));document.getElementById('toast').classList.remove('on');
  if(!opt.keep)scrollTo({top:0});closeAll();bind();try{history.replaceState(null,'','#'+k)}catch(e){}}
 function bind(){
  page.querySelectorAll('[data-cnt]').forEach(el=>{const to=+el.dataset.cnt,sm=el.querySelector('small');const sh=sm?sm.outerHTML:'';const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/1100);el.innerHTML=Math.round(to*(1-Math.pow(1-p,3)))+sh;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
@@ -1099,19 +1156,23 @@ function bind(){
  const gq=document.getElementById('gq');if(gq)gq.oninput=()=>{document.getElementById('gl').innerHTML=glist()};
  page.querySelectorAll('[data-ab]').forEach(i=>i.oninput=()=>{document.getElementById(i.dataset.ab==='t'?'abt':'abs').textContent=i.value});
 }
-let svt;function saving(){const s=document.getElementById('sv');if(!s)return;s.className='saved ing';s.innerHTML='Guardando…';clearTimeout(svt);svt=setTimeout(()=>{s.className='saved';s.innerHTML=ic('check',13,2.6)+'Guardado'},700)}
+function applyBg(){const iv=document.getElementById('inv');if(!iv)return;iv.style.backgroundImage=D.ty===2?`url(${F(D.tpl)})`:D.ty===1?`linear-gradient(160deg,${BG[D.b1]},${BG[D.b2]})`:'none';iv.style.backgroundColor=BG[D.b1]}
+let svt;function saving(){const m=document.getElementById('svm');if(m){m.textContent='Guardando…';clearTimeout(window.__sm);window.__sm=setTimeout(()=>{m.innerHTML='✓ Guardado';setTimeout(()=>{if(m.isConnected)m.textContent='Ver cómo queda'},1400)},700)}const s=document.getElementById('sv');if(!s)return;s.className='saved ing';s.innerHTML='Guardando…';clearTimeout(svt);svt=setTimeout(()=>{s.className='saved';s.innerHTML=ic('check',13,2.6)+'Guardado'},700)}
 
 /* ---------- overlays ---------- */
 const scrim=document.getElementById('scrim'),sheet=document.getElementById('sheet'),mdl=document.getElementById('mdl');
 function closeAll(){scrim.classList.remove('on');sheet.classList.remove('on');mdl.classList.remove('on')}
 function modal(h){document.getElementById('mbox').innerHTML=h;mdl.classList.add('on')}
-let tt;function toast(x){const e=document.getElementById('toast');e.innerHTML=`<span style="color:var(--gold-l)">${ic('check',16,2.6)}</span>${x}`;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+let tt,UNDO=null;function toast(x,u){UNDO=u||null;const e=document.getElementById('toast');e.innerHTML=`<span style="color:var(--gold-l)">${ic('check',16,2.6)}</span><span>${x}</span>${u?'<button class="undo" data-act="undo">Deshacer</button>':''}`;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
 
 document.addEventListener('click',ev=>{
  const lb=ev.target.closest('.lang [data-l]:not([data-ml])');if(lb){L=lb.dataset.l;document.documentElement.lang=L;document.documentElement.dir=L==='he'?'rtl':'ltr';renderNav();go(CUR,{keep:1});return}
- const g=ev.target.closest('[data-go]');if(g){ev.preventDefault();go(g.dataset.go);return}
- const tp=ev.target.closest('[data-tpl]');if(tp){D.tpl=+tp.dataset.tpl;tp.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===tp));const iv=document.getElementById('inv');iv.style.backgroundImage=`url(${F(D.tpl)})`;iv.animate([{transform:'scale(.97)',opacity:.6},{transform:'none',opacity:1}],{duration:500,easing:'cubic-bezier(.2,.7,.1,1)'});saving();return}
- const sw=ev.target.closest('[data-sw] button');if(sw){const k=sw.parentElement.dataset.sw,i=+sw.dataset.i;D[k]=i;sw.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===sw));document.getElementById('inv').style.setProperty(k==='lc'?'--ic':'--dc',(k==='lc'?LC:DC)[i]);saving();return}
+ const g=ev.target.closest('[data-go]');if(g){ev.preventDefault();if(g.dataset.gfx)GF=g.dataset.gfx;go(g.dataset.go);return}
+ const tp=ev.target.closest('[data-tpl]');if(tp){D.tpl=+tp.dataset.tpl;tp.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===tp));D.ty=2;document.querySelectorAll('[data-ty] button').forEach(b=>b.classList.toggle('on',+b.dataset.i===2));const iv=document.getElementById('inv');applyBg();iv.animate([{transform:'scale(.97)',opacity:.6},{transform:'none',opacity:1}],{duration:500,easing:'cubic-bezier(.2,.7,.1,1)'});saving();return}
+ const sw=ev.target.closest('[data-sw] button');if(sw){const k=sw.parentElement.dataset.sw,i=+sw.dataset.i;D[k]=i;sw.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===sw));if(k==='lc'||k==='dc')document.getElementById('inv').style.setProperty(k==='lc'?'--ic':'--dc',(k==='lc'?LC:DC)[i]);else applyBg();saving();return}
+ const ty=ev.target.closest('[data-ty] button');if(ty){D.ty=+ty.dataset.i;ty.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===ty));applyBg();saving();return}
+ const ca=ev.target.closest('[data-cat]');if(ca){ca.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===ca));const L3=CAT[ca.dataset.cat];document.querySelectorAll('.tpl [data-tpl]').forEach(b=>b.style.display=L3.includes(+b.dataset.tpl)?'':'none');return}
+ const ab=ev.target.closest('[data-abg]');if(ab){ab.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===ab));document.getElementById('albp').style.backgroundImage=`url(${F(+ab.dataset.abg)})`;return}
  const fm=ev.target.closest('[data-m]');if(fm&&fm.closest('.frms')){D.m=+fm.dataset.m;fm.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===fm));document.getElementById('inv').dataset.m=D.m;saving();return}
  const sg=ev.target.closest('[data-seg] button');if(sg){sg.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===sg));saving();return}
  const tg=ev.target.closest('[data-tg]');if(tg){tg.classList.toggle('on');toast(tg.classList.contains('on')?'Activado':'Desactivado');return}
@@ -1135,8 +1196,11 @@ document.addEventListener('click',ev=>{
  if(k==='addl'){const n=(document.getElementById('pz').value.trim().split('\n').filter(Boolean)).length;closeAll();toast(`${n} invitados agregados a tu lista`);return}
  if(k==='one'){modal(`<h3>Agregar un invitado</h3><p class="sub">El bot le manda su invitación en el siguiente horario de envío.</p><div class="fld"><label>Nombre</label><input class="inp" placeholder="Ej. Familia Cohen"></div><div class="fld"><label>WhatsApp</label><input class="inp" placeholder="55 1234 5678"></div><div style="display:flex;gap:10px"><button class="btn btn-o" style="flex:1" data-act="close">Cancelar</button><button class="btn btn-g" style="flex:1" data-act="addl1">Agregar</button></div>`);return}
  if(k==='addl1'){closeAll();toast('Invitado agregado');return}
- if(k==='delbj'){const b=a.closest('.bj');b.classList.add('gone');setTimeout(()=>{b.remove();const n=document.getElementById('bjn');if(n)n.textContent=document.querySelectorAll('.bj').length},450);toast('Beraja borrada');return}
- if(k==='addtm'){const n=(document.getElementById('tn').value||'Tía Vicky').trim();document.getElementById('tm').insertAdjacentHTML('beforeend',`<div class="mem" style="animation:vin .5s var(--ease)"><div class="ini">${inits(n)}</div><div class="n"><b>${n}</b><small>${['Organizadora','Ayudante'][RL]} · invitación enviada</small></div><span class="plan">${['Organizadora','Ayudante'][RL]}</span></div>`);toast(`Le avisamos a ${n} por WhatsApp`);return}
+ if(k==='delbj'){const b=a.closest('.bj');const nx=b.nextSibling,par=b.parentElement;const cnt=()=>{const n=document.getElementById('bjn');if(n)n.textContent=document.querySelectorAll('.bj').length};b.classList.add('gone');const tm=setTimeout(()=>{b.remove();cnt()},450);toast('Beraja borrada',()=>{clearTimeout(tm);if(!b.isConnected)par.insertBefore(b,nx);b.classList.remove('gone');cnt()});return}
+ if(k==='undo'){UNDO&&UNDO();UNDO=null;document.getElementById('toast').classList.remove('on');return}
+ if(k==='allfu'){document.getElementById('fu2').classList.remove('clip');a.remove();return}
+ if(k==='fix'){modal(`<h3>Corregir número</h3><p class="sub">El bot le manda su invitación en cuanto lo guardes.</p><div class="fld"><label>Nombre</label><input class="inp" value="Salomón Chayo"></div><div class="fld"><label>WhatsApp</label><input class="inp" value="55 6431"></div><div style="display:flex;gap:10px"><button class="btn btn-o" style="flex:1" data-act="close">Cancelar</button><button class="btn btn-g" style="flex:1" data-act="addl1">Guardar y mandar</button></div>`);return}
+ if(k==='addtm'){const ti=document.getElementById('tn');const n=ti.value.trim();if(!n){ti.focus();ti.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});toast('Escribe su nombre');return}ti.value='';document.getElementById('tm').insertAdjacentHTML('beforeend',`<div class="mem" style="animation:vin .5s var(--ease)"><div class="ini">${inits(n)}</div><div class="n"><b>${n}</b><small>${['Organizadora','Ayudante'][RL]} · invitación enviada</small></div><span class="plan">${['Organizadora','Ayudante'][RL]}</span></div>`);const c=document.querySelectorAll('#tm .mem').length;document.getElementById('tmc').textContent=c+' personas';toast(`Le avisamos a ${n} por WhatsApp`);return}
  if(k==='more2'){toast('En la muestra se ven 14 de ejemplo');return}
  toast('Listo');
 });
