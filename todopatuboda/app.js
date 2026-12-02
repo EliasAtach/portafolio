@@ -43,7 +43,7 @@ function mountCollection(root){
  chips.innerHTML=COLS.map((c,i)=>`<button class="chip${i?'':' on'}" data-i="${i}">${c.n}<span>${c.ids.length}</span></button>`).join('');
  const show=i=>{
   grid.classList.add('swap');
-  setTimeout(()=>{grid.innerHTML=COLS[i].ids.map((id,k)=>`<button class="card" data-id="${id}" style="--d:${k*60}ms">${invHTML(id)}<span class="card-l">${COLS[i].n} · ${k+1}</span><span class="card-cta">Personalizar</span></button>`).join('');grid.classList.remove('swap');tiltAll(grid)},180);
+  setTimeout(()=>{grid.innerHTML=COLS[i].ids.map((id,k)=>`<button class="card" data-id="${id}" style="--d:${k*60}ms">${invHTML(id)}<span class="card-l">${COLS[i].n} · ${k+1}</span><span class="card-cta">Personalizar</span></button>`).join('')+`<a href="#crear" class="card-more" style="--d:${COLS[i].ids.length*60}ms"><b>↑</b>¿Ya tienes tu invitación?<small>Súbela y la mandamos igual</small></a>`;grid.classList.remove('swap');tiltAll(grid)},180);
  };
  chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));show(+b.dataset.i)});
  grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openEditor(+c.dataset.id)});
@@ -51,6 +51,9 @@ function mountCollection(root){
 }
 
 /* Editor en vivo (modal) */
+let CHOSEN=null;
+function colName(id){for(const c of COLS){const k=c.ids.indexOf(id);if(k>-1)return c.n+' · '+(k+1)}return ''}
+function showChosen(){if(!CHOSEN)return;document.querySelectorAll('[data-chosen]').forEach(e=>{e.innerHTML=`<div class="chosen">${invHTML(CHOSEN)}<div><b>Tu diseño</b><span>${colName(CHOSEN)}</span></div></div>`})}
 function openEditor(id){
  const m=modal(`<div class="ed">
   <div class="ed-prev">${invHTML(id)}</div>
@@ -61,9 +64,10 @@ function openEditor(id){
    <label>Los novios<input data-in="novios" value="${STATE.novios}"></label>
    <label>Fecha<input data-in="fecha" value="${STATE.fecha}"></label>
    <label>Lugar<input data-in="lugar" value="${STATE.lugar}"></label>
-   <a href="#crear" class="btn btn-p btn-lg" data-close>Usar este diseño <i>→</i></a>
+   <a href="#crear" class="btn btn-p btn-lg" data-close data-use="${id}">Usar este diseño <i>→</i></a>
    <p class="tiny">Diseñarla es gratis · Pagas solo al mandarla</p>
   </div></div>`,'wide');
+ m.querySelector('[data-use]').addEventListener('click',()=>{CHOSEN=id;showChosen()});
  m.querySelectorAll('[data-in]').forEach(inp=>inp.addEventListener('input',()=>{STATE[inp.dataset.in]=inp.value||' ';syncState()}));
 }
 window.TPB.openEditor=openEditor;
@@ -106,7 +110,7 @@ function mountSignup(root){
  form.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();form.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b))}));
  form.addEventListener('submit',e=>{e.preventDefault();const nm=(form.querySelector('[name=nombre]').value||'').split(' ')[0];
   const box=form.parentElement;box.classList.add('stepping');
-  codeStep(box,'Confirma tu número',()=>{box.innerHTML=`<div class="ok-ic">✓</div><h3>¡Listo${nm?', '+nm:''}! Tu cuenta está creada</h3><p class="mut">El siguiente paso es elegir tu diseño. Diseñar es gratis: pagas solo cuando mandes las invitaciones.</p><a href="#coleccion" class="btn btn-p btn-lg btn-full">Elegir mi diseño <i>→</i></a>`;confetti()});
+  codeStep(box,'Confirma tu número',()=>{box.innerHTML=`<div class="ok-ic">✓</div><h3>¡Listo${nm?', '+nm:''}! Tu cuenta está creada</h3>${CHOSEN?`<p class="mut">Guardamos tu diseño «${colName(CHOSEN)}». Ahora escribe tus textos y sube a tus invitados. Diseñar es gratis: pagas solo cuando mandes las invitaciones.</p><a href="#" class="btn btn-p btn-lg btn-full" data-login>Ir a mi panel <i>→</i></a>`:`<p class="mut">El siguiente paso es elegir tu diseño. Diseñar es gratis: pagas solo cuando mandes las invitaciones.</p><a href="#coleccion" class="btn btn-p btn-lg btn-full">Elegir mi diseño <i>→</i></a>`}`;confetti()});
  });
 }
 
@@ -131,7 +135,7 @@ function mountWA(root){
  root.querySelectorAll('.bub .inv').forEach(e=>{if(e.children.length)return;const m=(e.style.backgroundImage||'').match(/(\d+)\.webp/);if(!m)return;const d=document.createElement('div');d.innerHTML=invHTML(+m[1]);const n=d.firstElementChild;n.style.width=(e.dataset.w||'180')+'px';e.replaceWith(n)});
  const btns=root.querySelectorAll('[data-rsvp]'),cnt=document.querySelectorAll('[data-count]'),reply=root.querySelector('[data-reply]');
  let played=false;
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!played){played=true;root.classList.add('play');setTimeout(()=>{reply&&reply.classList.add('show');bump()},2600)}}),{threshold:.35});io.observe(root);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!played){played=true;root.classList.add('play');const chs=root.querySelector('.chat');setTimeout(()=>{if(chs)chs.scrollTo({top:chs.scrollHeight,behavior:'smooth'})},1400);setTimeout(()=>{reply&&reply.classList.add('show');bump()},2600)}}),{threshold:.35});io.observe(root);
  btns.forEach(b=>b.addEventListener('click',()=>{const ch=root.querySelector('.chat');reply.textContent=b.dataset.rsvp;setTimeout(()=>{if(ch)ch.scrollTop=ch.scrollHeight},50);reply.classList.remove('show');void reply.offsetWidth;reply.classList.add('show');if(b.dataset.rsvp==='Asistiré')bump()}));
 }
 let confirmed=126;

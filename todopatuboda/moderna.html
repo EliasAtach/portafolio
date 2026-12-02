@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700;800&family=Pinyon+Script&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=3">
+<link rel="stylesheet" href="base.css?v=4">
 <style>
 body{background:var(--navy2);color:var(--ivory)}
 .w{width:min(1240px,100% - 56px)}
@@ -141,7 +141,7 @@ body{background:var(--navy2);color:var(--ivory)}
 .bub{align-self:flex-start;max-width:94%;background:#fff;border-radius:4px 12px 12px 12px;padding:5px;opacity:0;transform:translateY(14px);transition:.6s var(--ease)}
 .play .bub{opacity:1;transform:none}.play .bub:nth-child(2){transition-delay:.6s}
 .bub .inv{width:190px;border-radius:7px}
-.bub p{font:400 11px/1.4 var(--sans);padding:6px 5px 2px}
+.bub>p{font:400 11px/1.4 var(--sans);padding:6px 5px 2px}
 .rs{display:grid;margin-top:4px}
 .rs button{height:30px;border-top:1px solid #eee;color:#0b7fb5;font:600 12px var(--sans)}
 .me{align-self:flex-end;background:#d9fdd3;border-radius:12px 4px 12px 12px;padding:6px 10px;font:500 12px var(--sans);opacity:0;transform:translateY(10px);transition:.5s var(--ease)}
@@ -170,6 +170,7 @@ body{background:var(--navy2);color:var(--ivory)}
 .b2{grid-column:span 2;grid-row:span 2}
 .b3,.b4,.b5{grid-column:span 2}
 .b6{grid-column:span 6;min-height:340px}
+.msg1{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding:14px;border-radius:16px 16px 16px 4px;background:#fff;color:#111;font:400 13px/1.45 var(--sans);box-shadow:0 14px 30px -12px rgba(0,0,0,.5);transform:rotate(-2deg)}.msg1 .av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--gold-d);font:500 15px "Frank Ruhl Libre"}.msg1 b{color:#0b7e4a}
 .big-n{font:800 110px/1 var(--sans);letter-spacing:-.05em;color:var(--gold-l);margin-top:20px}
 
 /* Recuerdos */
@@ -280,7 +281,8 @@ footer small{color:rgba(255,253,248,.5)}
  .upload{grid-template-columns:1fr;text-align:center}.upload .ic{margin:0 auto}
  .kpis{grid-template-columns:1fr 1fr 1fr;gap:8px}.kpi{padding:12px}.kpi b{font-size:26px}
  .wa-row{grid-template-columns:1fr}.phonef{margin:0 auto}
- .b1 h4{font-size:32px}.big-n{font-size:80px}
+ .b1 h4{font-size:32px}.msg1{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding:14px;border-radius:16px 16px 16px 4px;background:#fff;color:#111;font:400 13px/1.45 var(--sans);box-shadow:0 14px 30px -12px rgba(0,0,0,.5);transform:rotate(-2deg)}.msg1 .av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--gold-d);font:500 15px "Frank Ruhl Libre"}.msg1 b{color:#0b7e4a}
+.big-n{font-size:80px}
  .scan{height:420px}
  .custom{grid-template-columns:1fr;padding:32px 24px}
  .crear .l{padding:40px 26px;min-height:420px}.form{padding:38px 22px}
@@ -388,6 +390,35 @@ footer{padding:70px 0 34px}
  .live .btn-lg{font-size:11px;letter-spacing:.05em;padding:0 18px}
  .live .btn-lg i{display:none}
 }
+
+/* ronda 4 */
+.lt .plan.hi h3,.lt .plan.hi .price,.lt .custom h3,.plan.hi h3,.custom h3{color:var(--ivory)!important}
+.lt .h2{font-weight:700;letter-spacing:-.025em}
+.phonef{width:290px}.scr{height:540px}
+.bub .inv{width:180px!important}
+.try{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:rgba(201,171,110,.14);box-shadow:inset 0 0 0 1px rgba(201,171,110,.4);animation:tp 2s ease-in-out infinite}
+@keyframes tp{50%{box-shadow:inset 0 0 0 1px rgba(201,171,110,.4),0 0 0 8px rgba(201,171,110,.08)}}
+.wl .try::before{content:"←";color:var(--gold-l);font-weight:700}
+.coll .card-more{border-radius:18px}
+@media (max-width:1060px){.plans{display:flex;flex-direction:column}.plan.hi{order:-1;margin-top:14px}}
+@media (max-width:640px){
+ .st::after{opacity:.5;font-size:70px;bottom:-14px;right:-2px}
+ #como .rv[style*="margin-top:48px"]{flex-direction:column}
+ #como .rv[style*="margin-top:48px"] .btn{width:100%}
+ .live .w{gap:18px}
+ .live .w>.rv:first-child,.wa-row{display:contents}
+ .live .tagl{order:1}.live .h2{order:2;margin-bottom:8px}
+ .live .phonef{order:3;width:270px;margin:0 auto}
+ .live .dash{order:4}
+ .live .wl{order:5;margin-top:10px}
+ .wl .try::before{content:"↑"}
+ .scr{height:500px}
+ .bento{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 18px;scrollbar-width:none}
+ .bento::-webkit-scrollbar{display:none}
+ .bento>.bx{flex:0 0 84%;scroll-snap-align:center;min-height:430px!important}
+ .swipe{display:block!important;text-align:center;font:700 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d);margin-top:4px}
+}
+.swipe{display:none}
 </style>
 </head>
 <body class="on-dark">
@@ -465,7 +496,7 @@ footer{padding:70px 0 34px}
      <div class="wa-top"><span class="av">ש</span><div><b>TodoPaTuBoda</b><small>en línea</small></div></div>
      <div class="chat">
       <div class="bub"><div class="inv" data-w="150" style="background-image:url(https://todopatuboda.com/fondos/19.webp)"></div></div>
-      <div class="bub"><p><b>Shalom, Sara Levy.</b><br>Moisés y Esther Cohen tienen el honor de invitarle a la Boda de <b>Yaakov &amp; Rajel</b>.<br>Domingo 15 de noviembre · 19:00<br>Salón Jardín Real<br>Su presencia nos honraría.</p>
+      <div class="bub"><p><b>Shalom, Sara Levy.</b><br>Moisés y Esther Cohen tienen el honor de invitarle a la Boda de <b data-k="novios">Yaakov &amp; Rajel</b>.<br>Domingo 15 de noviembre · 19:00<br>Salón Jardín Real<br>Su presencia nos honraría.</p>
        <div class="rs"><button data-rsvp="Asistiré">Asistiré</button><button data-rsvp="No podré asistir">No podré asistir</button><button data-demo-inv="19">Ver invitación</button></div></div>
       <div class="me" data-reply>Asistiré</div>
      </div></div></div>
@@ -493,12 +524,13 @@ footer{padding:70px 0 34px}
   <div class="hd rv"><span class="tagl">Por qué TodoPaTuBoda</span><h2 class="h2">Tú <span class="sc">disfruta</span> tu boda</h2><p>Nosotros nos encargamos de lo que más trabajo da.</p></div>
   <div class="bento">
    <article class="bx ph b1 rv"><img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=1400&q=80" alt="" loading="lazy"><span class="tg">Incluido en todos los planes</span><h4>Olvídate de perseguir confirmaciones</h4><p>El bot manda cada invitación, le recuerda a quien no contesta y tú ves en vivo quién viene y cuántos. Sin una sola llamada.</p></article>
-   <article class="bx nv b2 rv" style="--rd:.1s"><span class="tg">Plan completo</span><div class="big-n">1:1</div><h4>Una invitación con el nombre de cada invitado</h4><p>Cada familia recibe la suya, con su nombre, por WhatsApp. Se siente personal, no un mensaje masivo.</p></article>
+   <article class="bx nv b2 rv" style="--rd:.1s"><span class="tg">Plan completo</span><div class="msg1"><span class="av">ש</span><p><b>Shalom, familia Cohen.</b><br>Tienen el honor de ser invitados a la Boda de Yaakov &amp; Rajel.</p></div><h4>Una invitación con el nombre de cada invitado</h4><p>Cada familia recibe la suya, con su nombre, por WhatsApp. Se siente personal, no un mensaje masivo.</p></article>
    <article class="bx ph b3 rv"><img src="https://images.unsplash.com/photo-1639330907580-1be70acbc1e1?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="tg">A la medida</span><h4>La puerta sin filas ni listas de papel</h4><p>Cada invitado trae su pase con QR. Lo escanean, ven su mesa al instante y tú sabes quién ya llegó.</p></article>
    <article class="bx ph b4 rv" style="--rd:.1s"><img src="https://images.unsplash.com/photo-1677768061409-3d4fbd0250d1?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="tg">A la medida</span><h4>Las mesas en minutos, no en semanas</h4><p>Acomodo automático por familias, con mejitzá si la hay, y letreros listos para mandar a imprimir.</p></article>
    <article class="bx ph b5 rv" style="--rd:.2s"><img src="https://images.unsplash.com/photo-1622398925373-3f91b1e275f5?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="tg">Plan completo</span><h4>Los regalos directo a tu cuenta</h4><p>Cada regalo llega por transferencia con su propio sello. Se confirman solos y cada invitado recibe su "gracias".</p></article>
    <article class="bx ph b6 rv"><img src="https://images.unsplash.com/photo-1612599542558-f3022089fb38?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy"><span class="tg">Plan completo</span><h4>Todas las fotos de tu boda en un lugar</h4><p>Los invitados suben sus fotos con un link y al final recibes tu libro de recuerdos listo para imprimir.</p></article>
   </div>
+  <span class="swipe">Desliza para ver más →</span>
  </div>
 </section>
 
@@ -561,6 +593,7 @@ footer{padding:70px 0 34px}
   <div class="form" data-signup>
    <form>
     <h3>¿Qué celebras?</h3>
+    <div data-chosen></div>
     <div class="seg"><button class="on">Boda</button><button>Bar Mitzvá</button><button>Bat Mitzvá</button><button>Otra simjá</button><button>Otra celebración</button></div>
     <label class="lbl">Tu nombre</label><input class="field" name="nombre" placeholder="Nombre y apellido" required>
     <label class="lbl">Tu WhatsApp</label>
@@ -583,7 +616,7 @@ footer{padding:70px 0 34px}
 
 <a class="fab" href="https://wa.me/525621300083" target="_blank" rel="noopener"><b>✆</b><span>¿Dudas?</span></a>
 <div class="mbar"><a class="wa" href="https://wa.me/525621300083" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a><a href="#" class="btn btn-o" data-login>Entrar</a><a href="#crear" class="btn btn-p">Crear mi invitación</a></div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script>
 document.querySelectorAll('.fan .cd').forEach(b=>b.innerHTML=TPB.invHTML(+b.dataset.demoInv));
 const fan=document.getElementById('fan'),fi=fan.querySelector('.fan-in');

@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&family=Pinyon+Script&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=3">
+<link rel="stylesheet" href="base.css?v=4">
 <style>
 body{background:var(--ivory) url(https://todopatuboda.com/marca/marmol.jpg) center/1400px repeat fixed}
 body::before{content:"";position:fixed;inset:0;background:rgba(255,253,248,.72);z-index:-1;pointer-events:none}
@@ -101,7 +101,7 @@ section{position:relative}
 .play .bub{opacity:1;transform:none}
 .play .bub:nth-child(2){transition-delay:.7s}
 .bub .inv{border-radius:8px;width:236px}
-.bub p{font:400 12.5px/1.45 var(--sans);padding:8px 6px 2px;color:#111}
+.bub>p{font:400 12.5px/1.45 var(--sans);padding:8px 6px 2px;color:#111}
 .rs{display:grid;gap:4px;margin-top:6px}
 .rs button{height:36px;border-top:1px solid #eee;color:#0b7fb5;font:600 13px var(--sans)}
 .rs button:hover{background:#f6f6f6}
@@ -336,6 +336,31 @@ footer small{color:var(--mut)}
  footer nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;max-width:320px;margin:24px auto}
 }
 .swipe{display:none}
+
+/* ronda 4 */
+.bub .inv{width:200px!important}
+@media (max-width:1000px){.plans{display:flex;flex-direction:column}.plan.hi{order:-1;margin-top:14px}}
+@media (max-width:640px){
+ .hero .w{gap:22px}
+ .hero-t{order:0}
+ .arch{order:-1;max-width:200px}
+ .arch-f{box-shadow:0 30px 50px -26px rgba(27,19,16,.6),0 0 0 6px rgba(255,253,248,.7),0 0 0 7px var(--line)}
+ .arch::before{inset:-12px}
+ .arch-logo .logo{font-size:19px}.orn{width:56px}
+ .f1{display:flex!important;right:-62px;top:auto;bottom:8%;padding:9px 12px;gap:8px}.f1 b{font-size:22px}.f1 small{font-size:8.5px}
+ .hero h1{font-size:36px;margin-top:10px}
+ .hero .lead{margin:12px auto 20px}
+ .wa .w>div:last-child{display:contents}
+ .wa .w>div:last-child>p.eyebrow{order:1}
+ .wa .w>div:last-child>h2{order:2;margin-bottom:6px}
+ .wa .phonef{order:3}
+ .wa .live{order:4;margin:4px 0 0}
+ .wa .wa-steps{order:5;margin:0}
+ .wa .w>div:last-child>.btn{order:6}
+ .wa .w{gap:18px}
+ .scr{height:640px}
+ .bub .inv{width:170px!important}
+}
 </style>
 </head>
 <body>
@@ -417,7 +442,7 @@ footer small{color:var(--mut)}
     <div class="wa-top"><span class="av">ש</span><div><b>TodoPaTuBoda</b><small>en línea</small></div></div>
     <div class="chat">
      <div class="bub"><div class="inv" style="background-image:url(https://todopatuboda.com/fondos/47.webp);aspect-ratio:4/3.2"></div></div>
-     <div class="bub"><p><b>Shalom, Sara Levy.</b><br>Moisés y Esther Cohen tienen el honor de invitarle a la Boda de <b>Yaakov &amp; Rajel</b>.<br><br>Domingo 15 de noviembre · 19:00<br>Salón Jardín Real<br><br>Su presencia nos honraría.</p>
+     <div class="bub"><p><b>Shalom, Sara Levy.</b><br>Moisés y Esther Cohen tienen el honor de invitarle a la Boda de <b data-k="novios">Yaakov &amp; Rajel</b>.<br><br>Domingo 15 de noviembre · 19:00<br>Salón Jardín Real<br><br>Su presencia nos honraría.</p>
       <div class="rs"><button data-rsvp="Asistiré">Asistiré</button><button data-rsvp="No podré asistir">No podré asistir</button><button data-demo-inv="47">Ver invitación</button></div></div>
      <div class="me" data-reply>Asistiré</div>
     </div>
@@ -512,6 +537,7 @@ footer small{color:var(--mut)}
    <form>
     <p class="eyebrow">Empieza gratis</p>
     <h2>¿Qué celebras?</h2>
+    <div data-chosen></div>
     <div class="seg"><button class="on">Boda</button><button>Bar Mitzvá</button><button>Bat Mitzvá</button><button>Otra simjá</button><button>Otra celebración</button></div>
     <label class="lbl">Tu nombre</label><input class="field" name="nombre" placeholder="Nombre y apellido" required>
     <label class="lbl">Tu WhatsApp</label>
@@ -534,7 +560,7 @@ footer small{color:var(--mut)}
 
 <a class="fab" href="https://wa.me/525621300083" target="_blank" rel="noopener"><b>✆</b><span>¿Dudas?</span></a>
 <div class="mbar"><a class="wa" href="https://wa.me/525621300083" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a><a href="#" class="btn btn-o" data-login>Entrar</a><a href="#crear" class="btn btn-p">Crear mi invitación</a></div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script>document.querySelectorAll("[data-mini]").forEach(e=>e.innerHTML=TPB.invHTML(+e.dataset.mini));TPB.dust(document.getElementById("top"));const af=document.querySelector('.arch-f img');addEventListener('scroll',()=>{if(scrollY<innerHeight&&af)af.style.translate=`0 ${scrollY*.08}px`},{passive:true});</script>
 </body>
 </html>
