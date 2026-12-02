@@ -536,7 +536,10 @@ body::before{content:"";position:fixed;inset:0;background:rgba(255,253,248,.72);
 /* ===== Ronda 4b (Elias): logo, alineación superior, plan completo ===== */
 @media (min-width:761px){.hdr .logo{font-size:33px}}
 @media (min-width:1001px){
- .live .w,.mem .w{align-items:center}
+ .mem .w{align-items:center}
+ .live .w{align-items:start}
+ .live .dash{display:flex;flex-direction:column}
+ .live .feed{flex:1;max-height:none}
  .plan.hi,.plan.hi:hover{transform:none}
  .plan.hi:hover{transform:translateY(-8px)}
 }
@@ -800,5 +803,6 @@ setInterval(()=>{if(document.hidden)return;add(names[k++%names.length])},3200);
 document.querySelectorAll('[data-rsvp]').forEach(b=>b.addEventListener('click',()=>{[...feed.children].forEach(r=>{if(r.textContent.includes('Sara Levy'))r.remove()});add(['Sara Levy','SL',b.dataset.rsvp==='Asistiré'?1:0]);const r=feed.firstChild;r.style.boxShadow='inset 0 0 0 1.5px var(--gold-l)';setTimeout(()=>r.style.boxShadow='',1800)}));
 const _names=names;names.splice(0,1);
 </script>
+<script>(function(){const ph=document.querySelector('.live .phonef'),d=document.querySelector('.live .dash');if(!ph||!d)return;function al(){if(innerWidth<=1000){d.style.marginTop='';d.style.height='';return}d.style.marginTop='0px';d.style.height='';const w=d.parentElement,o=e=>{let y=0;while(e&&e!==w){y+=e.offsetTop;e=e.offsetParent}return y};d.style.marginTop=(o(ph)-o(d))+'px';d.style.height=ph.offsetHeight+'px'}addEventListener('load',al);addEventListener('resize',al);setTimeout(al,300)})();</script>
 </body>
 </html>
