@@ -191,7 +191,7 @@ function hideBars(){
 }
 function chrome(){
  const h=document.querySelector('.hdr');const bar=document.querySelector('.mbar');
- const f=()=>{const y=scrollY;h&&h.classList.toggle('scrolled',y>30);bar&&bar.classList.add('on');
+ const f=()=>{const y=scrollY;h&&h.classList.toggle('scrolled',y>30);bar&&bar.classList.toggle('on',y>innerHeight*.55);
   const prog=document.querySelector('.prog');if(prog)prog.style.transform=`scaleX(${y/(document.documentElement.scrollHeight-innerHeight)})`};
  addEventListener('scroll',f,{passive:true});f();
  const mt=document.querySelector('.menu-t');mt&&mt.addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');mt.textContent=o?'×':'☰';mt.style.fontSize=o?'28px':''});

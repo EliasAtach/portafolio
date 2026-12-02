@@ -228,3 +228,8 @@ img[src*="unsplash"]{filter:sepia(.16) saturate(.8) contrast(1.03) brightness(1.
  .ed-form .btn{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));z-index:4;box-shadow:0 -14px 24px 6px var(--ivory),0 10px 30px -10px rgba(22,32,58,.6)}
  .ed-prev .inv{height:30vh}
 }
+
+/* ===== Ronda 6 ===== */
+.fab{width:60px;height:60px;padding:0;justify-content:center}.fab span{display:none}
+.fab b{width:44px;height:44px}
+.fab::before{left:8px;top:8px;width:44px;height:44px}
