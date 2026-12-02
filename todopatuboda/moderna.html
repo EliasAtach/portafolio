@@ -329,6 +329,30 @@ footer small{color:rgba(255,253,248,.5)}
  .faqw{gap:30px}
  .faqw .faq-q{font-size:17px}
 }
+
+/* ronda 2 */
+[data-grid].flexg>.card{width:calc(25% - 20px)}
+.bx.ph::before{background:linear-gradient(180deg,rgba(15,23,43,.1) 0%,rgba(15,23,43,.35) 40%,rgba(15,23,43,.92) 85%)}
+.bx.ph .tg{background:rgba(15,23,43,.6);color:var(--gold-l);box-shadow:inset 0 0 0 1px rgba(201,171,110,.45)}
+.beam{left:46px;width:86px;bottom:46px}
+@keyframes beam{0%,100%{transform:translateY(0)}50%{transform:translateY(-80px)}}
+.crear .l .h2{font-size:clamp(36px,3.4vw,52px)}
+footer{padding:70px 0 34px}
+.mdl-box h3{font-family:var(--serif)}
+@media (min-width:641px) and (max-width:1060px){[data-grid].flexg>.card{width:calc(33.3% - 18px)}}
+@media (max-width:640px){
+ [data-grid].flexg>.card{width:calc(50% - 7px)}
+ .steps{grid-template-columns:1fr 1fr;gap:12px}
+ .st{padding:18px 16px;border-radius:18px}
+ .st .ic{width:40px;height:40px;font-size:18px;border-radius:12px;margin-bottom:12px}
+ .st h3{font-size:16px}.st p{font-size:13px}
+ .st::after{font-size:90px;bottom:-24px}
+ .beam{left:28px;width:70px;bottom:28px}
+ @keyframes beam{0%,100%{transform:translateY(0)}50%{transform:translateY(-64px)}}
+ .chipf.k2{display:none}
+ .faqw .faq-q{padding-right:2px}
+}
+.hdr .logo,footer .logo{color:var(--ivory)}
 </style>
 </head>
 <body class="on-dark">
@@ -345,7 +369,7 @@ footer small{color:rgba(255,253,248,.5)}
   </div>
  </div>
 </header>
-<div class="mnav"><a href="#como">Cómo funciona</a><a href="#coleccion">Diseños</a><a href="#precios">Precios</a><a href="#" class="btn btn-ol" data-login>Entrar</a><a href="#crear" class="btn btn-g btn-lg">Crear mi invitación <i>→</i></a></div>
+<div class="mnav"><div class="lng mlng"><button data-lang="es" class="on">ES</button><button data-lang="he">עב</button><button data-lang="en">EN</button></div><a href="#como">Cómo funciona</a><a href="#coleccion">Diseños</a><a href="#precios">Precios</a><a href="#" class="btn btn-ol" data-login>Entrar</a><a href="#crear" class="btn btn-g btn-lg">Crear mi invitación <i>→</i></a></div>
 
 <section class="hero dk">
  <div class="aur"></div><div class="grid-l"></div>
@@ -391,7 +415,7 @@ footer small{color:rgba(255,253,248,.5)}
  <div class="w">
   <div class="hd rv"><span class="tagl">La colección</span><h2 class="h2">Diseños para <span class="sc">cada boda</span></h2><p>Elige una colección. Todo se puede cambiar: textos, letras y colores. Toca cualquiera y escribe tus nombres.</p></div>
   <div data-chips class="rv"></div>
-  <div data-grid></div>
+  <div data-grid class="flexg"></div>
   <div class="upload rv"><span class="ic">↑</span><p>¿Ya tienes tu invitación hecha por otro diseñador?<span>También puedes subirla y la mandamos igual.</span></p><a href="#crear" class="btn btn-g btn-lg">Subir mi invitación <i>→</i></a></div>
  </div>
 </section>
@@ -406,7 +430,7 @@ footer small{color:rgba(255,253,248,.5)}
      <div class="wa-top"><span class="av">ש</span><div><b>TodoPaTuBoda</b><small>en línea</small></div></div>
      <div class="chat">
       <div class="bub"><div class="inv" style="background-image:url(https://todopatuboda.com/fondos/19.webp);aspect-ratio:4/3"></div></div>
-      <div class="bub"><p><b>Shalom, Sara Levy.</b><br>Moisés y Esther Cohen tienen el honor de invitarle a la Boda de <b>Yaakov &amp; Rajel</b>.<br>Domingo 15 de noviembre · 19:00<br>Salón Jardín Real</p>
+      <div class="bub"><p><b>Shalom, Sara Levy.</b><br>Moisés y Esther Cohen tienen el honor de invitarle a la Boda de <b>Yaakov &amp; Rajel</b>.<br>Domingo 15 de noviembre · 19:00<br>Salón Jardín Real<br>Su presencia nos honraría.</p>
        <div class="rs"><button data-rsvp="Asistiré">Asistiré</button><button data-rsvp="No podré asistir">No podré asistir</button><button data-demo-inv="19">Ver invitación</button></div></div>
       <div class="me" data-reply>Asistiré</div>
      </div></div></div>
@@ -436,7 +460,7 @@ footer small{color:rgba(255,253,248,.5)}
    <article class="bx ph b1 rv"><img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=1400&q=80" alt="" loading="lazy"><span class="tg">Incluido en todos los planes</span><h4>Olvídate de perseguir confirmaciones</h4><p>El bot manda cada invitación, le recuerda a quien no contesta y tú ves en vivo quién viene y cuántos. Sin una sola llamada.</p></article>
    <article class="bx nv b2 rv" style="--rd:.1s"><span class="tg">Plan completo</span><div class="big-n">1:1</div><h4>Una invitación con el nombre de cada invitado</h4><p>Cada familia recibe la suya, con su nombre, por WhatsApp. Se siente personal, no un mensaje masivo.</p></article>
    <article class="bx ph b3 rv"><img src="https://images.unsplash.com/photo-1639330907580-1be70acbc1e1?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="tg">A la medida</span><h4>La puerta sin filas ni listas de papel</h4><p>Cada invitado trae su pase con QR. Lo escanean, ven su mesa al instante y tú sabes quién ya llegó.</p></article>
-   <article class="bx b4 rv" style="--rd:.1s"><span class="tg">A la medida</span><h4>Las mesas en minutos, no en semanas</h4><p>Acomodo automático por familias, con mejitzá si la hay, y letreros listos para mandar a imprimir.</p></article>
+   <article class="bx ph b4 rv" style="--rd:.1s"><img src="https://images.unsplash.com/photo-1677768061409-3d4fbd0250d1?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="tg">A la medida</span><h4>Las mesas en minutos, no en semanas</h4><p>Acomodo automático por familias, con mejitzá si la hay, y letreros listos para mandar a imprimir.</p></article>
    <article class="bx ph b5 rv" style="--rd:.2s"><img src="https://images.unsplash.com/photo-1622398925373-3f91b1e275f5?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"><span class="tg">Plan completo</span><h4>Los regalos directo a tu cuenta</h4><p>Cada regalo llega por transferencia con su propio sello. Se confirman solos y cada invitado recibe su "gracias".</p></article>
    <article class="bx ph b6 rv"><img src="https://images.unsplash.com/photo-1612599542558-f3022089fb38?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy"><span class="tg">Plan completo</span><h4>Todas las fotos de tu boda en un lugar</h4><p>Los invitados suben sus fotos con un link y al final recibes tu libro de recuerdos listo para imprimir.</p></article>
   </div>
@@ -496,7 +520,7 @@ footer small{color:rgba(255,253,248,.5)}
 <section class="sec crear dk" id="crear">
  <div class="w rv">
   <div class="l"><img src="https://images.unsplash.com/photo-1606216794079-73f85bbd57d5?auto=format&fit=crop&w=1200&q=80" alt="" loading="lazy">
-   <div><span class="tagl" style="color:var(--gold-l)">Empieza gratis</span><h2 class="h2">Tu boda, <span class="sc">sin estrés</span></h2></div>
+   <div><span class="tagl" style="color:var(--gold-l)">TodoPaTuBoda</span><h2 class="h2">Empieza <span class="sc">gratis</span></h2></div>
    <ul><li>Diseñarla es gratis</li><li>Pagas solo al mandarla</li><li>Un solo pago por evento</li></ul>
   </div>
   <div class="form" data-signup>
@@ -523,7 +547,7 @@ footer small{color:rgba(255,253,248,.5)}
 </footer>
 
 <a class="fab" href="https://wa.me/525621300083" target="_blank" rel="noopener"><b>✆</b><span>¿Dudas?</span></a>
-<div class="mbar"><a class="wa" href="https://wa.me/525621300083" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a><a href="#" class="btn btn-o" data-login>Entrar</a><a href="#crear" class="btn btn-p">Crear invitación</a></div>
+<div class="mbar"><a class="wa" href="https://wa.me/525621300083" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a><a href="#" class="btn btn-o" data-login>Entrar</a><a href="#crear" class="btn btn-p">Crear mi invitación</a></div>
 <script src="app.js"></script>
 <script>
 document.querySelectorAll('.fan .cd').forEach(b=>b.innerHTML=TPB.invHTML(+b.dataset.demoInv));

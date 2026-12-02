@@ -167,3 +167,20 @@ button{background:none;border:0;cursor:pointer}
  .phone{grid-template-columns:104px 1fr;gap:8px}
  body{padding-bottom:76px}
 }
+
+/* ===== Ronda 2 (revisor) ===== */
+h1,h2,h3,.h2{text-wrap:balance}
+.logo .lg-a{color:inherit}.logo{color:var(--navy)}
+.on-dark .logo .lg-a,.on-dark .logo{color:var(--ivory)}
+.mdl-box .logo{color:var(--navy)}
+.ed-prev{width:100%}
+@media (max-width:760px){.ed-prev{max-width:190px}.ed{gap:14px}.ed-form label{margin-top:12px}.ed-form input{height:46px}.ed-form .btn{margin-top:18px}}
+.code-links{display:flex;justify-content:center;gap:22px;margin-top:14px;font-size:13px}
+.code-links a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.mlng{display:none!important}
+.mnav .mlng{display:flex!important;margin-top:8px}
+.menu-open .menu-t{position:relative;z-index:101}
+.mbar .btn{font-size:10.5px;letter-spacing:.04em}
+.mbar .btn-o{flex:.75}
+[data-grid].flexg{display:flex!important;flex-wrap:wrap;justify-content:center}
+.logo .lg-a,.logo .lg-b{color:inherit!important}

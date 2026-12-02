@@ -85,7 +85,8 @@ window.TPB.modal=modal;
 function phoneField(){return `<div class="phone"><select aria-label="País"><option>🇲🇽 +52</option><option>🇮🇱 +972</option><option>🇺🇸 +1</option></select><input inputmode="tel" placeholder="55 1234 5678" required></div>`}
 function codeStep(box,title,done){
  box.innerHTML=`<p class="eyebrow">Te mandamos un código por WhatsApp</p><h3>${title}</h3><p class="mut">Escribe los 4 números (en esta muestra cualquiera sirve).</p>
- <div class="code">${'<input maxlength="1" inputmode="numeric">'.repeat(4)}</div>`;
+ <div class="code">${'<input maxlength="1" inputmode="numeric">'.repeat(4)}</div><div class="code-links"><a href="#" data-resend>Reenviar código</a><a href="#" data-close>Cambiar número</a></div>`;
+ box.querySelector('[data-resend]').addEventListener('click',e=>{e.preventDefault();toast('Te mandamos un código nuevo por WhatsApp.')});
  const ins=[...box.querySelectorAll('.code input')];ins[0].focus();
  ins.forEach((inp,i)=>inp.addEventListener('input',()=>{if(inp.value&&ins[i+1])ins[i+1].focus();if(ins.every(x=>x.value))setTimeout(done,350)}));
 }
@@ -130,7 +131,7 @@ function mountWA(root){
  const btns=root.querySelectorAll('[data-rsvp]'),cnt=document.querySelectorAll('[data-count]'),reply=root.querySelector('[data-reply]');
  let played=false;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!played){played=true;root.classList.add('play');setTimeout(()=>{reply&&reply.classList.add('show');bump()},2600)}}),{threshold:.35});io.observe(root);
- btns.forEach(b=>b.addEventListener('click',()=>{reply.textContent=b.dataset.rsvp;reply.classList.remove('show');void reply.offsetWidth;reply.classList.add('show');if(b.dataset.rsvp==='Asistiré')bump()}));
+ btns.forEach(b=>b.addEventListener('click',()=>{const ch=root.querySelector('.chat');reply.textContent=b.dataset.rsvp;setTimeout(()=>{if(ch)ch.scrollTop=ch.scrollHeight},50);reply.classList.remove('show');void reply.offsetWidth;reply.classList.add('show');if(b.dataset.rsvp==='Asistiré')bump()}));
 }
 let confirmed=126;
 function bump(){confirmed++;document.querySelectorAll('[data-count]').forEach(c=>{c.textContent=confirmed;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')})}
@@ -166,6 +167,10 @@ function confetti(){
  let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<150)requestAnimationFrame(f);else c.remove()})();
 }
 window.TPB.confetti=confetti;
+function dust(host){if(!host||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('canvas');c.className='dust';host.prepend(c);const x=c.getContext('2d');let W,H;const fit=()=>{W=c.width=host.offsetWidth;H=c.height=host.offsetHeight};fit();addEventListener('resize',fit);
+ const P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,v:Math.random()*.25+.08,a:Math.random()*6.28,o:Math.random()*.6+.25}));
+ (function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v/H*2;p.a+=.01;if(p.y<-.02){p.y=1.02;p.x=Math.random()}const px=p.x*W+Math.sin(p.a)*14,py=p.y*H;const g=x.createRadialGradient(px,py,0,px,py,p.r*3);g.addColorStop(0,`rgba(201,171,110,${p.o})`);g.addColorStop(1,'rgba(201,171,110,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,p.r*3,0,6.28);x.fill()});requestAnimationFrame(f)})();}
+window.TPB.dust=dust;
 
 /* Logo: mismo estilo, nuevo nombre */
 function logo(){return `<span class="logo"><span class="lg-a">TodoPa</span><span class="lg-b">TuBoda</span></span>`}
@@ -180,8 +185,8 @@ function chrome(){
  const f=()=>{const y=scrollY;h&&h.classList.toggle('scrolled',y>30);bar&&bar.classList.toggle('on',y>innerHeight*.7);
   const prog=document.querySelector('.prog');if(prog)prog.style.transform=`scaleX(${y/(document.documentElement.scrollHeight-innerHeight)})`};
  addEventListener('scroll',f,{passive:true});f();
- const mt=document.querySelector('.menu-t');mt&&mt.addEventListener('click',()=>document.body.classList.toggle('menu-open'));
- document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
+ const mt=document.querySelector('.menu-t');mt&&mt.addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');mt.textContent=o?'×':'☰';mt.style.fontSize=o?'28px':''});
+ document.querySelectorAll('.mnav a').forEach(x=>x.addEventListener('click',()=>{document.body.classList.remove('menu-open');if(mt){mt.textContent='☰';mt.style.fontSize=''}}));
 }
 
 document.addEventListener('DOMContentLoaded',()=>{

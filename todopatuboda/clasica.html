@@ -84,6 +84,7 @@ section{position:relative}
 .coll{background:linear-gradient(180deg,transparent,rgba(244,238,226,.85) 12%,rgba(244,238,226,.85) 88%,transparent)}
 [data-chips]{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:46px}
 [data-grid]{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 26px}
+[data-grid].flexg>.card{width:calc(25% - 20px)}
 .upload{margin-top:64px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:30px 36px;border-radius:22px;background:var(--ivory);box-shadow:inset 0 0 0 1px var(--line),0 24px 50px -30px rgba(27,19,16,.35)}
 .upload p{font:500 24px/1.3 var(--serif);color:var(--navy);max-width:30em}
 .upload p span{display:block;font:400 15px var(--sans);color:var(--mut);margin-top:6px}
@@ -291,6 +292,26 @@ footer small{color:var(--mut)}
  .seg button{height:40px;padding:0 13px;font-size:13px}
  footer{padding:60px 0 30px}
 }
+
+/* ronda 2: portada con más fuerza */
+.hero .dust{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero .w{position:relative;z-index:1}
+.hero::after{content:"";position:absolute;right:-10%;top:-20%;width:60%;height:120%;background:radial-gradient(closest-side,rgba(201,171,110,.25),transparent);pointer-events:none}
+.arch::before{content:"";position:absolute;inset:-26px;border-radius:260px 260px 30px 30px;border:1px solid var(--gold-l);opacity:.6;animation:spin 0s}
+.arch-logo .logo{color:var(--gold-d)}
+.mini{position:absolute;width:150px;z-index:-1;border-radius:8px;overflow:hidden;box-shadow:0 30px 50px -20px rgba(27,19,16,.5)}
+.mini .inv{border-radius:8px}
+.mini.m1{right:-90px;bottom:-30px;rotate:9deg}
+.mini.m2{left:-80px;top:4%;rotate:-10deg;width:130px}
+.hero h1{font-size:clamp(50px,5.8vw,86px)}
+@media (max-width:1000px){.mini{display:none}}
+@media (max-width:640px){
+ [data-grid].flexg>.card{width:calc(50% - 7px)}
+ .hero h1{font-size:40px}
+ .arch::before{inset:-14px}
+}
+@media (min-width:641px) and (max-width:1000px){[data-grid].flexg>.card{width:calc(33.3% - 18px)}}
+.arch-logo .logo{color:var(--gold-d)!important}
 </style>
 </head>
 <body>
@@ -308,12 +329,12 @@ footer small{color:var(--mut)}
   </div>
  </div>
 </header>
-<div class="mnav">
+<div class="mnav"><div class="lng mlng"><button data-lang="es" class="on">ES</button><button data-lang="he">עב</button><button data-lang="en">EN</button></div>
  <a href="#como">Cómo funciona</a><a href="#coleccion">Diseños</a><a href="#precios">Precios</a>
  <a href="#" class="btn btn-o" data-login>Entrar</a><a href="#crear" class="btn btn-p btn-lg">Crear mi invitación <i>→</i></a>
 </div>
 
-<section class="hero">
+<section class="hero" id="top">
  <div class="w">
   <div class="arch rv">
    <div class="arch-f"><img src="https://todopatuboda.com/fondos/47.webp" alt="Arco de mármol con flores blancas">
@@ -323,6 +344,7 @@ footer small{color:var(--mut)}
      <svg class="orn" viewBox="0 0 120 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M10 12c14 0 22-8 34-4s8 10 16 10 6-10 16-10 20 4 34 4"/></svg>
     </div>
    </div>
+   <div class="mini m1" data-mini="19"></div><div class="mini m2" data-mini="38"></div>
    <div class="float f1"><span class="dot"></span><div><b data-count>127</b><small>Confirmados</small></div></div>
    <div class="float f2"><span class="wa-dot">✓</span><p><b style="font:600 13px var(--sans)">Sara Levy</b> confirmó: Asistiré</p></div>
   </div>
@@ -359,7 +381,7 @@ footer small{color:var(--mut)}
  <div class="w">
   <div class="hd rv"><p class="eyebrow">La colección</p><h2>Diseños para <em>cada boda</em></h2><p>Elige una colección. Todo se puede cambiar: textos, letras y colores. <b style="color:var(--navy)">Toca uno para probarlo.</b></p></div>
   <div data-chips class="rv"></div>
-  <div data-grid></div>
+  <div data-grid class="flexg"></div>
   <div class="upload rv"><p>¿Ya tienes tu invitación hecha por otro diseñador?<span>También puedes subirla y la mandamos igual.</span></p><a href="#crear" class="btn btn-p">Subir mi invitación <i>↑</i></a></div>
  </div>
 </section>
@@ -460,12 +482,11 @@ footer small{color:var(--mut)}
 
 <section class="sec crear" id="crear">
  <div class="w rv">
-  <div class="ph"><img src="https://images.unsplash.com/photo-1606216794079-73f85bbd57d5?auto=format&fit=crop&w=1100&q=80" alt="Novios bajo el velo" loading="lazy"><p>Empieza hoy, mándala cuando quieras</p></div>
+  <div class="ph"><img src="https://images.unsplash.com/photo-1606216794079-73f85bbd57d5?auto=format&fit=crop&w=1100&q=80" alt="Novios bajo el velo" loading="lazy"><p>Diseñarla es gratis · Pagas solo al mandarla</p></div>
   <div class="form" data-signup>
    <form>
     <p class="eyebrow">Empieza gratis</p>
-    <h2>Crea tu cuenta en un minuto</h2>
-    <label class="lbl">¿Qué celebras?</label>
+    <h2>¿Qué celebras?</h2>
     <div class="seg"><button class="on">Boda</button><button>Bar Mitzvá</button><button>Bat Mitzvá</button><button>Otra simjá</button><button>Otra celebración</button></div>
     <label class="lbl">Tu nombre</label><input class="field" name="nombre" placeholder="Nombre y apellido" required>
     <label class="lbl">Tu WhatsApp</label>
@@ -487,7 +508,8 @@ footer small{color:var(--mut)}
 </footer>
 
 <a class="fab" href="https://wa.me/525621300083" target="_blank" rel="noopener"><b>✆</b><span>¿Dudas?</span></a>
-<div class="mbar"><a class="wa" href="https://wa.me/525621300083" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a><a href="#" class="btn btn-o" data-login>Entrar</a><a href="#crear" class="btn btn-p">Crear invitación</a></div>
+<div class="mbar"><a class="wa" href="https://wa.me/525621300083" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a><a href="#" class="btn btn-o" data-login>Entrar</a><a href="#crear" class="btn btn-p">Crear mi invitación</a></div>
 <script src="app.js"></script>
+<script>document.querySelectorAll("[data-mini]").forEach(e=>e.innerHTML=TPB.invHTML(+e.dataset.mini));TPB.dust(document.getElementById("top"));</script>
 </body>
 </html>
