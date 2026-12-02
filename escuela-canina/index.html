@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huella · Escuela Canina en CDMX</title>
+<meta name="description" content="Huella Escuela Canina: adiestramiento con refuerzo positivo en Ciudad de México. Cachorros, obediencia básica y avanzada, modificación de conducta, guardería y hospedaje.">
+<meta name="theme-color" content="#14261d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14261d;          /* verde bosque profundo */
+  --ink-2:#1d3428;
+  --moss:#3c5a45;
+  --cream:#f5efe4;
+  --paper:#fbf8f2;
+  --sand:#e9dfcd;
+  --clay:#d8693a;         /* terracota */
+  --clay-2:#c3582b;
+  --honey:#e9b55c;
+  --text:#1c2420;
+  --muted:#5f6a63;
+  --line:rgba(20,38,29,.12);
+  --radius:22px;
+  --radius-sm:14px;
+  --shadow:0 1px 2px rgba(20,38,29,.06),0 12px 32px -12px rgba(20,38,29,.22);
+  --shadow-lg:0 30px 60px -20px rgba(20,38,29,.35);
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter:20px;
+  --nav-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.6;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+@supports (overflow:clip){body{overflow-x:clip}}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 var(--gutter)}
+section{position:relative}
+.section{padding:88px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--clay)}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,7.4vw,4rem);line-height:1.02;letter-spacing:-.025em;margin:.45em 0 .35em;font-variation-settings:"opsz" 144}
+.h2 em{font-style:italic;color:var(--clay);font-weight:300}
+.lead{font-size:1.06rem;color:var(--muted);max-width:56ch;margin:0}
+.head{margin-bottom:44px}
+.head--row{display:flex;flex-direction:column;gap:18px}
+
+/* Buttons */
+.btn{--bg:var(--clay);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--bg);color:var(--fg);font-weight:700;font-size:.98rem;letter-spacing:.01em;position:relative;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.btn::after{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1;border-radius:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(216,105,58,.6)}
+.btn:hover::after{transform:translateY(0)}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn--ghost{--bg:transparent;--fg:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.btn--ghost::after{background:#fff}
+.btn--ghost:hover{--fg:var(--ink);box-shadow:inset 0 0 0 1.5px #fff}
+.btn--dark{--bg:var(--ink)}
+.btn--dark::after{background:var(--clay)}
+.btn--block{width:100%}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s}
+.nav__in{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:16px;transition:height .4s var(--ease)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;transition:color .3s}
+.logo__mark{width:38px;height:38px;border-radius:12px;background:var(--clay);display:grid;place-items:center;flex:none;transition:transform .5s var(--ease),width .4s,height .4s}
+.logo__mark svg{width:22px;height:22px;fill:#fff}
+.logo:hover .logo__mark{transform:rotate(-12deg)}
+.logo__txt{display:flex;flex-direction:column;line-height:1}
+.logo__name{font-family:var(--serif);font-size:1.45rem;font-weight:500;letter-spacing:-.02em}
+.logo__sub{font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;opacity:.75;margin-top:4px;font-weight:700}
+.nav__links{display:none}
+.nav__cta{display:none}
+.burger{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;transition:background .3s}
+.burger span{display:block;width:18px;height:1.8px;background:currentColor;position:relative;transition:transform .4s var(--ease),background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1.8px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.nav.is-scrolled{background:rgba(251,248,242,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav.is-scrolled .nav__in{height:60px}
+.nav.is-scrolled .logo{color:var(--ink)}
+.nav.is-scrolled .logo__mark{width:34px;height:34px}
+.nav.is-scrolled .burger{background:var(--ink);color:#fff}
+.menu-open .burger span{background:transparent}
+.menu-open .burger span::before{top:0;transform:rotate(45deg)}
+.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
+.menu-open .nav .logo{color:#fff}
+.menu-open .nav{background:transparent;box-shadow:none;backdrop-filter:none}
+.mmenu{position:fixed;inset:0;z-index:45;background:var(--ink);color:var(--cream);padding:calc(var(--nav-h) + 16px) var(--gutter) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;overflow-y:auto;clip-path:circle(0 at calc(100% - 43px) 36px);transition:clip-path .7s var(--ease);visibility:hidden}
+.menu-open .mmenu{clip-path:circle(150% at calc(100% - 43px) 36px);visibility:visible}
+.mmenu ol{list-style:none;margin:0;padding:0;counter-reset:m}
+.mmenu li{counter-increment:m;border-bottom:1px solid rgba(245,239,228,.12);overflow:hidden}
+.mmenu li a{display:flex;align-items:baseline;gap:14px;padding:11px 0;font-family:var(--serif);font-size:1.8rem;letter-spacing:-.02em;transform:translateY(100%);transition:transform .6s var(--ease),color .2s}
+.mmenu li a::before{content:"0" counter(m);font-family:var(--sans);font-size:.72rem;color:var(--honey);letter-spacing:.1em}
+.menu-open .mmenu li a{transform:none}
+.menu-open .mmenu li:nth-child(2) a{transition-delay:.05s}.menu-open .mmenu li:nth-child(3) a{transition-delay:.1s}.menu-open .mmenu li:nth-child(4) a{transition-delay:.15s}.menu-open .mmenu li:nth-child(5) a{transition-delay:.2s}.menu-open .mmenu li:nth-child(6) a{transition-delay:.25s}
+.mmenu li a:hover{color:var(--honey)}
+.mmenu__foot{display:flex;flex-direction:column;gap:20px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero__media{position:absolute;inset:0}
+.hero__media img{width:100%;height:100%;object-fit:cover;object-position:62% 40%;transform:scale(1.08);animation:heroZoom 2.6s var(--ease) forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,15,.55) 0%,rgba(10,20,15,.05) 30%,rgba(10,20,15,.25) 52%,rgba(10,20,15,.9) 100%)}
+.hero__in{position:relative;z-index:2;width:100%;padding-top:calc(var(--nav-h) + 40px);padding-bottom:36px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);font-size:.8rem;font-weight:600}
+.pill b{background:var(--honey);color:var(--ink);border-radius:999px;padding:3px 9px;font-size:.7rem;letter-spacing:.06em}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.85rem,13.2vw,7.6rem);line-height:.94;letter-spacing:-.035em;margin:22px 0 18px;font-variation-settings:"opsz" 144}
+.hero h1 em{font-style:italic;color:var(--honey)}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .line>span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.hero h1 .line:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .line:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero p.sub{font-size:1.05rem;max-width:44ch;color:rgba(255,255,255,.86);margin:0 0 28px}
+.hero__ctas{display:flex;flex-direction:column;gap:12px}
+.fade-up{opacity:0;transform:translateY(18px);animation:fadeUp 1s var(--ease) forwards}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.hero__stats{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2);display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1;letter-spacing:-.02em}
+.stat>span{font-size:.74rem;color:rgba(255,255,255,.72);line-height:1.3;display:block;margin-top:6px}
+.scroll-cue{display:none}
+
+/* MARQUEE */
+.marquee{background:var(--clay);color:#fff;overflow:hidden;padding:16px 0;position:relative}
+.marquee__track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marquee__track span{display:flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--serif);font-size:1.35rem;font-style:italic;white-space:nowrap}
+.marquee__track span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* INTRO / manifesto */
+.intro{background:var(--paper)}
+.intro__grid{display:grid;gap:36px}
+.intro__quote{font-family:var(--serif);font-size:clamp(1.6rem,5.6vw,2.7rem);line-height:1.18;letter-spacing:-.02em;font-weight:300;margin:16px 0 0}
+.intro__quote em{color:var(--clay)}
+.intro__media{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/4.4}
+.intro__media img{width:100%;height:100%;object-fit:cover}
+.badge-float{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(251,248,242,.94);backdrop-filter:blur(8px);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow)}
+.badge-float .ico{width:44px;height:44px;border-radius:12px;background:var(--ink);display:grid;place-items:center;flex:none}
+.badge-float .ico svg{width:22px;height:22px;stroke:var(--honey)}
+.badge-float strong{display:block;font-size:.95rem;color:var(--ink)}
+.badge-float span{font-size:.8rem;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.checks svg{width:22px;height:22px;flex:none;margin-top:1px}
+
+/* PROGRAMS */
+.programs{background:var(--cream)}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter) * -1) 28px;padding:2px var(--gutter)}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);font-size:.86rem;font-weight:600;color:var(--ink);background:transparent;transition:all .3s var(--ease)}
+.chip:hover{border-color:var(--ink)}
+.chip.is-active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.cards{display:grid;gap:18px}
+.card{background:var(--paper);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .4s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.card.is-hidden{display:none}
+.card__media{position:relative;aspect-ratio:16/10;overflow:hidden}
+.card__media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.card:hover .card__media img{transform:scale(1.06)}
+.card__tag{position:absolute;top:14px;left:14px;background:rgba(251,248,242,.94);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+.card__num{position:absolute;top:12px;right:16px;font-family:var(--serif);font-style:italic;color:#fff;font-size:1.4rem;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.card__body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;line-height:1.1;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.meta span{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--moss);background:rgba(60,90,69,.09);padding:6px 10px;border-radius:8px}
+.meta svg{width:14px;height:14px}
+.card__foot{margin-top:auto;padding-top:16px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price small{display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.price strong{font-family:var(--serif);font-size:1.5rem;font-weight:500;color:var(--ink);letter-spacing:-.02em}
+.price strong sub{font-family:var(--sans);font-size:.72rem;color:var(--muted);font-weight:600;vertical-align:baseline;margin-left:3px}
+.arrow-btn{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;transition:background .3s,transform .4s var(--ease)}
+.arrow-btn svg{width:18px;height:18px;transition:transform .4s var(--ease)}
+.card:hover .arrow-btn{background:var(--clay)}
+.card:hover .arrow-btn svg{transform:rotate(-45deg)}
+
+/* METHOD */
+.method{background:var(--ink);color:var(--cream);overflow:hidden}
+.method .lead{color:rgba(245,239,228,.7)}
+.method .h2 em{color:var(--honey)}
+.method__grid{display:grid;gap:40px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:26px 0;border-top:1px solid rgba(245,239,228,.14);position:relative}
+.step:last-child{border-bottom:1px solid rgba(245,239,228,.14)}
+.step__n{font-family:var(--serif);font-style:italic;font-size:2.4rem;line-height:1;color:var(--honey);font-weight:300}
+.step h3{margin:4px 0 6px;font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
+.step p{margin:0;color:rgba(245,239,228,.7);font-size:.95rem}
+.step__bar{position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--honey);transition:width 1.2s var(--ease)}
+.step.is-in .step__bar{width:100%}
+.method__media{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3}
+.method__media img{width:100%;height:100%;object-fit:cover}
+.method__note{position:absolute;right:14px;top:14px;background:var(--honey);color:var(--ink);border-radius:16px;padding:14px 16px;max-width:200px;font-weight:700;font-size:.85rem;line-height:1.35;transform:rotate(3deg)}
+.method__note b{display:block;font-family:var(--serif);font-size:2rem;font-weight:500;line-height:1}
+
+/* QUIZ */
+.quiz{background:var(--paper)}
+.quiz__box{background:var(--cream);border-radius:28px;padding:26px 20px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.quiz__box::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(233,181,92,.35),transparent 70%);right:-120px;top:-140px;pointer-events:none}
+.quiz__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;position:relative}
+.quiz__count{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
+.progress{height:4px;background:rgba(20,38,29,.1);border-radius:4px;overflow:hidden;margin-bottom:24px;position:relative}
+.progress i{display:block;height:100%;width:0;background:var(--clay);border-radius:inherit;transition:width .6s var(--ease)}
+.q{display:none;position:relative}
+.q.is-active{display:block;animation:qIn .6s var(--ease)}
+@keyframes qIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.q h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,5.4vw,2.2rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 20px;color:var(--ink)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 16px;border-radius:16px;background:var(--paper);border:1.5px solid transparent;box-shadow:0 1px 0 var(--line);font-weight:600;font-size:.97rem;color:var(--ink);transition:transform .3s var(--ease),border-color .3s,background .3s}
+.opt:hover{transform:translateX(4px);border-color:var(--ink)}
+.opt.is-picked{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.opt .emo{width:40px;height:40px;border-radius:12px;background:var(--sand);display:grid;place-items:center;flex:none;font-size:1.2rem}
+.opt.is-picked .emo{background:var(--clay)}
+.opt .emo svg{width:20px;height:20px;stroke:var(--ink)}
+.opt.is-picked .emo svg{stroke:#fff}
+.quiz__back{font-size:.85rem;font-weight:700;color:var(--moss);display:inline-flex;gap:6px;align-items:center;visibility:hidden}
+.quiz__back.is-visible{visibility:visible}
+.result{display:none;position:relative}
+.result.is-active{display:grid;gap:20px;animation:qIn .7s var(--ease)}
+.result__media{border-radius:18px;overflow:hidden;aspect-ratio:16/10}
+.result__media img{width:100%;height:100%;object-fit:cover}
+.result h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.02;margin:8px 0 10px;letter-spacing:-.025em;color:var(--ink)}
+.result p{margin:0 0 16px;color:var(--muted)}
+.result__ctas{display:flex;flex-direction:column;gap:10px}
+.btn--line{--bg:transparent;--fg:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn--line:hover{--fg:#fff}
+
+/* GALLERY */
+.gallery{background:var(--cream)}
+.grid-g{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;grid-auto-flow:dense;gap:10px}
+.g-item{margin:0;position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--sand)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s}
+.g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,20,15,.7));opacity:.85;transition:opacity .4s}
+.g-item figcaption{position:absolute;left:12px;bottom:10px;right:12px;color:#fff;font-size:.8rem;font-weight:700;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.g-item figcaption i{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);display:grid;place-items:center;font-style:normal;transition:transform .4s var(--ease),background .3s;flex:none}
+.g-item figcaption i svg{width:14px;height:14px}
+.g-item:hover img{transform:scale(1.07)}
+.g-item:hover figcaption i{background:var(--clay);transform:rotate(90deg)}
+.g-item.tall{grid-row:span 2}
+.g-item.wide{grid-column:span 2}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,18,14,.97);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;padding:60px 12px 90px}
+.lightbox.is-open{opacity:1;visibility:visible}
+.lightbox figure{margin:0;max-width:1100px;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lightbox img{max-height:72vh;width:auto;max-width:100%;border-radius:14px;object-fit:contain;transform:scale(.96);transition:transform .5s var(--ease),opacity .3s}
+.lightbox.is-open img{transform:none}
+.lightbox figcaption{color:var(--cream);font-family:var(--serif);font-size:1.15rem;font-style:italic;text-align:center}
+.lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;transition:background .3s,transform .3s}
+.lb-btn:hover{background:var(--clay)}
+.lb-btn svg{width:20px;height:20px}
+.lb-close{top:14px;right:14px}
+.lb-prev{bottom:22px;left:calc(50% - 60px)}
+.lb-next{bottom:22px;right:calc(50% - 60px)}
+.lb-count{position:absolute;top:26px;left:20px;color:rgba(255,255,255,.7);font-size:.85rem;font-weight:700;letter-spacing:.1em}
+
+/* TESTIMONIALS */
+.testi{background:var(--paper);overflow:hidden}
+.t-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--gutter) * -1);padding:6px var(--gutter) 24px;scroll-padding:0 var(--gutter)}
+.t-track::-webkit-scrollbar{display:none}
+.t-card{flex:0 0 86%;scroll-snap-align:start;background:var(--cream);border-radius:var(--radius);padding:26px 22px;display:flex;flex-direction:column;gap:20px;border:1px solid var(--line);transition:transform .5s var(--ease),background .4s}
+.t-card:hover{transform:translateY(-4px)}
+.t-card .stars{display:flex;gap:3px;color:var(--clay)}
+.t-card .stars svg{width:16px;height:16px;fill:currentColor}
+.t-card blockquote{margin:0;font-family:var(--serif);font-size:1.28rem;line-height:1.35;letter-spacing:-.01em;color:var(--ink);font-weight:400}
+.t-who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.t-who img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--clay)}
+.t-who strong{display:block;font-size:.95rem;color:var(--ink)}
+.t-who span{font-size:.8rem;color:var(--muted)}
+.t-ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dots{display:flex;gap:8px}
+.dots button{width:8px;height:8px;border-radius:8px;background:rgba(20,38,29,.2);transition:width .4s var(--ease),background .3s}
+.dots button.is-active{width:28px;background:var(--clay)}
+.t-arrows{display:flex;gap:10px}
+.circle{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;color:var(--ink);transition:background .3s,color .3s,transform .3s}
+.circle:hover{background:var(--ink);color:#fff}
+.circle svg{width:18px;height:18px}
+.rating-strip{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:8px;color:var(--muted);font-size:.9rem}
+.rating-strip strong{font-family:var(--serif);font-size:2.2rem;color:var(--ink);font-weight:400;line-height:1}
+
+/* BLOG */
+.blog{background:var(--cream)}
+.posts{display:grid;gap:22px}
+.post{display:flex;flex-direction:column;gap:14px;group:post}
+.post__media{border-radius:var(--radius);overflow:hidden;aspect-ratio:3/2;position:relative}
+.post__media img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.post:hover .post__media img{transform:scale(1.05)}
+.post__cat{position:absolute;left:12px;top:12px;background:var(--ink);color:var(--cream);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:8px}
+.post__meta{font-size:.8rem;color:var(--muted);font-weight:600;display:flex;gap:10px;align-items:center}
+.post__meta i{width:4px;height:4px;border-radius:50%;background:var(--clay)}
+.post h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.15;margin:0;letter-spacing:-.015em;color:var(--ink)}
+.post h3 span{background:linear-gradient(var(--clay),var(--clay)) 0 100%/0 1.5px no-repeat;transition:background-size .5s var(--ease)}
+.post:hover h3 span{background-size:100% 1.5px}
+.post p{margin:0;color:var(--muted);font-size:.94rem}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--ink)}
+.more svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.post:hover .more svg{transform:translateX(5px)}
+
+/* BOOKING */
+.booking{background:var(--ink);color:var(--cream)}
+.booking .h2 em{color:var(--honey)}
+.booking .lead{color:rgba(245,239,228,.72)}
+.book__grid{display:grid;gap:28px;grid-template-areas:"head" "form" "info"}
+.book__head{grid-area:head}.book__grid .form{grid-area:form}.book__grid .info{grid-area:info}
+.form{background:var(--paper);color:var(--text);border-radius:28px;padding:24px 18px;display:grid;gap:14px;box-shadow:var(--shadow-lg)}
+.form h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin:0;color:var(--ink);letter-spacing:-.02em}
+.form .note{font-size:.84rem;color:var(--muted);margin:-6px 0 4px}
+.row{display:grid;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;position:relative}
+.field label{font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.field input,.field select,.field textarea{width:100%;min-height:52px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:16px;transition:border-color .3s,box-shadow .3s;-webkit-appearance:none;appearance:none}
+.field textarea{min-height:110px;resize:vertical}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314261d' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:44px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 4px rgba(216,105,58,.15)}
+.field.is-error input,.field.is-error select{border-color:#c0392b}
+.field .err{font-size:.75rem;color:#c0392b;display:none;font-weight:600}
+.field.is-error .err{display:block}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{min-height:46px;border:1.5px solid var(--line);border-radius:12px;display:grid;place-items:center;font-size:.85rem;font-weight:700;cursor:pointer;letter-spacing:0;transition:all .25s;background:#fff}
+.seg input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg input:focus-visible+label{outline:2px solid var(--clay);outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted)}
+.consent input{width:20px;height:20px;accent-color:var(--clay);flex:none;margin-top:1px}
+.info{display:grid;gap:16px}
+.map{border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--ink-2);border:1px solid rgba(245,239,228,.12)}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05) saturate(.9)}
+.map__pin{position:absolute;left:14px;bottom:14px;background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:.85rem;font-weight:700;box-shadow:var(--shadow);max-width:calc(100% - 28px)}
+.map__pin span{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+.map__pin i{width:34px;height:34px;border-radius:10px;background:var(--clay);display:grid;place-items:center;flex:none}
+.map__pin i svg{width:18px;height:18px;fill:#fff}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hours div{background:rgba(245,239,228,.06);border:1px solid rgba(245,239,228,.12);border-radius:16px;padding:16px}
+.hours small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--honey);font-weight:700;margin-bottom:6px}
+.hours p{margin:0;font-size:.92rem;line-height:1.45}
+.social{display:flex;gap:10px;flex-wrap:wrap}
+.social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(245,239,228,.25);color:var(--cream);transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.social a:hover{background:var(--clay);border-color:var(--clay);transform:translateY(-3px) rotate(-6deg)}
+.social svg{width:19px;height:19px;fill:currentColor}
+
+/* FOOTER */
+.footer{background:#0d1a13;color:rgba(245,239,228,.7);padding:64px 0 28px;overflow:hidden}
+.footer__big{font-family:var(--serif);font-weight:300;font-size:clamp(3.4rem,19vw,14rem);line-height:.85;letter-spacing:-.05em;color:var(--cream);margin:0 0 40px;white-space:nowrap}
+.footer__big em{color:var(--clay)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}
+.f-col h4{color:var(--cream);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
+.f-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.92rem}
+.f-col a{transition:color .2s}
+.f-col a:hover{color:var(--honey)}
+.f-about{grid-column:1/-1}
+.f-about p{max-width:40ch;margin:14px 0 18px;font-size:.92rem}
+.f-about .logo{color:var(--cream)}
+.newsletter{display:flex;gap:8px;background:rgba(245,239,228,.06);border:1px solid rgba(245,239,228,.14);border-radius:999px;padding:6px;max-width:420px}
+.newsletter input{flex:1;min-width:0;background:transparent;border:0;padding:0 14px;color:var(--cream);font-size:16px}
+.newsletter input::placeholder{color:rgba(245,239,228,.45)}
+.newsletter input:focus{outline:none}
+.newsletter button{min-height:44px;padding:0 18px;border-radius:999px;background:var(--clay);color:#fff;font-weight:700;font-size:.88rem;transition:background .3s}
+.newsletter button:hover{background:var(--honey);color:var(--ink)}
+.f-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(245,239,228,.1);display:flex;flex-direction:column;gap:10px;font-size:.8rem}
+
+/* TOAST */
+.toast{visibility:hidden;position:fixed;left:50%;bottom:20px;z-index:120;transform:translate(-50%,140%);width:calc(100% - 32px);max-width:440px;background:var(--ink);color:var(--cream);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 24px 50px -12px rgba(0,0,0,.5);transition:transform .6s var(--ease);border:1px solid rgba(245,239,228,.12)}
+.toast.is-show{transform:translate(-50%,0);visibility:visible}
+.toast{transition:transform .6s var(--ease),visibility 0s .6s}.toast.is-show{transition:transform .6s var(--ease),visibility 0s}
+.toast i{width:38px;height:38px;border-radius:50%;background:var(--clay);display:grid;place-items:center;flex:none}
+.toast i svg{width:20px;height:20px;stroke:#fff}
+.toast strong{display:block;font-size:.98rem}
+.toast span{display:block;line-height:1.45;margin-top:2px;font-size:.85rem;color:rgba(245,239,228,.75)}
+.toast__close{margin-left:auto;color:rgba(245,239,228,.6);font-size:1.3rem;line-height:1;padding:2px 4px}
+
+/* sticky mobile CTA */
+.m-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(20,38,29,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--cream);box-shadow:0 18px 40px -12px rgba(0,0,0,.45);transform:translateY(160%);transition:transform .6s var(--ease)}
+.m-cta{visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}.m-cta.is-show{transform:none;visibility:visible;transition:transform .6s var(--ease),visibility 0s}
+.m-cta p{margin:0;font-size:.8rem;line-height:1.25;flex:1}
+.m-cta p b{display:block;font-size:.92rem;color:#fff}
+.m-cta .btn{min-height:44px;padding:0 18px;font-size:.88rem}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.is-in{opacity:1;transform:none}
+.rv-img{clip-path:inset(12% 0 0 0 round var(--radius));transition:clip-path 1.3s var(--ease)}
+.rv-img.is-in{clip-path:inset(0 0 0 0 round var(--radius))}
+
+/* ---------- TABLET ---------- */
+@media (min-width:640px){
+  :root{--gutter:32px}
+  .hero__ctas{flex-direction:row}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .grid-g{grid-template-columns:repeat(3,1fr);grid-auto-rows:190px;gap:14px}
+  .t-card{flex-basis:calc(50% - 8px)}
+  .posts{grid-template-columns:repeat(2,1fr)}
+  .row{grid-template-columns:1fr 1fr}
+  .form{padding:34px}
+  .result__ctas{flex-direction:row}
+  .f-grid{grid-template-columns:2fr 1fr 1fr 1fr}
+  .f-about{grid-column:auto}
+  .f-bottom{flex-direction:row;justify-content:space-between}
+  .quiz__box{padding:40px}
+  .m-cta{display:none}
+}
+/* ---------- DESKTOP ---------- */
+@media (min-width:1024px){
+  :root{--gutter:40px;--nav-h:88px}
+  .section{padding:130px 0}
+  .nav__links{display:flex;gap:4px;align-items:center;list-style:none;margin:0;padding:0}
+  .nav__links a{display:block;padding:10px 14px;border-radius:999px;font-size:.9rem;font-weight:600;color:rgba(255,255,255,.9);position:relative;transition:color .3s,background .3s}
+  .nav__links a:hover{background:rgba(255,255,255,.12)}
+  .nav.is-scrolled .nav__links a{color:var(--ink)}
+  .nav.is-scrolled .nav__links a:hover{background:rgba(20,38,29,.07)}
+  .nav__cta{display:inline-flex;min-height:46px;padding:0 22px;font-size:.9rem}
+  .burger{display:none}
+  .mmenu{display:none}
+  .hero__in{padding-bottom:56px}
+  .hero__grid{display:grid;grid-template-columns:1.5fr 1fr;gap:60px;align-items:end}
+  .hero__stats{margin-top:0;border-top:0;padding-top:0;grid-template-columns:repeat(3,1fr);gap:24px;border-left:1px solid rgba(255,255,255,.2);padding-left:36px}
+  .stat strong{font-size:2.6rem}
+  .scroll-cue{display:flex;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;width:26px;height:42px;border:1.5px solid rgba(255,255,255,.5);border-radius:14px;justify-content:center;padding-top:8px}
+  .scroll-cue::after{content:"";width:3px;height:8px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
+  @keyframes cue{0%{transform:translateY(0);opacity:1}100%{transform:translateY(14px);opacity:0}}
+  .head--row{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .intro__grid{grid-template-columns:1.1fr .9fr;gap:90px;align-items:center}
+  .cards{grid-template-columns:repeat(6,1fr);gap:24px}
+  .card{grid-column:span 2}
+  .card:nth-child(4),.card:nth-child(5){grid-column:span 3}
+  .card:nth-child(4) .card__media,.card:nth-child(5) .card__media{aspect-ratio:16/8}
+  .method__grid{grid-template-columns:1fr 1fr;gap:90px;align-items:start}
+  .method__media{position:sticky;top:120px;aspect-ratio:4/5}
+  .step{grid-template-columns:90px 1fr;padding:34px 0}
+  .step__n{font-size:3.2rem}
+  .step h3{font-size:1.4rem}
+  .quiz__box{padding:56px 64px;display:grid}
+  .opts{grid-template-columns:1fr 1fr;gap:14px}
+  .result.is-active{grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .grid-g{grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:16px}
+  .t-track{margin:0;padding:6px 0 24px;scroll-padding:0}
+  .t-card{flex-basis:calc(33.333% - 11px);padding:34px 30px}
+  .posts{grid-template-columns:repeat(3,1fr);gap:30px}
+  .book__grid{grid-template-columns:1fr 1.05fr;gap:0 70px;align-items:start;grid-template-areas:"head form" "info form";grid-template-rows:auto 1fr}
+  .book__grid .info{margin-top:40px}
+  .form{padding:44px}
+  .info{grid-template-columns:1fr}
+  .map{aspect-ratio:16/10}
+  .footer{padding-top:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}.rv-img{clip-path:none}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="0 0 24 24"><path d="M12 13.2c-2.9 0-6.3 3.4-6.3 6 0 1.6 1.2 2.3 2.6 2.3 1.5 0 2.4-.8 3.7-.8s2.2.8 3.7.8c1.4 0 2.6-.7 2.6-2.3 0-2.6-3.4-6-6.3-6zM6.3 12.6c1.3-.4 1.9-2 1.4-3.6S5.9 6.5 4.6 6.9 2.7 9 3.2 10.5s1.8 2.5 3.1 2.1zm11.4 0c1.3.4 2.6-.6 3.1-2.1s-.1-3.2-1.4-3.6-2.6.6-3.1 2.1.1 3.2 1.4 3.6zM9.4 8.4c1.5 0 2.6-1.5 2.6-3.3S10.9 1.8 9.4 1.8 6.8 3.3 6.8 5.1s1.1 3.3 2.6 3.3zm5.2 0c1.5 0 2.6-1.5 2.6-3.3s-1.1-3.3-2.6-3.3S12 3.3 12 5.1s1.1 3.3 2.6 3.3z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.4 3.3-5.5 6.5-5.5s5.8 2.1 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></g></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#d8693a"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></symbol>
+  <symbol id="chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.6-.4-3-1.6-4.3S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1c-1.6.1-3 .4-4.3 1.6S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.3s2.7 1.5 4.3 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.3-1.6s1.5-2.7 1.6-4.3c.1-1.6.1-6.4 0-8zm-2.1 9.9a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9a3.300 3.300 0 0 1 1.9-1.9C7.4 3.700 10.500 3.800 12 3.800s4.6-.1 5.900.4a3.300 3.300 0 0 1 1.900 1.900c.5 1.300.4 4.400.4 5.900s.1 4.600-.4 5.900z"/></symbol>
+  <symbol id="fb" viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3C16.2 2.2 15.3 2 14.300 2 12 2 10.500 3.400 10.500 6v2.500H8v3.300h2.500V22H14V11.800h2.700l.4-3.300z"/></symbol>
+  <symbol id="tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.300v13.300a2.900 2.900 0 1 1-2-2.700V9.200a6.200 6.200 0 1 0 5.300 6.100V8.600a7.800 7.800 0 0 0 4.400 1.400V6.700A4.500 4.500 0 0 1 16.600 2z"/></symbol>
+  <symbol id="yt" viewBox="0 0 24 24"><path d="M22.5 7.2a2.800 2.800 0 0 0-2-2C18.700 4.700 12 4.700 12 4.700s-6.700 0-8.500.5a2.800 2.800 0 0 0-2 2C1 9 1 12 1 12s0 3 .5 4.800a2.800 2.800 0 0 0 2 2c1.800.5 8.500.5 8.500.5s6.700 0 8.500-.5a2.800 2.800 0 0 0 2-2C23 15 23 12 23 12s0-3-.5-4.800zM9.800 15.300V8.700L15.500 12z"/></symbol>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#inicio" class="logo" aria-label="Huella Escuela Canina, inicio">
+      <span class="logo__mark"><svg><use href="#paw"/></svg></span>
+      <span class="logo__txt"><span class="logo__name">Huella</span><span class="logo__sub">Escuela canina</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="#programas">Programas</a></li>
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#test">Test</a></li>
+        <li><a href="#instalaciones">Instalaciones</a></li>
+        <li><a href="#consejos">Consejos</a></li>
+      </ul>
+    </nav>
+    <a href="#reservar" class="btn nav__cta">Reservar evaluación</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mmenu"><span></span></button>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <ol>
+    <li><a href="#programas">Programas</a></li>
+    <li><a href="#metodo">Método</a></li>
+    <li><a href="#test">¿Qué necesita?</a></li>
+    <li><a href="#instalaciones">Instalaciones</a></li>
+    <li><a href="#consejos">Consejos</a></li>
+    <li><a href="#reservar">Contacto</a></li>
+  </ol>
+  <div class="mmenu__foot">
+    <a href="#reservar" class="btn btn--block">Reservar evaluación <svg><use href="#arrow"/></svg></a>
+    <div class="social" aria-label="Redes sociales">
+      <a href="#" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg><use href="#fb"/></svg></a>
+      <a href="#" aria-label="TikTok"><svg><use href="#tt"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg><use href="#yt"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero__media">
+    <img src="https://images.unsplash.com/photo-1546815693-7533bae19894?w=1400&q=80&auto=format&fit=crop"
+         srcset="https://images.unsplash.com/photo-1546815693-7533bae19894?w=800&q=80&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1546815693-7533bae19894?w=1400&q=80&auto=format&fit=crop 1400w, https://images.unsplash.com/photo-1546815693-7533bae19894?w=2200&q=80&auto=format&fit=crop 2200w"
+         sizes="100vw" alt="Border collie corriendo a toda velocidad sobre el pasto" fetchpriority="high">
+  </div>
+  <div class="wrap hero__in">
+    <div class="hero__grid">
+      <div>
+        <span class="pill fade-up" style="animation-delay:.1s"><b>NUEVO</b> Grupos de cachorros cada mes · CDMX</span>
+        <h1>
+          <span class="line"><span>Perros felices,</span></span>
+          <span class="line"><span>familias <em>en</em></span></span>
+          <span class="line"><span><em>calma.</em></span></span>
+        </h1>
+        <p class="sub fade-up" style="animation-delay:.5s">Adiestramiento canino con refuerzo positivo, entrenadores certificados y grupos de máximo seis perros. Aprenden ellos, aprendes tú.</p>
+        <div class="hero__ctas fade-up" style="animation-delay:.65s">
+          <a href="#reservar" class="btn">Reservar evaluación <svg><use href="#arrow"/></svg></a>
+          <a href="#programas" class="btn btn--ghost">Ver programas</a>
+        </div>
+      </div>
+      <div class="hero__stats fade-up" style="animation-delay:.85s">
+        <div class="stat"><strong data-count="12">12</strong><span>años educando en CDMX</span></div>
+        <div class="stat"><strong><span data-count="3400">3,400</span>+</strong><span>perros graduados</span></div>
+        <div class="stat"><strong>4.9<small style="font-size:.5em">★</small></strong><span>promedio en reseñas</span></div>
+      </div>
+    </div>
+  </div>
+  <a href="#nosotros" class="scroll-cue" aria-label="Bajar"></a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Refuerzo positivo</span><span>Grupos reducidos</span><span>Entrenadores certificados</span><span>Seguimiento en casa</span><span>Cero castigos</span><span>Socialización guiada</span>
+    <span>Refuerzo positivo</span><span>Grupos reducidos</span><span>Entrenadores certificados</span><span>Seguimiento en casa</span><span>Cero castigos</span><span>Socialización guiada</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="section intro" id="nosotros">
+  <div class="wrap intro__grid">
+    <div>
+      <span class="eyebrow rv">Nuestra filosofía</span>
+      <p class="intro__quote rv" style="--d:.1s">No entrenamos perros “obedientes”. Formamos <em>compañeros seguros</em> que entienden su mundo — y familias que saben guiarlos.</p>
+      <ul class="checks">
+        <li class="rv" style="--d:.15s"><svg><use href="#check"/></svg>Método basado en ciencia del comportamiento animal.</li>
+        <li class="rv" style="--d:.2s"><svg><use href="#check"/></svg>Plan escrito y videos de práctica después de cada sesión.</li>
+        <li class="rv" style="--d:.25s"><svg><use href="#check"/></svg>Evaluación inicial de 45 minutos para diseñar su ruta.</li>
+      </ul>
+    </div>
+    <div class="intro__media rv rv-img">
+      <img src="https://images.unsplash.com/photo-1544456948-c7ba22fe7111?w=1000&q=80&auto=format&fit=crop" alt="Collie de pelo largo mirando al horizonte" loading="lazy">
+      <div class="badge-float">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.300 8 9 4.6-.7 8-4.500 8-9V6z"/><path d="m8.5 12 2.500 2.500L15.500 10"/></svg></span>
+        <div><strong>Garantía de avance</strong><span>Si no hay progreso en 4 sesiones, repetimos sin costo.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="section programs" id="programas">
+  <div class="wrap">
+    <div class="head head--row">
+      <div>
+        <span class="eyebrow rv">Programas</span>
+        <h2 class="h2 rv" style="--d:.08s">Una ruta para cada <em>etapa</em> y carácter.</h2>
+      </div>
+      <p class="lead rv" style="--d:.16s">Todos los programas incluyen evaluación inicial, material de práctica y acceso a la comunidad Huella.</p>
+    </div>
+
+    <div class="filters rv" role="tablist" aria-label="Filtrar programas">
+      <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+      <button class="chip" data-filter="edu" role="tab" aria-selected="false">Educación</button>
+      <button class="chip" data-filter="conducta" role="tab" aria-selected="false">Conducta</button>
+      <button class="chip" data-filter="cuidado" role="tab" aria-selected="false">Guardería y hospedaje</button>
+    </div>
+
+    <div class="cards">
+      <article class="card rv" data-cat="edu" id="p-cachorros">
+        <div class="card__media"><img src="https://images.unsplash.com/photo-1600804340584-c7db2eacf0bf?w=900&q=80&auto=format&fit=crop" alt="Cachorro golden retriever sobre el pasto" loading="lazy"><span class="card__tag">2 a 6 meses</span><span class="card__num">01</span></div>
+        <div class="card__body">
+          <h3>Cachorros</h3>
+          <p>Socialización, mordida suave, baño en su lugar y primeros comandos. La base de todo lo que vendrá.</p>
+          <div class="meta"><span><svg><use href="#clock"/></svg>6 semanas</span><span><svg><use href="#users"/></svg>Grupo de 6</span></div>
+          <div class="card__foot"><div class="price"><small>Desde</small><strong>$3,200<sub>MXN</sub></strong></div><a href="#reservar" class="arrow-btn" data-program="Cachorros" aria-label="Reservar Cachorros"><svg><use href="#arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card rv" style="--d:.08s" data-cat="edu" id="p-basica">
+        <div class="card__media"><img src="https://images.unsplash.com/photo-1531531534025-0b78da954d21?w=900&q=80&auto=format&fit=crop" alt="Perro de pelo corto sentado en el pasto esperando una indicación" loading="lazy"><span class="card__tag">Desde 6 meses</span><span class="card__num">02</span></div>
+        <div class="card__body">
+          <h3>Obediencia básica</h3>
+          <p>Sentado, quieto, ven, junto y paseo sin jalar. Comandos confiables en casa y en la calle.</p>
+          <div class="meta"><span><svg><use href="#clock"/></svg>8 semanas</span><span><svg><use href="#cal"/></svg>2 sesiones/sem</span></div>
+          <div class="card__foot"><div class="price"><small>Desde</small><strong>$4,500<sub>MXN</sub></strong></div><a href="#reservar" class="arrow-btn" data-program="Obediencia básica" aria-label="Reservar Obediencia básica"><svg><use href="#arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card rv" style="--d:.16s" data-cat="edu" id="p-avanzada">
+        <div class="card__media"><img src="https://images.unsplash.com/photo-1546815708-410983510897?w=900&q=80&auto=format&fit=crop" alt="Perro haciendo zigzag entre postes de agility" loading="lazy"><span class="card__tag">Nivel 2</span><span class="card__num">03</span></div>
+        <div class="card__body">
+          <h3>Obediencia avanzada</h3>
+          <p>Control a distancia, sin correa y con distracciones reales. Incluye introducción a agility.</p>
+          <div class="meta"><span><svg><use href="#clock"/></svg>10 semanas</span><span><svg><use href="#users"/></svg>Grupo de 4</span></div>
+          <div class="card__foot"><div class="price"><small>Desde</small><strong>$5,900<sub>MXN</sub></strong></div><a href="#reservar" class="arrow-btn" data-program="Obediencia avanzada" aria-label="Reservar Obediencia avanzada"><svg><use href="#arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card rv" data-cat="conducta" id="p-conducta">
+        <div class="card__media"><img src="https://images.unsplash.com/photo-1683444066011-bb456c79d79d?w=1200&q=80&auto=format&fit=crop" alt="Perro sentado sosteniendo su correa con el hocico" loading="lazy"><span class="card__tag">Personalizado · 1 a 1</span><span class="card__num">04</span></div>
+        <div class="card__body">
+          <h3>Modificación de conducta</h3>
+          <p>Reactividad, miedos, ansiedad por separación o agresividad. Plan individual con etóloga y entrenador a domicilio.</p>
+          <div class="meta"><span><svg><use href="#clock"/></svg>12 semanas</span><span><svg><use href="#cal"/></svg>Sesiones en casa</span></div>
+          <div class="card__foot"><div class="price"><small>Desde</small><strong>$6,800<sub>MXN</sub></strong></div><a href="#reservar" class="arrow-btn" data-program="Modificación de conducta" aria-label="Reservar Modificación de conducta"><svg><use href="#arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="card rv" style="--d:.08s" data-cat="cuidado" id="p-guarderia">
+        <div class="card__media"><img src="https://images.unsplash.com/photo-1581888227599-779811939961?w=1200&q=80&auto=format&fit=crop" alt="Perro descansando en una cama acolchada con cobija" loading="lazy"><span class="card__tag">Día o noche</span><span class="card__num">05</span></div>
+        <div class="card__body">
+          <h3>Guardería y hospedaje</h3>
+          <p>Días de juego supervisado y noches tranquilas en suites individuales, con repaso de comandos incluido.</p>
+          <div class="meta"><span><svg><use href="#clock"/></svg>7:00 – 20:00</span><span><svg><use href="#cal"/></svg>Hospedaje 24/7</span></div>
+          <div class="card__foot"><div class="price"><small>Guardería / día</small><strong>$380<sub>MXN</sub></strong></div><a href="#reservar" class="arrow-btn" data-program="Guardería y hospedaje" aria-label="Reservar Guardería y hospedaje"><svg><use href="#arrow"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="section method" id="metodo">
+  <div class="wrap method__grid">
+    <div>
+      <span class="eyebrow rv" style="color:var(--honey)">El método Huella</span>
+      <h2 class="h2 rv" style="--d:.08s">Cuatro pasos, <em>cero</em> castigos.</h2>
+      <p class="lead rv" style="--d:.16s">Trabajamos con la motivación natural de tu perro. Cada etapa se mide y se comparte contigo.</p>
+      <ol class="steps" style="margin-top:40px">
+        <li class="step rv"><i class="step__bar"></i><span class="step__n">01</span><div><h3>Evaluación</h3><p>45 minutos para conocer su carácter, historial y lo que tú esperas. Sales con un diagnóstico claro.</p></div></li>
+        <li class="step rv"><i class="step__bar"></i><span class="step__n">02</span><div><h3>Plan a la medida</h3><p>Definimos objetivos medibles y el programa ideal: grupal, individual o a domicilio.</p></div></li>
+        <li class="step rv"><i class="step__bar"></i><span class="step__n">03</span><div><h3>Entrenamiento</h3><p>Sesiones cortas, dinámicas y con premio. Tú participas para que lo aprendido se quede en casa.</p></div></li>
+        <li class="step rv"><i class="step__bar"></i><span class="step__n">04</span><div><h3>Seguimiento</h3><p>Revisión a los 30 y 90 días, videos de repaso y comunidad de familias Huella.</p></div></li>
+      </ol>
+    </div>
+    <div class="method__media rv rv-img">
+      <img src="https://images.unsplash.com/photo-1620325698009-4163b8f6d501?w=1000&q=80&auto=format&fit=crop" alt="Cachorro border collie jugando con una pelota verde" loading="lazy">
+      <div class="method__note"><b>92%</b>de nuestros perros cumple su objetivo en el primer programa</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="section quiz" id="test">
+  <div class="wrap">
+    <div class="head head--row">
+      <div>
+        <span class="eyebrow rv">Test de 1 minuto</span>
+        <h2 class="h2 rv" style="--d:.08s">¿Qué programa necesita <em>tu perro?</em></h2>
+      </div>
+      <p class="lead rv" style="--d:.16s">Responde tres preguntas y te recomendamos la ruta ideal. Sin registro.</p>
+    </div>
+
+    <div class="quiz__box rv" id="quiz">
+      <div class="quiz__top">
+        <button class="quiz__back" id="qBack"><svg width="16" height="16"><use href="#chev-l"/></svg>Atrás</button>
+        <span class="quiz__count" id="qCount">Pregunta 1 de 3</span>
+      </div>
+      <div class="progress"><i id="qBar"></i></div>
+
+      <div class="q is-active" data-q="0">
+        <h3>¿Qué edad tiene tu perro?</h3>
+        <div class="opts">
+          <button class="opt" data-v="cachorro"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></span>Menos de 6 meses</button>
+          <button class="opt" data-v="joven"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 18 10 6l4 8 2-4 4 8"/></svg></span>De 6 meses a 2 años</button>
+          <button class="opt" data-v="adulto"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2 2"/></svg></span>Más de 2 años</button>
+          <button class="opt" data-v="adulto"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Es adoptado, no sé su edad</button>
+        </div>
+      </div>
+
+      <div class="q" data-q="1">
+        <h3>¿Qué es lo que más te preocupa hoy?</h3>
+        <div class="opts">
+          <button class="opt" data-v="basico"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Jala la correa y no viene cuando lo llamo</button>
+          <button class="opt" data-v="conducta"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span>Ladra, se altera o reacciona ante otros perros</button>
+          <button class="opt" data-v="conducta"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></span>Destruye cosas o llora cuando se queda solo</button>
+          <button class="opt" data-v="avanzado"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="m12 3 2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100-4.400-4.300 6.100-.9z"/></svg></span>Ya obedece, quiero llevarlo al siguiente nivel</button>
+        </div>
+      </div>
+
+      <div class="q" data-q="2">
+        <h3>¿Cuánto tiempo puedes dedicarle?</h3>
+        <div class="opts">
+          <button class="opt" data-v="poco"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg></span>Muy poco: trabajo fuera todo el día</button>
+          <button class="opt" data-v="medio"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Un par de horas a la semana</button>
+          <button class="opt" data-v="mucho"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></span>Todo el que haga falta</button>
+          <button class="opt" data-v="viaje"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 16 22 8M7 14l-2 6M14 11l3 9"/></svg></span>Viajo seguido y necesito apoyo</button>
+        </div>
+      </div>
+
+      <div class="result" id="qResult" aria-live="polite">
+        <div class="result__media"><img id="rImg" src="https://images.unsplash.com/photo-1600804340584-c7db2eacf0bf?w=900&q=80&auto=format&fit=crop" alt="" loading="lazy"></div>
+        <div>
+          <span class="eyebrow">Te recomendamos</span>
+          <h3 id="rTitle">Cachorros</h3>
+          <p id="rText">—</p>
+          <div class="meta" id="rMeta" style="margin-bottom:22px"></div>
+          <div class="result__ctas">
+            <a href="#reservar" class="btn" id="rCta">Reservar evaluación <svg><use href="#arrow"/></svg></a>
+            <button class="btn btn--line" id="qRestart">Repetir test</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery" id="instalaciones">
+  <div class="wrap">
+    <div class="head head--row">
+      <div>
+        <span class="eyebrow rv">Instalaciones</span>
+        <h2 class="h2 rv" style="--d:.08s">1,800 m² pensados <em>a su altura.</em></h2>
+      </div>
+      <p class="lead rv" style="--d:.16s">Pista de agility con pasto sintético, áreas de sombra, suites de descanso climatizadas y zona de socialización por tamaños.</p>
+    </div>
+    <div class="grid-g" id="gallery">
+      <figure class="g-item tall rv" data-full="https://images.unsplash.com/photo-1539692443065-f8a9c4af6b5b?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1539692443065-f8a9c4af6b5b?w=700&q=80&auto=format&fit=crop" alt="Perro saliendo de un túnel de agility" loading="lazy"><figcaption>Túneles de agility<i><svg><use href="#plus"/></svg></i></figcaption></figure>
+      <figure class="g-item rv" style="--d:.06s" data-full="https://images.unsplash.com/photo-1597854600485-0a9c28d2a762?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1597854600485-0a9c28d2a762?w=700&q=80&auto=format&fit=crop" alt="Perro sobre una barra de entrenamiento amarilla y azul" loading="lazy"><figcaption>Circuito de equilibrio<i><svg><use href="#plus"/></svg></i></figcaption></figure>
+      <figure class="g-item rv" style="--d:.12s" data-full="https://images.unsplash.com/photo-1631516378357-f87aa5d25769?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1631516378357-f87aa5d25769?w=700&q=80&auto=format&fit=crop" alt="Perro saltando una valla amarilla" loading="lazy"><figcaption>Saltos y vallas<i><svg><use href="#plus"/></svg></i></figcaption></figure>
+      <figure class="g-item wide rv" data-full="https://images.unsplash.com/photo-1494947665470-20322015e3a8?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1494947665470-20322015e3a8?w=1100&q=80&auto=format&fit=crop" alt="Cuatro perros juntos en el área verde" loading="lazy"><figcaption>Zona de socialización<i><svg><use href="#plus"/></svg></i></figcaption></figure>
+      <figure class="g-item rv" style="--d:.06s" data-full="https://images.unsplash.com/photo-1601758123927-4f7acc7da589?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1601758123927-4f7acc7da589?w=700&q=80&auto=format&fit=crop" alt="Perro descansando en una cama blanca" loading="lazy"><figcaption>Suites de descanso<i><svg><use href="#plus"/></svg></i></figcaption></figure>
+      <figure class="g-item tall rv" style="--d:.12s" data-full="https://images.unsplash.com/photo-1514373941175-0a141072bbc8?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1514373941175-0a141072bbc8?w=700&q=80&auto=format&fit=crop" alt="Perro saltando sobre el pasto" loading="lazy"><figcaption>Jardín de juego libre<i><svg><use href="#plus"/></svg></i></figcaption></figure>
+      <figure class="g-item rv" data-full="https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=700&q=80&auto=format&fit=crop" alt="Juguete de goma rojo para perro sobre fondo turquesa" loading="lazy"><figcaption>Enriquecimiento<i><svg><use href="#plus"/></svg></i></figcaption></figure>
+      <figure class="g-item wide rv" style="--d:.06s" data-full="https://images.unsplash.com/photo-1625218587801-010e15d4a355?w=1800&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1625218587801-010e15d4a355?w=1100&q=80&auto=format&fit=crop" alt="Perro sobre un aro de entrenamiento azul" loading="lazy"><figcaption>Aros y obstáculos<i><svg><use href="#plus"/></svg></i></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testi" id="testimonios">
+  <div class="wrap">
+    <div class="head head--row">
+      <div>
+        <span class="eyebrow rv">Familias Huella</span>
+        <h2 class="h2 rv" style="--d:.08s">Lo cuentan <em>mejor</em> ellos.</h2>
+        <div class="rating-strip rv" style="--d:.16s"><strong>4.9</strong><span>de 5 · más de 620 reseñas verificadas</span></div>
+      </div>
+      <div class="t-arrows rv" style="--d:.2s">
+        <button class="circle" id="tPrev" aria-label="Testimonio anterior"><svg><use href="#chev-l"/></svg></button>
+        <button class="circle" id="tNext" aria-label="Testimonio siguiente"><svg><use href="#chev-r"/></svg></button>
+      </div>
+    </div>
+    <div class="t-track rv" id="tTrack">
+      <article class="t-card">
+        <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <blockquote>“Rocco jalaba tanto la correa que ya no lo sacábamos. En ocho semanas pasea a mi lado por Coyoacán como si nada.”</blockquote>
+        <div class="t-who"><img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=200&q=80&auto=format&fit=crop" alt="Rocco"><div><strong>Mariana y Rocco</strong><span>Obediencia básica</span></div></div>
+      </article>
+      <article class="t-card">
+        <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <blockquote>“Luna reaccionaba ante cualquier perro. El plan de conducta fue clarísimo y hoy convive en el parque sin estrés.”</blockquote>
+        <div class="t-who"><img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=200&q=80&auto=format&fit=crop" alt="Luna"><div><strong>Andrés y Luna</strong><span>Modificación de conducta</span></div></div>
+      </article>
+      <article class="t-card">
+        <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <blockquote>“El grupo de cachorros nos salvó: dejó de morder las manos y aprendió a ir al baño en su lugar. Los videos de práctica son oro.”</blockquote>
+        <div class="t-who"><img src="https://images.unsplash.com/photo-1598875184988-5e67b1a874b8?w=200&q=80&auto=format&fit=crop" alt="Miel"><div><strong>Sofía y Miel</strong><span>Cachorros</span></div></div>
+      </article>
+      <article class="t-card">
+        <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <blockquote>“Viajo cada mes y dejo a Kira en hospedaje. Me mandan fotos diarias y regresa más tranquila que como se fue.”</blockquote>
+        <div class="t-who"><img src="https://images.unsplash.com/photo-1604165094771-7af34f7fd4cd?w=200&q=80&auto=format&fit=crop" alt="Kira"><div><strong>Daniel y Kira</strong><span>Hospedaje</span></div></div>
+      </article>
+      <article class="t-card">
+        <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <blockquote>“Hicimos avanzada y ahora Toby responde sin correa en el Bosque de Tlalpan. Entrenadores pacientes y muy profesionales.”</blockquote>
+        <div class="t-who"><img src="https://images.unsplash.com/photo-1595876171225-463c72774783?w=200&q=80&auto=format&fit=crop" alt="Toby"><div><strong>Regina y Toby</strong><span>Obediencia avanzada</span></div></div>
+      </article>
+    </div>
+    <div class="t-ctrl"><div class="dots" id="tDots" role="tablist" aria-label="Testimonios"></div></div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="section blog" id="consejos">
+  <div class="wrap">
+    <div class="head head--row">
+      <div>
+        <span class="eyebrow rv">Blog</span>
+        <h2 class="h2 rv" style="--d:.08s">Consejos de conducta <em>canina.</em></h2>
+      </div>
+      <a href="#consejos" class="more rv" style="--d:.16s">Ver todos los artículos <svg><use href="#arrow"/></svg></a>
+    </div>
+    <div class="posts">
+      <a href="#consejos" class="post rv">
+        <div class="post__media"><img src="https://images.unsplash.com/photo-1562263690-f1308e103a88?w=900&q=80&auto=format&fit=crop" alt="Beagle caminando sobre el pasto" loading="lazy"><span class="post__cat">Paseo</span></div>
+        <div class="post__meta">5 min de lectura <i></i> Obediencia</div>
+        <h3><span>Cómo lograr que tu perro deje de jalar la correa en 7 días</span></h3>
+        <p>La técnica del “árbol” y por qué el arnés correcto cambia todo.</p>
+        <span class="more">Leer artículo <svg><use href="#arrow"/></svg></span>
+      </a>
+      <a href="#consejos" class="post rv" style="--d:.08s">
+        <div class="post__media"><img src="https://images.unsplash.com/photo-1589924749359-9697080c3577?w=900&q=80&auto=format&fit=crop" alt="Perro recostado en el piso de casa" loading="lazy"><span class="post__cat">Ansiedad</span></div>
+        <div class="post__meta">7 min de lectura <i></i> Conducta</div>
+        <h3><span>Ansiedad por separación: señales tempranas y qué hacer</span></h3>
+        <p>Rutinas de salida, juguetes de enriquecimiento y cuándo pedir ayuda profesional.</p>
+        <span class="more">Leer artículo <svg><use href="#arrow"/></svg></span>
+      </a>
+      <a href="#consejos" class="post rv" style="--d:.16s">
+        <div class="post__media"><img src="https://images.unsplash.com/photo-1552995557-265a81653db9?w=900&q=80&auto=format&fit=crop" alt="Perro mordiendo una pelota de goma" loading="lazy"><span class="post__cat">Juego</span></div>
+        <div class="post__meta">4 min de lectura <i></i> Enriquecimiento</div>
+        <h3><span>5 juegos de olfato para cansar su mente en departamento</span></h3>
+        <p>Diez minutos de olfato equivalen a una caminata larga. Ideas con lo que tienes en casa.</p>
+        <span class="more">Leer artículo <svg><use href="#arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section booking" id="reservar">
+  <div class="wrap book__grid">
+    <div class="book__head">
+      <span class="eyebrow rv" style="color:var(--honey)">Reserva</span>
+      <h2 class="h2 rv" style="--d:.08s">Agenda su <em>evaluación</em> inicial.</h2>
+      <p class="lead rv" style="--d:.16s">45 minutos en nuestras instalaciones con un entrenador certificado. Si contratas un programa, la evaluación se descuenta del total.</p>
+    </div>
+      <div class="info">
+        <div class="map rv rv-img">
+          <iframe title="Mapa de ubicación en Coyoacán, Ciudad de México" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-99.1850%2C19.3380%2C-99.1430%2C19.3640&amp;layer=mapnik&amp;marker=19.3500%2C-99.1625"></iframe>
+          <div class="map__pin"><i><svg><use href="#pin"/></svg></i><div>Huella Escuela Canina<span>Coyoacán, Ciudad de México</span></div></div>
+        </div>
+        <div class="hours rv">
+          <div><small>Lunes a viernes</small><p>7:00 – 20:00<br>Clases y guardería</p></div>
+          <div><small>Fin de semana</small><p>8:00 – 15:00<br>Grupos y evaluaciones</p></div>
+        </div>
+        <div class="social rv" aria-label="Redes sociales">
+          <a href="#" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg><use href="#fb"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg><use href="#tt"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg><use href="#yt"/></svg></a>
+        </div>
+      </div>
+
+    <form class="form rv" id="bookForm" novalidate>
+      <h3>Solicitud de evaluación</h3>
+      <p class="note">Te confirmamos fecha y horario en menos de 24 horas.</p>
+      <div class="row">
+        <div class="field"><label for="fName">Tu nombre</label><input id="fName" name="nombre" autocomplete="name" placeholder="Nombre y apellido" required><span class="err">Escribe tu nombre.</span></div>
+        <div class="field"><label for="fDog">Nombre de tu perro</label><input id="fDog" name="perro" placeholder="Ej. Canela" required><span class="err">¿Cómo se llama?</span></div>
+      </div>
+      <div class="field">
+        <label id="sizeLbl">Tamaño</label>
+        <div class="seg" role="radiogroup" aria-labelledby="sizeLbl">
+          <input type="radio" name="size" id="s1" value="chico"><label for="s1">Chico</label>
+          <input type="radio" name="size" id="s2" value="mediano" checked><label for="s2">Mediano</label>
+          <input type="radio" name="size" id="s3" value="grande"><label for="s3">Grande</label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="fProg">Programa de interés</label>
+          <select id="fProg" name="programa" required>
+            <option value="">Selecciona una opción</option>
+            <option>Cachorros</option><option>Obediencia básica</option><option>Obediencia avanzada</option><option>Modificación de conducta</option><option>Guardería y hospedaje</option><option>Aún no lo sé</option>
+          </select><span class="err">Elige un programa.</span></div>
+        <div class="field"><label for="fDate">Fecha preferida</label><input id="fDate" name="fecha" type="date" required><span class="err">Elige una fecha.</span></div>
+      </div>
+      <div class="field"><label for="fMsg">Cuéntanos de tu perro <span style="font-weight:500;color:var(--muted)">(opcional)</span></label><textarea id="fMsg" name="mensaje" placeholder="Edad, raza, qué te gustaría mejorar…"></textarea></div>
+      <label class="consent"><input type="checkbox" id="fOk" required> Acepto el aviso de privacidad y que me contacten para confirmar la cita.</label>
+      <button class="btn btn--dark btn--block" type="submit">Enviar solicitud <svg><use href="#arrow"/></svg></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__big" aria-hidden="true">Huella<em>.</em></p>
+    <div class="f-grid">
+      <div class="f-col f-about">
+        <a href="#inicio" class="logo"><span class="logo__mark"><svg><use href="#paw"/></svg></span><span class="logo__txt"><span class="logo__name">Huella</span><span class="logo__sub">Escuela canina</span></span></a>
+        <p>Escuela de adiestramiento canino con refuerzo positivo en Ciudad de México. Educamos perros y acompañamos familias.</p>
+        <form class="newsletter" id="newsForm" novalidate><label for="nl" class="sr-only">Recibe consejos mensuales</label><input id="nl" type="text" placeholder="Recibe un consejo al mes"><button type="submit">Suscribirme</button></form>
+      </div>
+      <div class="f-col"><h4>Programas</h4><ul><li><a href="#p-cachorros">Cachorros</a></li><li><a href="#p-basica">Obediencia básica</a></li><li><a href="#p-avanzada">Obediencia avanzada</a></li><li><a href="#p-conducta">Conducta</a></li><li><a href="#p-guarderia">Guardería</a></li></ul></div>
+      <div class="f-col"><h4>Escuela</h4><ul><li><a href="#metodo">Método</a></li><li><a href="#instalaciones">Instalaciones</a></li><li><a href="#testimonios">Testimonios</a></li><li><a href="#consejos">Blog</a></li></ul></div>
+      <div class="f-col"><h4>Visítanos</h4><ul><li>Coyoacán, CDMX</li><li>Lun–Vie 7:00–20:00</li><li>Sáb–Dom 8:00–15:00</li><li><a href="#reservar">Agendar evaluación</a></li></ul></div>
+    </div>
+    <div class="f-bottom"><span>© 2026 Huella Escuela Canina. Sitio de muestra con fines demostrativos.</span><span>Hecho con cariño para perros chilangos.</span></div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Galería de instalaciones">
+  <span class="lb-count" id="lbCount">1 / 8</span>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Cerrar"><svg><use href="#x"/></svg></button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Anterior"><svg><use href="#chev-l"/></svg></button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Siguiente"><svg><use href="#chev-r"/></svg></button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
+  <div><strong id="toastT">¡Solicitud recibida!</strong><span id="toastM">Te confirmaremos tu evaluación en menos de 24 horas.</span></div>
+  <button class="toast__close" id="toastX" aria-label="Cerrar aviso">×</button>
+</div>
+
+<!-- Mobile sticky CTA -->
+<div class="m-cta" id="mCta"><p><b>Evaluación inicial</b>45 min · se descuenta del programa</p><a href="#reservar" class="btn">Reservar</a></div>
+
+<script>
+(()=>{
+  const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Nav shrink + mobile CTA */
+  const nav=$('#nav'), mCta=$('#mCta'), booking=$('#reservar');
+  const onScroll=()=>{
+    const y=scrollY;
+    nav.classList.toggle('is-scrolled',y>40);
+    const b=booking.getBoundingClientRect();
+    mCta.classList.toggle('is-show',y>innerHeight*.8 && !(b.top<innerHeight && b.bottom>0));
+  };
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* Mobile menu */
+  const burger=$('#burger'), mm=$('#mmenu');
+  const setMenu=open=>{document.body.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');mm.setAttribute('aria-hidden',!open);document.body.style.overflow=open?'hidden':''};
+  burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+  $$('a',mm).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+  /* Reveal */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  $$('.rv,.step').forEach(el=>reduce?el.classList.add('is-in'):io.observe(el));
+
+  /* Counters */
+  const fmt=n=>n.toLocaleString('es-MX');
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count;cio.unobserve(el);if(reduce)return;const t0=performance.now(),d=1600;const tick=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=fmt(v);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.5});
+  $$('[data-count]').forEach(el=>cio.observe(el));
+
+  /* Program filters */
+  $$('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+    $$('.chip').forEach(c=>{c.classList.remove('is-active');c.setAttribute('aria-selected','false')});
+    ch.classList.add('is-active');ch.setAttribute('aria-selected','true');
+    const f=ch.dataset.filter;
+    $$('.card').forEach(c=>{const show=f==='all'||c.dataset.cat===f;c.classList.toggle('is-hidden',!show);if(show){c.classList.add('is-in')}});
+  }));
+
+  /* Pre-fill program from cards */
+  const prog=$('#fProg');
+  $$('[data-program]').forEach(a=>a.addEventListener('click',()=>{prog.value=a.dataset.program}));
+
+  /* QUIZ */
+  const U=id=>`https://images.unsplash.com/photo-${id}?w=900&q=80&auto=format&fit=crop`;
+  const PROGRAMS={
+    cachorros:{t:'Cachorros',p:'Está en la etapa perfecta para aprender. En 6 semanas trabajamos socialización, mordida suave y rutinas de casa para que crezca seguro y equilibrado.',m:['6 semanas','Grupo de 6','Desde $3,200 MXN'],img:'1600804340584-c7db2eacf0bf'},
+    basica:{t:'Obediencia básica',p:'Comandos confiables y paseos sin tirones. Ideal para que la convivencia diaria sea fácil, en casa y en la calle.',m:['8 semanas','2 sesiones/sem','Desde $4,500 MXN'],img:'1531531534025-0b78da954d21'},
+    avanzada:{t:'Obediencia avanzada',p:'Control a distancia, trabajo sin correa e introducción a agility. Para perros que ya dominan lo básico y quieren un nuevo reto.',m:['10 semanas','Grupo de 4','Desde $5,900 MXN'],img:'1546815708-410983510897'},
+    conducta:{t:'Modificación de conducta',p:'Lo que describes merece un plan individual. Nuestra etóloga evalúa el origen de la conducta y diseña sesiones a domicilio con seguimiento semanal.',m:['12 semanas','1 a 1','Desde $6,800 MXN'],img:'1683444066011-bb456c79d79d'},
+    guarderia:{t:'Guardería con entrenamiento',p:'Mientras trabajas o viajas, tu perro juega supervisado y repasa sus comandos cada día. Llega a casa cansado y más educado.',m:['Lun a Dom','Reporte diario','Desde $380 MXN/día'],img:'1581888227599-779811939961'}
+  };
+  const qs=$$('.q'), bar=$('#qBar'), count=$('#qCount'), back=$('#qBack'), res=$('#qResult');
+  let step=0, ans=[];
+  const show=i=>{qs.forEach((q,k)=>q.classList.toggle('is-active',k===i));res.classList.remove('is-active');count.textContent=`Pregunta ${i+1} de ${qs.length}`;bar.style.width=(i/qs.length*100)+'%';back.classList.toggle('is-visible',i>0);$$('.opt',qs[i]).forEach(o=>o.classList.remove('is-picked'))};
+  const decide=()=>{
+    const [age,issue,time]=ans;
+    if(issue==='conducta')return'conducta';
+    if(time==='poco'||time==='viaje')return'guarderia';
+    if(age==='cachorro')return'cachorros';
+    if(issue==='avanzado')return'avanzada';
+    return'basica';
+  };
+  const finish=()=>{
+    const r=PROGRAMS[decide()];
+    qs.forEach(q=>q.classList.remove('is-active'));
+    $('#rTitle').textContent=r.t;$('#rText').textContent=r.p;
+    const img=$('#rImg');img.src=U(r.img);img.alt=r.t;
+    $('#rMeta').innerHTML=r.m.map(x=>`<span>${x}</span>`).join('');
+    $('#rCta').onclick=()=>{prog.value=r.t.startsWith('Guardería')?'Guardería y hospedaje':r.t};
+    res.classList.add('is-active');bar.style.width='100%';count.textContent='Resultado';back.classList.add('is-visible');
+  };
+  qs.forEach((q,i)=>$$('.opt',q).forEach(o=>o.addEventListener('click',()=>{
+    o.classList.add('is-picked');ans[i]=o.dataset.v;
+    setTimeout(()=>{if(i<qs.length-1){step=i+1;show(step)}else{step=qs.length;finish()}},260);
+  })));
+  back.addEventListener('click',()=>{step=Math.max(0,step-1);show(step)});
+  $('#qRestart').addEventListener('click',()=>{ans=[];step=0;show(0)});
+
+  /* LIGHTBOX */
+  const items=$$('#gallery .g-item'), lb=$('#lb'), lbImg=$('#lbImg'), lbCap=$('#lbCap'), lbCount=$('#lbCount');
+  let cur=0, lastFocus=null;
+  const openLb=i=>{cur=(i+items.length)%items.length;const it=items[cur];lbImg.style.opacity=0;lbImg.onload=()=>lbImg.style.opacity=1;lbImg.src=it.dataset.full;lbImg.alt=$('img',it).alt;lbCap.textContent=$('figcaption',it).textContent.trim();lbCount.textContent=`${cur+1} / ${items.length}`;if(!lb.classList.contains('is-open')){lastFocus=document.activeElement;lb.classList.add('is-open');document.body.style.overflow='hidden';$('#lbClose').focus()}};
+  const closeLb=()=>{lb.classList.remove('is-open');document.body.style.overflow='';lastFocus&&lastFocus.focus()};
+  items.forEach((it,i)=>{it.tabIndex=0;it.setAttribute('role','button');it.addEventListener('click',()=>openLb(i));it.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i)}})});
+  $('#lbClose').onclick=closeLb;$('#lbPrev').onclick=()=>openLb(cur-1);$('#lbNext').onclick=()=>openLb(cur+1);
+  lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+  addEventListener('keydown',e=>{if(!lb.classList.contains('is-open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')openLb(cur+1);if(e.key==='ArrowLeft')openLb(cur-1)});
+  let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)openLb(cur+(dx<0?1:-1))});
+
+  /* TESTIMONIALS carousel */
+  const track=$('#tTrack'), cards=$$('.t-card',track), dots=$('#tDots');
+  cards.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`Ir al testimonio ${i+1}`);b.addEventListener('click',()=>go(i));dots.appendChild(b)});
+  const go=i=>{i=(i+cards.length)%cards.length;track.scrollTo({left:cards[i].offsetLeft-track.offsetLeft-parseFloat(getComputedStyle(track).paddingLeft)+ (track.scrollLeft*0),behavior:reduce?'auto':'smooth'})};
+  const curIdx=()=>{let best=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.getBoundingClientRect().left-track.getBoundingClientRect().left-parseFloat(getComputedStyle(track).paddingLeft));if(d<bd){bd=d;best=i}});return best};
+  const sync=()=>{const k=curIdx();$$('button',dots).forEach((d,i)=>d.classList.toggle('is-active',i===k))};
+  track.addEventListener('scroll',()=>{clearTimeout(track._t);track._t=setTimeout(sync,60)},{passive:true});sync();
+  const atEnd=()=>track.scrollLeft+track.clientWidth>=track.scrollWidth-8;
+  $('#tNext').onclick=()=>atEnd()?go(0):go(curIdx()+1);
+  $('#tPrev').onclick=()=>go(curIdx()-1);
+  let auto=setInterval(()=>{if(!document.hidden&&!reduce)atEnd()?go(0):go(curIdx()+1)},6000);
+  ['pointerdown','mouseenter','focusin'].forEach(ev=>track.addEventListener(ev,()=>clearInterval(auto)));
+
+  /* TOAST */
+  const toast=$('#toast');let tt;
+  const showToast=(t,m)=>{$('#toastT').textContent=t;$('#toastM').textContent=m;toast.classList.add('is-show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('is-show'),5200)};
+  $('#toastX').onclick=()=>toast.classList.remove('is-show');
+
+  /* FORM (sin envío real) */
+  const form=$('#bookForm'), date=$('#fDate');
+  const tmr=new Date(Date.now()+864e5);date.min=tmr.toISOString().slice(0,10);
+  form.addEventListener('submit',e=>{
+    e.preventDefault();let ok=true;
+    ['fName','fDog','fProg','fDate'].forEach(id=>{const el=$('#'+id),f=el.closest('.field'),bad=!el.value.trim();f.classList.toggle('is-error',bad);if(bad&&ok){el.focus();ok=false}});
+    if(ok&&!$('#fOk').checked){ok=false;showToast('Falta un paso','Acepta el aviso de privacidad para continuar.');return}
+    if(!ok)return;
+    const dog=$('#fDog').value.trim();
+    showToast(`¡Listo! Ya apartamos un lugar para ${dog}.`,'Te confirmaremos fecha y horario de la evaluación en menos de 24 horas.');
+    form.reset();
+  });
+  $$('input,select',form).forEach(el=>el.addEventListener('input',()=>el.closest('.field')?.classList.remove('is-error')));
+  $('#newsForm').addEventListener('submit',e=>{e.preventDefault();const i=$('#nl');showToast('¡Gracias por suscribirte!','Cada mes recibirás un consejo de conducta canina.');i.value=''});
+})();
+</script>
+</body>
+</html>
