@@ -32,7 +32,7 @@ svg{flex:none}
 .brand{padding:28px 26px 22px;border-bottom:1px solid rgba(201,171,110,.18)}
 .brand .lg{font:500 27px/1 var(--serif);letter-spacing:.005em;color:var(--ivory)}
 .brand .sc{display:block;font:400 26px/1 var(--script);color:var(--gold-l);margin-top:6px}
-.nav{flex:1;overflow-y:auto;padding:14px 14px 10px;scrollbar-width:none}
+.nav{flex:1;min-height:0;overflow-y:auto;padding:14px 14px 10px;scrollbar-width:none}
 .grp{font:700 9.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(233,223,200,.45);padding:16px 12px 8px}
 .ni{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;font:500 13.5px var(--sans);color:rgba(255,253,248,.74);transition:.25s var(--ease)}
 .ni svg{opacity:.8}
@@ -51,9 +51,11 @@ svg{flex:none}
 .bar i{display:block;height:100%;width:var(--v);border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transform-origin:left;animation:grow 1.4s var(--ease) both}
 @keyframes grow{from{transform:scaleX(0)}}
 
+@media (max-height:820px){.brand{padding:20px 26px 14px}.grp{padding:11px 12px 5px}.ni{padding:8px 12px}.wa-card{margin:8px 16px 12px;padding:12px 14px}.wa-card small{margin:2px 0 8px}}
 /* ===== Main ===== */
 .main{margin-left:var(--sb);min-height:100vh;display:flex;flex-direction:column}
 .top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;padding:18px 40px;background:rgba(255,253,248,.82);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 var(--line)}
+.top>div:first-child{min-width:0;flex:0 1 auto}.top .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top h1{font:500 30px/1.1 var(--serif);color:var(--navy);letter-spacing:-.005em}
 .top .sub{font:500 12px var(--sans);color:var(--mut);margin-top:2px}
 .top .sp{flex:1}
@@ -70,7 +72,7 @@ svg{flex:none}
 .btn-o{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
 .btn-o:hover{background:var(--navy);color:var(--ivory)}
 .btn-s{height:34px;padding:0 14px;font-size:10.5px}
-.btn-ok{background:var(--ok);color:#fff;box-shadow:0 10px 20px -10px rgba(47,158,107,.8)}
+.btn-ok{background:var(--navy);color:var(--ivory);box-shadow:0 10px 20px -10px rgba(15,23,43,.8)}.btn-ok svg{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--ok);color:#fff}
 .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold-l);font:600 15px var(--serif);box-shadow:0 0 0 2px var(--ivory),0 0 0 3.5px var(--gold-l)}
 .page{padding:32px 40px 60px;flex:1}
 .view{display:none;animation:vin .6s var(--ease)}
@@ -132,7 +134,8 @@ svg{flex:none}
 .dt b{font:600 22px/1 var(--serif);color:var(--gold-l)}.dt small{font:700 9px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.8}
 .up .n{font:600 13.5px var(--sans);color:var(--navy)}
 .up .m{font-size:12px;color:var(--mut)}
-.up .pr{margin-left:auto;width:120px}
+.up .mid{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:12px;color:var(--mut)}.up .mid b{display:block;font:600 18px/1 var(--serif);color:var(--navy)}.up .mid .th{width:34px;height:44px;border-radius:7px;background:center/cover;box-shadow:0 8px 16px -8px rgba(27,19,16,.5)}
+.up .pr{margin-left:28px;width:120px}
 .up .pr small{display:flex;justify-content:space-between;font:600 11px var(--sans);color:var(--mut);margin-bottom:5px}
 .pbar{height:6px;border-radius:9px;background:var(--sand);overflow:hidden}
 .pbar i{display:block;height:100%;width:var(--v);border-radius:9px;background:linear-gradient(90deg,var(--ok),#5cc493);transform-origin:left;animation:grow 1.4s var(--ease) both}
@@ -194,6 +197,9 @@ svg{flex:none}
 .gl:first-child{border-top:0}
 .gl .n{flex:1;font:500 13.5px var(--sans)}
 .gl .n small{display:block;font-size:11.5px;color:var(--mut)}
+.rcpt{position:relative;padding:22px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}.rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;background:radial-gradient(circle at 8px 10px,var(--ivory) 6px,transparent 6.5px) 0 0/16px 10px}.rcpt .big{font:600 40px/1 var(--serif);color:var(--navy);margin:6px 0 14px}.steps3{display:flex;gap:0;margin-top:18px}.steps3 div{flex:1;text-align:center;font:600 10.5px var(--sans);color:var(--mut);position:relative;padding-top:24px}.steps3 div::before{content:"";position:absolute;top:4px;left:50%;translate:-50% 0;width:14px;height:14px;border-radius:50%;background:var(--sand);box-shadow:inset 0 0 0 2px var(--line)}.steps3 div.ok::before{background:var(--ok);box-shadow:none}.steps3 div.ok{color:var(--navy)}.steps3 div+div::after{content:"";position:absolute;top:10px;right:50%;width:100%;height:2px;background:var(--line);z-index:-1}
+.dh .hnd{display:none;width:44px;height:5px;border-radius:9px;background:rgba(255,253,248,.3);margin:-14px auto 14px}
+@keyframes popin{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}}
 .df{display:flex;gap:8px;padding:16px 24px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
 .df .btn{flex:1}
 
@@ -231,7 +237,7 @@ svg{flex:none}
 .mode .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--sand);color:var(--gold-d)}
 .mode.on .ic{background:rgba(201,171,110,.2);color:var(--gold-l)}
 .gauge{display:flex;flex-direction:column;align-items:center}
-.gauge b{font:600 30px var(--serif);color:var(--navy);margin-top:-46px}
+.gauge b{font:600 30px var(--serif);color:var(--navy);margin-top:8px;line-height:1}
 .gauge small{font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .hs{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-size:13px}
 .hs:first-child{border-top:0}
@@ -254,8 +260,8 @@ textarea.inp{height:96px;padding:14px 16px;resize:none}
 /* Audit timeline */
 .tl{position:relative;padding-left:30px}
 .tl::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold-l),var(--line))}
-.te{position:relative;padding:0 0 22px}
-.te::before{content:"";position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--gold-l)}
+.te{position:relative;padding:0 0 22px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center}.te .ini{width:38px;height:38px;grid-row:span 2}.te .ev{font:600 12px var(--sans);padding:6px 12px;border-radius:99px;background:var(--sand);color:var(--gold-d);white-space:nowrap}
+.te::before{content:"";position:absolute;left:-25px;top:13px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--gold-l)}
 .te.k::before{background:var(--gold-l)}
 .te .h{font-size:11.5px;color:var(--mut)}
 .te p{font-size:13.5px;margin-top:2px}.te p b{color:var(--navy);font-weight:600}
@@ -316,7 +322,15 @@ textarea.inp{height:96px;padding:14px 16px;resize:none}
  .kpi .ic{width:36px;height:36px}
  .hello{flex-direction:column;align-items:flex-start;gap:10px}
  .hello h2{font-size:28px}
- .att{flex-wrap:wrap}.att .amt{margin-left:60px;font-size:22px}
+ .att{flex-wrap:wrap}.att>div:nth-child(2){flex:1 1 calc(100% - 60px)!important}.att .amt{order:2;flex-basis:100%;margin:0 0 0 60px;font-size:22px}
+ .chart text{font-size:17px}
+ .kp{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px 8px}.kp>.card{flex:0 0 72%;scroll-snap-align:start}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px;max-width:calc(100% + 32px)}.chip{flex:none}
+ .tb{flex-wrap:wrap}.tb .btn{width:100%}
+ .df .btn-o{flex:0 0 46px;padding:0}.df .btn-o span{display:none}
+ .dh .hnd{display:block}
+ .up .mid{display:none}
+ .te{grid-template-columns:auto 1fr!important}.te .ev{grid-column:2;justify-self:start}
  .up .pr{width:90px}
  .tscroll{margin:0 -18px;padding:0 18px}
  .tbl.rsp thead{display:none}
@@ -371,7 +385,7 @@ textarea.inp{height:96px;padding:14px 16px;resize:none}
  <header class="top">
   <div><h1 id="ttl">Hoy</h1><div class="sub" id="tsub">Miércoles 2 de diciembre</div></div>
   <div class="sp"></div>
-  <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="Buscar evento, cliente o teléfono"><kbd>⌘K</kbd></label>
+  <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="Buscar evento o cliente"><kbd>⌘K</kbd></label>
   <button class="btn btn-o" data-act="sim"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Simulador WhatsApp</button>
   <button class="btn btn-g" data-act="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Revisar ahora</button>
   <div class="av">A</div>
@@ -427,7 +441,7 @@ const EV=[
  {id:1,n:'Daniel & Sofía',t:'Boda · Jupá',plan:'Completo',org:'Daniel Cohen',tel:'55 •••• 4821',f:'13 dic',d:'13',m:'DIC',left:11,inv:180,conf:132,no:9,st:'ENVIADO',fondo:19,lang:'ES'},
  {id:2,n:'Isaac & Rebeca',t:'Boda · Jupá',plan:'Completo',org:'Rebeca Mizrahi',tel:'55 •••• 1937',f:'20 dic',d:'20',m:'DIC',left:18,inv:240,conf:96,no:14,st:'ENVIADO',fondo:47,lang:'ES · עב'},
  {id:3,n:'Moisés & Ester',t:'Boda · Jupá',plan:'Básico',org:'Ester Harari',tel:'55 •••• 7310',f:'10 ene',d:'10',m:'ENE',left:39,inv:320,conf:118,no:21,st:'ENVIADO',fondo:38,lang:'ES'},
- {id:4,n:'Jaime & Raquel',t:'Boda · Jupá',plan:'Completo',org:'Jaime Btesh',tel:'55 •••• 5562',f:'24 ene',d:'24',m:'ENE',left:53,inv:273,conf:89,no:6,st:'ENVIADO',fondo:22,lang:'עב'},
+ {id:4,n:'Jaime & Raquel',t:'Boda · Jupá',plan:'Completo',org:'Jaime Btesh',tel:'55 •••• 5562',f:'24 ene',d:'24',m:'ENE',left:53,inv:273,conf:0,no:0,st:'PREPARANDO',fondo:22,lang:'עב'},
  {id:5,n:'Alberto & Linda',t:'Boda · Jupá',plan:'—',org:'Linda Sacal',tel:'55 •••• 0284',f:'7 feb',d:'7',m:'FEB',left:67,inv:0,conf:0,no:0,st:'PREPARANDO',fondo:33,lang:'ES'},
  {id:6,n:'Familia Dabbah',t:'Bar Mitzvá',plan:'Recuerdos',org:'Rafael Dabbah',tel:'55 •••• 6619',f:'14 feb',d:'14',m:'FEB',left:74,inv:0,conf:0,no:0,st:'POR PAGAR',fondo:50,lang:'ES'}
 ];
@@ -439,16 +453,19 @@ const PAY=[
  {f:'19 nov · 13:44',c:'Ester Harari',e:'Moisés & Ester',p:'Básico',a:4500,ref:'SJ4410',via:'SPEI · Santander',st:'APROBADO'},
  {f:'12 nov · 10:20',c:'Linda Sacal',e:'Alberto & Linda',p:'—',a:0,ref:'—',via:'—',st:'BORRADOR'}
 ];
+const TY={rsvp_reply:'Confirmación',button:'Respuesta',faq:'Pregunta',text:'Texto',invitation:'Invitación',reminder:'Recordatorio'};
 const MSG=[
  {h:'1:08',o:1,tel:'55 •••• 3318',who:'Miriam M.',ty:'rsvp_reply',tx:'¡Listo, Miriam! Ya quedó tu confirmación. ¡Nos vemos ahí! 📍 Salón Jardín Real',st:'LEÍDO'},
  {h:'1:08',o:0,tel:'55 •••• 3318',who:'Miriam M.',ty:'button',tx:'🕯️ A todo',st:'RECIBIDO'},
- {h:'11:20',o:1,tel:'55 •••• 9042',who:'Tía Ruthy H.',ty:'faq',tx:'Aquí puedes ver y subir las fotos de la boda 📸',st:'LEÍDO'},
- {h:'11:20',o:0,tel:'55 •••• 9042',who:'Tía Ruthy H.',ty:'text',tx:'¿Dónde subo las fotos?',st:'RECIBIDO'},
- {h:'10:50',o:1,tel:'55 •••• 2275',who:'Miriam S.',ty:'rsvp_reply',tx:'¡Perfecto! Anotamos 2 personas para la jupá y la cena.',st:'ENTREGADO'},
- {h:'9:23',o:1,tel:'55 •••• 6601',who:'Eduardo F.',ty:'invitation',tx:'Shalom, Eduardo. Daniel & Sofía tienen el honor de invitarte…',st:'FALLIDO'},
- {h:'9:21',o:1,tel:'55 •••• 1180',who:'Sara L.',ty:'reminder',tx:'Te recordamos que faltan 3 días para la boda de Isaac & Rebeca ✨',st:'LEÍDO'}
+ {h:'23:20',o:1,tel:'55 •••• 9042',who:'Tía Ruthy H.',ty:'faq',tx:'Aquí puedes ver y subir las fotos de la boda 📸',st:'LEÍDO'},
+ {h:'23:20',o:0,tel:'55 •••• 9042',who:'Tía Ruthy H.',ty:'text',tx:'¿Dónde subo las fotos?',st:'RECIBIDO'},
+ {h:'22:50',o:1,tel:'55 •••• 2275',who:'Miriam S.',ty:'rsvp_reply',tx:'¡Perfecto! Anotamos 2 personas para la jupá y la cena.',st:'ENTREGADO'},
+ {h:'21:23',o:1,tel:'55 •••• 6601',who:'Eduardo F.',ty:'invitation',tx:'Shalom, Eduardo. Daniel & Sofía tienen el honor de invitarte…',st:'FALLIDO'},
+ {h:'21:22',o:1,tel:'55 •••• 7754',who:'Abraham K.',ty:'invitation',tx:'Shalom, Abraham. Isaac & Rebeca tienen el honor de invitarte…',st:'FALLIDO'},
+ {h:'21:22',o:1,tel:'55 •••• 3090',who:'Fortuna S.',ty:'invitation',tx:'Shalom, Fortuna. Moisés & Ester tienen el honor de invitarte…',st:'FALLIDO'},
+ {h:'21:21',o:1,tel:'55 •••• 1180',who:'Sara L.',ty:'reminder',tx:'Te recordamos que faltan 3 días para la boda de Isaac & Rebeca ✨',st:'LEÍDO'}
 ];
-const USR=[['Daniel Cohen','55 •••• 4821',1,'hace 2 h','4 nov'],['Rebeca Mizrahi','55 •••• 1937',1,'ayer','8 nov'],['Ester Harari','55 •••• 7310',1,'hace 3 días','12 nov'],['Jaime Btesh','55 •••• 5562',1,'hace 5 h','19 nov'],['Linda Sacal','55 •••• 0284',1,'hace 6 días','25 nov'],['Rafael Dabbah','55 •••• 6619',1,'hace 12 días','19 nov'],['Equipo · soporte','55 •••• 0083',0,'hoy','1 nov']];
+const USR=[['Linda Sacal','55 •••• 0284',1,'hace 6 días','25 nov'],['Jaime Btesh','55 •••• 5562',1,'hace 5 h','19 nov'],['Rafael Dabbah','55 •••• 6619',1,'hace 12 días','19 nov'],['Ester Harari','55 •••• 7310',1,'hace 3 días','12 nov'],['Rebeca Mizrahi','55 •••• 1937',1,'ayer','8 nov'],['Daniel Cohen','55 •••• 4821',1,'hace 2 h','4 nov'],['Equipo · soporte','55 •••• 0083',0,'hoy','1 nov']];
 const stp=s=>({APROBADO:'p-ok',ENVIADO:'p-ok','POR CONFIRMAR':'p-w',PREPARANDO:'p-i','POR PAGAR':'p-w',BORRADOR:'p-n',LEÍDO:'p-ok',ENTREGADO:'p-i',RECIBIDO:'p-n',FALLIDO:'p-b'}[s]||'p-n');
 const inits=n=>n.split(/[ &]+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('');
 const pct=(a,b)=>b?Math.round(a/b*100):0;
@@ -458,17 +475,17 @@ const navHTML=(cls='')=>NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items
 document.getElementById('nav').innerHTML=navHTML();
 const BN=[['hoy','Hoy','hoy',2],['eventos','Eventos','eventos'],['pagos','Pagos','pagos',1],['mensajes','Mensajes','mensajes'],['mas','Más','mas']];
 document.getElementById('bnav').innerHTML=BN.map(([k,l,i,b])=>`<button data-${k==='mas'?'act="more"':'go="'+k+'"'}>${ic(i,20)}${l}${b?`<span class="bd">${b}</span>`:''}</button>`).join('');
-document.getElementById('sheet').innerHTML='<div class="hnd"></div>'+navHTML()+`<div class="acts2"><button class="btn btn-o btn-s" data-act="sim">Simulador</button><button class="btn btn-g btn-s" data-act="check">Revisar ahora</button></div>`;
+document.getElementById('sheet').innerHTML='<div class="hnd"></div>'+NAV.slice(1).map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([k,l,i])=>`<button class="ni" data-go="${k}">${ic(i)}<span>${l}</span></button>`).join('')).join('')+`<div class="acts2"><button class="btn btn-o btn-s" data-act="sim">Simulador</button><button class="btn btn-g btn-s" data-act="check">Revisar ahora</button></div>`;
 
 /* sparkline / charts */
 function spark(vals,c='#a8874a'){const w=110,h=42,mx=Math.max(...vals),mn=Math.min(...vals);const p=vals.map((v,i)=>[i*w/(vals.length-1),h-4-(v-mn)/(mx-mn||1)*(h-10)]);const d=p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');return `<svg class="spk" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="sg${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".3"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w} ${h} L0 ${h}Z" fill="url(#sg${c.slice(1)})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.6s .2s var(--ease) forwards"/></svg>`}
 function ring(v,size=56,c='#2f9e6b',track='#efe7d6'){const r=size/2-5,C=2*Math.PI*r;return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${track}" stroke-width="6"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/100)}" transform="rotate(-90 ${size/2} ${size/2})" style="transition:stroke-dashoffset 1.4s var(--ease)"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat" font-weight="700" font-size="${size/4.6}" fill="#16203a">${v}%</text></svg>`}
 const st=document.createElement('style');st.textContent='@keyframes dr{to{stroke-dashoffset:0}}';document.head.append(st);
-function bars(){const m=['Jul','Ago','Sep','Oct','Nov','Dic'],v=[0,0,1500,4500,15000,7500],mx=16000,W=560,H=220,bw=46;let g='';for(let i=0;i<=4;i++){const y=20+i*(H-50)/4;g+=`<line x1="40" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(125,95,40,.14)" stroke-dasharray="3 4"/><text x="32" y="${y+4}" text-anchor="end" font-size="10" font-family="Montserrat" fill="#6a6455">${Math.round((mx-mx*i/4)/1000)}k</text>`}
+function bars(){const m=['Jul','Ago','Sep','Oct','Nov','Dic'],v=[0,0,0,0,12000,7500],mx=14000,W=560,H=220,bw=46;let g='';for(let i=0;i<=4;i++){const y=20+i*(H-50)/4;g+=`<line x1="40" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(125,95,40,.14)" stroke-dasharray="3 4"/><text x="32" y="${y+4}" text-anchor="end" font-size="10" font-family="Montserrat" fill="#6a6455">${Math.round((mx-mx*i/4)/1000)}k</text>`}
  return `<svg class="chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ab6e"/><stop offset="1" stop-color="#a8874a"/></linearGradient><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24304f"/><stop offset="1" stop-color="#16203a"/></linearGradient></defs>${g}${v.map((x,i)=>{const h=Math.max(3,x/mx*(H-50)),X=70+i*((W-90)/6),Y=H-30-h;return `<rect x="${X}" y="${Y}" width="${bw}" height="${h}" rx="9" fill="url(#${i===5?'bg1':'bg2'})" style="transform-origin:${X}px ${H-30}px;animation:gy 1.2s ${i*.08}s var(--ease) both"/>${x?`<text x="${X+bw/2}" y="${Y-8}" text-anchor="middle" font-size="11" font-weight="700" font-family="Montserrat" fill="#16203a">${x>=1000?(x/1000)+'k':x}</text>`:''}<text x="${X+bw/2}" y="${H-10}" text-anchor="middle" font-size="11" font-family="Montserrat" fill="#6a6455">${m[i]}</text>`}).join('')}</svg>`}
 st.textContent+='@keyframes gy{from{transform:scaleY(0)}}';
-function donut(){const d=[['Enviado',4,'#16203a'],['Preparando',1,'#c9ab6e'],['Por pagar',1,'#e3cc96']],T=6,r=70,C=2*Math.PI*r;let off=0;return `<svg viewBox="0 0 200 200" width="180" height="180">${d.map(([n,v,c])=>{const l=C*v/T;const s=`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${c}" stroke-width="26" stroke-dasharray="${l-3} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;off+=l;return s}).join('')}<text x="100" y="96" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="40" fill="#16203a">6</text><text x="100" y="120" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="9" letter-spacing="2" fill="#6a6455">EVENTOS</text></svg><div class="legend" style="flex-direction:column;gap:8px">${d.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} · ${v}</span>`).join('')}</div>`}
-function line(){const v=[12,40,95,160,230,300,360,410,435],W=560,H=200,mx=500;const p=v.map((x,i)=>[40+i*(W-60)/(v.length-1),H-30-x/mx*(H-50)]);const d=p.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join(' ');return `<svg class="chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9e6b" stop-opacity=".25"/><stop offset="1" stop-color="#2f9e6b" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3].map(i=>`<line x1="40" x2="${W-20}" y1="${20+i*(H-50)/3}" y2="${20+i*(H-50)/3}" stroke="rgba(125,95,40,.14)" stroke-dasharray="3 4"/>`).join('')}<path d="${d} L${p[p.length-1][0]} ${H-30} L40 ${H-30}Z" fill="url(#lg1)"/><path d="${d}" fill="none" stroke="#2f9e6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.8s var(--ease) forwards"/>${p.map((q,i)=>i===p.length-1?`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="#fff" stroke="#2f9e6b" stroke-width="3"/><text x="${q[0]-10}" y="${q[1]-14}" text-anchor="end" font-family="Montserrat" font-weight="700" font-size="12" fill="#16203a">435 confirmados</text>`:'').join('')}${['24 nov','26','28','30','2 dic'].map((t,i)=>`<text x="${40+i*(W-60)/4}" y="${H-8}" text-anchor="middle" font-size="10.5" font-family="Montserrat" fill="#6a6455">${t}</text>`).join('')}</svg>`}
+function donut(){const d=[['Enviado',3,'#16203a'],['Preparando',2,'#c9ab6e'],['Por pagar',1,'#e3cc96']],T=6,r=70,C=2*Math.PI*r;let off=0;return `<svg viewBox="0 0 200 200" width="180" height="180">${d.map(([n,v,c])=>{const l=C*v/T;const s=`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${c}" stroke-width="26" stroke-dasharray="${l-3} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;off+=l;return s}).join('')}<text x="100" y="96" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="40" fill="#16203a">6</text><text x="100" y="120" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="9" letter-spacing="2" fill="#6a6455">EVENTOS</text></svg><div class="legend" style="flex-direction:column;gap:8px">${d.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} · ${v}</span>`).join('')}</div>`}
+function line(){const v=[10,38,90,150,205,260,300,330,346],W=560,H=200,mx=400;const p=v.map((x,i)=>[40+i*(W-60)/(v.length-1),H-30-x/mx*(H-50)]);const d=p.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join(' ');return `<svg class="chart" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8874a" stop-opacity=".28"/><stop offset="1" stop-color="#2f9e6b" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3].map(i=>`<line x1="40" x2="${W-20}" y1="${20+i*(H-50)/3}" y2="${20+i*(H-50)/3}" stroke="rgba(125,95,40,.14)" stroke-dasharray="3 4"/>`).join('')}<path d="${d} L${p[p.length-1][0]} ${H-30} L40 ${H-30}Z" fill="url(#lg1)"/><path d="${d}" fill="none" stroke="#a8874a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.8s var(--ease) forwards"/>${p.map((q,i)=>i===p.length-1?`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="#fff" stroke="#a8874a" stroke-width="3"/><text x="${q[0]-10}" y="${q[1]-14}" text-anchor="end" font-family="Montserrat" font-weight="700" font-size="12" fill="#16203a">346 confirmados</text>`:'').join('')}${['24 nov','26','28','30','2 dic'].map((t,i)=>`<text x="${40+i*(W-60)/4}" y="${H-8}" text-anchor="middle" font-size="10.5" font-family="Montserrat" fill="#6a6455">${t}</text>`).join('')}</svg>`}
 function gauge(){return `<div class="gauge"><svg width="200" height="116" viewBox="0 0 200 116"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#c2453d"/><stop offset=".5" stop-color="#c98a1b"/><stop offset="1" stop-color="#2f9e6b"/></linearGradient></defs><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#efe7d6" stroke-width="16" stroke-linecap="round"/><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="animation:gd 1.6s .2s var(--ease) forwards"/><g style="transform-origin:100px 100px;rotate:-90deg;animation:nd 1.6s .2s var(--ease) forwards"><path d="M100 100 L100 34" stroke="#16203a" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="8" fill="#16203a"/></g></svg><b>Buena</b><small>Calidad del número</small></div>`}
 st.textContent+='@keyframes gd{to{stroke-dashoffset:12}}@keyframes nd{to{rotate:62deg}}';
 
@@ -477,9 +494,9 @@ const V={};
 V.hoy=()=>`
 <div class="hello"><div><h2>Buenas noches, <span class="sc">equipo</span></h2><p style="color:var(--mut);margin-top:4px">El sistema está trabajando solo. Si algo necesita de ti, aparece aquí.</p></div><span class="state"><span class="live-dot"></span>Todo en orden · revisado hace 2 min</span></div>
 <div class="g g4">
- <div class="card kpi dk"><div class="ic">${ic('pagos',20)}</div>${spark([0,1500,4500,6000,7500,7500,15000],'#c9ab6e')}<div class="lb">Ingresos este mes</div><div class="v">${money(15000)}</div><span class="dl" style="background:rgba(201,171,110,.2);color:var(--gold-l)">▲ 2 bodas pagadas</span></div>
- <div class="card kpi"><div class="ic">${ic('eventos',20)}</div>${spark([1,2,2,3,4,5,6])}<div class="lb">Eventos activos</div><div class="v">6<small>/ 4 enviados</small></div><span class="dl">▲ 1 esta semana</span></div>
- <div class="card kpi"><div class="ic">${ic('usuarios',20)}</div>${ring(43)}<div class="lb">Confirmados</div><div class="v">435<small>/ 1,013</small></div><span class="dl">▲ 38 hoy</span></div>
+ <div class="card kpi dk"><div class="ic">${ic('pagos',20)}</div>${spark([0,0,1500,4500,12000,12000,19500],'#c9ab6e')}<div class="lb">Ingresos este mes</div><div class="v" data-k="mes">${money(7500)}</div><span class="dl" style="background:rgba(201,171,110,.2);color:var(--gold-l)">+ $7,500 por confirmar</span></div>
+ <div class="card kpi"><div class="ic">${ic('eventos',20)}</div>${spark([1,2,2,3,4,5,6])}<div class="lb">Eventos activos</div><div class="v">6<small>/ 3 enviados</small></div><span class="dl">▲ 1 esta semana</span></div>
+ <div class="card kpi"><div class="ic">${ic('usuarios',20)}</div>${ring(47)}<div class="lb">Confirmados</div><div class="v">346<small>/ 740</small></div><span class="dl">▲ 38 hoy</span></div>
  <div class="card kpi"><div class="ic">${ic('mensajes',20)}</div>${spark([120,180,150,240,210,260,283],'#2f9e6b')}<div class="lb">Mensajes hoy</div><div class="v">283</div><span class="dl">97% entregados</span></div>
 </div>
 <div class="g g21" style="margin-top:20px">
@@ -491,40 +508,40 @@ V.hoy=()=>`
  <div class="card"><div class="hd"><h3>Actividad en vivo</h3><span class="state" style="padding:6px 12px 6px 9px;font-size:10.5px"><span class="live-dot"></span>En vivo</span></div><div class="feed" id="feed"></div></div>
 </div>
 <div class="card" style="margin-top:20px"><div class="hd"><h3>Próximos eventos</h3><button class="lk" data-go="eventos">Ver todos ${ic('arrow',14,2)}</button></div>
- ${EV.slice(0,4).map(e=>`<div class="up" data-ev="${e.id}" style="cursor:pointer"><div class="dt"><b>${e.d}</b><small>${e.m}</small></div><div style="min-width:0"><div class="n">${e.n}</div><div class="m">${e.t} · faltan ${e.left} días · <span class="plan${e.plan==='Completo'?' c':''}">${e.plan}</span></div></div><div class="pr"><small><span>Confirmados</span><span>${pct(e.conf,e.inv)}%</span></small><div class="pbar"><i style="--v:${pct(e.conf,e.inv)}%"></i></div></div></div>`).join('')}
+ ${EV.slice(0,4).map(e=>`<div class="up" data-ev="${e.id}" style="cursor:pointer"><div class="dt"><b>${e.d}</b><small>${e.m}</small></div><div style="min-width:0"><div class="n">${e.n}</div><div class="m">${e.t} · faltan ${e.left} días · <span class="plan${e.plan==='Completo'?' c':''}">${e.plan}</span></div></div><div class="mid"><span class="th" style="background-image:url(${F(e.fondo)})"></span><span><b>${e.inv||'—'}</b>invitados</span><span class="pill ${e.st==='ENVIADO'?'p-ok':'p-w'}">${e.st==='ENVIADO'?'Pagado':'Pago por confirmar'}</span></div><div class="pr"><small><span>Confirmados</span><span>${pct(e.conf,e.inv)}%</span></small><div class="pbar"><i style="--v:${pct(e.conf,e.inv)}%"></i></div></div></div>`).join('')}
 </div>`;
 
 V.eventos=()=>`
-<div class="tb"><div class="chips" data-chips="ev">${[['Todos',6],['Enviado',4],['Preparando',1],['Por pagar',1]].map(([n,c],i)=>`<button class="chip${i?'':' on'}" data-fl="${i?n.toUpperCase():''}">${n}<span>${c}</span></button>`).join('')}</div><span style="flex:1"></span><button class="btn btn-g" data-act="newev">${ic('plus',15,2.4)}Crear evento</button></div>
+<div class="tb"><div class="chips" data-chips="ev">${[['Todos',6],['Enviado',3],['Preparando',2],['Por pagar',1]].map(([n,c],i)=>`<button class="chip${i?'':' on'}" data-fl="${i?n.toUpperCase():''}">${n}<span>${c}</span></button>`).join('')}</div><span style="flex:1"></span><button class="btn btn-g" data-act="newev">${ic('plus',15,2.4)}Crear evento</button></div>
 <div class="card"><div class="tscroll"><table class="tbl rsp" id="evt"><thead><tr><th>Evento</th><th>Plan</th><th>Organiza</th><th>Fecha</th><th>Confirmados</th><th>Estado</th><th></th></tr></thead><tbody>
 ${EV.map(e=>`<tr data-ev="${e.id}" data-st="${e.st}"><td><div class="who"><div class="ini" style="background:center/cover url(${F(e.fondo)});color:transparent;border-radius:9px;width:38px;height:48px">.</div><div><b>${e.n}</b><small>${e.t} · ${e.lang}</small></div></div></td><td class="hm"><span class="plan${e.plan==='Completo'?' c':''}">${e.plan}</span></td><td class="hm"><div class="who"><div><b style="font-weight:500">${e.org}</b><small>${e.tel}</small></div></div></td><td><b style="font-weight:600;color:var(--navy)">${e.f}</b><div style="font-size:11.5px;color:var(--mut)">faltan ${e.left} días</div></td><td class="full">${e.inv?`<div class="mini-pr"><div class="pbar"><i style="--v:${pct(e.conf,e.inv)}%"></i></div><small>${e.conf} / ${e.inv}</small></div>`:'<small style="color:var(--mut)">Aún sin invitados</small>'}</td><td><span class="pill ${stp(e.st)}">${e.st}</span></td><td class="hm"><div class="acts"><button class="ib" title="Ver invitación">${ic('eye',16)}</button><button class="ib" title="Descargar">${ic('down',16)}</button></div></td></tr>`).join('')}
 </tbody></table></div></div>`;
 
 V.pagos=()=>`
-<div class="g g3" style="margin-bottom:20px">
- <div class="card kpi dk"><div class="ic">${ic('check',20,2.4)}</div><div class="lb">Cobrado total</div><div class="v">${money(19500)}</div><span class="dl" style="background:rgba(201,171,110,.2);color:var(--gold-l)">3 pagos aprobados</span></div>
- <div class="card kpi"><div class="ic">${ic('bank',20)}</div><div class="lb">Por confirmar</div><div class="v">${money(7500)}</div><span class="dl" style="background:var(--warn-b);color:var(--warn)">1 transferencia</span></div>
+<div class="g g3 kp" style="margin-bottom:20px">
+ <div class="card kpi dk"><div class="ic">${ic('check',20,2.4)}</div><div class="lb">Cobrado total</div><div class="v" data-k="cob">${money(19500)}</div><span class="dl" style="background:rgba(201,171,110,.2);color:var(--gold-l)">3 pagos aprobados</span></div>
+ <div class="card kpi"><div class="ic">${ic('bank',20)}</div><div class="lb">Por confirmar</div><div class="v" data-k="pc">${money(7500)}</div><span class="dl" style="background:var(--warn-b);color:var(--warn)">1 transferencia</span></div>
  <div class="card kpi"><div class="ic">${ic('pagos',20)}</div><div class="lb">Por pagar</div><div class="v">${money(1500)}</div><span class="dl" style="background:var(--sand);color:var(--mut)">1 evento</span></div>
 </div>
 <div class="tb"><div class="chips">${['Todos','Aprobado','Por confirmar','Por pagar'].map((n,i)=>`<button class="chip${i?'':' on'}" data-pf="${i?n.toUpperCase():''}">${n}</button>`).join('')}</div><span style="flex:1"></span><button class="btn btn-p" data-act="manual">${ic('plus',15,2.4)}Registrar pago a mano</button></div>
 <div class="card"><div class="tscroll"><table class="tbl rsp" id="pyt"><thead><tr><th>Cliente</th><th>Evento</th><th>Plan</th><th>Monto</th><th>Referencia</th><th>Estado</th><th></th></tr></thead><tbody>
-${PAY.map(p=>`<tr data-st="${p.st}"><td><div class="who"><div class="ini">${inits(p.c)}</div><div><b>${p.c}</b><small>${p.f}</small></div></div></td><td class="hm">${p.e}</td><td class="hm"><span class="plan${p.p==='Completo'?' c':''}">${p.p}</span></td><td><span class="amt">${p.a?money(p.a):'—'}</span></td><td class="hm"><b style="font-weight:600" class="mono">${p.ref}</b><div style="font-size:11.5px;color:var(--mut)">${p.via}</div></td><td><span class="pill ${stp(p.st)}">${p.st}</span></td><td class="full" style="text-align:right">${p.st==='POR CONFIRMAR'?`<button class="btn btn-ok btn-s" data-act="paid">${ic('check',14,2.6)}Sí llegó</button>`:''}</td></tr>`).join('')}
+${PAY.map(p=>`<tr data-st="${p.st}" data-ref="${p.ref}"><td><div class="who"><div class="ini">${inits(p.c)}</div><div><b>${p.c}</b><small>${p.f}</small></div></div></td><td class="hm">${p.e}</td><td class="hm"><span class="plan${p.p==='Completo'?' c':''}">${p.p}</span></td><td><span class="amt">${p.a?money(p.a):'—'}</span></td><td class="hm"><b style="font-weight:600" class="mono">${p.ref}</b><div style="font-size:11.5px;color:var(--mut)">${p.via}</div></td><td><span class="pill ${stp(p.st)}">${p.st}</span></td><td class="full" style="text-align:right">${p.st==='POR CONFIRMAR'?`<button class="btn btn-ok btn-s" data-act="paid">${ic('check',14,2.6)}Sí llegó</button>`:''}</td></tr>`).join('')}
 </tbody></table></div></div>`;
 
 V.mensajes=()=>`
 <div class="g g4" style="margin-bottom:20px">
- <div class="card kpi"><div class="lb" style="margin:0">Enviados hoy</div><div class="v">214</div></div>
- <div class="card kpi"><div class="lb" style="margin:0">Recibidos hoy</div><div class="v">69</div></div>
- <div class="card kpi"><div class="lb" style="margin:0">Leídos</div><div class="v">88%</div></div>
- <div class="card kpi"><div class="lb" style="margin:0">Sin entregar</div><div class="v" style="color:var(--bad)">134</div></div>
+ <div class="card kpi"><div class="ic">${ic('send',18)}</div><div class="lb">Enviados hoy</div><div class="v">214</div></div>
+ <div class="card kpi"><div class="ic">${ic('mensajes',18)}</div><div class="lb">Recibidos hoy</div><div class="v">69</div></div>
+ <div class="card kpi"><div class="ic">${ic('eye',18)}</div><div class="lb">Leídos</div><div class="v">88%</div></div>
+ <div class="card kpi"><div class="ic" style="background:var(--bad-b);color:var(--bad)">${ic('warn',18)}</div><div class="lb">Sin entregar · 24 h</div><div class="v" style="color:var(--bad)">134</div></div>
 </div>
-<div class="tb"><div class="chips">${[['Todos',''],['Enviados','o'],['Recibidos','i'],['Sin entregar','FALLIDO']].map(([n,v],i)=>`<button class="chip${i?'':' on'}" data-mf="${v}">${n}</button>`).join('')}</div></div>
-<div class="card" id="msgs">${MSG.map(m=>`<div class="msg ${m.o?'o':''}" data-o="${m.o?'o':'i'}" data-st="${m.st}"><div class="dir ${m.o?'out':'in'}">${m.o?ic('send',16):ic('mensajes',16)}</div><div class="bd"><div class="meta"><b>${m.who}</b><span>${m.tel}</span><span class="tag">${m.ty}</span><span style="margin-left:auto">${m.h}</span></div><div class="bubble">${m.tx}</div><div style="margin-top:6px"><span class="ticks" style="color:${m.st==='FALLIDO'?'var(--bad)':m.st==='LEÍDO'?'#3b9ae1':'var(--mut)'}">${m.st==='FALLIDO'?'⚠':m.o?'✓✓':'•'} ${m.st}${m.st==='FALLIDO'?' · reintentando':''}</span></div></div></div>`).join('')}</div>`;
+<div class="tb"><div class="chips">${[['Todos','',10],['Enviados','o',7],['Recibidos','i',3],['Sin entregar','FALLIDO',3]].map(([n,v,c],i)=>`<button class="chip${i?'':' on'}" data-mf="${v}">${n}<span>${c}</span></button>`).join('')}</div></div>
+<div class="card" id="msgs">${MSG.map(m=>`<div class="msg ${m.o?'o':''}" data-o="${m.o?'o':'i'}" data-st="${m.st}"><div class="dir ${m.o?'out':'in'}">${m.o?ic('send',16):ic('mensajes',16)}</div><div class="bd"><div class="meta"><b>${m.who}</b><span>${m.tel}</span><span class="tag">${TY[m.ty]}</span><span style="margin-left:auto">${m.h}</span></div><div class="bubble">${m.tx}</div><div style="margin-top:6px"><span class="ticks" style="color:${m.st==='FALLIDO'?'var(--bad)':m.st==='LEÍDO'?'#3b9ae1':'var(--mut)'}">${m.st==='FALLIDO'?'⚠':m.o?'✓✓':'•'} ${m.st}${m.st==='FALLIDO'?' · reintentando':''}</span></div></div></div>`).join('')}</div>`;
 
 V.usuarios=()=>`
 <div class="hello" style="margin-bottom:20px"><div><h2>7 personas <span class="sc">han entrado</span></h2><p style="color:var(--mut)">Entraron con su WhatsApp al menos una vez.</p></div></div>
 <div class="card"><div class="tscroll"><table class="tbl rsp"><thead><tr><th>Nombre</th><th>WhatsApp</th><th>Eventos</th><th>Última entrada</th><th>Registro</th></tr></thead><tbody>
-${USR.map(u=>`<tr><td><div class="who"><div class="ini">${inits(u[0])}</div><div><b>${u[0]}</b><small class="hm2">${u[1]}</small></div></div></td><td class="hm mono">${u[1]}</td><td>${u[2]?`<span class="pill p-i">${u[2]} evento</span>`:'<span class="pill p-n">—</span>'}</td><td class="hm">${u[3]}</td><td class="hm">${u[4]}</td></tr>`).join('')}
+${USR.map(u=>`<tr><td><div class="who"><div class="ini">${inits(u[0])}</div><div><b>${u[0]}</b><small class="hm2">${u[1]}</small></div></div></td><td class="hm mono">${u[1]}</td><td>${u[2]?`<span class="plan c">${u[2]} evento</span>`:'<span class="pill p-n">—</span>'}</td><td class="hm">${u[3]}</td><td class="hm">${u[4]}</td></tr>`).join('')}
 </tbody></table></div></div>`;
 
 V.invitaciones=()=>`
@@ -532,10 +549,10 @@ V.invitaciones=()=>`
 
 V.numeros=()=>`
 <div class="g g4">
- <div class="card kpi dk"><div class="lb" style="margin:0">Ingresos este mes</div><div class="v">${money(15000)}</div><span class="dl" style="background:rgba(201,171,110,.2);color:var(--gold-l)">▲ vs. noviembre</span></div>
- <div class="card kpi"><div class="lb" style="margin:0">Ingresos totales</div><div class="v">${money(28500)}</div></div>
- <div class="card kpi"><div class="lb" style="margin:0">Eventos pagados</div><div class="v">4<small>/ 6 creados</small></div></div>
- <div class="card kpi"><div class="lb" style="margin:0">Conversión</div><div class="v">67%</div><span class="dl">borrador → pagado</span></div>
+ <div class="card kpi dk"><div class="lb" style="margin:0">Ingresos este mes</div><div class="v">${money(7500)}</div><span class="dl" style="background:rgba(201,171,110,.2);color:var(--gold-l)">+ $7,500 por confirmar</span></div>
+ <div class="card kpi"><div class="lb" style="margin:0">Ingresos totales</div><div class="v">${money(19500)}</div></div>
+ <div class="card kpi"><div class="lb" style="margin:0">Eventos pagados</div><div class="v">3<small>/ 6 creados</small></div></div>
+ <div class="card kpi"><div class="lb" style="margin:0">Conversión</div><div class="v">50%</div><span class="dl">borrador → pagado</span></div>
 </div>
 <div class="g g21" style="margin-top:20px">
  <div class="card"><div class="hd"><h3>Ingresos por mes</h3><div class="legend"><span><i style="background:#16203a"></i>Meses anteriores</span><span><i style="background:#c9ab6e"></i>Este mes</span></div></div>${bars()}</div>
@@ -543,7 +560,7 @@ V.numeros=()=>`
 </div>
 <div class="g g2" style="margin-top:20px">
  <div class="card"><div class="hd"><h3>Confirmaciones</h3><small>Últimos 9 días</small></div>${line()}</div>
- <div class="card"><div class="hd"><h3>De la cuenta a la boda</h3><small>Embudo</small></div><div class="funnel">${[['Crean cuenta',100,'7'],['Diseñan',86,'6'],['Suben invitados',71,'5'],['Pagan',57,'4'],['Envían',57,'4']].map(([n,v,c])=>`<div class="fu"><span>${n}</span><div class="tr"><i style="--v:${v}%">${c}</i></div><span>${v}%</span></div>`).join('')}</div></div>
+ <div class="card"><div class="hd"><h3>De la cuenta a la boda</h3><small>Embudo</small></div><div class="funnel">${[['Crean cuenta',100,'6'],['Diseñan',83,'5'],['Suben invitados',67,'4'],['Pagan',50,'3'],['Envían',50,'3']].map(([n,v,c])=>`<div class="fu"><span>${n}</span><div class="tr"><i style="--v:${v}%">${c}</i></div><span>${v}%</span></div>`).join('')}</div></div>
 </div>`;
 
 V.whatsapp=()=>`
@@ -571,20 +588,20 @@ V.whatsapp=()=>`
 </div>`;
 
 V.auditoria=()=>`
-<div class="g g3" style="margin-bottom:20px">
+<div class="g g3 kp" style="margin-bottom:20px">
  <div class="card kpi"><div class="ic">${ic('usuarios',20)}</div><div class="lb">Personas registradas</div><div class="v">7</div></div>
  <div class="card kpi"><div class="ic">${ic('lock',20)}</div><div class="lb">Entradas con éxito</div><div class="v">6</div></div>
  <div class="card kpi dk"><div class="ic">${ic('eventos',20)}</div><div class="lb">Cambios en eventos</div><div class="v">69</div></div>
 </div>
 <div class="tb"><div class="chips">${['Todo','Registros','Entradas','Cambios'].map((n,i)=>`<button class="chip${i?'':' on'}">${n}</button>`).join('')}</div></div>
 <div class="card"><div class="tl">${[
- ['Hoy · 1:08','Miriam M.','confirmó asistencia','rsvp_yes','Daniel & Sofía',1],
- ['Ayer · 20:12','Daniel Cohen','editó un invitado','guest_edit','Daniel & Sofía',0],
- ['Ayer · 18:02','Jaime Btesh','registró su pago por SPEI','payment_submit','Jaime & Raquel',1],
- ['Ayer · 10:47','Daniel Cohen','entró con su WhatsApp','login','—',0],
- ['30 nov · 16:20','Rebeca Mizrahi','subió 240 invitados desde Excel','guests_import','Isaac & Rebeca',0],
- ['25 nov · 15:04','Linda Sacal','creó su cuenta','signup','Alberto & Linda',1]
-].map(([h,w,a,c,e,k])=>`<div class="te${k?' k':''}"><div class="h">${h}</div><p><b>${w}</b> ${a} <code>${c}</code></p><div class="h">${e}</div></div>`).join('')}</div></div>`;
+ ['Hoy · 1:08','Miriam M.','confirmó asistencia','Confirmación','Daniel & Sofía',1],
+ ['Ayer · 20:12','Daniel Cohen','editó un invitado','Edición','Daniel & Sofía',0],
+ ['Ayer · 18:02','Jaime Btesh','registró su pago por SPEI','Pago','Jaime & Raquel',1],
+ ['Ayer · 10:47','Daniel Cohen','entró con su WhatsApp','Entrada','Su cuenta',0],
+ ['30 nov · 16:20','Rebeca Mizrahi','subió 240 invitados desde Excel','Importación','Isaac & Rebeca',0],
+ ['25 nov · 15:04','Linda Sacal','creó su cuenta','Registro','Alberto & Linda',1]
+].map(([h,w,a,c,e,k])=>`<div class="te${k?' k':''}"><div class="ini">${inits(w)}</div><div class="h">${h} · <code>${c}</code></div><span class="ev" style="grid-row:span 2">${e}</span><p><b>${w}</b> ${a}</p></div>`).join('')}</div></div>`;
 
 V.config=()=>`
 <div class="g g2">
@@ -592,13 +609,14 @@ V.config=()=>`
   <div class="fld"><label>Nombre del titular</label><input class="inp" value="Todo Pa Tu Boda S.A. de C.V."></div>
   <div class="row2"><div class="fld"><label>Banco</label><input class="inp" value="Banamex"></div><div class="fld"><label>WhatsApp de soporte</label><input class="inp" value="+52 55 •••• 0083"></div></div>
   <div class="fld"><label>CLABE (18 dígitos)</label><input class="inp mono" value="002 180 •••• •••• 4471"></div>
-  <button class="btn btn-p" data-act="save">Guardar cambios</button></div>
+  <button class="btn btn-p" data-act="save">Guardar cambios</button>
+  <div style="margin-top:22px;padding:18px;border-radius:16px;background:var(--navy);color:var(--ivory)"><div style="font:700 9.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l)">Así lo ve tu cliente</div><div style="font:600 22px var(--serif);margin:8px 0 2px">Transfiere $7,500 exactos</div><div style="font-size:12.5px;color:rgba(255,253,248,.72)">Banamex · CLABE 002 180 •••• •••• 4471 · Todo Pa Tu Boda</div></div></div>
  <div>
   <div class="card"><div class="hd"><h3>Estado de las conexiones</h3><span class="pill p-ok">Todo conectado</span></div>
    ${[['db','Base de datos','Postgres','Conectada'],['whatsapp','WhatsApp','Meta Cloud API','Conectado'],['bank','Verificación de pagos','Manual · tú apruebas','Activa'],['link','URL pública','todopatuboda.com','En línea'],['meta','Webhook para Meta','Recibiendo mensajes','Activo']].map(([i,n,d,s])=>`<div class="hs"><span style="display:flex;gap:12px;align-items:center;color:var(--ink)"><span class="ini" style="border-radius:11px">${ic(i,17)}</span><span><b style="font-weight:600;color:var(--navy)">${n}</b><br><small style="color:var(--mut)">${d}</small></span></span><span class="pill p-ok">${s}</span></div>`).join('')}
   </div>
   <div class="card" style="margin-top:20px"><div class="hd"><h3>Contraseña del panel</h3></div>
-   <div class="row2"><div class="fld"><label>Nueva contraseña</label><input class="inp" type="password" placeholder="Larga y única"></div><div class="fld"><label>Repítela</label><input class="inp" type="password"></div></div>
+   <div class="row2"><div class="fld"><label>Nueva contraseña</label><input class="inp" type="password" placeholder="Larga y única"></div><div class="fld"><label>Repítela</label><input class="inp" type="password" placeholder="Igual que la de arriba"></div></div>
    <button class="btn btn-o" data-act="save">${ic('lock',15)}Cambiar contraseña</button></div>
  </div>
 </div>
@@ -624,15 +642,15 @@ const scrim=document.getElementById('scrim'),drw=document.getElementById('drw'),
 function closeAll(){scrim.classList.remove('on');drw.classList.remove('on');sheet.classList.remove('on');mdl.classList.remove('on')}
 const GN=['Sara Levy','David Cohen','Ester Mizrahi','Rafael Dabbah','Raquel Harari','Isaac Chayo','Miriam Safdie','Alberto Btesh'];
 function openEv(id){const e=EV.find(x=>x.id==id);if(!e)return;const p=pct(e.conf,e.inv);
- drw.innerHTML=`<div class="dh"><button class="x" data-act="close" aria-label="Cerrar">${ic('x',18,2.2)}</button><div class="row"><div class="inv" style="background-image:url(${F(e.fondo)})"></div><div><div class="k">${e.t} · ${e.f}</div><h3>${e.n}</h3><p>Organiza ${e.org} · ${e.tel}</p><div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill ${stp(e.st)}" style="background:rgba(255,253,248,.1)">${e.st}</span><span class="plan c">Plan ${e.plan}</span></div></div></div>
- <div class="dstats"><div><b>${e.inv}</b><small>Invitados</small></div><div><b>${e.conf}</b><small>Confirmados</small></div><div><b>${e.left}</b><small>Días faltan</small></div></div></div>
+ drw.innerHTML=`<div class="dh"><div class="hnd"></div><button class="x" data-act="close" aria-label="Cerrar">${ic('x',18,2.2)}</button><div class="row"><div class="inv" style="background-image:url(${F(e.fondo)})"></div><div><div class="k">${e.t} · ${e.f}</div><h3>${e.n}</h3><p>Organiza ${e.org} · ${e.tel}</p><div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill ${stp(e.st)}" style="background:rgba(255,253,248,.1)">${e.st}</span><span class="plan c">Plan ${e.plan}</span></div></div></div>
+ <div class="dstats"><div><b>${e.inv}</b><small>Invitados</small></div><div><b>${e.conf}</b><small>Confirmados</small></div><div><b>${e.left}</b><small>Días</small></div></div></div>
  <div class="dtabs"><button class="on" data-dt="i">Invitados</button><button data-dt="p">Pago</button><button data-dt="m">Mensajes</button></div>
  <div class="db" id="dbody"></div>
- <div class="df"><button class="btn btn-o btn-s">${ic('eye',15)}Invitación</button><button class="btn btn-o btn-s">${ic('down',15)}Descargar</button><button class="btn btn-p btn-s">Abrir su panel</button></div>`;
+ <div class="df"><button class="btn btn-o btn-s" title="Invitación">${ic('eye',15)}<span>Invitación</span></button><button class="btn btn-o btn-s" title="Descargar">${ic('down',15)}<span>Descargar</span></button><button class="btn btn-p btn-s">Abrir su panel</button></div>`;
  const body=document.getElementById('dbody');
- const tabs={i:()=>e.inv?`<div style="display:flex;align-items:center;gap:18px;margin-bottom:16px">${ring(p,74).replace('class="ring"','')}<div><b style="font:600 20px var(--serif);color:var(--navy)">${p}% confirmó</b><p style="font-size:12.5px;color:var(--mut)">${e.conf} sí · ${e.no} no · ${e.inv-e.conf-e.no} sin contestar</p></div></div>`+GN.map((g,i)=>{const s=i%5===3?['No podrá','p-b']:i%4===2?['Sin contestar','p-n']:['Asistirá','p-ok'];return `<div class="gl"><div class="ini">${inits(g)}</div><div class="n">${g}<small>${1+i%4} personas</small></div><span class="pill ${s[1]}">${s[0]}</span></div>`}).join(''):`<div class="empty" style="padding:30px 0"><h3 style="font-size:22px">Aún sin invitados</h3><p>La familia todavía no sube su lista. El sistema ya le recordó.</p></div>`,
-  p:()=>{const py=PAY.find(x=>x.e===e.n);return py?`<div class="hs"><span>Plan</span><b>${py.p}</b></div><div class="hs"><span>Monto</span><b class="amt">${py.a?money(py.a):'—'}</b></div><div class="hs"><span>Referencia</span><b class="mono">${py.ref}</b></div><div class="hs"><span>Vía</span><b>${py.via}</b></div><div class="hs"><span>Estado</span><span class="pill ${stp(py.st)}">${py.st}</span></div>${py.st==='POR CONFIRMAR'?`<button class="btn btn-ok" style="width:100%;margin-top:16px" data-act="paid">${ic('check',15,2.6)}Sí llegó</button>`:''}`:'<p style="color:var(--mut)">Sin pagos.</p>'},
-  m:()=>MSG.slice(0,4).map(m=>`<div class="msg ${m.o?'o':''}"><div class="dir ${m.o?'out':'in'}">${m.o?ic('send',15):ic('mensajes',15)}</div><div class="bd"><div class="meta"><b>${m.who}</b><span class="tag">${m.ty}</span><span style="margin-left:auto">${m.h}</span></div><div class="bubble">${m.tx}</div></div></div>`).join('')};
+ const tabs={i:()=>e.inv?`<div style="display:flex;align-items:center;gap:18px;margin-bottom:16px">${ring(p,74).replace('class="ring"','')}<div><b style="font:600 20px var(--serif);color:var(--navy)">${p}% confirmó</b><p style="font-size:12.5px;color:var(--mut)">${e.conf} sí · ${e.no} no · ${e.inv-e.conf-e.no} sin contestar</p></div></div>`+GN.map((g,i)=>{const s=i%5===3?['No podrá','p-b']:i%4===2?['Sin contestar','p-n']:['Asistirá','p-ok'];return `<div class="gl"><div class="ini">${inits(g)}</div><div class="n">${g}<small>${1+i%4} ${1+i%4===1?'persona':'personas'}</small></div><span class="pill ${s[1]}">${s[0]}</span></div>`}).join(''):`<div class="empty" style="padding:30px 0"><h3 style="font-size:22px">Aún sin invitados</h3><p>La familia todavía no sube su lista. El sistema ya le recordó.</p></div>`,
+  p:()=>{const py=PAY.find(x=>x.e===e.n);const okS=py&&py.st==='APROBADO',pend=py&&py.st==='POR CONFIRMAR';return py?`<div class="rcpt"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:700 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)">Plan ${py.p}</span><span class="pill ${stp(py.st)}">${py.st}</span></div><div class="big">${py.a?money(py.a):'—'}</div><div class="hs"><span>Referencia</span><b class="mono">${py.ref}</b></div><div class="hs"><span>Vía</span><b>${py.via}</b></div><div class="hs"><span>Fecha</span><b>${py.f}</b></div><div class="steps3"><div class="ok">Eligió plan</div><div class="${py.a?'ok':''}">Transfirió</div><div class="${okS?'ok':''}">Aprobado</div></div></div>${py.st==='POR CONFIRMAR'?`<button class="btn btn-ok" style="width:100%;margin-top:16px" data-act="paid">${ic('check',15,2.6)}Sí llegó</button>`:''}`:'<p style="color:var(--mut)">Sin pagos.</p>'},
+  m:()=>MSG.slice(0,4).map(m=>`<div class="msg ${m.o?'o':''}"><div class="dir ${m.o?'out':'in'}">${m.o?ic('send',15):ic('mensajes',15)}</div><div class="bd"><div class="meta"><b>${m.who}</b><span class="tag">${TY[m.ty]}</span><span style="margin-left:auto">${m.h}</span></div><div class="bubble">${m.tx}</div></div></div>`).join('')};
  const show=k=>{body.innerHTML=tabs[k]();drw.querySelectorAll('[data-dt]').forEach(b=>b.classList.toggle('on',b.dataset.dt===k))};show('i');
  drw.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>show(b.dataset.dt));
  scrim.classList.add('on');drw.classList.add('on')}
@@ -652,8 +670,8 @@ document.addEventListener('click',ev=>{
  if(k==='more'){scrim.classList.add('on');sheet.classList.add('on');return}
  if(k==='check'){a.querySelector('svg')&&a.querySelector('svg').animate([{rotate:'0deg'},{rotate:'360deg'}],{duration:900,easing:'cubic-bezier(.2,.7,.1,1)'});toast('Todo revisado · sin pendientes nuevos');return}
  if(k==='sim'){toast('El simulador abre en una pestaña aparte');return}
- if(k==='paid'){const row=a.closest('tr,.att');toast('Pago aprobado · el plan de Jaime & Raquel quedó activo');if(row){row.style.transition='.5s';row.style.opacity='.35'}document.querySelectorAll('.ni[data-go="pagos"] .bd,.bnav [data-go="pagos"] .bd').forEach(b=>b.remove());return}
- if(k==='manual'){modal(`<h3>Registrar pago a mano</h3><p class="sub">Para cuando un cliente te pagó por fuera. Su plan se activa al instante.</p><div class="fld"><label>Evento</label><select class="inp">${EV.map(e=>`<option>${e.n}</option>`).join('')}</select></div><div class="row2"><div class="fld"><label>Plan</label><select class="inp"><option>Completo · $7,500</option><option>Básico · $4,500</option><option>Recuerdos · $1,500</option></select></div><div class="fld"><label>Referencia</label><input class="inp" placeholder="SJ0000"></div></div><div style="display:flex;gap:10px;margin-top:6px"><button class="btn btn-o" style="flex:1" data-act="close">Cancelar</button><button class="btn btn-g" style="flex:1" data-act="saveclose">Registrar</button></div>`);return}
+ if(k==='paid'){PAY[1].st='APROBADO';const row=a.closest('tr,.att,.db');const pill=row&&row.querySelector('.pill');if(pill){pill.className='pill p-ok';pill.textContent='APROBADO';pill.style.animation='popin .6s var(--ease)'}a.outerHTML=`<span class="pill p-ok" style="animation:popin .6s var(--ease)">✓ Aprobado</span>`;const vb=row&&row.classList.contains('att')?row.querySelector('.ac'):null;if(vb&&!vb.querySelector('.pill'))vb.insertAdjacentHTML('afterbegin','<span class="pill p-ok">✓ Aprobado</span>');const cnt=(el,from,to)=>{if(!el)return;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=money(Math.round(from+(to-from)*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};cnt(document.querySelector('[data-k="cob"]'),19500,27000);cnt(document.querySelector('[data-k="pc"]'),7500,0);cnt(document.querySelector('[data-k="mes"]'),7500,15000);toast('Pago aprobado · el plan de Jaime & Raquel quedó activo');document.querySelectorAll('.ni[data-go="pagos"] .bd,.bnav [data-go="pagos"] .bd').forEach(b=>b.remove());return}
+ if(k==='manual'){modal(`<h3>Registrar pago a mano</h3><p class="sub">Para cuando un cliente te pagó por fuera. Su plan se activa al instante.</p><div class="fld"><label>Evento</label><select class="inp">${EV.map(e=>`<option>${e.n}</option>`).join('')}</select></div><div class="row2"><div class="fld"><label>Plan</label><select class="inp"><option>Completo · $7,500</option><option>Básico · $4,500</option><option>Recuerdos · $1,500</option></select></div><div class="fld"><label>Monto</label><input class="inp" value="$7,500"></div></div><div class="row2"><div class="fld"><label>Forma de pago</label><select class="inp"><option>Transferencia SPEI</option><option>Efectivo</option><option>Tarjeta</option></select></div><div class="fld"><label>Referencia</label><input class="inp" placeholder="SJ0000"></div></div><div style="display:flex;gap:10px;margin-top:6px"><button class="btn btn-o" style="flex:1" data-act="close">Cancelar</button><button class="btn btn-g" style="flex:1" data-act="saveclose">Registrar</button></div>`);return}
  if(k==='newev'){modal(`<h3>Crear evento para un cliente</h3><p class="sub">Créalo con su número y queda guardado en su cuenta.</p><div class="fld"><label>WhatsApp del cliente</label><input class="inp" placeholder="+52 55 1234 5678"></div><div class="row2"><div class="fld"><label>Qué celebra</label><select class="inp"><option>Boda · Jupá</option><option>Bar Mitzvá</option><option>Bat Mitzvá</option><option>Otro</option></select></div><div class="fld"><label>Fecha</label><input class="inp" type="date"></div></div><div class="fld"><label>Nombres</label><input class="inp" placeholder="Daniel & Sofía"></div><div style="display:flex;gap:10px;margin-top:6px"><button class="btn btn-o" style="flex:1" data-act="close">Cancelar</button><button class="btn btn-g" style="flex:1" data-act="saveclose">Crear evento</button></div>`);return}
  if(k==='newinv'){toast('Abre el editor de invitaciones');return}
  if(k==='test'){toast('Prueba enviada · revisa tu WhatsApp');return}
