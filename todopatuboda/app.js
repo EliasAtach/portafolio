@@ -43,7 +43,7 @@ function mountCollection(root){
  chips.innerHTML=COLS.map((c,i)=>`<button class="chip${i?'':' on'}" data-i="${i}">${c.n}<span>${c.ids.length}</span></button>`).join('');
  const show=i=>{
   grid.classList.add('swap');
-  setTimeout(()=>{grid.innerHTML=COLS[i].ids.map((id,k)=>`<button class="card" data-id="${id}" style="--d:${k*60}ms">${invHTML(id)}<span class="card-l">${COLS[i].n} · ${k+1}</span><span class="card-cta">Personalizar</span></button>`).join('')+`<a href="#crear" class="card-more" style="--d:${COLS[i].ids.length*60}ms"><b>↑</b>¿Ya tienes tu invitación?<small>Súbela y la mandamos igual</small></a>`;grid.classList.remove('swap');tiltAll(grid)},180);
+  setTimeout(()=>{grid.innerHTML=COLS[i].ids.map((id,k)=>`<button class="card" data-id="${id}" style="--d:${k*60}ms">${invHTML(id)}<span class="card-l">${COLS[i].n} · ${k+1}</span><span class="card-cta">Personalizar</span></button>`).join('')+`<a href="#crear" class="card-more" aria-label="Empezar gratis" style="--d:${COLS[i].ids.length*60}ms"><b>↑</b>56 diseños<small>Todo se puede cambiar</small></a>`;grid.classList.remove('swap');tiltAll(grid)},180);
  };
  chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));show(+b.dataset.i)});
  grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openEditor(+c.dataset.id)});
@@ -191,7 +191,7 @@ function hideBars(){
 }
 function chrome(){
  const h=document.querySelector('.hdr');const bar=document.querySelector('.mbar');
- const f=()=>{const y=scrollY;h&&h.classList.toggle('scrolled',y>30);bar&&bar.classList.toggle('on',y>innerHeight*.7);
+ const f=()=>{const y=scrollY;h&&h.classList.toggle('scrolled',y>30);bar&&bar.classList.add('on');
   const prog=document.querySelector('.prog');if(prog)prog.style.transform=`scaleX(${y/(document.documentElement.scrollHeight-innerHeight)})`};
  addEventListener('scroll',f,{passive:true});f();
  const mt=document.querySelector('.menu-t');mt&&mt.addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');mt.textContent=o?'×':'☰';mt.style.fontSize=o?'28px':''});

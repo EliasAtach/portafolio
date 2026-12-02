@@ -216,3 +216,15 @@ html{scroll-padding-top:100px}
 .chosen span{font:500 18px var(--serif);color:var(--navy)}
 @media (max-width:760px){.fab{display:none}}
 .chat{overflow:hidden}
+
+/* ===== Ronda 5 ===== */
+img[src*="unsplash"]{filter:sepia(.16) saturate(.8) contrast(1.03) brightness(1.02)}
+.fab{padding:0 22px 0 8px}.fab span{max-width:none!important;margin:0!important}
+.fab b svg{width:22px;height:22px}
+.card-more{font-size:21px}
+@media (max-width:760px){
+ .mbar{transform:none!important}
+ .mbar.hide{transform:translateY(130%)!important}
+ .ed-form .btn{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));z-index:4;box-shadow:0 -14px 24px 6px var(--ivory),0 10px 30px -10px rgba(22,32,58,.6)}
+ .ed-prev .inv{height:30vh}
+}
