@@ -184,3 +184,18 @@ h1,h2,h3,.h2{text-wrap:balance}
 .mbar .btn-o{flex:.75}
 [data-grid].flexg{display:flex!important;flex-wrap:wrap;justify-content:center}
 .logo .lg-a,.logo .lg-b{color:inherit!important}
+
+/* ===== Ronda 3 (revisor) ===== */
+html{scroll-padding-top:100px}
+.mbar.hide{transform:translateY(130%)!important}
+.fab.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+.stepping{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:420px}
+.stepping h3{font:500 34px/1.15 var(--serif);color:var(--navy);margin:8px 0}
+.stepping .ok-ic{margin:0 auto 12px}
+@media (max-width:760px){
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .ed{display:block}
+ .ed-prev{position:sticky;top:-26px;z-index:3;max-width:none;margin:-4px -18px 8px;padding:6px 0 12px;background:linear-gradient(var(--ivory) 85%,rgba(255,253,248,0))}
+ .ed-prev .inv{height:34vh;width:auto;margin:0 auto;box-shadow:0 20px 40px -20px rgba(27,19,16,.5)}
+ .stepping{min-height:0;padding:20px 0}
+}

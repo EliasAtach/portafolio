@@ -128,6 +128,7 @@ function mountFAQ(root){
 /* WhatsApp demo */
 function mountWA(root){
  if(!root)return;
+ root.querySelectorAll('.bub .inv').forEach(e=>{if(e.children.length)return;const m=(e.style.backgroundImage||'').match(/(\d+)\.webp/);if(!m)return;const d=document.createElement('div');d.innerHTML=invHTML(+m[1]);const n=d.firstElementChild;n.style.width=(e.dataset.w||'180')+'px';e.replaceWith(n)});
  const btns=root.querySelectorAll('[data-rsvp]'),cnt=document.querySelectorAll('[data-count]'),reply=root.querySelector('[data-reply]');
  let played=false;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!played){played=true;root.classList.add('play');setTimeout(()=>{reply&&reply.classList.add('show');bump()},2600)}}),{threshold:.35});io.observe(root);
@@ -180,6 +181,10 @@ window.TPB.logo=logo;
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)},2400)}
 
 /* Header que cambia al bajar + barra móvil */
+function hideBars(){
+ const bar=document.querySelector('.mbar'),fab=document.querySelector('.fab');const t=[...document.querySelectorAll('#crear,footer')];if(!t.length)return;
+ const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));const h=seen.size>0;bar&&bar.classList.toggle('hide',h);fab&&fab.classList.toggle('hide',h)},{threshold:.05});t.forEach(x=>io.observe(x));
+}
 function chrome(){
  const h=document.querySelector('.hdr');const bar=document.querySelector('.mbar');
  const f=()=>{const y=scrollY;h&&h.classList.toggle('scrolled',y>30);bar&&bar.classList.toggle('on',y>innerHeight*.7);
@@ -200,6 +205,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   const l=e.target.closest('[data-lang]');if(l){e.preventDefault();document.querySelectorAll('[data-lang]').forEach(x=>x.classList.toggle('on',x.dataset.lang===l.dataset.lang));if(l.dataset.lang!=='es')toast('En la muestra solo está el español; el sitio real cambia de idioma aquí.')}
   const ex=e.target.closest('[data-demo-inv]');if(ex){e.preventDefault();openEditor(+ex.dataset.demoInv||47)}
  });
- counters();reveal();tiltAll();magnetic();chrome();
+ counters();reveal();tiltAll();magnetic();chrome();hideBars();
 });
 })();
