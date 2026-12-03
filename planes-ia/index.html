@@ -818,6 +818,7 @@ function initMap(){
   let to;const rc=$('#rcards');rc.addEventListener('scroll',()=>{hideHint();clearTimeout(to);to=setTimeout(()=>{const vis=[...rc.querySelectorAll('.rc:not(.hid)')];if(!vis.length)return;const mid=rc.scrollLeft+rc.clientWidth/2;let best=vis[0],bd=1e9;vis.forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});const i=+best.dataset.i;if(i!==sel)select(i,false)},140)});
 }
 function renderCards(){
+  plan.forEach(i=>P[i].f.forEach(()=>0));[...active].forEach(f=>{if(!plan.every(i=>P[i].f.includes(f))){active.delete(f);const b=document.querySelector(`#filters [data-f="${f}"]`);if(b)b.classList.remove('on')}});
   const ord=[...plan,...P.map((p,j)=>j).filter(j=>!plan.includes(j))];
   const two=plan[0]===0;
   const lab=(i,k)=>k===0?'Etapa 1 · 22:00':k===1?(two?'Etapa 2 · 1:00':'Etapa 2 · 23:30'):'Alternativa';
