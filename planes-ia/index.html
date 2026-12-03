@@ -686,7 +686,7 @@ function openPlace(i,fromImg){
    <div class="kick">${tags.map(t=>`<span class="${t==='DESTACADO'?'promo':''}">${t}</span>`).join('')}</div>
    <h2>${p.n}</h2>
    <div class="meta"><span class="stars">★ ${p.r}</span><span>${p.rv} reseñas</span><span>${p.t}</span></div>
-   <div class="aibox"><div><div class="ah"><small>${IC.spark}Por qué te lo recomiendo</small><span class="match">${p.match}% para tu plan</span></div><p>${p.why}</p></div></div>
+   <div class="aibox"><div><div class="ah"><small>${IC.spark}Por qué este lugar</small><span class="match">${p.match}% para tu plan</span></div><p>${p.why}</p></div></div>
    <div class="facts">
     <div class="fact"><small>Horario</small><b class="ok">${p.open}</b></div>
     <div class="fact"><small>Precio estimado</small><b>${p.price}</b></div>
@@ -724,7 +724,9 @@ $('#goBtn').onclick=()=>toast('Abriendo indicaciones en Google Maps…');
 function renderFavs(){
   const b=$('#favBox');
   if(!favs.size){b.innerHTML='<div class="favempty"><b>Todavía no guardaste lugares</b>Tocá el corazón en la ficha de un lugar y aparece acá, listo para tu próxima salida.</div>';return}
-  b.innerHTML='<div class="favlist">'+[...favs].map((i,k)=>{const p=P[i];return `<div class="fav" style="animation-delay:${k*.06}s" data-open="${i}"><img src="${U(p.imgs[0],200)}" alt=""><div><b>${p.n}</b><span>${p.t}</span><br><span class="stars">★ ${p.r}</span> <span>· ${p.price}</span></div></div>`}).join('')+'</div>';
+  const row=(i,k)=>{const p=P[i];return `<div class="fav" style="animation-delay:${k*.06}s" data-open="${i}"><img src="${U(p.imgs[0],200)}" alt=""><div><b>${p.n}</b><span>${p.t}</span><br><span class="stars">★ ${p.r}</span> <span>· ${p.price}</span></div></div>`};
+  const rest=P.map((p,i)=>i).filter(i=>!favs.has(i));
+  b.innerHTML='<div class="favlist">'+[...favs].map(row).join('')+'</div>'+(rest.length?'<h3 style="padding:26px 20px 0;font-size:16px">Te puede gustar</h3><div class="favlist">'+rest.map((i,k)=>row(i,k+favs.size)).join('')+'</div>':'');
 }
 
 /* ---------- Panel admin ---------- */
