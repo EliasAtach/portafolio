@@ -351,6 +351,88 @@ h4{font-size:15.5px;margin-top:24px}
   .hero{height:300px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---------- v3: perfil ---------- */
+.pf{padding:6px 16px 0}
+.pfh{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-top:12px}
+.av.big{width:48px;height:48px;border-radius:16px;font-size:20px}
+.pfh b{display:block;font-size:16px}.pfh span{font-size:12.5px;color:var(--mut)}
+.pf h5{font-size:13px;color:var(--mut);font-weight:600;margin:20px 2px 9px}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchips button{font-size:13px;padding:9px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);transition:.25s}
+.pchips button.on{background:rgba(255,181,71,.14);border-color:rgba(255,181,71,.55);color:var(--a2)}
+.pchips .mini{border-style:dashed;color:var(--mut)}
+/* ---------- v3: composer input ---------- */
+.composer input.typed{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--txt);font:inherit;font-size:14px}
+.composer input.typed::placeholder{color:#6f6b7a}
+/* ---------- v3: lightbox ---------- */
+.lbn{position:absolute;top:50%;left:10px;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);font-size:24px;line-height:1;z-index:2}
+.lbn.r{left:auto;right:10px}
+#lbX{position:absolute;top:56px;right:16px;width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.12);font-size:20px}
+#lbC{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:12px;color:var(--mut)}
+.fhero img{-webkit-user-drag:none;user-select:none}
+.dots i{cursor:pointer}
+.harr{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);font-size:20px;opacity:0;transition:.25s}
+.fhero:hover .harr{opacity:1}
+.harr.l{left:12px}.harr.r{right:12px}
+.dragging{cursor:grabbing!important}.dragging *{pointer-events:none}
+/* ---------- v3: navegador del panel ---------- */
+.browser{display:none;width:1040px;height:660px;flex-direction:column;border-radius:16px;overflow:hidden;background:#0F0E15;box-shadow:0 0 0 1px #2c2a36,0 50px 120px -20px rgba(0,0,0,.8),0 0 120px -30px rgba(200,107,255,.3);flex:none;animation:rise .6s var(--ease)}
+.stage.admin .phone{display:none}
+.stage.admin .browser{display:flex}
+.bbar{height:42px;flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;background:#1a1922;border-bottom:1px solid var(--line)}
+.bbar>i{width:11px;height:11px;border-radius:50%;background:#3a3844}
+.bbar>i:nth-child(1){background:#ff5f57}.bbar>i:nth-child(2){background:#febc2e}.bbar>i:nth-child(3){background:#28c840}
+.url{flex:1;max-width:420px;margin:0 auto;text-align:center;font-size:12px;color:var(--mut);background:#0f0e15;border-radius:8px;padding:6px 10px}
+.bback{font-size:12px;font-weight:600;color:var(--a2);padding:6px 10px;border-radius:8px;background:rgba(255,181,71,.08)}
+.bbody{flex:1;display:flex;min-height:0}
+.aside{width:200px;flex:none;padding:16px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;background:#121119}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;padding:4px 8px 16px}
+.brand small{font-size:11px;color:var(--mut);font-weight:600}
+.aside button{text-align:left;font-size:13px;padding:9px 11px;border-radius:10px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.aside button:hover{background:rgba(255,255,255,.04);color:var(--txt)}
+.aside button.on{background:rgba(255,181,71,.1);color:var(--a2);font-weight:600}
+.aside em{font-style:normal;font-size:10.5px;font-weight:800;background:var(--a1);color:#fff;border-radius:8px;padding:1px 6px}
+.amain{flex:1;overflow-y:auto;padding:4px 10px 0;scrollbar-width:thin;scroll-behavior:smooth}
+.ahead{padding:18px 6px 6px;display:flex;justify-content:space-between;align-items:flex-end}
+.ahead small{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--a2)}
+.ahead h2{font-family:Fraunces,serif;font-size:28px;margin-top:3px}
+.amain .kpis{grid-template-columns:repeat(4,1fr);padding:8px 6px 0}
+.amain .box{margin:12px 6px 0}
+.agrid{display:grid;grid-template-columns:1.3fr 1fr}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+.tbl th{text-align:left;font-weight:600;color:var(--mut);font-size:11px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 8px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{transition:background .2s}
+.tbl tbody tr:hover{background:rgba(255,255,255,.03)}
+.tbl .pl2{display:flex;align-items:center;gap:9px}
+.tbl .pl2 img{width:34px;height:34px;border-radius:9px;object-fit:cover}
+.tbl b{font-size:13px}
+.mini{font-size:11.5px;font-weight:600;color:var(--a2);padding:5px 9px;border-radius:8px;border:1px solid rgba(255,181,71,.4)}
+.urow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.urow:first-of-type{border-top:0;margin-top:6px}
+.urow b{display:block;font-size:13px}.urow span{font-size:11.5px;color:var(--mut)}
+.urow em{margin-left:auto;font-style:normal;font-size:11px;color:var(--ok);font-weight:700}
+@media (max-width:1180px){.browser{width:min(100%,920px)}}
+@media (max-width:980px){
+  .browser{width:100%;height:auto;min-height:70vh}
+  .bbody{flex-direction:column}
+  .aside{width:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
+  .brand{display:none}
+  .aside button{flex:none}
+  .amain .kpis{grid-template-columns:1fr 1fr}
+  .agrid{grid-template-columns:1fr}
+  .tbl th:nth-child(2),.tbl td:nth-child(2),.tbl th:nth-child(4),.tbl td:nth-child(4){display:none}
+  .url{display:none}
+}
+@media (max-width:520px){body{overscroll-behavior:none}.stage.admin .side{display:none}.browser{border-radius:0;min-height:100dvh}}
+.stage.admin{grid-template-columns:300px auto;gap:40px}
+.stage.admin .side .lead,.stage.admin .side .note{display:none}
+.browser{width:min(1000px,calc(100vw - 420px))}
+@media (max-width:1180px){.stage.admin{grid-template-columns:1fr;justify-items:center}.stage.admin .steps{grid-template-columns:repeat(4,1fr)}.browser{width:min(100%,980px)}}
+@media (max-width:980px){.stage.admin .steps{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -390,7 +472,7 @@ h4{font-size:15.5px;margin-top:24px}
           <div class="sec rise" style="animation-delay:.3s">
             <h3>¿Qué mood tenés?</h3>
             <div class="chips" id="moods">
-              <button class="chip on" data-m="Divertido">✨ Divertido</button><button class="chip" data-m="Romántico">🌙 Romántico</button><button class="chip" data-m="Relajado">🍃 Relajado</button><button class="chip" data-m="Elegante">🥂 Elegante</button><button class="chip" data-m="Aventurero">🧭 Aventurero</button>
+              <button class="chip on" data-m="Divertido">Divertido</button><button class="chip" data-m="Romántico">Romántico</button><button class="chip" data-m="Relajado">Relajado</button><button class="chip" data-m="Elegante">Elegante</button><button class="chip" data-m="Aventurero">Aventurero</button>
             </div>
           </div>
           <div class="sec rise" style="animation-delay:.38s">
@@ -400,7 +482,7 @@ h4{font-size:15.5px;margin-top:24px}
           <div class="sec rise" style="animation-delay:.46s">
             <h3>Para cada ocasión</h3>
             <div class="chips" id="occ">
-              <button class="chip">🎂 Cumpleaños</button><button class="chip">💼 After office</button><button class="chip">❤️ Primera cita</button><button class="chip">👯 Con amigos</button><button class="chip">🌧️ Día de lluvia</button>
+              <button class="chip">Cumpleaños</button><button class="chip">After office</button><button class="chip">Primera cita</button><button class="chip">Con amigos</button><button class="chip">Día de lluvia</button>
             </div>
           </div>
         </div>
@@ -410,13 +492,13 @@ h4{font-size:15.5px;margin-top:24px}
       <section class="view hide-r" id="v-chat">
         <div class="top"><button class="back" data-go="home" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><div class="tt">Buscador Salí</div><div class="ts">● Entiende lenguaje natural</div></div></div>
         <div class="scroll" id="chatScroll"><div class="chat" id="chat"></div></div>
-        <div class="composer"><div><span class="typed" id="typed"></span><button class="send" id="sendBtn" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+        <div class="composer"><div><input class="typed" id="qIn" placeholder="Contale a Salí tu plan…" autocomplete="off" enterkeyhint="send"><button class="send" id="sendBtn" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
       </section>
 
       <!-- MAPA -->
       <section class="view hide-r" id="v-map">
         <div id="map"></div>
-        <div class="mtop"><button class="back" data-go="chat" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="qbox"><small>Tu plan</small>3 amigos · bar con buena música · después salida nocturna · hasta $25.000 c/u</div></div>
+        <div class="mtop"><button class="back" data-go="chat" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="qbox" id="qbox"><small>Tu plan</small>3 amigos · bar con buena música · después salida nocturna · hasta $25.000 c/u</div></div>
         <div class="filters" id="filters"><button class="on" data-f="pal">Palermo</button><button data-f="dj">Música: DJ</button><button data-f="open">Abierto ahora</button><button data-f="grp">Para grupos</button><button data-f="walk">A menos de 1 km</button><button data-f="vivo">En vivo</button></div>
         <div class="mapnote">Mapa de ejemplo · en la app: Google Maps</div>
         <div class="sheet"><div class="empty" id="mEmpty">Ningún lugar cumple todos los filtros. Probá quitar alguno.</div><div class="rcards" id="rcards"></div></div>
@@ -437,34 +519,23 @@ h4{font-size:15.5px;margin-top:24px}
         <div class="scroll"><h2 class="ptitle">Favoritos</h2><p class="psub">Tus lugares guardados para la próxima salida.</p><div id="favBox"></div></div>
       </section>
 
-      <!-- ADMIN -->
-      <section class="view hide-r" id="v-admin">
-        <div class="scroll" id="admScroll">
-          <div class="adm-top"><div><small>Panel administrativo</small><h2>Resumen de hoy</h2></div><span class="webtag">Vista web</span></div>
-          <div class="kpis">
-            <div class="kpi"><small>Usuarios registrados</small><b data-n="12480">0</b><em>▲ 8,2% semana</em></div>
-            <div class="kpi"><small>Búsquedas con IA hoy</small><b data-n="3912">0</b><em>▲ 14%</em></div>
-            <div class="kpi"><small>Clics «Cómo llegar»</small><b data-n="1204">0</b><em>▲ 6,1%</em></div>
-            <div class="kpi"><small>Lugares guardados</small><b data-n="860">0</b><em>▲ 3,4%</em></div>
+      <!-- PERFIL -->
+      <section class="view hide-r" id="v-profile">
+        <div class="scroll">
+          <h2 class="ptitle">Tu perfil</h2><p class="psub">La IA usa estas preferencias en cada búsqueda.</p>
+          <div class="pf">
+            <div class="pfh"><span class="av big" style="background:var(--grad)">S</span><div><b>Santiago</b><span>Palermo · 14 salidas con Salí</span></div></div>
+            <h5>Presupuesto habitual por salida</h5>
+            <div class="pchips" data-single><button>Hasta $15.000</button><button class="on">$15.000 a $30.000</button><button>Sin límite</button></div>
+            <h5>Distancia máxima</h5>
+            <div class="pchips" data-single><button class="on">1 km</button><button>3 km</button><button>5 km o más</button></div>
+            <h5>Cómo te movés</h5>
+            <div class="pchips" data-single><button class="on">A pie</button><button>Auto</button><button>Transporte público</button></div>
+            <h5>Ambientes que te gustan</h5>
+            <div class="pchips"><button class="on">Bares con DJ</button><button class="on">Terrazas</button><button>Música en vivo</button><button>Gastronomía</button><button>Cultura</button><button>Aire libre</button></div>
+            <h5>Ocasiones</h5>
+            <div class="pchips"><button class="on">Con amigos</button><button>Primera cita</button><button>After office</button><button>Cumpleaños</button></div>
           </div>
-          <div class="box"><h5>Búsquedas por día <span>últimos 7 días</span></h5>
-            <div class="bars" id="bars"><div data-h="46"></div><div data-h="52"></div><div data-h="61"></div><div data-h="58"></div><div data-h="74"></div><div data-h="96"></div><div data-h="88"></div></div>
-            <div class="blab"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div>
-          </div>
-          <div class="box"><h5>Lo más buscado <span>interpretado por la IA</span></h5>
-            <div class="qrow"><b>Bar con música para grupo</b><span>812</span></div>
-            <div class="qrow"><b>Cena romántica, algo especial</b><span>604</span></div>
-            <div class="qrow"><b>After office cerca</b><span>455</span></div>
-          </div>
-          <div class="box"><h5>Lugares destacados <span>promoción paga</span></h5>
-            <div class="promo-row"><img src="https://images.unsplash.com/photo-1696062985868-716971f4c3f0?w=120&q=60&auto=format&fit=crop" alt=""><div><b>Brasa &amp; Bourbon</b><span>Destacado en inicio y búsquedas</span></div><button class="sw on" id="promoSw" aria-label="Destacado"></button></div>
-            <div class="pstats"><div><b>18.420</b><span>Impresiones</span></div><div><b>1.312</b><span>Clics</span></div><div><b>7,1%</b><span>CTR</span></div></div>
-          </div>
-          <div class="box" id="modBox"><h5>Moderación <span id="modCnt">2 pendientes</span></h5>
-            <div class="mod"><div class="h"><b>Lucía R.</b> en Terraza Gorriti · ★★★★★</div><p>La vista al atardecer vale la pena. Fuimos un martes y conseguimos mesa sin reserva.</p><div class="acts"><button class="y">Aprobar</button><button>Rechazar</button></div></div>
-            <div class="mod"><div class="h"><b>Usuario nuevo</b> en Galpón Nueve · 3 fotos</div><p>Fotos subidas por la comunidad, pendientes de revisión antes de publicarse.</p><div class="acts"><button class="y">Aprobar</button><button>Rechazar</button></div></div>
-          </div>
-          <div style="height:20px"></div>
         </div>
       </section>
 
@@ -473,11 +544,61 @@ h4{font-size:15.5px;margin-top:24px}
         <button data-go="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button>
         <button class="mid" id="navAi" aria-label="Buscar con IA"><svg viewBox="0 0 24 24" fill="#fff" width="22" height="22"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/></svg></button>
         <button data-go="favs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z"/></svg>Favoritos<span class="cnt" id="favCnt">0</span></button>
-        <button data-go="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Panel</button>
+        <button data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</button>
       </nav>
-      <div class="lb" id="lb"><img id="lbImg" alt=""><button id="lbX" aria-label="Cerrar">×</button></div>
+      <div class="lb" id="lb"><button class="lbn" id="lbP" aria-label="Anterior">‹</button><img id="lbImg" alt="" draggable="false"><button class="lbn r" id="lbN" aria-label="Siguiente">›</button><button id="lbX" aria-label="Cerrar">×</button><span id="lbC"></span></div>
       <div class="toast" id="toast"></div>
       <div class="hint" id="hint"></div>
+    </div>
+  </div>
+
+  <!-- PANEL ADMINISTRATIVO (web) -->
+  <div class="browser" id="browser">
+    <div class="bbar"><i></i><i></i><i></i><div class="url">panel.sali.app/resumen</div><button class="bback" id="admBack">← Volver a la app</button></div>
+    <div class="bbody">
+      <aside class="aside">
+        <div class="brand"><span class="spark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/></svg></span>Salí <small>Admin</small></div>
+        <button class="on" data-sec="a-res">Resumen</button><button data-sec="a-lug">Lugares</button><button data-sec="a-pro">Promociones</button><button data-sec="a-mod">Moderación <em id="modBadge">2</em></button><button data-sec="a-usr">Usuarios</button><button data-sec="a-cat">Categorías y moods</button>
+      </aside>
+      <div class="amain" id="admScroll">
+        <div class="ahead" id="a-res"><div><small>Panel administrativo</small><h2>Resumen de hoy</h2></div><span class="webtag">Jueves · datos de ejemplo</span></div>
+        <div class="kpis">
+          <div class="kpi"><small>Usuarios registrados</small><b data-n="12480">0</b><em>▲ 8,2% semana</em></div>
+          <div class="kpi"><small>Búsquedas con IA hoy</small><b data-n="3912">0</b><em>▲ 14%</em></div>
+          <div class="kpi"><small>Clics «Cómo llegar»</small><b data-n="1204">0</b><em>▲ 6,1%</em></div>
+          <div class="kpi"><small>Lugares guardados</small><b data-n="860">0</b><em>▲ 3,4%</em></div>
+        </div>
+        <div class="agrid">
+          <div class="box"><h5>Búsquedas por día <span>últimos 7 días</span></h5>
+            <div class="bars" id="bars"><div data-h="46"></div><div data-h="52"></div><div data-h="61"></div><div data-h="58"></div><div data-h="74"></div><div data-h="96"></div><div data-h="88"></div></div>
+            <div class="blab"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div>
+          </div>
+          <div class="box"><h5>Lo más buscado <span>interpretado por la IA</span></h5>
+            <div class="qrow"><b>Bar con música para grupo</b><span>812</span></div>
+            <div class="qrow"><b>Cena romántica, algo especial</b><span>604</span></div>
+            <div class="qrow"><b>After office cerca</b><span>455</span></div>
+            <div class="qrow"><b>Algo tranqui con amigos</b><span>389</span></div>
+          </div>
+        </div>
+        <div class="box" id="a-lug"><h5>Lugares <span><button class="mini">+ Nuevo lugar</button></span></h5>
+          <table class="tbl"><thead><tr><th>Lugar</th><th>Categoría</th><th>Vistas</th><th>Favoritos</th><th>★</th><th id="a-pro">Destacado</th></tr></thead><tbody id="lugRows"></tbody></table>
+        </div>
+        <div class="agrid">
+          <div class="box" id="a-mod"><h5>Moderación <span id="modCnt">2 pendientes</span></h5>
+            <div class="mod"><div class="h"><b>Lucía R.</b> en Terraza Gorriti · ★★★★★</div><p>La vista al atardecer vale la pena. Fuimos un martes y conseguimos mesa sin reserva.</p><div class="acts"><button class="y">Aprobar</button><button>Rechazar</button></div></div>
+            <div class="mod"><div class="h"><b>Usuario nuevo</b> en Galpón Nueve · 3 fotos</div><p>Fotos subidas por la comunidad, pendientes de revisión antes de publicarse.</p><div class="acts"><button class="y">Aprobar</button><button>Rechazar</button></div></div>
+          </div>
+          <div class="box" id="a-usr"><h5>Usuarios recientes <span>12.480 en total</span></h5>
+            <div class="urow"><span class="av" style="background:#FFB547">MV</span><div><b>Martina V.</b><span>Palermo · 23 búsquedas</span></div><em>Activa</em></div>
+            <div class="urow"><span class="av" style="background:#3DDC97">JP</span><div><b>Juan P.</b><span>Villa Crespo · 11 búsquedas</span></div><em>Activo</em></div>
+            <div class="urow"><span class="av" style="background:#C86BFF">TS</span><div><b>Tomás S.</b><span>Belgrano · 6 búsquedas</span></div><em>Nuevo</em></div>
+          </div>
+        </div>
+        <div class="box" id="a-cat"><h5>Categorías, moods y ocasiones <span>la IA las usa para interpretar</span></h5>
+          <div class="pchips static"><button class="on">Bares</button><button class="on">Gastronomía</button><button class="on">Boliches</button><button class="on">Música en vivo</button><button>Cultura</button><button>Aire libre</button><button class="on">Romántico</button><button class="on">Relajado</button><button class="on">Divertido</button><button>Elegante</button><button>Aventurero</button><button class="mini">+ Agregar</button></div>
+        </div>
+        <div style="height:24px"></div>
+      </div>
     </div>
   </div>
 </main>
@@ -497,7 +618,7 @@ const IC={
  spark:'<svg width="13" height="13" viewBox="0 0 24 24" fill="#FFB547"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z"/></svg>'
 };
 const P=[
- {n:"Brasa & Bourbon",t:"Bar de coctelería · Palermo Soho",tags:["DESTACADO","Coctelería de autor"],r:"4,8",rv:"1.204",price:"$18.000 p/p",dist:"450 m",min:"6 min",open:"Abierto hasta 3:00",music:"House · Disco",match:97,stage:"Etapa 1 · 22:00",f:["pal","dj","open","grp","walk"],
+ {n:"Brasa & Bourbon",t:"Bar de coctelería · Palermo Soho",tags:["DESTACADO","Coctelería de autor"],r:"4,8",rv:"1.204",price:"$14.000 p/p",dist:"450 m",min:"6 min",open:"Abierto hasta 3:00",music:"House · Disco",match:97,stage:"Etapa 1 · 22:00",f:["pal","dj","open","grp","walk"],
   why:"Tiene barra larga y mesas altas para grupos, DJ con house y disco desde las 23 h, y queda a 6 cuadras de Galpón Nueve, así la noche sigue sin taxi.",
   ll:[-34.5885,-58.4302],imgs:["1696062985868-716971f4c3f0","1597075687490-8f673c6c17f6","1671741967944-cb60915f5823","1696062985889-de626efe0148","1597290282695-edc43d0e7129","1587223962930-cb7f31384c19"],
   revs:[["MV","#FFB547","Martina V.","★★★★★ · hace 2 días","Fuimos un grupo de cuatro y nos dieron mesa alta al toque. El DJ arrancó a las 23 y el ambiente se puso buenísimo."],["JP","#3DDC97","Juan P.","★★★★☆ · hace 1 semana","Tragos muy bien hechos y precios razonables para la zona. Conviene llegar antes de las 22:30."]]},
@@ -515,36 +636,40 @@ const P=[
   revs:[["FG","#FFB547","Florencia G.","★★★★★ · hace 3 días","El trío del jueves es increíble. Pedí el Old Fashioned, impecable."],["MD","#C86BFF","Martín D.","★★★★★ · hace 1 semana","Íntimo y elegante. Ideal para una salida tranquila con amigos."]]}
 ];
 const $=s=>document.querySelector(s);
-const views={home:$('#v-home'),chat:$('#v-chat'),map:$('#v-map'),place:$('#v-place'),favs:$('#v-favs'),admin:$('#v-admin')};
-const order=['home','chat','map','place','favs','admin'];
-let cur='home',map,markers=[],route,sel=0,chatDone=false,run=0,placeIdx=-1,placeFrom='map',S=1,hintT,gt;
+const stage=$('.stage');
+const views={home:$('#v-home'),chat:$('#v-chat'),map:$('#v-map'),place:$('#v-place'),favs:$('#v-favs'),profile:$('#v-profile')};
+const order=['home','chat','map','place','favs','profile'];
+let cur='home',map,markers=[],route,sel=0,chatDone=false,run=0,placeIdx=-1,placeFrom='map',S=1,hintT,gt,inAdmin=false;
+let plan=[0,1],budget='Hasta $25.000',intentTxt='3 amigos · bar con buena música · después salida nocturna';
 const favs=new Set();let promoOn=true;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- Navegación ---------- */
+function setSteps(v){document.querySelectorAll('#steps .step').forEach(b=>{const g=b.dataset.go;b.classList.toggle('on',g===v||(g==='home'&&v==='chat'))})}
+function openAdmin(){inAdmin=true;hideHint();stage.classList.add('admin');setSteps('admin');fit();animAdmin();if(innerWidth<=980)scrollTo({top:$('#browser').offsetTop-10,behavior:'smooth'})}
+function closeAdmin(){if(!inAdmin)return;inAdmin=false;stage.classList.remove('admin');fit();setSteps(cur)}
 function go(v){
-  if(v===cur)return;
+  if(v==='admin'){openAdmin();return}
+  closeAdmin();
+  if(v===cur){setSteps(v);return}
   hideHint();
   if(v!=='place')clearInterval(gt);
-  if(v==='chat'&&!chatDone&&!run)setTimeout(()=>{if(cur==='chat')runDemo()},450);
+  if(v==='chat'&&!chatDone&&!run)setTimeout(()=>{if(cur==='chat')flow(Q,true)},450);
   const ni=order.indexOf(v);
-  Object.entries(views).forEach(([k,el])=>{
-    el.classList.remove('hide-r','hide-l');
-    if(k!==v)el.classList.add(order.indexOf(k)<ni?'hide-l':'hide-r');
-  });
+  Object.entries(views).forEach(([k,el])=>{el.classList.remove('hide-r','hide-l');if(k!==v)el.classList.add(order.indexOf(k)<ni?'hide-l':'hide-r')});
   if(v==='place'&&cur!=='place')placeFrom=cur;
   cur=v;
   $('#nav').classList.toggle('off',v==='chat'||v==='place');
   document.querySelectorAll('#nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
-  document.querySelectorAll('#steps .step').forEach(b=>{const g=b.dataset.go;b.classList.toggle('on',g===v||(g==='home'&&v==='chat'))});
+  setSteps(v);
   if(v==='map'){initMap();setTimeout(()=>{map.invalidateSize();fit2()},620)}
   if(v==='favs')renderFavs();
-  if(v==='admin')animAdmin();
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');
   if(g){const t=g.dataset.go;
     if(t==='map'&&!chatDone)buildChatStatic();
-    if(t==='place'){if(placeIdx<0||cur!=='place'){openPlace(placeIdx<0?0:placeIdx);return}}
+    if(t==='place'&&(placeIdx<0||cur!=='place'||inAdmin)){closeAdmin();openPlace(placeIdx<0?plan[0]:placeIdx);return}
     go(t);return}
   const o=e.target.closest('[data-open]');if(o)openPlace(+o.dataset.open,o.querySelector('img'));
 });
@@ -553,118 +678,183 @@ $('#tryBtn').onclick=e=>{e.stopPropagation();go('chat')};
 $('#askBox').onclick=()=>go('chat');
 $('#navAi').onclick=()=>go('chat');
 $('#seeAll').onclick=()=>{if(!chatDone)buildChatStatic();go('map')};
+$('#admBack').onclick=()=>{closeAdmin()};
 
-/* ---------- Home: tarjetas y mood ---------- */
+/* ---------- Arrastrar para desplazar (mouse) ---------- */
+function dragScroll(el){let x0,s0,moved=false,down=false;
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;s0=el.scrollLeft});
+  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>5){moved=true;el.classList.add('dragging');el.style.scrollSnapType='none'}if(moved)el.scrollLeft=s0-dx/S});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;el.classList.remove('dragging');el.style.scrollSnapType='';if(moved){el.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault()},{capture:true,once:true})}});
+}
+['#tcards','#rcards','#moods','#occ','#filters'].forEach(s=>dragScroll($(s)));
+
+/* ---------- Home ---------- */
 const MOODS={Divertido:[0,1,2,3],Romántico:[3,2,0,1],Relajado:[2,3,0,1],Elegante:[3,0,2,1],Aventurero:[1,0,2,3]};
-const BADGE=["DESTACADO","🔥 Top 3","Hasta las 6:00","🎷 En vivo"];
+const BADGE=["DESTACADO","Top 3 semanal","Hasta las 6:00","En vivo"];
 function renderTrends(m='Divertido'){
   const box=$('#tcards');
   box.innerHTML=MOODS[m].map((i,k)=>{const p=P[i];const b=i===0?`<span class="badge promo${promoOn?'':' hid'}" id="promoBadge">DESTACADO</span>`:`<span class="badge">${BADGE[i]}</span>`;
-   return `<div class="tcard rise" style="animation-delay:${k*.07}s" data-open="${i}"><div class="ph"><img loading="lazy" src="${U(p.imgs[0],500)}" alt="${p.n}">${b}</div><div class="bd"><b>${p.n}</b><span>${p.t.split(' · ')[0]} · ${p.price.split(' ')[0]}</span></div></div>`}).join('');
+   return `<div class="tcard rise" style="animation-delay:${k*.07}s" data-open="${i}"><div class="ph"><img loading="lazy" draggable="false" src="${U(p.imgs[0],500)}" alt="${p.n}">${b}</div><div class="bd"><b>${p.n}</b><span>${p.t.split(' · ')[0]} · ${p.price.split(' ')[0]}</span></div></div>`}).join('');
   box.scrollLeft=0;
 }
 renderTrends();
 document.querySelectorAll('#moods .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#moods .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');renderTrends(c.dataset.m);toast('Tendencias ajustadas a tu mood: '+c.dataset.m)});
 document.querySelectorAll('#occ .chip').forEach(c=>c.onclick=()=>{c.classList.toggle('on');toast(c.classList.contains('on')?'Ocasión agregada a tu búsqueda':'Ocasión quitada')});
+$('#homeScroll').addEventListener('scroll',hideHint,{passive:true});
 
-/* ---------- Chat IA ---------- */
+/* ---------- Perfil ---------- */
+document.querySelectorAll('.pchips:not(.static)').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(g.hasAttribute('data-single'))g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));else b.classList.toggle('on');
+  toast('Preferencias guardadas: la IA las usa en cada búsqueda')}));
+document.querySelectorAll('.pchips.static button').forEach(b=>b.onclick=()=>{if(!b.classList.contains('mini'))b.classList.toggle('on')});
+
+/* ---------- Buscador IA ---------- */
 const Q="Somos tres amigos, queremos ir a un bar con buena música, ambiente sociable y que después se pueda convertir en una salida más nocturna";
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const qIn=$('#qIn');
 function addMsg(html,cls){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;$('#chat').appendChild(d);scrollChat();return d}
 function scrollChat(){const s=$('#chatScroll');requestAnimationFrame(()=>s.scrollTo({top:s.scrollHeight,behavior:'smooth'}))}
-async function runDemo(){
-  if(chatDone)return;const my=++run;const ok=()=>my===run&&!chatDone;
-  const t=$('#typed');t.innerHTML='';$('#chat').innerHTML='';
-  for(let i=0;i<Q.length;i++){if(!ok())return;t.textContent=Q.slice(0,i+1);t.insertAdjacentHTML('beforeend','<span class="caret"></span>');await sleep(Q[i]===' '?30:20)}
-  await sleep(350);if(!ok())return;t.innerHTML='';
-  addMsg(Q,'me');await sleep(500);if(!ok())return;
+function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function interpret(q){
+  const s=q.toLowerCase(),t=[];let calm=false;
+  if(/\b(dos|2)\b|pareja|novi|cita/.test(s))t.push([IC.users,'2 personas']);
+  else if(/\b(tres|3)\b/.test(s))t.push([IC.users,'3 amigos']);
+  else if(/\b(cuatro|4|cinco|5|grupo|amig)/.test(s))t.push([IC.users,'Grupo de amigos']);
+  if(/cena|comer|restaur|parrill/.test(s))t.push([IC.glass,'Cena']);else if(/bar|trago|c[oó]ctel|birra|cerveza/.test(s))t.push([IC.glass,'Bar']);
+  if(/jazz|en vivo|banda/.test(s)){t.push([IC.music,'Música en vivo']);calm=true}else if(/m[uú]sica|dj|bailar/.test(s))t.push([IC.music,'Buena música']);
+  if(/tranq|charlar|relaj|rom[aá]nt|cita|especial|elegante/.test(s)){t.push([IC.chat,/rom[aá]nt|cita/.test(s)?'Romántico':'Tranquilo']);calm=true}
+  else if(/sociable|onda|divert|movid/.test(s))t.push([IC.chat,'Ambiente sociable']);
+  if(/noche|boliche|nocturn|bailar|tarde/.test(s)&&!calm)t.push([IC.moon,'Sigue de noche']);
+  if(/barat|econ[oó]m|poca plata/.test(s))t.push([IC.cash,'Económico']);
+  t.push([IC.pin,'Cerca tuyo: Palermo']);
+  if(t.length<3)t.unshift([IC.glass,'Salida']);
+  return {tags:t,calm};
+}
+async function flow(q,typeIt){
+  if(chatDone&&typeIt)return;
+  const my=++run;const ok=()=>my===run;
+  chatDone=false;$('#chat').innerHTML='';hideHint();
+  if(typeIt){qIn.value='';for(let i=0;i<q.length;i++){if(!ok())return;qIn.value=q.slice(0,i+1);qIn.scrollLeft=qIn.scrollWidth;await sleep(q[i]===' '?30:20)}await sleep(350);if(!ok())return}
+  qIn.value='';
+  addMsg(esc(q),'me');await sleep(500);if(!ok())return;
   const th=addMsg('<div class="who"><i></i>Salí está entendiendo tu plan</div><div class="think"><i></i><i></i><i></i></div>','ai');
   await sleep(1200);if(!ok())return;
+  const it=interpret(q);
+  plan=it.calm?[2,3]:[0,1];
+  intentTxt=it.tags.filter(x=>!/Palermo/.test(x[1])).map(x=>x[1].toLowerCase()).join(' · ');
   th.innerHTML='<div class="who"><i></i>Salí</div>Entendí esto de tu plan:<div class="intent"></div>';
   const box=th.querySelector('.intent');
-  const tags=[[IC.users,"3 amigos"],[IC.glass,"Bar"],[IC.music,"Buena música"],[IC.chat,"Ambiente sociable"],[IC.moon,"Sigue de noche"],[IC.pin,"Cerca tuyo: Palermo"]];
-  for(const [ic,tx] of tags){if(!ok())return;const s=document.createElement('span');s.className='tag';s.innerHTML=ic+tx;box.appendChild(s);scrollChat();await sleep(190)}
+  for(const [ic,tx] of it.tags){if(!ok())return;const s=document.createElement('span');s.className='tag';s.innerHTML=ic+tx;box.appendChild(s);scrollChat();await sleep(190)}
   await sleep(450);if(!ok())return;
   addMsg('<div class="who"><i></i>Salí</div>Me falta un dato para afinar: <b>¿cuánto quieren gastar por persona</b> en toda la noche?','ai');
   await sleep(300);if(!ok())return;
   const qr=document.createElement('div');qr.className='qr';
   qr.innerHTML='<button>Hasta $15.000</button><button>Hasta $25.000</button><button>Sin límite</button>';
   $('#chat').appendChild(qr);scrollChat();
-  setTimeout(()=>{if(ok()&&cur==='chat')showHint(qr.children[1])},500);
+  hintT=setTimeout(()=>{if(ok()&&cur==='chat')showHint(qr.children[1])},500);
   qr.querySelectorAll('button').forEach(b=>b.onclick=()=>answer(b.textContent,qr,my));
 }
+const COST={0:14000,1:9000,2:16500,3:24000};
+const fmt=n=>'$'+n.toLocaleString('es-AR');
+function planHtml(){
+  const [a,b]=plan,A=P[a],B=P[b];const tot=COST[a]+(a===0?COST[b]:0);
+  const lim=budget==='Hasta $15.000'?15000:budget==='Hasta $25.000'?25000:1e9;
+  const two=a===0;
+  let head;
+  if(two)head=tot<=lim?`Te armé la noche en <b>2 etapas</b>, todo a pie y dentro de tu presupuesto: unos <b>${fmt(tot)}</b> por persona.`:`Te armé la noche en <b>2 etapas</b>, todo a pie. Queda en unos <b>${fmt(tot)}</b> por persona; si se anotan en la lista de Galpón Nueve desde la app, baja a <b>${fmt(tot-3000)}</b>.`;
+  else head=`Para algo más tranquilo te propongo <b>arrancar con vista y seguir con jazz en vivo</b>. ${COST[a]<=lim?'Cualquiera de los dos entra en tu presupuesto.':'Terraza Gorriti entra justo; Club Saxo es para darse un gusto.'}`;
+  const l1=two?'22:00 · ':'22:00 · ',l2=two?'1:00 · ':'23:30 · ';
+  return `<div class="who"><i></i>Salí</div>${head}
+  <div class="plan">
+   <div class="pl" data-open="${a}"><img src="${U(A.imgs[0],160)}" alt=""><div><b>${l1}${A.n}</b><span>${A.music} · ${A.price}</span></div><em>${A.match}%</em></div>
+   <div class="link-walk">${IC.walk} ${two?'6 cuadras caminando':'15 min en auto o taxi'}</div>
+   <div class="pl" data-open="${b}" style="animation-delay:.2s"><img src="${U(B.imgs[0],160)}" alt=""><div><b>${l2}${B.n}</b><span>${B.music} · ${B.price}</span></div><em>${B.match}%</em></div>
+  </div><button class="cta" data-go="map">Ver plan en el mapa →</button>`;
+}
 async function answer(txt,qr,my){
-  const ok=()=>my===run;
+  const ok=()=>my===run;budget=txt;
   hideHint();qr.remove();addMsg(txt+' por persona','me');await sleep(400);if(!ok())return;
   const th=addMsg('<div class="who"><i></i>Salí está armando tu noche</div><div class="shim"></div><div class="shim" style="animation-delay:.2s"></div>','ai');
   await sleep(1300);if(!ok())return;
-  th.innerHTML=`<div class="who"><i></i>Salí</div>Te armé la noche en <b>2 etapas</b>, todo a pie y dentro de tu presupuesto:
-  <div class="plan">
-   <div class="pl" data-open="0"><img src="${U(P[0].imgs[0],160)}" alt=""><div><b>22:00 · Brasa &amp; Bourbon</b><span>Cócteles y DJ · mesas para grupos</span></div><em>97%</em></div>
-   <div class="link-walk">${IC.walk} 6 cuadras caminando</div>
-   <div class="pl" data-open="1" style="animation-delay:.2s"><img src="${U(P[1].imgs[0],160)}" alt=""><div><b>1:00 · Galpón Nueve</b><span>Pista grande · electrónica</span></div><em>94%</em></div>
-  </div><button class="cta" id="toMap">Ver plan en el mapa →</button>`;
-  scrollChat();chatDone=true;
-  $('#toMap').onclick=()=>go('map');
-  hintT=setTimeout(()=>{if(cur==='chat')showHint($('#toMap'))},700);
+  th.innerHTML=planHtml();chatDone=true;updQbox();
+  const q2=document.createElement('div');q2.className='qr';
+  const alt=()=>plan[0]===0?'Algo más tranquilo':'Mejor con más movida';
+  q2.innerHTML=`<button>${alt()}</button>`;
+  $('#chat').appendChild(q2);scrollChat();
+  q2.firstChild.onclick=async()=>{const t=q2.firstChild.textContent;addMsg(t,'me');plan=plan[0]===0?[2,3]:[0,1];q2.firstChild.textContent=alt();$('#chat').appendChild(q2);
+    const m=addMsg('<div class="who"><i></i>Salí</div><div class="shim"></div>','ai');await sleep(900);m.innerHTML=planHtml();$('#chat').appendChild(q2);scrollChat();updQbox();if(map)renderCards()};
+  if(map)renderCards();
+  hintT=setTimeout(()=>{if(cur==='chat')showHint(th.querySelector('.cta'))},700);
 }
 function buildChatStatic(){
-  run++;chatDone=true;$('#typed').innerHTML='';
+  run++;chatDone=true;qIn.value='';plan=[0,1];
   $('#chat').innerHTML='';
   addMsg(Q,'me');
-  addMsg('<div class="who"><i></i>Salí</div>Te armé la noche en <b>2 etapas</b>: Brasa &amp; Bourbon a las 22:00 y Galpón Nueve desde la 1:00, a 6 cuadras.<button class="cta" data-go="map">Ver plan en el mapa →</button>','ai');
+  addMsg(planHtml(),'ai');updQbox();
 }
+function updQbox(){const b=budget==='Sin límite'?'sin límite de presupuesto':budget.toLowerCase()+' c/u';$('#qbox').innerHTML=`<small>Tu plan</small>${esc(intentTxt)} · ${b}`}
+function send(){const v=qIn.value.trim();if(!v){qIn.focus();return}flow(v,false)}
+$('#sendBtn').onclick=send;
+qIn.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+qIn.addEventListener('focus',()=>{if(!chatDone&&run){run++;qIn.value=''}});
 
 /* ---------- Indicador de toque ---------- */
-function showHint(el){if(!el||!el.isConnected)return;const h=$('#hint'),sc=$('#screen').getBoundingClientRect(),r=el.getBoundingClientRect();h.style.left=((r.left-sc.left+r.width/2)/S-23)+'px';h.style.top=((r.top-sc.top+r.height/2)/S-23)+'px';h.style.display='block'}
+function showHint(el){if(!el||!el.isConnected||inAdmin)return;const h=$('#hint'),sc=$('#screen').getBoundingClientRect(),r=el.getBoundingClientRect();h.style.left=((r.left-sc.left+r.width/2)/S-23)+'px';h.style.top=((r.top-sc.top+r.height/2)/S-23)+'px';h.style.display='block'}
 function hideHint(){clearTimeout(hintT);$('#hint').style.display='none'}
 
 /* ---------- Mapa ---------- */
-function pinHtml(i){const p=P[i];return `<div class="pin${p.alt?' alt':''}${i>1?' gray':''}"><span>${i+1}</span></div>`}
 const active=new Set(['pal']);
+function pinIcon(i){const k=rank(i);const cls=k===0?'':k===1?' alt':' gray';return L.divIcon({className:'',html:`<div class="pin${cls}"><span>${k+1}</span></div>`,iconSize:[44,44],iconAnchor:[22,53]})}
+function rank(i){const o=[...plan,...P.map((p,j)=>j).filter(j=>!plan.includes(j))];return o.indexOf(i)}
 function initMap(){
   if(map)return;
   map=L.map('map',{zoomControl:false,attributionControl:true}).setView([-34.5905,-58.4325],15);
   map.attributionControl.setPrefix(false);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
   L.marker([-34.5899,-58.4335],{icon:L.divIcon({className:'',html:'<div class="me-dot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),interactive:false}).addTo(map);
-  route=L.polyline([P[0].ll,[-34.5903,-58.4286],P[1].ll],{color:'#FFB547',weight:3.5,opacity:.95,lineCap:'round',className:'route'}).addTo(map);
-  P.forEach((p,i)=>{const m=L.marker(p.ll,{icon:L.divIcon({className:'',html:pinHtml(i),iconSize:[44,44],iconAnchor:[22,53]})}).addTo(map);m.on('click',()=>{if(i===sel)openPlace(i);else select(i,true)});markers.push(m)});
-  const rc=$('#rcards');
-  rc.innerHTML=P.map((p,i)=>`<div class="rc${i===0?' sel':''}" data-i="${i}"><div class="step-l">${p.stage}</div><div class="row"><img src="${U(p.imgs[0],240)}" alt=""><div style="min-width:0"><div class="n"><b>${p.n}</b><span class="match">${p.match}%</span></div><div class="m">${p.music} · ${p.price} · ${p.dist}</div><div class="why">${p.why}</div></div></div></div>`).join('');
-  rc.querySelectorAll('.rc').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;if(i===sel)openPlace(i,c.querySelector('img'));else select(i,true)});
-  let to;rc.addEventListener('scroll',()=>{hideHint();clearTimeout(to);to=setTimeout(()=>{const vis=[...rc.querySelectorAll('.rc:not(.hid)')];if(!vis.length)return;const mid=rc.scrollLeft+rc.clientWidth/2;let best=vis[0],bd=1e9;vis.forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});const i=+best.dataset.i;if(i!==sel)select(i,false)},140)});
-  setTimeout(()=>applyF(),50);
-  hintT=setTimeout(()=>{if(cur==='map')showHint(rc.querySelector('.rc.sel'))},1300);
+  route=L.polyline([],{color:'#FFB547',weight:3.5,opacity:.95,lineCap:'round',className:'route'}).addTo(map);
+  P.forEach((p,i)=>{const m=L.marker(p.ll,{icon:pinIcon(i)}).addTo(map);m.on('click',()=>{if(i===sel)openPlace(i);else select(i,true)});markers.push(m)});
+  renderCards();
+  let to;const rc=$('#rcards');rc.addEventListener('scroll',()=>{hideHint();clearTimeout(to);to=setTimeout(()=>{const vis=[...rc.querySelectorAll('.rc:not(.hid)')];if(!vis.length)return;const mid=rc.scrollLeft+rc.clientWidth/2;let best=vis[0],bd=1e9;vis.forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});const i=+best.dataset.i;if(i!==sel)select(i,false)},140)});
 }
-function fit2(){const vis=P.map((p,i)=>i).filter(i=>visible(i));const pts=(vis.length?vis:[0,1]).map(i=>P[i].ll);map.fitBounds(pts,{paddingTopLeft:[40,180],paddingBottomRight:[40,250],maxZoom:16,animate:true})}
-function markSel(){markers.forEach((m,j)=>{const el=m.getElement()&&m.getElement().querySelector('.pin');if(el){el.classList.toggle('sel',j===sel);el.classList.toggle('out',!visible(j))}})}
+function renderCards(){
+  const ord=[...plan,...P.map((p,j)=>j).filter(j=>!plan.includes(j))];
+  const two=plan[0]===0;
+  const lab=(i,k)=>k===0?'Etapa 1 · 22:00':k===1?(two?'Etapa 2 · 1:00':'Etapa 2 · 23:30'):'Alternativa';
+  const rc=$('#rcards');
+  rc.innerHTML=ord.map((i,k)=>{const p=P[i];return `<div class="rc" data-i="${i}"><div class="step-l">${lab(i,k)}</div><div class="row"><img draggable="false" src="${U(p.imgs[0],240)}" alt=""><div style="min-width:0"><div class="n"><b>${p.n}</b><span class="match">${p.match}%</span></div><div class="m">${p.music} · ${p.price} · ${p.dist}</div><div class="why">${p.why}</div></div></div></div>`}).join('');
+  rc.querySelectorAll('.rc').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;if(i===sel)openPlace(i,c.querySelector('img'));else select(i,true)});
+  markers.forEach((m,j)=>m.setIcon(pinIcon(j)));
+  route.setLatLngs(two?[P[0].ll,[-34.5903,-58.4286],P[1].ll]:[P[plan[0]].ll,P[plan[1]].ll]);
+  sel=plan[0];rc.scrollLeft=0;
+  setTimeout(()=>{applyF();if(cur==='map')fit2()},30);
+  clearTimeout(hintT);hintT=setTimeout(()=>{if(cur==='map')showHint(rc.querySelector('.rc.sel'))},1300);
+}
+function fit2(){const vis=P.map((p,i)=>i).filter(visible);const pts=(vis.length?vis:plan).map(i=>P[i].ll);map.fitBounds(pts,{paddingTopLeft:[40,180],paddingBottomRight:[40,250],maxZoom:16,animate:true})}
+function markSel(){markers.forEach((m,j)=>{const el=m.getElement()&&m.getElement().querySelector('.pin');if(el){el.classList.toggle('sel',j===sel);el.classList.toggle('out',!visible(j))}});document.querySelectorAll('.rc').forEach(c=>c.classList.toggle('sel',+c.dataset.i===sel))}
 function visible(i){return [...active].every(f=>P[i].f.includes(f))}
-function select(i,scroll){
+function applyF(){let n=0;document.querySelectorAll('.rc').forEach(c=>{const v=visible(+c.dataset.i);c.classList.toggle('hid',!v);if(v)n++});$('#mEmpty').style.display=n?'none':'block';
+  if(n&&!visible(sel))sel=P.findIndex((p,i)=>visible(i)&&rank(i)===Math.min(...P.map((q,j)=>j).filter(visible).map(rank)));
+  markSel();return n}
+function select(i,scroll,fly=true){
   hideHint();sel=i;markSel();
-  document.querySelectorAll('.rc').forEach(c=>c.classList.toggle('sel',+c.dataset.i===i));
-  map.flyTo(P[i].ll,16,{duration:.7});
+  if(fly)map.flyTo(P[i].ll,16,{duration:.7});
   if(scroll){const c=$(`.rc[data-i="${i}"]`);const rc=$('#rcards');rc.scrollTo({left:c.offsetLeft-(rc.clientWidth-c.offsetWidth)/2,behavior:'smooth'})}
 }
-function applyF(){let n=0;document.querySelectorAll('.rc').forEach(c=>{const v=visible(+c.dataset.i);c.classList.toggle('hid',!v);if(v)n++});$('#mEmpty').style.display=n?'none':'block';markSel();return n}
 document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
   const f=b.dataset.f;active.has(f)?active.delete(f):active.add(f);b.classList.toggle('on');
-  let n=0;document.querySelectorAll('.rc').forEach(c=>{const v=visible(+c.dataset.i);c.classList.toggle('hid',!v);if(v)n++});
-  $('#mEmpty').style.display=n?'none':'block';
-  markSel();
-  if(n&&!visible(sel)){const first=P.findIndex((p,i)=>visible(i));select(first,true)}
-  if(n)fit2();
+  const n=applyF();
+  if(n){select(sel,true,false);fit2()}
   toast(n+(n===1?' lugar coincide':' lugares coinciden'));
 });
 
 /* ---------- Ficha ---------- */
 let gi=0;
 function setHero(idx,p){
-  const im=$('#fImg');const src=U(p.imgs[idx]);const pre=new Image();
+  gi=idx;const im=$('#fImg');const src=U(p.imgs[idx]);const pre=new Image();
   pre.onload=()=>{im.style.opacity=0;setTimeout(()=>{im.src=src;im.style.opacity=1},300)};pre.src=src;
   document.querySelectorAll('#fDots i').forEach((d,j)=>d.classList.toggle('on',j===idx));
 }
-function startCarousel(p){clearInterval(gt);gt=setInterval(()=>{if(cur!=='place'){clearInterval(gt);return}gi=(gi+1)%4;setHero(gi,p)},4200)}
+function startCarousel(p){clearInterval(gt);gt=setInterval(()=>{if(cur!=='place'||inAdmin){clearInterval(gt);return}setHero((gi+1)%4,p)},4200)}
 function flip(fromImg,src){
   if(!fromImg)return;const sc=$('#screen').getBoundingClientRect(),r=fromImg.getBoundingClientRect();
   const c=document.createElement('img');c.className='flip';c.src=src;
@@ -673,15 +863,21 @@ function flip(fromImg,src){
   requestAnimationFrame(()=>requestAnimationFrame(()=>Object.assign(c.style,{left:'0px',top:'0px',width:'100%',height:'400px',borderRadius:'0px'})));
   setTimeout(()=>{c.style.opacity=0;setTimeout(()=>c.remove(),300)},560);
 }
+function pairInfo(i){
+  if(i===0)return {o:1,small:'Y después · 1:00',sub:'A 6 cuadras caminando'};
+  if(i===1)return {o:0,small:'Antes · 22:00',sub:'A 6 cuadras caminando'};
+  if(i===2)return {o:3,small:'Y después · 23:30',sub:'A 15 min en auto'};
+  return {o:2,small:'Antes · 22:00',sub:'A 15 min en auto'};
+}
 function openPlace(i,fromImg){
   hideHint();const p=P[i];placeIdx=i;gi=0;
   const src=U(p.imgs[0]);
   if(fromImg&&cur!=='place')flip(fromImg,src);
   $('#fImg').src=src;$('#fImg').alt=p.n;$('#fImg').style.opacity=1;$('#fImg').style.transform='';
-  $('#fDots').innerHTML=p.imgs.slice(0,4).map((_,j)=>`<i class="${j===0?'on':''}"></i>`).join('');
-  const promoTag=i===0&&promoOn;
-  const tags=p.tags.filter(t=>t!=='DESTACADO'||promoTag).slice(0,2);
-  const other=i===1?0:1, op=P[other];
+  $('#fDots').innerHTML=p.imgs.slice(0,4).map((_,j)=>`<i class="${j===0?'on':''}" data-d="${j}"></i>`).join('');
+  $('#fDots').querySelectorAll('i').forEach(d=>d.onclick=e=>{e.stopPropagation();setHero(+d.dataset.d,p);startCarousel(p)});
+  const tags=p.tags.filter(t=>t!=='DESTACADO'||(i===0&&promoOn)).slice(0,2);
+  const pi=pairInfo(i),op=P[pi.o];
   $('#fBody').innerHTML=`
    <div class="kick">${tags.map(t=>`<span class="${t==='DESTACADO'?'promo':''}">${t}</span>`).join('')}</div>
    <h2>${p.n}</h2>
@@ -691,29 +887,38 @@ function openPlace(i,fromImg){
     <div class="fact"><small>Horario</small><b class="ok">${p.open}</b></div>
     <div class="fact"><small>Precio estimado</small><b>${p.price}</b></div>
     <div class="fact"><small>Música</small><b>${p.music}</b></div>
-    <div class="fact"><small>Distancia</small><b>${p.dist} · a pie</b></div>
+    <div class="fact"><small>Distancia</small><b>${p.dist} de vos</b></div>
    </div>
    <h4>Fotos de la comunidad</h4>
-   <div class="gal">${p.imgs.map(id=>`<img loading="lazy" src="${U(id,300)}" data-full="${id}" alt="">`).join('')}</div>
+   <div class="gal">${p.imgs.map((id,k)=>`<img loading="lazy" draggable="false" src="${U(id,300)}" data-k="${k}" alt="">`).join('')}</div>
    <h4>Reseñas</h4>
    ${p.revs.map(r=>`<div class="rev"><div class="h"><span class="av" style="background:${r[1]}">${r[0]}</span><div><b>${r[2]}</b><span>${r[3]}</span></div></div><p>${r[4]}</p></div>`).join('')}
-   <div class="after" data-open="${other}"><img src="${U(op.imgs[0],700)}" alt=""><div><small>${other===1?'Y después · 1:00':'Antes · 22:00'}</small><b>${op.n}</b><span>A 6 cuadras · ${op.match}% para tu plan</span></div></div>
+   <div class="after" data-open="${pi.o}"><img src="${U(op.imgs[0],700)}" alt=""><div><small>${pi.small}</small><b>${op.n}</b><span>${pi.sub} · ${op.match}% para tu plan</span></div></div>
    <div style="height:24px"></div>`;
-  $('#fBody').querySelectorAll('.gal img').forEach(g=>g.onclick=()=>{$('#lbImg').src=U(g.dataset.full,1100);$('#lb').classList.add('on')});
+  $('#fBody').querySelectorAll('.gal img').forEach(g=>g.onclick=()=>openLb(p,+g.dataset.k));
   $('#heart').classList.toggle('on',favs.has(i));
   $('#goBtn').textContent='Cómo llegar · '+p.min+' a pie';
   $('#placeScroll').scrollTo({top:0,behavior:cur==='place'?'smooth':'auto'});
   startCarousel(p);
   go('place');
 }
-/* swipe en la foto principal */
-(function(){let x0=null;const h=$('#fHero');
-  h.addEventListener('pointerdown',e=>{x0=e.clientX});
-  h.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)<30||placeIdx<0)return;const p=P[placeIdx];gi=(gi+(dx<0?1:3))%4;setHero(gi,p);startCarousel(p)});
+/* swipe en la foto principal (táctil y mouse) */
+(function(){const h=$('#fHero');let x0=null;
+  ['l','r'].forEach(d=>{const b=document.createElement('button');b.className='harr '+d;b.textContent=d==='l'?'‹':'›';b.setAttribute('aria-label',d==='l'?'Foto anterior':'Foto siguiente');b.onclick=e=>{e.stopPropagation();if(placeIdx<0)return;const p=P[placeIdx];setHero((gi+(d==='l'?3:1))%4,p);startCarousel(p)};h.appendChild(b)});
+  h.addEventListener('pointerdown',e=>{if(e.target.closest('button,i'))return;x0=e.clientX;try{h.setPointerCapture(e.pointerId)}catch(_){}});
+  const end=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)<30||placeIdx<0)return;const p=P[placeIdx];setHero((gi+(dx<0?1:3))%4,p);startCarousel(p)};
+  h.addEventListener('pointerup',end);h.addEventListener('pointercancel',()=>{x0=null});
 })();
-/* parallax */
 $('#placeScroll').addEventListener('scroll',e=>{const y=e.target.scrollTop;if(y<420)$('#fImg').style.transform=`translateY(${y*.35}px)`},{passive:true});
+/* lightbox */
+let lbP=null,lbK=0;
+function openLb(p,k){lbP=p;lbK=k;showLb();$('#lb').classList.add('on')}
+function showLb(){$('#lbImg').src=U(lbP.imgs[lbK],1100);$('#lbC').textContent=(lbK+1)+' / '+lbP.imgs.length}
+$('#lbP').onclick=e=>{e.stopPropagation();lbK=(lbK+lbP.imgs.length-1)%lbP.imgs.length;showLb()};
+$('#lbN').onclick=e=>{e.stopPropagation();lbK=(lbK+1)%lbP.imgs.length;showLb()};
+$('#lbImg').onclick=e=>{e.stopPropagation();$('#lbN').click()};
 $('#lb').onclick=()=>$('#lb').classList.remove('on');
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='ArrowRight')$('#lbN').click();if(e.key==='ArrowLeft')$('#lbP').click();if(e.key==='Escape')$('#lb').classList.remove('on')});
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 $('#heart').onclick=()=>{const h=$('#heart');if(favs.has(placeIdx)){favs.delete(placeIdx);h.classList.remove('on');toast('Quitado de Favoritos')}else{favs.add(placeIdx);h.classList.remove('on');void h.offsetWidth;h.classList.add('on');toast('Guardado en Favoritos')}updCnt()};
 function updCnt(){const c=$('#favCnt');c.textContent=favs.size;c.classList.toggle('on',favs.size>0)}
@@ -723,27 +928,34 @@ $('#goBtn').onclick=()=>toast('Abriendo indicaciones en Google Maps…');
 /* ---------- Favoritos ---------- */
 function renderFavs(){
   const b=$('#favBox');
-  if(!favs.size){b.innerHTML='<div class="favempty"><b>Todavía no guardaste lugares</b>Tocá el corazón en la ficha de un lugar y aparece acá, listo para tu próxima salida.</div>';return}
   const row=(i,k)=>{const p=P[i];return `<div class="fav" style="animation-delay:${k*.06}s" data-open="${i}"><img src="${U(p.imgs[0],200)}" alt=""><div><b>${p.n}</b><span>${p.t}</span><br><span class="stars">★ ${p.r}</span> <span>· ${p.price}</span></div></div>`};
   const rest=P.map((p,i)=>i).filter(i=>!favs.has(i));
-  b.innerHTML='<div class="favlist">'+[...favs].map(row).join('')+'</div>'+(rest.length?'<h3 style="padding:26px 20px 0;font-size:16px">Te puede gustar</h3><div class="favlist">'+rest.map((i,k)=>row(i,k+favs.size)).join('')+'</div>':'');
+  const top=favs.size?'<div class="favlist">'+[...favs].map(row).join('')+'</div>':'<div class="favempty"><b>Todavía no guardaste lugares</b>Tocá el corazón en la ficha de un lugar y aparece acá, listo para tu próxima salida.</div>';
+  b.innerHTML=top+(rest.length?'<h3 style="padding:22px 20px 0;font-size:16px">Te puede gustar</h3><div class="favlist">'+rest.map((i,k)=>row(i,k+favs.size)).join('')+'</div>':'');
 }
 
-/* ---------- Panel admin ---------- */
-let admDone=false;
+/* ---------- Panel administrativo ---------- */
+const VIEWS=[18420,15210,9870,6340],FAVN=[412,298,231,187];
+function renderLug(){
+  $('#lugRows').innerHTML=P.map((p,i)=>`<tr><td><div class="pl2"><img src="${U(p.imgs[0],100)}" alt=""><b>${p.n}</b></div></td><td>${p.t.split(' · ')[0]}</td><td>${VIEWS[i].toLocaleString('es-AR')}</td><td>${FAVN[i]}</td><td>${p.r}</td><td>${i===0?`<button class="sw${promoOn?' on':''}" id="promoSw" aria-label="Destacado"></button>`:`<button class="sw" data-sw="${i}" aria-label="Destacado"></button>`}</td></tr>`).join('');
+  $('#promoSw').onclick=()=>{promoOn=!promoOn;$('#promoSw').classList.toggle('on',promoOn);const b=$('#promoBadge');if(b)b.classList.toggle('hid',!promoOn);toast(promoOn?'Brasa & Bourbon vuelve a estar destacado en la app':'Promoción pausada: se quita el destacado de la app')};
+  document.querySelectorAll('[data-sw]').forEach(s=>s.onclick=()=>{s.classList.toggle('on');toast(s.classList.contains('on')?P[+s.dataset.sw].n+' ahora es destacado':'Destacado quitado')});
+}
+renderLug();
 function animAdmin(){
-  $('#admScroll').scrollTop=0;
-  document.querySelectorAll('#bars div').forEach((d,i)=>{d.style.height='4%';d.classList.toggle('dim',i<5);setTimeout(()=>d.style.height=d.dataset.h+'%',120+i*70)});
+  const m=$('#admScroll');m.style.scrollBehavior='auto';m.scrollTop=0;m.style.scrollBehavior='';
+  document.querySelectorAll('#bars div').forEach((d,i)=>{d.style.height='4%';d.classList.toggle('dim',i<5);setTimeout(()=>d.style.height=d.dataset.h+'%',150+i*70)});
   document.querySelectorAll('.kpi b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e).toLocaleString('es-AR');if(k<1)requestAnimationFrame(f)})(t0)});
 }
-$('#promoSw').onclick=()=>{promoOn=!promoOn;$('#promoSw').classList.toggle('on',promoOn);const b=$('#promoBadge');if(b)b.classList.toggle('hid',!promoOn);toast(promoOn?'Brasa & Bourbon vuelve a estar destacado':'Promoción pausada: se quita el destacado')};
-document.querySelectorAll('.mod').forEach(m=>{m.style.maxHeight=m.scrollHeight+'px';m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.classList.add('gone');const left=document.querySelectorAll('.mod:not(.gone)').length;$('#modCnt').textContent=left?left+' pendiente':'Todo al día ✓';toast(b.classList.contains('y')?'Publicado en la app':'Rechazado y oculto')})});
+document.querySelectorAll('.aside [data-sec]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.aside button').forEach(x=>x.classList.toggle('on',x===b));const t=document.getElementById(b.dataset.sec);const m=$('#admScroll');m.scrollTo({top:t.offsetTop-m.offsetTop-10,behavior:'smooth'})});
+document.querySelectorAll('.mod').forEach(m=>{m.style.maxHeight=m.scrollHeight+'px';m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.classList.add('gone');const left=document.querySelectorAll('.mod:not(.gone)').length;$('#modCnt').textContent=left?left+' pendiente':'Todo al día ✓';$('#modBadge').textContent=left;$('#modBadge').style.display=left?'':'none';toast(b.classList.contains('y')?'Aprobado y publicado en la app':'Rechazado y oculto')})});
 
 /* ---------- Escala y arranque ---------- */
-function fit(){const ph=$('#phone');if(innerWidth<=520){S=1;ph.style.transform='';ph.style.margin='';return}
+function fit(){const ph=$('#phone'),br=$('#browser');ph.style.transform='';ph.style.margin='';br.style.transform='';br.style.margin='';
+  if(innerWidth<=520){S=1;return}
+  if(inAdmin){if(innerWidth>980){const s=Math.min(1,(innerHeight-40)/680);br.style.transform=`scale(${s})`;br.style.margin=`${-(1-s)*660/2}px 0`}return}
   S=Math.min(1,(innerHeight-40)/868);ph.style.transform=`scale(${S})`;ph.style.margin=`${-(1-S)*844/2}px ${-(1-S)*390/2}px`}
-fit();addEventListener('resize',fit);
-(function(){const d=new Date();$('#clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')})();
+fit();addEventListener('resize',()=>{fit();hideHint()});
 hintT=setTimeout(()=>{if(cur==='home')showHint($('#tryBtn'))},1800);
 </script>
 </body>
