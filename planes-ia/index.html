@@ -183,6 +183,7 @@ img{display:block;background:#1a1923}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(77,163,255,.6)}100%{box-shadow:0 0 0 22px rgba(77,163,255,0)}}
 .mtop{position:absolute;top:56px;left:14px;right:14px;z-index:500;display:flex;gap:10px;align-items:center}
 .qbox{flex:1;background:rgba(21,19,28,.88);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:12.5px;line-height:1.3}
+.qbox{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .qbox small{display:block;color:var(--a2);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
 .filters{position:absolute;top:120px;left:0;right:0;z-index:500;display:flex;gap:7px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
@@ -322,7 +323,6 @@ h4{font-size:15.5px;margin-top:24px}
 .lb.on{opacity:1;pointer-events:auto}
 .lb img{max-width:100%;max-height:72%;object-fit:contain;transform:scale(.9);transition:transform .4s var(--ease)}
 .lb.on img{transform:none}
-.lb button{position:absolute;top:56px;right:16px;width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.12);font-size:20px}
 
 /* ---------- Responsive ---------- */
 @media (max-width:980px){
@@ -345,7 +345,7 @@ h4{font-size:15.5px;margin-top:24px}
   .mtop{top:calc(14px + env(safe-area-inset-top))}
   .filters{top:calc(78px + env(safe-area-inset-top))}
   .leaflet-bottom.leaflet-right{top:calc(124px + env(safe-area-inset-top))}
-  .fbtns,.lb button{top:calc(14px + env(safe-area-inset-top))}
+  .fbtns,#lbX{top:calc(14px + env(safe-area-inset-top))}
   .ptitle{padding-top:calc(24px + env(safe-area-inset-top))}
   .adm-top{padding-top:calc(22px + env(safe-area-inset-top))}
   .hero{height:300px}
@@ -434,10 +434,31 @@ h4{font-size:15.5px;margin-top:24px}
 @media (max-width:1180px){.stage.admin{grid-template-columns:1fr;justify-items:center}.stage.admin .steps{grid-template-columns:repeat(4,1fr)}.browser{width:min(100%,980px)}}
 @media (max-width:980px){.stage.admin .steps{grid-template-columns:1fr 1fr}}
 
+.pstats.p5{grid-template-columns:repeat(5,1fr)}
+.spark-l{width:100%;height:60px;margin-top:12px}
+.spark-l .sl{stroke-dasharray:400;stroke-dashoffset:400;animation:drawl 1.6s .3s var(--ease) forwards}
+@keyframes drawl{to{stroke-dashoffset:0}}
+.myrev{margin-top:14px;padding:14px;border-radius:16px;border:1px dashed rgba(255,181,71,.4);background:rgba(255,181,71,.04)}
+.myrev b{font-size:14px}
+.rstars{display:flex;gap:4px;margin:8px 0}
+.rstars button{font-size:22px;color:#4a4756;transition:transform .15s,color .15s}
+.rstars button.on{color:var(--a2)}
+.myrev textarea{width:100%;min-height:64px;resize:none;background:#15131c;border:1px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;font-size:13.5px;padding:10px;outline:0}
+.myrev textarea:focus{border-color:rgba(255,181,71,.5)}
+.myrev .ra{display:flex;gap:8px;margin-top:8px}
+.myrev .ra button{font-size:12.5px;font-weight:600;padding:9px 12px;border-radius:11px;border:1px solid var(--line)}
+.myrev .ra .snd{background:var(--grad);color:#1a0d06;border:0;margin-left:auto}
+.myrev.sent{border-style:solid;border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.06);font-size:13.5px;color:#cfeedd}
+.gpill{display:none}
+@media (max-width:520px){.gpill{display:flex;position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:200;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:8px 12px;border-radius:99px;background:rgba(21,19,28,.85);backdrop-filter:blur(12px);border:1px solid rgba(255,181,71,.45);color:var(--a2)}
+ .stage.admin .gpill{display:none}
+ .top,.mtop{padding-right:120px}
+ .mtop{right:120px}}
 </style>
 </head>
 <body>
 <main class="stage">
+  <button class="gpill" id="gpill">Guía · Panel</button>
   <section class="side">
     <div class="eyebrow">Prototipo navegable · App iOS y Android</div>
     <h1>Contale tu plan.<br><span class="grad-t">Salí</span> arma la salida.</h1>
@@ -582,7 +603,7 @@ h4{font-size:15.5px;margin-top:24px}
           </div>
         </div>
         <div class="box" id="a-lug"><h5>Lugares <span><button class="mini">+ Nuevo lugar</button></span></h5>
-          <table class="tbl"><thead><tr><th>Lugar</th><th>Categoría</th><th>Vistas</th><th>Favoritos</th><th>★</th><th id="a-pro">Destacado</th></tr></thead><tbody id="lugRows"></tbody></table>
+          <table class="tbl"><thead><tr><th>Lugar</th><th>Categoría</th><th>Vistas</th><th>Favoritos</th><th>★</th><th>Destacado</th></tr></thead><tbody id="lugRows"></tbody></table>
         </div>
         <div class="agrid">
           <div class="box" id="a-mod"><h5>Moderación <span id="modCnt">2 pendientes</span></h5>
@@ -594,6 +615,11 @@ h4{font-size:15.5px;margin-top:24px}
             <div class="urow"><span class="av" style="background:#3DDC97">JP</span><div><b>Juan P.</b><span>Villa Crespo · 11 búsquedas</span></div><em>Activo</em></div>
             <div class="urow"><span class="av" style="background:#C86BFF">TS</span><div><b>Tomás S.</b><span>Belgrano · 6 búsquedas</span></div><em>Nuevo</em></div>
           </div>
+        </div>
+        <div class="box" id="a-pro"><h5>Rendimiento de promociones <span>campaña 1 al 31 de diciembre</span></h5>
+          <div class="promo-row"><img src="https://images.unsplash.com/photo-1696062985868-716971f4c3f0?w=120&q=60&auto=format&fit=crop" alt=""><div><b>Brasa &amp; Bourbon · Destacado en inicio y búsquedas</b><span>Plan mensual · se cobra al comercio desde el panel</span></div></div>
+          <div class="pstats p5"><div><b>18.420</b><span>Impresiones</span></div><div><b>1.312</b><span>Clics</span></div><div><b>7,1%</b><span>CTR</span></div><div><b>214</b><span>«Cómo llegar»</span></div><div><b>96</b><span>Reservas</span></div></div>
+          <svg class="spark-l" viewBox="0 0 300 50" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFB547" stop-opacity=".35"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></linearGradient></defs><path d="M0 40 L30 36 L60 38 L90 30 L120 31 L150 24 L180 26 L210 17 L240 19 L270 9 L300 6 L300 50 L0 50Z" fill="url(#sg)"/><path class="sl" d="M0 40 L30 36 L60 38 L90 30 L120 31 L150 24 L180 26 L210 17 L240 19 L270 9 L300 6" fill="none" stroke="#FFB547" stroke-width="2"/></svg>
         </div>
         <div class="box" id="a-cat"><h5>Categorías, moods y ocasiones <span>la IA las usa para interpretar</span></h5>
           <div class="pchips static"><button class="on">Bares</button><button class="on">Gastronomía</button><button class="on">Boliches</button><button class="on">Música en vivo</button><button>Cultura</button><button>Aire libre</button><button class="on">Romántico</button><button class="on">Relajado</button><button class="on">Divertido</button><button>Elegante</button><button>Aventurero</button><button class="mini">+ Agregar</button></div>
@@ -641,14 +667,14 @@ const stage=$('.stage');
 const views={home:$('#v-home'),chat:$('#v-chat'),map:$('#v-map'),place:$('#v-place'),favs:$('#v-favs'),profile:$('#v-profile')};
 const order=['home','chat','map','place','favs','profile'];
 let cur='home',map,markers=[],route,sel=0,chatDone=false,run=0,placeIdx=-1,placeFrom='map',S=1,hintT,gt,inAdmin=false;
-let plan=[0,1],budget='Hasta $25.000',intentTxt='3 amigos · bar con buena música · después salida nocturna';
+let typing=false,plan=[0,1],budget='Hasta $25.000',intentTxt='3 amigos · bar con buena música · después salida nocturna';
 const favs=new Set();let promoOn=true;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- Navegación ---------- */
 function setSteps(v){document.querySelectorAll('#steps .step').forEach(b=>{const g=b.dataset.go;b.classList.toggle('on',g===v||(g==='home'&&v==='chat'))})}
 function openAdmin(){inAdmin=true;hideHint();stage.classList.add('admin');setSteps('admin');fit();animAdmin();if(innerWidth<=980)scrollTo({top:$('#browser').offsetTop-10,behavior:'smooth'})}
-function closeAdmin(){if(!inAdmin)return;inAdmin=false;stage.classList.remove('admin');fit();setSteps(cur)}
+function closeAdmin(){if(!inAdmin)return;inAdmin=false;stage.classList.remove('admin');fit();setSteps(cur);if(map)setTimeout(()=>map.invalidateSize(),50)}
 function go(v){
   if(v==='admin'){openAdmin();return}
   closeAdmin();
@@ -734,7 +760,7 @@ async function flow(q,typeIt){
   if(chatDone&&typeIt)return;
   const my=++run;const ok=()=>my===run;
   chatDone=false;$('#chat').innerHTML='';hideHint();
-  if(typeIt){qIn.value='';for(let i=0;i<q.length;i++){if(!ok())return;qIn.value=q.slice(0,i+1);qIn.scrollLeft=qIn.scrollWidth;await sleep(q[i]===' '?30:20)}await sleep(350);if(!ok())return}
+  if(typeIt){typing=true;qIn.value='';for(let i=0;i<q.length;i++){if(!ok()){typing=false;return}qIn.value=q.slice(0,i+1);qIn.scrollLeft=qIn.scrollWidth;await sleep(q[i]===' '?30:20)}typing=false;await sleep(350);if(!ok())return}
   qIn.value='';
   addMsg(esc(q),'me');await sleep(500);if(!ok())return;
   const th=addMsg('<div class="who"><i></i>Salí está entendiendo tu plan</div><div class="think"><i></i><i></i><i></i></div>','ai');
@@ -781,13 +807,13 @@ async function answer(txt,qr,my){
   const alt=()=>plan[0]===0?'Algo más tranquilo':'Mejor con más movida';
   q2.innerHTML=`<button>${alt()}</button>`;
   $('#chat').appendChild(q2);scrollChat();
-  q2.firstChild.onclick=async()=>{const t=q2.firstChild.textContent;addMsg(t,'me');plan=plan[0]===0?[2,3]:[0,1];q2.firstChild.textContent=alt();$('#chat').appendChild(q2);
-    const m=addMsg('<div class="who"><i></i>Salí</div><div class="shim"></div>','ai');await sleep(900);m.innerHTML=planHtml();$('#chat').appendChild(q2);scrollChat();updQbox();if(map)renderCards()};
+  q2.firstChild.onclick=async()=>{if(my!==run)return;const t=q2.firstChild.textContent;addMsg(t,'me');plan=plan[0]===0?[2,3]:[0,1];q2.firstChild.textContent=alt();$('#chat').appendChild(q2);
+    const m=addMsg('<div class="who"><i></i>Salí</div><div class="shim"></div>','ai');await sleep(900);if(my!==run)return;m.innerHTML=planHtml();$('#chat').appendChild(q2);scrollChat();updQbox();if(map)renderCards()};
   if(map)renderCards();
   hintT=setTimeout(()=>{if(cur==='chat')showHint(th.querySelector('.cta'))},700);
 }
 function buildChatStatic(){
-  run++;chatDone=true;qIn.value='';plan=[0,1];
+  run++;typing=false;chatDone=true;qIn.value='';plan=[0,1];budget='Hasta $25.000';intentTxt='3 amigos · bar con buena música · después salida nocturna';
   $('#chat').innerHTML='';
   addMsg(Q,'me');
   addMsg(planHtml(),'ai');updQbox();
@@ -796,7 +822,7 @@ function updQbox(){const b=budget==='Sin límite'?'sin límite de presupuesto':b
 function send(){const v=qIn.value.trim();if(!v){qIn.focus();return}flow(v,false)}
 $('#sendBtn').onclick=send;
 qIn.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-qIn.addEventListener('focus',()=>{if(!chatDone&&run){run++;qIn.value=''}});
+qIn.addEventListener('focus',()=>{if(typing){run++;typing=false;qIn.value='';$('#chat').innerHTML=''}});
 
 /* ---------- Indicador de toque ---------- */
 function showHint(el){if(!el||!el.isConnected||inAdmin)return;const h=$('#hint'),sc=$('#screen').getBoundingClientRect(),r=el.getBoundingClientRect();h.style.left=((r.left-sc.left+r.width/2)/S-23)+'px';h.style.top=((r.top-sc.top+r.height/2)/S-23)+'px';h.style.display='block'}
@@ -813,7 +839,7 @@ function initMap(){
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
   L.marker([-34.5899,-58.4335],{icon:L.divIcon({className:'',html:'<div class="me-dot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),interactive:false}).addTo(map);
   route=L.polyline([],{color:'#FFB547',weight:3.5,opacity:.95,lineCap:'round',className:'route'}).addTo(map);
-  P.forEach((p,i)=>{const m=L.marker(p.ll,{icon:pinIcon(i)}).addTo(map);m.on('click',()=>{if(i===sel)openPlace(i);else select(i,true)});markers.push(m)});
+  P.forEach((p,i)=>{const m=L.marker(p.ll,{icon:pinIcon(i)}).addTo(map);m.on('click',()=>{if(!visible(i))return;if(i===sel)openPlace(i);else select(i,true)});markers.push(m)});
   renderCards();
   let to;const rc=$('#rcards');rc.addEventListener('scroll',()=>{hideHint();clearTimeout(to);to=setTimeout(()=>{const vis=[...rc.querySelectorAll('.rc:not(.hid)')];if(!vis.length)return;const mid=rc.scrollLeft+rc.clientWidth/2;let best=vis[0],bd=1e9;vis.forEach(c=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c}});const i=+best.dataset.i;if(i!==sel)select(i,false)},140)});
 }
@@ -894,10 +920,16 @@ function openPlace(i,fromImg){
    <h4>Fotos de la comunidad</h4>
    <div class="gal">${p.imgs.map((id,k)=>`<img loading="lazy" draggable="false" src="${U(id,300)}" data-k="${k}" alt="">`).join('')}</div>
    <h4>Reseñas</h4>
+   <div class="myrev" id="myrev"><b>Dejá tu reseña</b><div class="rstars">${[1,2,3,4,5].map(n=>`<button data-s="${n}" aria-label="${n} estrellas">★</button>`).join('')}</div><textarea placeholder="¿Cómo te fue? Contale a la comunidad…"></textarea><div class="ra"><button class="up">📷 Subir fotos</button><button class="snd">Enviar reseña</button></div></div>
    ${p.revs.map(r=>`<div class="rev"><div class="h"><span class="av" style="background:${r[1]}">${r[0]}</span><div><b>${r[2]}</b><span>${r[3]}</span></div></div><p>${r[4]}</p></div>`).join('')}
    <div class="after" data-open="${pi.o}"><img src="${U(op.imgs[0],700)}" alt=""><div><small>${pi.small}</small><b>${op.n}</b><span>${pi.sub} · ${op.match}% para tu plan</span></div></div>
    <div style="height:24px"></div>`;
   $('#fBody').querySelectorAll('.gal img').forEach(g=>g.onclick=()=>openLb(p,+g.dataset.k));
+  (function(){const f=$('#myrev');let st=0;const bs=f.querySelectorAll('.rstars button');bs.forEach(b=>b.onclick=()=>{st=+b.dataset.s;bs.forEach(x=>x.classList.toggle('on',+x.dataset.s<=st))});
+    f.querySelector('.up').onclick=()=>toast('En la app se abre la cámara o la galería');
+    f.querySelector('.snd').onclick=()=>{const t=f.querySelector('textarea').value.trim();if(!st){toast('Elegí cuántas estrellas');return}
+      addModeration(p.n,st,t||'(Solo calificación)');f.className='myrev sent';f.innerHTML='✓ ¡Gracias! Tu reseña se publica después de la moderación. Mirala en el Panel → Moderación.';toast('Enviada a moderación')};
+  })();
   $('#heart').classList.toggle('on',favs.has(i));
   $('#goBtn').textContent='Cómo llegar · '+p.min+' a pie';
   $('#placeScroll').scrollTo({top:0,behavior:cur==='place'?'smooth':'auto'});
@@ -950,8 +982,12 @@ function animAdmin(){
   document.querySelectorAll('.kpi b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e).toLocaleString('es-AR');if(k<1)requestAnimationFrame(f)})(t0)});
 }
 document.querySelectorAll('.aside [data-sec]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.aside button').forEach(x=>x.classList.toggle('on',x===b));const t=document.getElementById(b.dataset.sec);const m=$('#admScroll');m.scrollTo({top:t.offsetTop-m.offsetTop-10,behavior:'smooth'})});
-document.querySelectorAll('.mod').forEach(m=>{m.style.maxHeight=m.scrollHeight+'px';m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.classList.add('gone');const left=document.querySelectorAll('.mod:not(.gone)').length;$('#modCnt').textContent=left?left+' pendiente':'Todo al día ✓';$('#modBadge').textContent=left;$('#modBadge').style.display=left?'':'none';toast(b.classList.contains('y')?'Aprobado y publicado en la app':'Rechazado y oculto')})});
+document.querySelectorAll('.mod').forEach(wireMod);
 
+function wireMod(m){m.style.maxHeight=m.scrollHeight+'px';m.querySelectorAll('button').forEach(b=>b.onclick=()=>{m.classList.add('gone');const left=document.querySelectorAll('.mod:not(.gone)').length;$('#modCnt').textContent=left?left+(left===1?' pendiente':' pendientes'):'Todo al día ✓';$('#modBadge').textContent=left;$('#modBadge').style.display=left?'':'none';toast(b.classList.contains('y')?'Aprobado y publicado en la app':'Rechazado y oculto')})}
+function addModeration(n,st,t){const d=document.createElement('div');d.className='mod';d.innerHTML=`<div class="h"><b>Santiago (vos)</b> en ${n} · ${'★'.repeat(st)}${'☆'.repeat(5-st)} · <span style="color:var(--a2)">nueva</span></div><p>${esc(t)}</p><div class="acts"><button class="y">Aprobar</button><button>Rechazar</button></div>`;
+  $('#a-mod h5').after(d);wireMod(d);const left=document.querySelectorAll('.mod:not(.gone)').length;$('#modCnt').textContent=left+(left===1?' pendiente':' pendientes');$('#modBadge').textContent=left;$('#modBadge').style.display=''}
+$('#gpill').onclick=()=>$('.side').scrollIntoView({behavior:'smooth'});
 /* ---------- Escala y arranque ---------- */
 function fit(){const ph=$('#phone'),br=$('#browser');ph.style.transform='';ph.style.margin='';br.style.transform='';br.style.margin='';
   if(innerWidth<=520){S=1;return}
