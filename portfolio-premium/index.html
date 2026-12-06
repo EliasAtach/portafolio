@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richard — Designer &amp; Desenvolvedor de Produtos Digitais</title>
+<meta name="description" content="Portfólio de Richard, designer e desenvolvedor de produtos digitais. Sites, aplicativos, identidade visual e experiências digitais com acabamento de agência.">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://exemplo.example/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Richard — Designer &amp; Desenvolvedor de Produtos Digitais">
+<meta property="og:description" content="Projetos, habilidades e serviços em design e desenvolvimento digital. Vamos construir algo memorável.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1763046289892-857b83dc070f?w=1200&h=630&q=80&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Richard","jobTitle":"Designer e Desenvolvedor de Produtos Digitais","description":"Profissional multidisciplinar de design e desenvolvimento web, especializado em sites, aplicativos e identidade visual.","url":"https://exemplo.example/","image":"https://images.unsplash.com/photo-1763046289892-857b83dc070f?w=800&q=80&auto=format&fit=crop","knowsAbout":["UI/UX Design","Desenvolvimento Web","Identidade Visual","Design de Produto","SEO"],"address":{"@type":"PostalAddress","addressCountry":"BR"}}
+</script>
+<style>
+:root{
+  --bg:#0c0c0e;--bg2:#131316;--card:#17171b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+  --tx:#f3f1ec;--mut:#a3a19b;--dim:#6d6b66;
+  --ac:#d9b77e;--ac2:#f0d9b0;--ac-ink:#1a1408;
+  --r:18px;--ease:cubic-bezier(.2,.7,.1,1);
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --pad:clamp(20px,5vw,64px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--ac);color:var(--ac-ink)}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ac);color:var(--ac-ink);padding:8px 14px;border-radius:8px;z-index:200}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* image fallback */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g1,#2a2620),var(--g2,#0f0f12));}
+.ph::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 10%,rgba(217,183,126,.22),transparent 60%);z-index:0}
+.ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;color:transparent;transition:transform 1.1s var(--ease),opacity .6s}
+.ph img.err{opacity:0}
+
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:1220px;z-index:90;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 22px;border-radius:999px;
+  background:rgba(18,18,21,.55);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  transition:background .4s,border-color .4s,top .4s}
+.nav.scrolled{background:rgba(14,14,16,.82);border-color:var(--line2)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
+.logo .mk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tx);color:var(--bg);font:italic 400 20px/1 var(--serif)}
+.logo small{color:var(--mut);font-weight:400}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:8px 14px;border-radius:999px;font-size:14px;color:var(--mut);transition:color .3s,background .3s}
+.menu a:hover{color:var(--tx)}
+.menu a.on{color:var(--tx);background:rgba(255,255,255,.08)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;border:1px solid var(--line2);font-weight:500;font-size:15px;cursor:pointer;background:transparent;transition:background .35s,color .35s,border-color .35s,transform .35s var(--ease);will-change:transform}
+.btn .ar{transition:transform .4s var(--ease)}
+.btn:hover .ar{transform:translateX(4px) rotate(-45deg)}
+.btn-ac{background:var(--ac);color:var(--ac-ink);border-color:var(--ac)}
+.btn-ac:hover{background:var(--ac2)}
+.btn-gh:hover{border-color:var(--tx)}
+.nav .btn{padding:10px 18px;font-size:14px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:transparent;cursor:pointer;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:1.5px;background:var(--tx);transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:25px}
+.burger[aria-expanded="true"] span:nth-child(1){top:21.5px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){top:21.5px;transform:rotate(-45deg)}
+.mob{position:fixed;inset:0;z-index:80;background:rgba(10,10,12,.96);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:100px var(--pad) 40px;
+  opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.mob.open{opacity:1;visibility:visible}
+.mob a{font:400 clamp(36px,10vw,56px)/1.15 var(--serif);padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;transform:translateY(20px);opacity:0;transition:transform .6s var(--ease),opacity .6s}
+.mob a small{font:500 12px var(--sans);color:var(--dim)}
+.mob.open a{transform:none;opacity:1}
+.mob.open a:nth-child(2){transition-delay:.05s}.mob.open a:nth-child(3){transition-delay:.1s}.mob.open a:nth-child(4){transition-delay:.15s}.mob.open a:nth-child(5){transition-delay:.2s}.mob.open a:nth-child(6){transition-delay:.25s}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 56px;overflow:hidden;isolation:isolate}
+.hero .bgimg{position:absolute;inset:0;z-index:-2}
+.hero .bgimg img{transform:scale(1.08);animation:kb 24s ease-out forwards;opacity:.42}
+@keyframes kb{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(60% 55% at 80% 20%,rgba(217,183,126,.20),transparent 70%),
+  radial-gradient(50% 50% at 10% 90%,rgba(120,110,200,.12),transparent 70%),
+  linear-gradient(180deg,rgba(12,12,14,.35) 0%,rgba(12,12,14,.55) 50%,var(--bg) 100%)}
+.orb{position:absolute;width:42vw;max-width:560px;aspect-ratio:1;border-radius:50%;right:-8vw;top:12vh;z-index:-1;filter:blur(70px);opacity:.35;
+  background:conic-gradient(from 90deg,#d9b77e,#8a6cff,#3cc6c0,#d9b77e);animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;background:#5bd68a;box-shadow:0 0 0 0 rgba(91,214,138,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(91,214,138,0)}100%{box-shadow:0 0 0 0 rgba(91,214,138,0)}}
+.hero h1{margin:22px 0 0;font-weight:500;font-size:clamp(48px,10.2vw,168px);line-height:.9;letter-spacing:-.045em}
+.hero h1 em{font:italic 400 1.04em/1 var(--serif);letter-spacing:-.02em;color:var(--ac2)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up 1.1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero-foot{margin-top:48px;display:grid;grid-template-columns:1.2fr 1fr auto;gap:32px;align-items:end;border-top:1px solid var(--line);padding-top:28px}
+.hero-foot p{margin:0;color:var(--mut);max-width:46ch;font-size:clamp(16px,1.4vw,18px)}
+.hero-foot p strong{color:var(--tx);font-weight:500}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.scroll-cue{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:13px}
+.scroll-cue i{width:1px;height:44px;background:linear-gradient(var(--tx),transparent);animation:cue 2s infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;white-space:nowrap}
+.marq .tr{display:inline-flex;gap:48px;animation:mq 38s linear infinite;padding-right:48px}
+.marq span{font:italic 400 clamp(26px,3.4vw,44px)/1 var(--serif);color:var(--mut)}
+.marq span b{font:500 .5em var(--sans);color:var(--ac);vertical-align:middle;margin-left:48px}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* sections */
+section{position:relative}
+.sec{padding:clamp(88px,12vw,160px) 0}
+.sh{display:grid;grid-template-columns:auto 1fr;gap:20px 48px;align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.sh .num{font-size:13px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;padding-bottom:12px}
+.sh h2{margin:0;font-weight:500;font-size:clamp(38px,6vw,84px);line-height:.98;letter-spacing:-.04em}
+.sh h2 em{font:italic 400 1.05em var(--serif);color:var(--ac2);letter-spacing:-.01em}
+.lead{color:var(--mut);font-size:clamp(17px,1.5vw,20px);max-width:56ch}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+.no-js .rv{opacity:1;transform:none}
+
+/* about */
+.about{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);align-items:start}
+.about .ph{border-radius:var(--r);aspect-ratio:4/5;--g1:#3b3225;--g2:#121214}
+.about .ph .tag{position:absolute;z-index:2;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:12px;background:rgba(12,12,14,.6);backdrop-filter:blur(12px);border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.about .ph .tag b{color:var(--tx);font-weight:500}
+.about h3{font:400 clamp(28px,3.2vw,44px)/1.15 var(--serif);margin:0 0 24px;letter-spacing:-.01em}
+.about h3 em{color:var(--ac2)}
+.about p{color:var(--mut);margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:40px 0;border-top:1px solid var(--line)}
+.stat{padding:24px 16px 0 0}
+.stat b{display:block;font-weight:500;font-size:clamp(34px,4vw,56px);letter-spacing:-.04em;line-height:1}
+.stat b sup{font-size:.45em;color:var(--ac);vertical-align:top;margin-left:2px}
+.stat span{font-size:13px;color:var(--dim)}
+.timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.timeline li{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .4s var(--ease)}
+.timeline li:hover{padding-left:10px}
+.timeline .y{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
+.timeline .r{font-weight:500}
+.timeline .r small{display:block;color:var(--mut);font-weight:400;font-size:14px}
+.timeline .k{font-size:12px;color:var(--ac);border:1px solid rgba(217,183,126,.35);padding:3px 10px;border-radius:999px;white-space:nowrap}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.chip{padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mut);cursor:pointer;font-size:14px;transition:all .35s var(--ease)}
+.chip:hover{color:var(--tx);border-color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.chip sup{font-size:10px;margin-left:3px;opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.pj{grid-column:span 6;cursor:pointer;transition:opacity .5s,transform .5s var(--ease)}
+.pj:nth-child(3n+1){grid-column:span 7}.pj:nth-child(3n+2){grid-column:span 5}.pj:nth-child(3n){grid-column:span 12}
+.pj.hide{display:none}
+.pj .ph{border-radius:var(--r);aspect-ratio:16/11}
+.pj:nth-child(3n) .ph{aspect-ratio:21/9}
+.pj .ph::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.55));opacity:.6;transition:opacity .5s}
+.pj:hover .ph img{transform:scale(1.05)}
+.pj:hover .ph::after{opacity:1}
+.pj .open{position:absolute;z-index:3;right:18px;top:18px;width:54px;height:54px;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;transform:scale(.6);opacity:0;transition:transform .5s var(--ease),opacity .4s}
+.pj:hover .open,.pj:focus-visible .open{transform:scale(1);opacity:1}
+.pj .meta{display:flex;justify-content:space-between;gap:16px;padding:18px 4px 8px;align-items:baseline}
+.pj h3{margin:0;font-weight:500;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em}
+.pj p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.pj .cat{font-size:13px;color:var(--dim);white-space:nowrap}
+.pj .badge{position:absolute;z-index:3;left:18px;top:18px;font-size:12px;padding:6px 12px;border-radius:999px;background:rgba(12,12,14,.6);backdrop-filter:blur(10px);border:1px solid var(--line)}
+
+/* modal */
+dialog.md{border:0;padding:0;background:transparent;color:var(--tx);max-width:min(1040px,calc(100% - 24px));width:100%;max-height:calc(100svh - 24px)}
+dialog.md::backdrop{background:rgba(6,6,8,.78);backdrop-filter:blur(8px)}
+dialog.md[open]{animation:mIn .55s var(--ease)}
+@keyframes mIn{from{opacity:0;transform:translateY(30px) scale(.98)}}
+.mbox{background:var(--bg2);border:1px solid var(--line2);border-radius:24px;overflow:auto;max-height:calc(100svh - 24px)}
+.mbox .ph{aspect-ratio:16/8}
+.mbody{padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:1.6fr 1fr;gap:36px}
+.mbody h3{margin:6px 0 12px;font-weight:500;font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;line-height:1.05}
+.mbody .k{color:var(--ac);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.mbody p{color:var(--mut);margin:0 0 14px}
+.mbody dl{margin:0;display:grid;gap:14px}
+.mbody dt{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+.mbody dd{margin:2px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mut)}
+.mclose{position:absolute;top:14px;right:14px;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(12,12,14,.7);backdrop-filter:blur(10px);cursor:pointer;font-size:22px;line-height:1}
+.mnav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.mwrap{position:relative}
+
+/* skills */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.bar{margin-bottom:26px}
+.bar .t{display:flex;justify-content:space-between;font-size:15px;margin-bottom:10px}
+.bar .t span:last-child{color:var(--mut);font-variant-numeric:tabular-nums}
+.bar .tk{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar .fl{height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width 1.6s var(--ease)}
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tech div{border:1px solid var(--line);border-radius:14px;padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);transition:border-color .35s,transform .45s var(--ease),background .35s}
+.tech div:hover{border-color:rgba(217,183,126,.45);transform:translateY(-4px);background:linear-gradient(180deg,rgba(217,183,126,.08),transparent)}
+.tech b{display:block;font-weight:500}
+.tech small{color:var(--dim);font-size:12px}
+.sk-h{font-size:13px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin:0 0 24px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.sv{background:var(--bg);padding:clamp(26px,3.4vw,44px);position:relative;overflow:hidden;transition:background .5s}
+.sv::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;left:var(--mx,50%);top:var(--my,50%);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(217,183,126,.14),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+.sv:hover::before{opacity:1}
+.sv .n{font:italic 400 22px var(--serif);color:var(--ac)}
+.sv h3{margin:28px 0 10px;font-weight:500;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em}
+.sv p{color:var(--mut);margin:0 0 20px;max-width:44ch}
+.sv ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.sv li{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--mut)}
+.sv .pr{position:absolute;top:clamp(26px,3.4vw,44px);right:clamp(26px,3.4vw,44px);font-size:13px;color:var(--dim)}
+
+/* process & quotes */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:clamp(56px,8vw,96px);counter-reset:s}
+.proc div{border-top:1px solid var(--line2);padding-top:20px}
+.proc b{display:block;font-weight:500;margin-bottom:6px}
+.proc b::before{counter-increment:s;content:"0" counter(s);color:var(--ac);font-size:12px;margin-right:10px;vertical-align:middle}
+.proc p{margin:0;color:var(--mut);font-size:15px}
+.quote{padding:clamp(72px,10vw,130px) 0;text-align:center;border-block:1px solid var(--line);background:radial-gradient(60% 80% at 50% 0%,rgba(217,183,126,.08),transparent)}
+.quote blockquote{margin:0 auto;max-width:22ch;font:400 clamp(32px,4.8vw,64px)/1.1 var(--serif);letter-spacing:-.015em}
+.quote blockquote em{color:var(--ac2)}
+.quote cite{display:block;margin-top:28px;font:normal 400 14px var(--sans);color:var(--mut)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,6vw,96px)}
+.contact h2{font-weight:500;font-size:clamp(44px,7vw,104px);line-height:.92;letter-spacing:-.045em;margin:0 0 28px}
+.contact h2 em{font:italic 400 1.05em var(--serif);color:var(--ac2)}
+.wa{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:16px;border:1px solid rgba(91,214,138,.3);background:rgba(91,214,138,.06);margin:28px 0 20px;transition:background .35s,transform .45s var(--ease)}
+.wa:hover{background:rgba(91,214,138,.12);transform:translateY(-3px)}
+.wa .ic{width:46px;height:46px;border-radius:50%;background:#25d366;display:grid;place-items:center;flex:none}
+.wa b{display:block;font-weight:500}.wa small{color:var(--mut)}
+.soc{display:flex;flex-wrap:wrap;gap:8px}
+.soc a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);font-size:14px;color:var(--mut);transition:all .35s}
+.soc a:hover{color:var(--bg);background:var(--tx);border-color:var(--tx)}
+.soc svg{width:16px;height:16px}
+form.cf{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.6vw,44px);position:relative}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld{position:relative;margin-bottom:18px}
+.fld label{display:block;font-size:13px;color:var(--mut);margin-bottom:8px}
+.fld input,.fld select,.fld textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.02);outline:none;transition:border-color .3s,background .3s;font-size:16px}
+.fld select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.fld select option{background:var(--bg2)}
+.fld textarea{min-height:130px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ac);background:rgba(217,183,126,.04)}
+.fld .er{display:block;font-size:12.5px;color:#ff8a7a;margin-top:6px;min-height:0;max-height:0;overflow:hidden;transition:max-height .3s}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:#ff8a7a}
+.fld.bad .er{max-height:40px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills label{margin:0;padding:9px 14px;border-radius:999px;border:1px solid var(--line2);cursor:pointer;font-size:14px;color:var(--mut);transition:all .3s}
+.pills input:checked+label{background:var(--ac);color:var(--ac-ink);border-color:var(--ac)}
+.pills input:focus-visible+label{outline:2px solid var(--ac);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mut);margin:6px 0 22px}
+.chk input{margin-top:4px;accent-color:var(--ac)}
+.submit{width:100%;justify-content:center;padding:16px}
+.submit[disabled]{opacity:.7;cursor:progress}
+.ok{position:absolute;inset:0;border-radius:24px;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.ok.show{opacity:1;visibility:visible}
+.ok svg{width:72px;height:72px;margin-bottom:20px}
+.ok svg circle{stroke-dasharray:190;stroke-dashoffset:190}
+.ok svg path{stroke-dasharray:40;stroke-dashoffset:40}
+.ok.show svg circle{animation:dr .8s var(--ease) forwards}
+.ok.show svg path{animation:dr .5s .6s var(--ease) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ok h3{font:400 36px/1.1 var(--serif);margin:0 0 10px}
+.ok p{color:var(--mut);margin:0 0 22px;max-width:36ch}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 110px}
+.fbig{font-weight:500;font-size:clamp(56px,15vw,220px);line-height:.85;letter-spacing:-.06em;margin:0 0 36px;background:linear-gradient(180deg,var(--tx),rgba(243,241,236,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fbig em{font:italic 400 1em var(--serif)}
+.frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--dim);font-size:14px}
+.frow a:hover{color:var(--tx)}
+.totop{display:inline-flex;gap:8px;align-items:center}
+
+/* demo badge */
+.demo{position:fixed;left:14px;bottom:14px;z-index:95;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;font-size:12px;color:var(--mut);background:rgba(18,18,21,.8);border:1px solid var(--line2);backdrop-filter:blur(12px)}
+.demo i{width:6px;height:6px;border-radius:50%;background:var(--ac)}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--tx);pointer-events:none;z-index:120;mix-blend-mode:difference;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease);display:none}
+.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+@media (hover:hover) and (pointer:fine){.cur{display:block}}
+
+/* responsive */
+@media (max-width:1080px){
+  .menu{display:none}.nav .btn{display:none}.burger{display:block}
+  .hero-foot{grid-template-columns:1fr;gap:24px}.scroll-cue{display:none}
+  .tech{grid-template-columns:repeat(2,1fr)}
+  .proc{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .about,.skills,.contact,.mbody{grid-template-columns:1fr}
+  .about .ph{aspect-ratio:4/3}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .pj,.pj:nth-child(3n+1),.pj:nth-child(3n+2),.pj:nth-child(3n){grid-column:span 12}
+  .pj:nth-child(3n) .ph{aspect-ratio:16/11}
+  .svc{grid-template-columns:1fr}
+  .sh{grid-template-columns:1fr;gap:8px}
+  .sh .num{padding:0}
+}
+@media (max-width:520px){
+  .nav{padding-left:16px}.logo small{display:none}
+  .row2{grid-template-columns:1fr;gap:0}
+  .timeline li{grid-template-columns:1fr auto;gap:4px 12px}
+  .timeline .y{grid-column:1/-1}
+  .proc{grid-template-columns:1fr}
+  .tech{grid-template-columns:1fr 1fr}
+  .cta-row .btn{flex:1;justify-content:center}
+  .sv .pr{position:static;display:block;margin-top:14px}
+  .demo{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  .hero h1 .ln>span{transform:none}
+  .marq .tr{animation:none}
+  .cur{display:none!important}
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="cur" aria-hidden="true"></div>
+
+<header>
+  <nav class="nav" aria-label="Navegação principal">
+    <a href="#inicio" class="logo" aria-label="Richard — início"><span class="mk">R</span>Richard <small>/ estúdio digital</small></a>
+    <ul class="menu">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a href="#contato" class="btn btn-ac mag">Vamos conversar <span class="ar">→</span></a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mob"><span></span><span></span></button>
+  </nav>
+  <div class="mob" id="mob" aria-hidden="true">
+    <a href="#inicio">Início <small>01</small></a>
+    <a href="#sobre">Sobre mim <small>02</small></a>
+    <a href="#projetos">Projetos <small>03</small></a>
+    <a href="#habilidades">Habilidades <small>04</small></a>
+    <a href="#servicos">Serviços <small>05</small></a>
+    <a href="#contato">Contato <small>06</small></a>
+  </div>
+</header>
+
+<main id="conteudo">
+<!-- HERO -->
+<section class="hero" id="inicio" aria-label="Apresentação">
+  <div class="bgimg ph" style="--g1:#221d16;--g2:#0c0c0e">
+    <img src="https://images.unsplash.com/photo-1763046289892-857b83dc070f?w=2000&q=80&auto=format&fit=crop" alt="" fetchpriority="high">
+  </div>
+  <div class="orb" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow"><i class="dot"></i>Disponível para novos projetos</span>
+    <h1>
+      <span class="ln"><span>Design que</span></span>
+      <span class="ln"><span><em>conecta,</em> código</span></span>
+      <span class="ln"><span>que entrega.</span></span>
+    </h1>
+    <div class="hero-foot">
+      <p>Olá, eu sou o <strong>Richard</strong> — designer e desenvolvedor de produtos digitais. Crio sites, aplicativos e identidades visuais que unem estética sofisticada, performance e resultado de negócio.</p>
+      <div class="cta-row">
+        <a href="#projetos" class="btn btn-ac mag">Ver projetos <span class="ar">→</span></a>
+        <a href="#contato" class="btn btn-gh mag">Iniciar um projeto</a>
+      </div>
+      <div class="scroll-cue"><i></i>Role para explorar</div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div class="tr"><span>Design de interfaces<b>✦</b></span><span>Desenvolvimento web<b>✦</b></span><span>Identidade visual<b>✦</b></span><span>Produtos digitais<b>✦</b></span><span>Estratégia &amp; SEO<b>✦</b></span></div><div class="tr"><span>Design de interfaces<b>✦</b></span><span>Desenvolvimento web<b>✦</b></span><span>Identidade visual<b>✦</b></span><span>Produtos digitais<b>✦</b></span><span>Estratégia &amp; SEO<b>✦</b></span></div>
+</div>
+
+<!-- SOBRE -->
+<section class="sec" id="sobre" aria-labelledby="t-sobre">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">02 — Sobre mim</span><h2 id="t-sobre">Uma década criando <em>experiências</em> com propósito.</h2></div>
+    <div class="about">
+      <figure class="ph rv" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?w=1100&q=80&auto=format&fit=crop" alt="Esboços de wireframe para um projeto de site" loading="lazy">
+        <figcaption class="tag"><span>Baseado no <b>Brasil</b></span><span>Atendo todo o país e exterior</span></figcaption>
+      </figure>
+      <div>
+        <h3 class="rv">Acredito que um bom projeto digital é aquele que <em>parece simples</em> — porque cada detalhe foi pensado.</h3>
+        <p class="rv d1">Comecei no design gráfico, migrei para interfaces e hoje atuo de ponta a ponta: da estratégia e identidade visual ao código em produção. Essa visão completa me permite entregar projetos coerentes, rápidos e fáceis de manter.</p>
+        <p class="rv d2">Já colaborei com startups, marcas de varejo, escritórios de arquitetura e empresas de tecnologia — sempre com o mesmo compromisso: clareza, prazo e um acabamento que transmite confiança.</p>
+        <div class="stats rv d2">
+          <div class="stat"><b><span data-count="10">0</span><sup>+</sup></b><span>anos de experiência</span></div>
+          <div class="stat"><b><span data-count="120">0</span><sup>+</sup></b><span>projetos entregues</span></div>
+          <div class="stat"><b><span data-count="98">0</span><sup>%</sup></b><span>clientes satisfeitos</span></div>
+          <div class="stat"><b><span data-count="14">0</span></b><span>prêmios e menções</span></div>
+        </div>
+        <ol class="timeline rv d3" aria-label="Trajetória profissional">
+          <li><span class="y">2023 — hoje</span><span class="r">Estúdio próprio<small>Design &amp; desenvolvimento independente</small></span><span class="k">Atual</span></li>
+          <li><span class="y">2019 — 2023</span><span class="r">Head de Design<small>Startup de tecnologia financeira</small></span><span class="k">Produto</span></li>
+          <li><span class="y">2016 — 2019</span><span class="r">Designer UI/UX<small>Agência digital full service</small></span><span class="k">Agência</span></li>
+          <li><span class="y">2014 — 2016</span><span class="r">Designer gráfico<small>Branding e editorial</small></span><span class="k">Início</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section class="sec" id="projetos" aria-labelledby="t-proj" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">03 — Projetos</span><h2 id="t-proj">Trabalhos <em>selecionados</em></h2></div>
+    <div class="filters rv" role="group" aria-label="Filtrar projetos por categoria">
+      <button class="chip" aria-pressed="true" data-f="todos">Todos<sup>6</sup></button>
+      <button class="chip" aria-pressed="false" data-f="web">Sites<sup>2</sup></button>
+      <button class="chip" aria-pressed="false" data-f="app">Aplicativos<sup>2</sup></button>
+      <button class="chip" aria-pressed="false" data-f="marca">Identidade visual<sup>2</sup></button>
+    </div>
+    <div class="grid" id="grid">
+      <article class="pj rv" data-cat="web" data-i="0" tabindex="0" role="button" aria-label="Ver detalhes: Atelier Lume">
+        <div class="ph" style="--g1:#3a3226;--g2:#141416"><img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1200&q=80&auto=format&fit=crop" alt="Sala de estar luminosa em tons claros, projeto de interiores" loading="lazy"><span class="badge">Site institucional</span><span class="open" aria-hidden="true">↗</span></div>
+        <div class="meta"><div><h3>Atelier Lume</h3><p>Site para estúdio de arquitetura de interiores</p></div><span class="cat">2026</span></div>
+      </article>
+      <article class="pj rv d1" data-cat="app" data-i="1" tabindex="0" role="button" aria-label="Ver detalhes: Nimbo Pay">
+        <div class="ph" style="--g1:#1d1d22;--g2:#3a2f20"><img src="https://images.unsplash.com/photo-1628891439478-c613e85af7d6?w=1000&q=80&auto=format&fit=crop" alt="Cartão preto premium na mão, conceito de aplicativo financeiro" loading="lazy"><span class="badge">App mobile</span><span class="open" aria-hidden="true">↗</span></div>
+        <div class="meta"><div><h3>Nimbo Pay</h3><p>Carteira digital e cartão premium</p></div><span class="cat">2026</span></div>
+      </article>
+      <article class="pj rv" data-cat="marca" data-i="2" tabindex="0" role="button" aria-label="Ver detalhes: Torra Café">
+        <div class="ph" style="--g1:#4a3a28;--g2:#16120e"><img src="https://images.unsplash.com/photo-1651761483492-7d2e26dd3455?w=1800&q=80&auto=format&fit=crop" alt="Embalagem kraft de café especial" loading="lazy"><span class="badge">Branding &amp; embalagem</span><span class="open" aria-hidden="true">↗</span></div>
+        <div class="meta"><div><h3>Torra Café</h3><p>Identidade visual e embalagens para torrefação especial</p></div><span class="cat">2025</span></div>
+      </article>
+      <article class="pj rv" data-cat="app" data-i="3" tabindex="0" role="button" aria-label="Ver detalhes: Solaris Monitor">
+        <div class="ph" style="--g1:#1a2630;--g2:#0e1114"><img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=1200&q=80&auto=format&fit=crop" alt="Vista aérea de usina solar" loading="lazy"><span class="badge">Dashboard</span><span class="open" aria-hidden="true">↗</span></div>
+        <div class="meta"><div><h3>Solaris Monitor</h3><p>Painel de monitoramento de energia solar</p></div><span class="cat">2025</span></div>
+      </article>
+      <article class="pj rv d1" data-cat="marca" data-i="4" tabindex="0" role="button" aria-label="Ver detalhes: Âmbar Parfums">
+        <div class="ph" style="--g1:#5a3c1c;--g2:#140e08"><img src="https://images.unsplash.com/photo-1733660227168-444e3c751a1e?w=1000&q=80&auto=format&fit=crop" alt="Frasco de perfume âmbar com gotas" loading="lazy"><span class="badge">Branding &amp; e-commerce</span><span class="open" aria-hidden="true">↗</span></div>
+        <div class="meta"><div><h3>Âmbar Parfums</h3><p>Marca e loja virtual de perfumaria autoral</p></div><span class="cat">2024</span></div>
+      </article>
+      <article class="pj rv" data-cat="web" data-i="5" tabindex="0" role="button" aria-label="Ver detalhes: Vértice Engenharia">
+        <div class="ph" style="--g1:#222a33;--g2:#0d0f12"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1800&q=80&auto=format&fit=crop" alt="Edifícios corporativos vistos de baixo" loading="lazy"><span class="badge">Site corporativo</span><span class="open" aria-hidden="true">↗</span></div>
+        <div class="meta"><div><h3>Vértice Engenharia</h3><p>Reposicionamento digital de construtora</p></div><span class="cat">2024</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<dialog class="md" id="md" aria-labelledby="m-t">
+  <div class="mwrap">
+    <button class="mclose" aria-label="Fechar detalhes do projeto">×</button>
+    <div class="mbox">
+      <div class="ph" id="m-ph"><img id="m-img" src="" alt=""></div>
+      <div class="mbody">
+        <div>
+          <span class="k" id="m-k"></span>
+          <h3 id="m-t"></h3>
+          <p id="m-d"></p>
+          <p id="m-r"></p>
+          <div class="mnav">
+            <a href="#contato" class="btn btn-ac" id="m-cta">Quero algo assim <span class="ar">→</span></a>
+            <button class="btn btn-gh" id="m-next">Próximo projeto</button>
+          </div>
+        </div>
+        <dl>
+          <div><dt>Cliente</dt><dd id="m-c"></dd></div>
+          <div><dt>Ano</dt><dd id="m-y"></dd></div>
+          <div><dt>Entregas</dt><dd><div class="tags" id="m-tags"></div></dd></div>
+          <div><dt>Resultado</dt><dd id="m-res"></dd></div>
+          <div><dt>Link</dt><dd><a href="#projetos" style="color:var(--ac)">Ver projeto ao vivo ↗</a> <small style="color:var(--dim)">(demonstração)</small></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- HABILIDADES -->
+<section class="sec" id="habilidades" aria-labelledby="t-hab" style="background:linear-gradient(180deg,transparent,var(--bg2) 30%,var(--bg2) 70%,transparent)">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">04 — Habilidades</span><h2 id="t-hab">Competências &amp; <em>tecnologias</em></h2></div>
+    <div class="skills">
+      <div class="rv">
+        <p class="sk-h">Competências</p>
+        <div class="bar"><div class="t"><span>UI/UX &amp; Design de interfaces</span><span><span data-count="96">0</span>%</span></div><div class="tk"><div class="fl" data-w="96"></div></div></div>
+        <div class="bar"><div class="t"><span>Desenvolvimento front-end</span><span><span data-count="92">0</span>%</span></div><div class="tk"><div class="fl" data-w="92"></div></div></div>
+        <div class="bar"><div class="t"><span>Identidade visual &amp; branding</span><span><span data-count="88">0</span>%</span></div><div class="tk"><div class="fl" data-w="88"></div></div></div>
+        <div class="bar"><div class="t"><span>Motion &amp; microinterações</span><span><span data-count="84">0</span>%</span></div><div class="tk"><div class="fl" data-w="84"></div></div></div>
+        <div class="bar"><div class="t"><span>SEO técnico &amp; performance</span><span><span data-count="90">0</span>%</span></div><div class="tk"><div class="fl" data-w="90"></div></div></div>
+        <div class="bar"><div class="t"><span>Estratégia de produto</span><span><span data-count="82">0</span>%</span></div><div class="tk"><div class="fl" data-w="82"></div></div></div>
+      </div>
+      <div class="rv d1">
+        <p class="sk-h">Ferramentas &amp; stack</p>
+        <div class="tech">
+          <div><b>Figma</b><small>Design &amp; protótipos</small></div>
+          <div><b>React</b><small>Interfaces</small></div>
+          <div><b>Next.js</b><small>Sites &amp; SEO</small></div>
+          <div><b>TypeScript</b><small>Código robusto</small></div>
+          <div><b>Node.js</b><small>APIs</small></div>
+          <div><b>WordPress</b><small>CMS</small></div>
+          <div><b>Webflow</b><small>No-code</small></div>
+          <div><b>Illustrator</b><small>Vetores &amp; marca</small></div>
+          <div><b>After Effects</b><small>Animação</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="sec" id="servicos" aria-labelledby="t-serv">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">05 — Serviços</span><h2 id="t-serv">Como posso <em>ajudar</em> o seu negócio</h2></div>
+    <div class="svc rv">
+      <article class="sv"><span class="n">i.</span><span class="pr">a partir de 3 semanas</span><h3>Sites &amp; landing pages</h3><p>Sites institucionais e páginas de alta conversão, rápidos, responsivos e otimizados para o Google.</p><ul><li>Next.js</li><li>WordPress</li><li>SEO</li></ul></article>
+      <article class="sv"><span class="n">ii.</span><span class="pr">a partir de 6 semanas</span><h3>Produtos &amp; aplicativos</h3><p>Do protótipo ao lançamento: interfaces intuitivas para web e mobile, com design system escalável.</p><ul><li>UX research</li><li>UI design</li><li>React</li></ul></article>
+      <article class="sv"><span class="n">iii.</span><span class="pr">a partir de 2 semanas</span><h3>Identidade visual</h3><p>Marcas com personalidade: logotipo, paleta, tipografia e um manual pronto para aplicar em qualquer canal.</p><ul><li>Logotipo</li><li>Manual de marca</li><li>Embalagens</li></ul></article>
+      <article class="sv"><span class="n">iv.</span><span class="pr">mensal</span><h3>Consultoria &amp; evolução</h3><p>Acompanhamento contínuo: melhorias de performance, testes A/B, novos recursos e suporte técnico.</p><ul><li>Performance</li><li>Analytics</li><li>Suporte</li></ul></article>
+    </div>
+    <div class="proc">
+      <div class="rv"><b>Descoberta</b><p>Entendo seu negócio, público e objetivos em uma conversa estratégica.</p></div>
+      <div class="rv d1"><b>Conceito</b><p>Direção visual e arquitetura de conteúdo aprovadas antes de qualquer linha de código.</p></div>
+      <div class="rv d2"><b>Construção</b><p>Design e desenvolvimento com entregas semanais e total transparência.</p></div>
+      <div class="rv d3"><b>Lançamento</b><p>Publicação, testes, treinamento e acompanhamento dos primeiros resultados.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" aria-label="Depoimento">
+  <div class="wrap rv">
+    <blockquote>“O Richard entendeu nossa marca melhor que nós mesmos. O site novo <em>dobrou</em> os pedidos de orçamento.”</blockquote>
+    <cite>— Cliente ilustrativo, Atelier Lume</cite>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="sec" id="contato" aria-labelledby="t-cont">
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow rv"><i class="dot"></i>06 — Contato · resposta em até 24 h</span>
+      <h2 id="t-cont" class="rv" style="margin-top:22px">Vamos criar algo <em>memorável?</em></h2>
+      <p class="lead rv d1">Conte um pouco sobre o seu projeto. Respondo pessoalmente com ideias, prazos e uma proposta sob medida.</p>
+      <a class="wa rv d2 mag" href="#contato" aria-label="Conversar pelo WhatsApp (link de demonstração)">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span>
+        <span><b>Fale comigo no WhatsApp</b><small>Atendimento rápido — link de demonstração</small></span>
+      </a>
+      <nav class="soc rv d3" aria-label="Redes sociais (links de demonstração)">
+        <a href="#contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>Instagram</a>
+        <a href="#contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+        <a href="#contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 9.5c2-1 5-1 7 0M8 13c2.5 1.5 5.5 1.5 8 0"/></svg>Behance</a>
+        <a href="#contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 3.5c3 4 4.5 10 4 17M3.5 10c5 0 11-1.5 15.5-5M5 18c3-4 9-6 15-4"/></svg>Dribbble</a>
+        <a href="#contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.4 4.4 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.5 5.5 2.8 5.5 2.8a4.4 4.4 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg>GitHub</a>
+      </nav>
+    </div>
+
+    <form class="cf rv d1" id="cf" novalidate aria-label="Formulário de contato">
+      <div class="row2">
+        <div class="fld"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" placeholder="Seu nome" required minlength="2"><span class="er" role="alert">Informe seu nome.</span></div>
+        <div class="fld"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="voce@empresa.example" required><span class="er" role="alert">Informe um e-mail válido.</span></div>
+      </div>
+      <div class="fld">
+        <span style="display:block;font-size:13px;color:var(--mut);margin-bottom:10px" id="l-tipo">Tipo de projeto</span>
+        <div class="pills" role="radiogroup" aria-labelledby="l-tipo">
+          <input type="radio" name="tipo" id="t1" value="site" checked><label for="t1">Site</label>
+          <input type="radio" name="tipo" id="t2" value="app"><label for="t2">Aplicativo</label>
+          <input type="radio" name="tipo" id="t3" value="marca"><label for="t3">Identidade visual</label>
+          <input type="radio" name="tipo" id="t4" value="outro"><label for="t4">Outro</label>
+        </div>
+      </div>
+      <div class="fld"><label for="f-orc">Investimento estimado</label>
+        <select id="f-orc" name="orcamento" required>
+          <option value="">Selecione uma faixa</option>
+          <option>Até R$ 5 mil</option><option>R$ 5 mil – R$ 15 mil</option><option>R$ 15 mil – R$ 40 mil</option><option>Acima de R$ 40 mil</option>
+        </select><span class="er" role="alert">Selecione uma faixa de investimento.</span></div>
+      <div class="fld"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="mensagem" placeholder="Conte sobre seus objetivos, prazos e referências…" required minlength="15"></textarea><span class="er" role="alert">Escreva pelo menos 15 caracteres.</span></div>
+      <label class="chk fld" style="margin-bottom:22px"><input type="checkbox" id="f-lgpd" required><span>Concordo com o uso dos meus dados apenas para retorno deste contato (LGPD).</span></label>
+      <button class="btn btn-ac submit mag" type="submit">Enviar mensagem <span class="ar">→</span></button>
+      <div class="ok" id="ok" role="status" aria-live="polite">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#d9b77e" stroke-width="2.5" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Mensagem enviada!</h3>
+        <p>Obrigado pelo contato. Nesta prévia nada é enviado de verdade — no site final, a mensagem chega direto no seu e-mail e WhatsApp.</p>
+        <button class="btn btn-gh" type="button" id="again">Enviar outra mensagem</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fbig" aria-hidden="true">Richard<em>.</em></p>
+    <div class="frow">
+      <span>© <span id="yr">2026</span> Richard — Design &amp; Desenvolvimento. Todos os direitos reservados.</span>
+      <a href="#inicio" class="totop">Voltar ao topo ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="demo" role="note"><i></i>Prévia de estilo — conteúdo ilustrativo</div>
+
+<script>
+(function(){
+  var d=document,b=d.body; b.classList.remove('no-js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* image fallback */
+  d.querySelectorAll('img').forEach(function(i){
+    var f=function(){i.classList.add('err')};
+    if(i.complete && i.getAttribute('src') && i.naturalWidth===0) f();
+    i.addEventListener('error',f);
+    i.addEventListener('load',function(){i.classList.remove('err')});
+  });
+
+  /* nav scrolled + active section */
+  var nav=d.querySelector('.nav'),links=d.querySelectorAll('.menu a');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>30)},{passive:true});
+  var secs=['inicio','sobre','projetos','habilidades','servicos','contato'].map(function(id){return d.getElementById(id)});
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){s&&so.observe(s)});
+
+  /* mobile menu */
+  var bg=d.querySelector('.burger'),mob=d.getElementById('mob');
+  function setMenu(o){bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');mob.classList.toggle('open',o);mob.setAttribute('aria-hidden',!o);b.style.overflow=o?'hidden':''}
+  bg.addEventListener('click',function(){setMenu(bg.getAttribute('aria-expanded')!=='true')});
+  mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  /* counters */
+  function count(el){var t=+el.dataset.count;if(reduce){el.textContent=t;return}var s=null;function st(ts){if(!s)s=ts;var p=Math.min((ts-s)/1600,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+
+  /* reveal */
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');
+    t.querySelectorAll('[data-count]').forEach(count);
+    t.querySelectorAll('.fl').forEach(function(f){f.style.width=f.dataset.w+'%'});
+    ro.unobserve(t)})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  d.querySelectorAll('.rv').forEach(function(el){ro.observe(el)});
+
+  /* filter */
+  var chips=d.querySelectorAll('.chip'),cards=[].slice.call(d.querySelectorAll('.pj'));
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    var f=c.dataset.f;
+    cards.forEach(function(p){var show=f==='todos'||p.dataset.cat===f;p.classList.toggle('hide',!show);if(show){p.classList.add('in')}});
+  })});
+
+  /* modal */
+  var P=[
+    {k:'Site institucional',t:'Atelier Lume',c:'Estúdio de arquitetura de interiores',y:'2026',img:'photo-1631679706909-1844bbd07221',alt:'Sala de estar luminosa em tons claros',
+     d:'Um site editorial que traduz a leveza dos projetos do estúdio: tipografia generosa, fotografia em destaque e navegação por ambientes.',r:'Galeria filtrável por tipo de ambiente, formulário de briefing guiado e blog otimizado para buscas locais.',tags:['Direção de arte','UI design','Next.js','SEO local'],res:'+112% em pedidos de orçamento em 4 meses'},
+    {k:'Aplicativo mobile',t:'Nimbo Pay',c:'Fintech de pagamentos',y:'2026',img:'photo-1628891439478-c613e85af7d6',alt:'Cartão preto premium na mão',
+     d:'Carteira digital com cartão premium para profissionais autônomos, com foco em clareza financeira e segurança.',r:'Onboarding em 3 passos, design system com mais de 120 componentes e microinterações que reforçam confiança.',tags:['UX research','Design system','React Native','Prototipagem'],res:'Nota 4,8 nas lojas de aplicativos'},
+    {k:'Identidade visual',t:'Torra Café',c:'Torrefação de cafés especiais',y:'2025',img:'photo-1651761483492-7d2e26dd3455',alt:'Embalagem kraft de café especial',
+     d:'Uma marca artesanal e contemporânea para uma torrefação que valoriza a origem de cada grão.',r:'Logotipo, paleta terrosa, sistema de rótulos por origem e guia de aplicação para cafeteria e redes sociais.',tags:['Logotipo','Embalagem','Manual de marca','Social media'],res:'Presença em 30 novos pontos de venda'},
+    {k:'Dashboard web',t:'Solaris Monitor',c:'Empresa de energia solar',y:'2025',img:'photo-1497435334941-8c899ee9e8e9',alt:'Vista aérea de usina solar',
+     d:'Painel em tempo real para acompanhar a geração de energia de usinas e clientes residenciais.',r:'Gráficos interativos, alertas inteligentes e relatórios mensais automáticos em PDF.',tags:['Visualização de dados','UI design','React','API'],res:'−40% em chamados de suporte'},
+    {k:'Branding & e-commerce',t:'Âmbar Parfums',c:'Perfumaria autoral',y:'2024',img:'photo-1733660227168-444e3c751a1e',alt:'Frasco de perfume âmbar com gotas',
+     d:'Identidade sensorial e loja virtual para uma perfumaria de pequenos lotes.',r:'Experiência de compra com quiz olfativo, kits de amostras e checkout simplificado.',tags:['Branding','E-commerce','Fotografia','Shopify'],res:'Taxa de conversão de 3,9%'},
+    {k:'Site corporativo',t:'Vértice Engenharia',c:'Construtora e incorporadora',y:'2024',img:'photo-1486406146926-c627a92ad1ab',alt:'Edifícios corporativos vistos de baixo',
+     d:'Reposicionamento digital de uma construtora tradicional para conversar com investidores e novos compradores.',r:'Portfólio de empreendimentos, área de investidores e páginas de lançamento de alta conversão.',tags:['Estratégia','UI design','WordPress','Performance'],res:'Carregamento 2,7× mais rápido'}
+  ];
+  var md=d.getElementById('md'),cur=0,last=null;
+  function $(id){return d.getElementById(id)}
+  function fill(i){var p=P[i];cur=i;
+    var im=$('m-img');im.classList.remove('err');im.src='https://images.unsplash.com/'+p.img+'?w=1600&q=80&auto=format&fit=crop';im.alt=p.alt;
+    $('m-k').textContent=p.k;$('m-t').textContent=p.t;$('m-d').textContent=p.d;$('m-r').textContent=p.r;$('m-c').textContent=p.c;$('m-y').textContent=p.y;$('m-res').textContent=p.res;
+    $('m-tags').innerHTML=p.tags.map(function(t){return '<span>'+t+'</span>'}).join('');
+    md.querySelector('.mbox').scrollTop=0;}
+  function openM(i){last=d.activeElement;fill(i);if(md.showModal){md.showModal()}else{md.setAttribute('open','')}b.style.overflow='hidden'}
+  function closeM(){md.close?md.close():md.removeAttribute('open')}
+  md.addEventListener('close',function(){b.style.overflow='';last&&last.focus()});
+  cards.forEach(function(c){var i=+c.dataset.i;c.addEventListener('click',function(){openM(i)});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openM(i)}})});
+  md.querySelector('.mclose').addEventListener('click',closeM);
+  md.addEventListener('click',function(e){if(e.target===md)closeM()});
+  $('m-next').addEventListener('click',function(){var vis=cards.filter(function(c){return !c.classList.contains('hide')}).map(function(c){return +c.dataset.i});var k=vis.indexOf(cur);fill(vis[(k+1)%vis.length])});
+  $('m-cta').addEventListener('click',closeM);
+
+  /* form */
+  var f=$('cf'),ok=$('ok'),em=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function check(el){var fl=el.closest('.fld'),v=el.type==='checkbox'?el.checked:el.value.trim(),good=!!v;
+    if(good&&el.minLength>0&&el.value.trim().length<el.minLength)good=false;
+    if(good&&el.type==='email')good=em.test(v);
+    if(fl){fl.classList.toggle('bad',!good)}el.setAttribute('aria-invalid',!good);return good}
+  var req=f.querySelectorAll('[required]');
+  req.forEach(function(el){el.addEventListener('blur',function(){if(el.value||el.closest('.fld').classList.contains('bad'))check(el)});el.addEventListener('input',function(){if(el.closest('.fld').classList.contains('bad'))check(el)});el.addEventListener('change',function(){check(el)})});
+  f.addEventListener('submit',function(e){e.preventDefault();var all=true,first=null;
+    req.forEach(function(el){if(!check(el)){all=false;first=first||el}});
+    if(!all){first.focus();return}
+    var btn=f.querySelector('.submit');btn.disabled=true;btn.firstChild.textContent='Enviando… ';
+    setTimeout(function(){ok.classList.add('show');btn.disabled=false;btn.firstChild.textContent='Enviar mensagem ';$('again').focus()},900)});
+  $('again').addEventListener('click',function(){f.reset();ok.classList.remove('show');req.forEach(function(el){el.closest('.fld').classList.remove('bad');el.removeAttribute('aria-invalid')})});
+
+  /* service glow */
+  d.querySelectorAll('.sv').forEach(function(s){s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+
+  /* cursor + magnetic (fine pointers only) */
+  if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var cu=d.querySelector('.cur'),x=0,y=0,cx=0,cy=0;
+    addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY});
+    (function loop(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;cu.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(loop)})();
+    d.querySelectorAll('.pj').forEach(function(p){p.addEventListener('pointerenter',function(){cu.classList.add('big')});p.addEventListener('pointerleave',function(){cu.classList.remove('big')})});
+    d.querySelectorAll('.mag').forEach(function(m){
+      m.addEventListener('pointermove',function(e){var r=m.getBoundingClientRect();m.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)'});
+      m.addEventListener('pointerleave',function(){m.style.transform=''});
+    });
+  }
+  $('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
