@@ -207,6 +207,37 @@ dialog.md[open]{animation:mIn .55s var(--ease)}
 .mnav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .mwrap{position:relative}
 
+
+/* mockups (CSS/SVG, sem foto) */
+.mock{position:absolute;inset:0;z-index:1;container-type:size;transition:transform 1.1s var(--ease)}
+.pj:hover .mock{transform:scale(1.03)}
+.dash{background:radial-gradient(80% 70% at 85% 0%,rgba(47,183,176,.18),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(217,183,126,.14),transparent 60%),#0d1013}
+.dash .win{position:absolute;left:6cqw;right:6cqw;top:max(17cqh,58px);bottom:-6cqh;border-radius:2.2cqw 2.2cqw 0 0;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#14171c,#101317);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);display:grid;grid-template-columns:8cqw 1fr;overflow:hidden;font-size:clamp(6px,1.75cqw,12px);line-height:1.25;color:#cfd3d8}
+.dash .sb{border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;gap:2.6cqh;padding-top:3cqh}
+.dash .sb i{width:2.6cqw;height:2.6cqw;border-radius:.7cqw;background:rgba(255,255,255,.09)}
+.dash .sb i:first-child{background:var(--ac);border-radius:50%}
+.dash .sb i:nth-child(2){background:rgba(47,183,176,.55)}
+.dash .mn{padding:3cqh 3cqw;display:grid;grid-template-rows:auto auto 1fr;gap:2.4cqh;min-width:0}
+.dash .hd{display:flex;justify-content:space-between;align-items:center}
+.dash .hd b{font-weight:600;font-size:1.25em;color:#f3f1ec}
+.dash .hd span{font-size:.85em;color:#2fb7b0;border:1px solid rgba(47,183,176,.4);border-radius:99px;padding:.2em .8em}
+.dash .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
+.dash .kp div{border:1px solid rgba(255,255,255,.07);border-radius:1.2cqw;padding:1.6cqh 1.4cqw;background:rgba(255,255,255,.025);min-width:0}
+.dash .kp small{display:block;color:#7d828a;font-size:.8em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash .kp b{display:block;font-size:1.55em;font-weight:600;color:#f3f1ec;letter-spacing:-.02em;margin:.15em 0}
+.dash .kp em{font-style:normal;font-size:.8em;color:#5bd68a}
+.dash .ch{display:grid;grid-template-columns:2fr 1fr;gap:1.6cqw;min-height:0}
+.dash .cd{border:1px solid rgba(255,255,255,.07);border-radius:1.2cqw;padding:1.6cqh 1.4cqw;background:rgba(255,255,255,.02);display:flex;flex-direction:column;min-height:0}
+.dash .cd small{color:#7d828a;font-size:.8em;margin-bottom:.6em}
+.dash .cd svg{flex:1;width:100%;min-height:0}
+.dash .bars{flex:1;display:flex;align-items:flex-end;gap:7%;min-height:0}
+.dash .bars i{flex:1;border-radius:.4cqw .4cqw 0 0;background:linear-gradient(180deg,var(--ac),rgba(217,183,126,.25))}
+.dash .bars i:nth-child(even){background:linear-gradient(180deg,#2fb7b0,rgba(47,183,176,.2))}
+.pack{background:radial-gradient(55% 60% at 50% 38%,rgba(255,196,128,.28),transparent 70%),radial-gradient(90% 80% at 100% 100%,rgba(120,60,20,.35),transparent 60%),linear-gradient(160deg,#3a2414,#140b06 75%)}
+.pack svg{position:absolute;inset:0;width:100%;height:100%}
+#m-ph .mock{position:absolute}
+#m-ph img[hidden]{display:none}
+
 /* skills */
 .skills{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
 .bar{margin-bottom:26px}
@@ -454,11 +485,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
         <div class="meta"><div><h3>Nimbo Pay</h3><p>Carteira digital e cartão premium</p></div><span class="cat">2026</span></div>
       </article>
       <article class="pj rv" data-cat="marca" data-i="2" tabindex="0" role="button" aria-label="Ver detalhes: Torra Café">
-        <div class="ph" style="--g1:#4a3a28;--g2:#16120e"><img src="https://images.unsplash.com/photo-1651761483492-7d2e26dd3455?w=1800&q=80&auto=format&fit=crop" alt="Embalagem kraft de café especial" loading="lazy"><span class="badge">Branding &amp; embalagem</span><span class="open" aria-hidden="true">↗</span></div>
+        <div class="ph" style="--g1:#4a3a28;--g2:#16120e"><div class="mock pack" role="img" aria-label="Mockup de embalagem de café com a marca Torra"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="kr" x1="0" x2="1"><stop offset="0" stop-color="#8a5c34"/><stop offset=".35" stop-color="#c79a66"/><stop offset=".7" stop-color="#b3824f"/><stop offset="1" stop-color="#6e4526"/></linearGradient><radialGradient id="bn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7a4523"/><stop offset="1" stop-color="#2a140a"/></radialGradient><g id="bean"><ellipse rx="9" ry="6.2" fill="url(#bn)"/><path d="M-7 1 C-3 -3 3 3 7 -1" stroke="#1a0c05" stroke-width="1.4" fill="none" stroke-linecap="round"/></g></defs><ellipse cx="200" cy="262" rx="92" ry="9" fill="#000" opacity=".45"/><path d="M152 52 L248 52 L252 70 C262 120 266 200 262 256 Q200 266 138 256 C134 200 138 120 148 70 Z" fill="url(#kr)"/><path d="M150 52 L250 52 L251 62 L149 62 Z" fill="#a87a48"/><g stroke="#7a5230" stroke-width="1" opacity=".7"><line x1="156" y1="52" x2="156" y2="62"/><line x1="166" y1="52" x2="166" y2="62"/><line x1="176" y1="52" x2="176" y2="62"/><line x1="186" y1="52" x2="186" y2="62"/><line x1="196" y1="52" x2="196" y2="62"/><line x1="206" y1="52" x2="206" y2="62"/><line x1="216" y1="52" x2="216" y2="62"/><line x1="226" y1="52" x2="226" y2="62"/><line x1="236" y1="52" x2="236" y2="62"/><line x1="246" y1="52" x2="246" y2="62"/></g><path d="M170 70 C168 140 168 200 170 252" stroke="#fff" stroke-opacity=".18" stroke-width="6" fill="none"/><circle cx="200" cy="88" r="5" fill="#6e4526" stroke="#5a381e"/><rect x="160" y="118" width="80" height="104" rx="3" fill="#15100c"/><rect x="164" y="122" width="72" height="96" rx="2" fill="none" stroke="#d9b77e" stroke-opacity=".5" stroke-width=".8"/><text x="200" y="158" text-anchor="middle" fill="#f0d9b0" font-family="Instrument Serif, Georgia, serif" font-size="18" textLength="62" lengthAdjust="spacingAndGlyphs">TORRA</text><line x1="184" y1="167" x2="216" y2="167" stroke="#d9b77e" stroke-width=".8"/><text x="200" y="180" text-anchor="middle" fill="#a3a19b" font-family="Inter Tight, sans-serif" font-size="5.6" textLength="52" lengthAdjust="spacing">CAFÉ ESPECIAL</text><text x="200" y="190" text-anchor="middle" fill="#a3a19b" font-family="Inter Tight, sans-serif" font-size="4.6" textLength="58" lengthAdjust="spacingAndGlyphs">TORRA MÉDIA · 250 g</text><circle cx="200" cy="205" r="6" fill="none" stroke="#d9b77e" stroke-width=".8"/><use href="#bean" transform="translate(200 205) scale(.42) rotate(-30)"/><use href="#bean" transform="translate(110 250) rotate(25)"/><use href="#bean" transform="translate(124 262) rotate(-40) scale(.9)"/><use href="#bean" transform="translate(96 264) rotate(70) scale(.85)"/><use href="#bean" transform="translate(286 252) rotate(-15)"/><use href="#bean" transform="translate(300 264) rotate(50) scale(.9)"/><use href="#bean" transform="translate(272 266) rotate(-70) scale(.8)"/><use href="#bean" transform="translate(316 248) rotate(10) scale(.75)"/></svg></div><span class="badge">Branding &amp; embalagem</span><span class="open" aria-hidden="true">↗</span></div>
         <div class="meta"><div><h3>Torra Café</h3><p>Identidade visual e embalagens para torrefação especial</p></div><span class="cat">2025</span></div>
       </article>
       <article class="pj rv" data-cat="app" data-i="3" tabindex="0" role="button" aria-label="Ver detalhes: Solaris Monitor">
-        <div class="ph" style="--g1:#1a2630;--g2:#0e1114"><img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=1200&q=80&auto=format&fit=crop" alt="Vista aérea de usina solar" loading="lazy"><span class="badge">Dashboard</span><span class="open" aria-hidden="true">↗</span></div>
+        <div class="ph" style="--g1:#1a2630;--g2:#0e1114"><div class="mock dash" role="img" aria-label="Mockup do painel Solaris Monitor com indicadores e gráficos de geração de energia"><div class="win"><div class="sb"><i></i><i></i><i></i><i></i><i></i></div><div class="mn"><div class="hd"><b>Visão geral</b><span>● Ao vivo</span></div><div class="kp"><div><small>Geração hoje</small><b>4,82 MWh</b><em>▲ 12,4%</em></div><div><small>Eficiência</small><b>96,4%</b><em>▲ 1,8%</em></div><div><small>Economia</small><b>R$ 18,2k</b><em>▲ 9,1%</em></div></div><div class="ch"><div class="cd"><small>Geração · últimos 30 dias</small><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b77e" stop-opacity=".45"/><stop offset="1" stop-color="#d9b77e" stop-opacity="0"/></linearGradient></defs><g stroke="rgba(255,255,255,.06)" vector-effect="non-scaling-stroke"><line x1="0" y1="25" x2="300" y2="25"/><line x1="0" y1="50" x2="300" y2="50"/><line x1="0" y1="75" x2="300" y2="75"/></g><path d="M0 78 C20 70 35 72 50 62 S80 66 100 52 S135 58 150 44 S185 30 200 38 S235 22 250 26 S285 12 300 14 L300 100 L0 100Z" fill="url(#ga)"/><path d="M0 78 C20 70 35 72 50 62 S80 66 100 52 S135 58 150 44 S185 30 200 38 S235 22 250 26 S285 12 300 14" fill="none" stroke="#d9b77e" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M0 88 C30 84 50 86 75 80 S120 82 150 72 S200 70 225 62 S270 58 300 50" fill="none" stroke="#2fb7b0" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/></svg></div><div class="cd"><small>Por usina</small><div class="bars"><i style="height:62%"></i><i style="height:84%"></i><i style="height:48%"></i><i style="height:92%"></i><i style="height:70%"></i></div></div></div></div></div></div><span class="badge">Dashboard</span><span class="open" aria-hidden="true">↗</span></div>
         <div class="meta"><div><h3>Solaris Monitor</h3><p>Painel de monitoramento de energia solar</p></div><span class="cat">2025</span></div>
       </article>
       <article class="pj rv d1" data-cat="marca" data-i="4" tabindex="0" role="button" aria-label="Ver detalhes: Âmbar Parfums">
@@ -502,7 +533,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
 </dialog>
 
 <!-- HABILIDADES -->
-<section class="sec" id="habilidades" aria-labelledby="t-hab" style="background:linear-gradient(180deg,transparent,var(--bg2) 30%,var(--bg2) 70%,transparent)">
+<section class="sec" id="habilidades" aria-labelledby="t-hab" style="padding-top:0;background:linear-gradient(180deg,transparent,var(--bg2) 30%,var(--bg2) 70%,transparent)">
   <div class="wrap">
     <div class="sh rv"><span class="num">04 — Habilidades</span><h2 id="t-hab">Competências &amp; <em>tecnologias</em></h2></div>
     <div class="skills">
@@ -534,7 +565,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
 </section>
 
 <!-- SERVIÇOS -->
-<section class="sec" id="servicos" aria-labelledby="t-serv">
+<section class="sec" id="servicos" aria-labelledby="t-serv" style="padding-top:0">
   <div class="wrap">
     <div class="sh rv"><span class="num">05 — Serviços</span><h2 id="t-serv">Como posso <em>ajudar</em> o seu negócio</h2></div>
     <div class="svc rv">
@@ -675,9 +706,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
      d:'Um site editorial que traduz a leveza dos projetos do estúdio: tipografia generosa, fotografia em destaque e navegação por ambientes.',r:'Galeria filtrável por tipo de ambiente, formulário de briefing guiado e blog otimizado para buscas locais.',tags:['Direção de arte','UI design','Next.js','SEO local'],res:'+112% em pedidos de orçamento em 4 meses'},
     {k:'Aplicativo mobile',t:'Nimbo Pay',c:'Fintech de pagamentos',y:'2026',img:'photo-1628891439478-c613e85af7d6',alt:'Cartão preto premium na mão',
      d:'Carteira digital com cartão premium para profissionais autônomos, com foco em clareza financeira e segurança.',r:'Onboarding em 3 passos, design system com mais de 120 componentes e microinterações que reforçam confiança.',tags:['UX research','Design system','React Native','Prototipagem'],res:'Nota 4,8 nas lojas de aplicativos'},
-    {k:'Identidade visual',t:'Torra Café',c:'Torrefação de cafés especiais',y:'2025',img:'photo-1651761483492-7d2e26dd3455',alt:'Embalagem kraft de café especial',
+    {k:'Identidade visual',t:'Torra Café',c:'Torrefação de cafés especiais',y:'2025',mock:true,
      d:'Uma marca artesanal e contemporânea para uma torrefação que valoriza a origem de cada grão.',r:'Logotipo, paleta terrosa, sistema de rótulos por origem e guia de aplicação para cafeteria e redes sociais.',tags:['Logotipo','Embalagem','Manual de marca','Social media'],res:'Presença em 30 novos pontos de venda'},
-    {k:'Dashboard web',t:'Solaris Monitor',c:'Empresa de energia solar',y:'2025',img:'photo-1497435334941-8c899ee9e8e9',alt:'Vista aérea de usina solar',
+    {k:'Dashboard web',t:'Solaris Monitor',c:'Empresa de energia solar',y:'2025',mock:true,
      d:'Painel em tempo real para acompanhar a geração de energia de usinas e clientes residenciais.',r:'Gráficos interativos, alertas inteligentes e relatórios mensais automáticos em PDF.',tags:['Visualização de dados','UI design','React','API'],res:'−40% em chamados de suporte'},
     {k:'Branding & e-commerce',t:'Âmbar Parfums',c:'Perfumaria autoral',y:'2024',img:'photo-1733660227168-444e3c751a1e',alt:'Frasco de perfume âmbar com gotas',
      d:'Identidade sensorial e loja virtual para uma perfumaria de pequenos lotes.',r:'Experiência de compra com quiz olfativo, kits de amostras e checkout simplificado.',tags:['Branding','E-commerce','Fotografia','Shopify'],res:'Taxa de conversão de 3,9%'},
@@ -687,7 +718,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 110px}
   var md=d.getElementById('md'),cur=0,last=null;
   function $(id){return d.getElementById(id)}
   function fill(i){var p=P[i];cur=i;
-    var im=$('m-img');im.classList.remove('err');im.src='https://images.unsplash.com/'+p.img+'?w=1600&q=80&auto=format&fit=crop';im.alt=p.alt;
+    var im=$('m-img'),ph=$('m-ph'),old=ph.querySelector('.mock');if(old)ph.removeChild(old);
+    if(p.mock){im.hidden=true;im.removeAttribute('src');var mk=d.querySelector('.pj[data-i="'+i+'"] .mock').cloneNode(true);mk.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id')});ph.appendChild(mk)}
+    else{im.hidden=false;im.classList.remove('err');im.src='https://images.unsplash.com/'+p.img+'?w=1600&q=80&auto=format&fit=crop';im.alt=p.alt}
     $('m-k').textContent=p.k;$('m-t').textContent=p.t;$('m-d').textContent=p.d;$('m-r').textContent=p.r;$('m-c').textContent=p.c;$('m-y').textContent=p.y;$('m-res').textContent=p.res;
     $('m-tags').innerHTML=p.tags.map(function(t){return '<span>'+t+'</span>'}).join('');
     md.querySelector('.mbox').scrollTop=0;}
