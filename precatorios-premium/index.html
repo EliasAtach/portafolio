@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capital Precatórios · Receba hoje o valor do seu precatório</title>
+<meta name="description" content="Antecipação de precatórios federais, estaduais e municipais com segurança jurídica. Simule em 1 minuto. Amostra de design com marca e dados fictícios.">
+<meta name="theme-color" content="#0f1f3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f1f3a;--navy2:#16294b;--navy3:#1f3a66;--gold:#c8a04a;--gold2:#e3c37a;--cream:#faf7f0;--paper:#fff;
+  --ink:#111827;--ink2:#374151;--mute:#5b6472;--line:#e4ded0;--ok:#15803d;--err:#b91c1c;
+  --r:16px;--sh:0 12px 34px -14px rgba(15,31,58,.25);--sh2:0 30px 70px -24px rgba(15,31,58,.45);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --fs:18px;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+html[data-fs="1"]{--fs:20px}html[data-fs="2"]{--fs:22px}
+html[data-fs="2"] .g2,html[data-fs="2"] .seg{grid-template-columns:1fr}
+html[data-fs="1"] .bars .b,html[data-fs="2"] .bars .b{grid-template-columns:1fr}
+html[data-hc="1"]{--ink:#000;--ink2:#000;--mute:#111;--line:#000;--cream:#fff;--gold:#7a5600;--gold2:#ffd84d;--navy:#000;--navy2:#000;--navy3:#000}
+html[data-hc="1"] .hero .bg,html[data-hc="1"] .fcta img{display:none}
+html[data-hc="1"] .hero:before,html[data-hc="1"] .fcta:before,html[data-hc="1"] .sec:before{background:#000}
+html[data-hc="1"] .hero .lead,html[data-hc="1"] .sec .sh p,html[data-hc="1"] .sc p,html[data-hc="1"] .docrow p,html[data-hc="1"] .lbox .l p,html[data-hc="1"] .fcta p,html[data-hc="1"] .res small,html[data-hc="1"] .res .wait,html[data-hc="1"] .seal span,html[data-hc="1"] footer,html[data-hc="1"] .legal{color:#fff}
+html[data-hc="1"] .step,html[data-hc="1"] .tc,html[data-hc="1"] .faq details,html[data-hc="1"] .ty,html[data-hc="1"] .help,html[data-hc="1"] .sc,html[data-hc="1"] .seal{border:2px solid currentColor}
+html[data-hc="1"] .fld input,html[data-hc="1"] .fld select,html[data-hc="1"] .seg button{border-color:#000}
+html[data-hc="1"] main a:not(.btn),html[data-hc="1"] footer a{text-decoration:underline}
+html[data-hc="1"] .res{background:#000;border:2px solid #ffd84d}
+html[data-hc="1"] .cmp .a{background:#fff}html[data-hc="1"] .what,html[data-hc="1"] .lead-s{background:#fff}
+html[data-hc="1"] .btn.g{background:#ffd84d;box-shadow:none;border:2px solid #000}
+html[data-hc="1"] header.top{background:#fff;border-bottom:2px solid #000}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-size:var(--fs)}
+body{font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--ink);background:var(--cream);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.serif{font-family:var(--serif);letter-spacing:-.01em;line-height:1.12;font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+[id]{scroll-margin-top:100px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--gold);color:var(--navy);padding:10px 16px;border-radius:8px;font-weight:700;z-index:200}
+.skip:focus{top:12px}
+
+/* utility bar */
+.ubar{background:var(--navy);color:#d8deea;font-size:.8rem}
+.ubar .wrap{display:flex;align-items:center;gap:22px;min-height:44px;flex-wrap:wrap}
+.ubar b{color:#fff}
+.utel{text-decoration:none}.utel:hover b{text-decoration:underline}
+.help .tel{text-decoration:none}
+.ubar .acc{margin-left:auto;display:flex;align-items:center;gap:6px}
+.ubar .acc button{min-width:40px;height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;transition:background .2s}
+.ubar .acc button:hover,.ubar .acc button[aria-pressed="true"]{background:rgba(255,255,255,.15)}
+.ubar .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block;margin-right:6px;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(250,247,240,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.top.sc{border-color:var(--line);box-shadow:0 8px 24px -18px rgba(15,31,58,.4)}
+.nav{display:flex;align-items:center;gap:28px;height:84px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
+.logo svg{flex:none}
+.logo b{font-family:var(--serif);font-size:1.4rem;font-weight:700;line-height:1}
+.logo small{display:block;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-top:4px}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{text-decoration:none;font-weight:600;color:var(--ink2);padding:10px 14px;border-radius:10px;transition:background .2s,color .2s}
+.links a:hover{background:#efe9da;color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border-radius:12px;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s,background .25s;text-align:center;line-height:1.2}
+.btn:active{transform:scale(.98)}
+.btn.g{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);box-shadow:0 10px 24px -10px rgba(200,160,74,.8)}
+.btn.g:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px rgba(200,160,74,.9)}
+.btn.n{background:var(--navy);color:#fff}
+.btn.n:hover{background:var(--navy3);transform:translateY(-2px)}
+.btn.o{border:2px solid rgba(255,255,255,.5);color:#fff}
+.btn.o:hover{background:rgba(255,255,255,.1)}
+.nav .btn{min-height:50px;padding:0 22px}
+.mcall{display:none!important}
+
+/* hero */
+.hero{position:relative;color:#fff;isolation:isolate;overflow:hidden;background:var(--navy)}
+.hero .bg{position:absolute;inset:0;z-index:-2}
+.hero .bg img{width:100%;height:100%;object-fit:cover;opacity:.5;transform:scale(1.05);animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.14)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(15,31,58,.97) 0%,rgba(15,31,58,.88) 45%,rgba(15,31,58,.55) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start;padding-top:56px;padding-bottom:72px}
+.eyb{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.eyb:before{content:"";width:34px;height:2px;background:var(--gold2)}
+.hero h1{font-size:clamp(2.1rem,4.2vw,3.3rem);margin:16px 0 18px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero .wrap>.rv:first-child{padding-top:28px}
+.hero .lead{font-size:1.18rem;color:#e2e8f0;max-width:560px}
+.checks{list-style:none;display:grid;gap:10px;margin:22px 0 28px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:1.05rem;font-weight:600}
+.checks svg{flex:none;margin-top:3px}
+.hcta{display:flex;gap:14px;flex-wrap:wrap}
+.rating{display:flex;align-items:center;gap:14px;margin-top:30px;font-size:.92rem;color:#cbd5e1}
+.rating .st{color:var(--gold2);font-size:1.2rem;letter-spacing:2px}
+.rating b{color:#fff}
+
+/* simulator */
+.sim{background:var(--paper);color:var(--ink);border-radius:22px;box-shadow:var(--sh2);padding:30px;position:relative;border-top:5px solid var(--gold)}
+.sim h2{font-size:1.55rem;color:var(--navy)}
+.sim .sub{color:var(--mute);margin:6px 0 20px;font-size:.95rem}
+.fld{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.fld>span{font-weight:700;font-size:.95rem;color:var(--ink)}
+.fld input,.fld select{height:58px;border-radius:12px;border:2px solid #d6cfbf;background:#fff;padding:0 16px;font-size:1.05rem;transition:border-color .2s,box-shadow .2s;width:100%}
+.fld input:focus,.fld select:focus{outline:0;border-color:var(--navy3);box-shadow:0 0 0 4px rgba(31,58,102,.15)}
+.money{position:relative}
+.money:before{content:"R$";position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--mute)}
+.money input{padding-left:50px;font-weight:700;font-size:1.2rem}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-height:54px;border-radius:12px;border:2px solid #d6cfbf;font-weight:700;background:#fff;transition:all .2s;font-size:.95rem;padding:0 6px}
+.seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-top:-6px;margin-bottom:14px}
+.chips button{flex:none;white-space:nowrap;height:38px;padding:0 14px;border-radius:99px;background:#f4efe3;font-weight:600;font-size:.85rem;color:var(--navy)}
+.chips button:hover{background:#ebe2cd}
+.more{margin:-4px 0 14px}.more summary{cursor:pointer;font-weight:700;color:var(--navy3);min-height:44px;display:flex;align-items:center}
+html[data-hc="1"] .more summary{color:#000;text-decoration:underline}
+.res{margin-top:6px;border-radius:16px;background:linear-gradient(135deg,#0f1f3a,#1f3a66);color:#fff;padding:22px;position:relative;overflow:hidden}
+.res:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;right:-70px;top:-90px;background:radial-gradient(circle,rgba(227,195,122,.35),transparent 70%)}
+.res small{color:#cbd5e1;font-size:.9rem;display:block}
+.res .big{font-family:var(--serif);font-size:clamp(1.45rem,2.4vw,1.85rem);font-weight:700;color:var(--gold2);line-height:1.15;margin:4px 0 12px}
+.bars{display:grid;gap:8px;font-size:.9rem}
+.bars .b{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center}
+.bars .t{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bars .t i{display:block;height:100%;border-radius:inherit;background:rgba(255,255,255,.55);transition:width .8s var(--ease)}
+.bars .t i.gd{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.res .wait{margin-top:12px;font-size:.88rem;color:#e2e8f0;display:flex;gap:8px;align-items:flex-start}
+.sim .btn{width:100%;margin-top:16px}
+.disc{font-size:.9rem;color:var(--mute);margin-top:10px;line-height:1.45}
+
+/* numbers */
+.nums{background:var(--paper);border-bottom:1px solid var(--line)}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.num{padding:34px 18px;text-align:center;border-right:1px solid var(--line)}
+.num:last-child{border-right:0}
+.num b{display:block;font-family:var(--serif);font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--navy);line-height:1.1}
+.num span{color:var(--mute);font-size:.95rem}
+
+section{padding:96px 0}
+.sh{max-width:760px;margin-bottom:48px}
+.sh.c{text-align:center;margin-left:auto;margin-right:auto}
+.sh .eyb{color:#9a7428}.sh .eyb:before{background:#9a7428}
+html[data-hc="1"] .sh .eyb{color:#000}
+.sh h2{font-size:clamp(1.9rem,3.6vw,2.7rem);color:var(--navy);margin:14px 0 14px}
+.sh p{font-size:1.1rem;color:var(--ink2)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative;counter-reset:s}
+.steps:before{content:"";position:absolute;top:44px;left:12%;right:12%;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px);z-index:0}
+.step{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px 28px;box-shadow:var(--sh);z-index:1;transition:transform .35s var(--ease)}
+.step:hover{transform:translateY(-6px)}
+.step .n{width:64px;height:64px;border-radius:50%;background:var(--navy);color:var(--gold2);font-family:var(--serif);font-size:1.7rem;font-weight:700;display:grid;place-items:center;margin-bottom:20px;border:4px solid var(--cream);box-shadow:0 0 0 2px var(--gold)}
+.step h3{font-size:1.35rem;color:var(--navy);margin-bottom:8px}
+.step p{color:var(--ink2)}
+.step .tm{display:inline-flex;margin-top:16px;padding:6px 12px;border-radius:99px;background:#f4efe3;color:#7a5a1c;font-weight:700;font-size:.85rem}
+
+/* what is */
+.what{background:var(--paper)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.ph{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sh2);aspect-ratio:4/3.4;background:#e8e2d2}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .cap{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(255,255,255,.95);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:center;box-shadow:var(--sh)}
+.ph .cap b{font-family:var(--serif);font-size:1.5rem;color:var(--navy)}
+.ph .cap span{font-size:.9rem;color:var(--mute);line-height:1.35}
+.types{display:grid;gap:14px;margin-top:26px}
+.ty{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:14px;background:var(--cream);border:1px solid var(--line)}
+.ty .ic{width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;flex:none}
+.ty b{display:block;color:var(--navy);font-size:1.08rem}
+.ty span{color:var(--ink2);font-size:.98rem}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:22px;overflow:hidden;box-shadow:var(--sh2);border:1px solid var(--line)}
+.cmp>div{padding:34px}
+.cmp .a{background:#f1ede4}
+.cmp .b{background:var(--navy);color:#fff}
+.cmp h3{font-size:1.45rem;margin-bottom:18px}
+.cmp .a h3{color:var(--ink2)}.cmp .b h3{color:var(--gold2)}
+.cmp ul{list-style:none;display:grid;gap:14px}
+.cmp li{display:flex;gap:12px;align-items:flex-start;font-size:1.03rem}
+.cmp li svg{flex:none;margin-top:3px}
+
+/* security */
+.sec{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.sec:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 90% 10%,rgba(200,160,74,.18),transparent 60%),radial-gradient(40% 50% at 0% 100%,rgba(31,58,102,.9),transparent 70%)}
+.sec .wrap{position:relative}
+.sec .sh h2{color:#fff}.sec .sh p{color:#cbd5e1}.sec .sh .eyb{color:var(--gold2)}.sec .sh .eyb:before{background:var(--gold2)}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px;transition:background .3s,transform .35s var(--ease)}
+.sc:hover{background:rgba(255,255,255,.09);transform:translateY(-4px)}
+.sc .ic{width:54px;height:54px;border-radius:14px;background:rgba(227,195,122,.15);color:var(--gold2);display:grid;place-items:center;margin-bottom:16px}
+.sc h3{font-size:1.15rem;margin-bottom:8px}
+.sc p{color:#cbd5e1;font-size:.96rem}
+.seals{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:44px}
+.seal{display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:14px;border:1px solid rgba(227,195,122,.4);background:rgba(15,31,58,.5)}
+.seal b{display:block;font-size:.95rem;line-height:1.2}
+.seal span{font-size:.9rem;color:#cbd5e1}
+.docrow{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-top:60px;padding-top:60px;border-top:1px solid rgba(255,255,255,.12)}
+.docrow .ph{aspect-ratio:16/10;box-shadow:none;background:#1f3a66}
+.docrow h3{font-size:1.7rem;color:#fff;margin-bottom:14px}
+.docrow p{color:#cbd5e1;margin-bottom:12px}
+.docrow ol{margin:16px 0 0 22px;display:grid;gap:8px;color:#e2e8f0}
+
+/* testimonials */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tc{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--sh)}
+.tc .q{font-family:var(--serif);font-size:3.2rem;line-height:.6;color:var(--gold);height:22px}
+.tc p{font-size:1.06rem;color:var(--ink2)}
+.tc .who{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.av{width:52px;height:52px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.1rem;flex:none}
+.tc .who b{display:block;color:var(--navy)}
+.tc .who span{font-size:.88rem;color:var(--mute)}
+.tc .val{display:inline-flex;align-self:flex-start;padding:6px 12px;border-radius:99px;background:#ecf8ef;color:var(--ok);font-weight:700;font-size:.85rem}
+.tnote{text-align:center;color:var(--mute);font-size:.9rem;margin-top:20px}
+
+/* faq */
+.faqw{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faqw .side{position:sticky;top:120px}
+.help{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.help b{color:var(--navy);font-size:1.1rem}
+.help .tel{font-family:var(--serif);font-size:1.6rem;color:var(--navy);font-weight:700}
+.faq{display:grid;gap:12px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;transition:box-shadow .3s,border-color .3s}
+.faq details[open]{box-shadow:var(--sh);border-color:#d6c69b}
+.faq summary{list-style:none;cursor:pointer;padding:22px 24px;font-weight:700;font-size:1.08rem;color:var(--navy);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:34px;height:34px;border-radius:50%;background:#f4efe3;display:grid;place-items:center;flex:none;transition:transform .35s var(--ease),background .3s}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--gold2)}
+.faq .a{padding:0 24px 22px;color:var(--ink2);font-size:1.02rem}
+
+/* lead */
+.lead-s{background:linear-gradient(180deg,var(--cream),#f1ead9)}
+.lbox{display:grid;grid-template-columns:.95fr 1.05fr;border-radius:26px;overflow:hidden;box-shadow:var(--sh2);background:var(--paper)}
+.lbox .l{background:var(--navy);color:#fff;padding:48px;position:relative;overflow:hidden}
+.lbox .l:after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-140px;bottom:-140px;border:50px solid rgba(227,195,122,.12)}
+.lbox .l h2{font-size:clamp(1.8rem,3vw,2.4rem);margin:14px 0 16px}
+.lbox .l p{color:#cbd5e1}
+.lbox .l ul{list-style:none;display:grid;gap:14px;margin-top:26px}
+.lbox .l li{display:flex;gap:12px;font-weight:600}
+.lbox form{padding:44px 48px}
+.lbox form h3{font-size:1.5rem;color:var(--navy);margin-bottom:6px}
+.lbox form .sub{color:var(--mute);margin-bottom:22px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.fld.err input,.fld.err select{border-color:var(--err);background:#fff7f7}
+.fld em{display:none;font-style:normal;color:var(--err);font-weight:600;font-size:.88rem}
+.fld.err em{display:block}
+.lgpd{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;color:var(--ink2);margin:6px 0 18px;cursor:pointer}
+.lgpd input{width:24px;height:24px;flex:none;accent-color:var(--navy);margin-top:2px}
+.lgpd.err{color:var(--err)}
+.lbox form .btn{width:100%}
+.okbox{text-align:center;padding:30px 10px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.okbox .ck{width:92px;height:92px;border-radius:50%;background:#ecf8ef;display:grid;place-items:center}
+.okbox .ck path{stroke-dasharray:40;stroke-dashoffset:40;animation:dr .7s .15s var(--ease) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.okbox h3{font-size:1.7rem;color:var(--navy)}
+.okbox .prot{font-family:var(--serif);font-size:1.3rem;padding:10px 18px;border-radius:12px;background:#f4efe3;color:var(--navy)}
+.next{list-style:none;text-align:left;display:grid;gap:10px;margin-top:6px;max-width:380px}
+.next li{display:flex;gap:12px;align-items:flex-start;color:var(--ink2)}
+.next li b{width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;flex:none;font-size:.85rem}
+
+/* final cta */
+.fcta{position:relative;color:#fff;isolation:isolate;overflow:hidden;padding:90px 0;text-align:center;background:var(--navy)}
+.fcta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.35}
+.fcta:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,31,58,.85),rgba(15,31,58,.95))}
+.fcta h2{font-size:clamp(2rem,4vw,3rem);max-width:820px;margin:0 auto 18px}
+.fcta p{color:#e2e8f0;font-size:1.15rem;max-width:620px;margin:0 auto 32px}
+
+footer{background:#0a1528;color:#b8c2d3;padding:60px 0 30px;font-size:.92rem}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px}
+footer .logo{color:#fff}footer .logo small{color:#94a3b8}
+footer h4{color:#fff;font-size:1rem;margin-bottom:12px}
+footer li{list-style:none;padding:5px 0}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.legal{border-top:1px solid #1e2a44;margin-top:40px;padding-top:22px;font-size:.9rem;line-height:1.6;color:#8b97ab}
+
+/* mobile bar */
+.mbar{display:none}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:14px 22px;border-radius:14px;border:2px solid var(--gold2);box-shadow:var(--sh2);z-index:120;opacity:0;transition:opacity .35s,transform .35s var(--ease);font-weight:600;width:max-content;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1060px){
+  .links{display:none}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+  .sgrid{grid-template-columns:repeat(2,1fr)}
+  .tgrid{grid-template-columns:1fr 1fr}
+  .tgrid .tc:last-child{grid-column:span 2}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  section{padding:68px 0}
+  .split,.faqw,.lbox,.docrow,.cmp{grid-template-columns:1fr}
+  .faqw .side{position:static}
+  .steps{grid-template-columns:1fr}
+  .steps:before{top:30px;bottom:30px;left:58px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--gold) 0 10px,transparent 10px 18px)}
+  .step{display:grid;grid-template-columns:64px 1fr;gap:0 18px;padding:24px}
+  .step .n{margin:0;grid-row:span 3}
+  .nums .wrap{grid-template-columns:1fr 1fr}
+  .num:nth-child(2){border-right:0}
+  .num:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .what .ph{order:-1}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .ubar .hide-m{display:none}
+  .ubar .wrap{gap:12px}
+  .nav{height:70px}
+  .nav .dsk{display:none}
+  .mcall{display:inline-flex!important;margin-left:auto;min-height:48px!important;padding:0 16px!important}
+  .rating{display:none}
+  .ubar .first{display:none}
+  .ubar .wrap{flex-wrap:nowrap;min-height:48px}
+  .ubar .acc button{min-width:44px;height:36px}
+  .logo b{font-size:1.2rem}
+  .hero .wrap{padding-top:40px;padding-bottom:48px}
+  .hero .lead{font-size:1.05rem}
+  .hcta .btn{width:100%}
+  .sim{padding:22px 18px}
+  .chips{flex-wrap:nowrap}
+  .seg button{font-size:.85rem}
+  .bars .b{grid-template-columns:96px 1fr}
+  .sgrid,.tgrid{grid-template-columns:1fr}
+  .tgrid .tc:last-child{grid-column:auto}
+  .num{padding:24px 10px}
+  .cmp>div,.lbox .l,.lbox form{padding:28px 20px}
+  .g2{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+  body{padding-bottom:84px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -10px 30px -20px rgba(15,31,58,.5);transform:translateY(110%);transition:transform .4s var(--ease)}
+  .mbar.on{transform:none}
+  .mbar .btn{min-height:54px;padding:0 10px;font-size:.95rem}
+  .toast{bottom:100px;left:16px;right:16px;width:auto;max-width:none;transform:translateY(20px)}
+  .toast.on{transform:none}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a href="#conteudo" class="skip">Pular para o conteúdo</a>
+
+<div class="ubar">
+  <div class="wrap">
+    <span class="first"><span class="dot"></span><b>Atendimento humano</b> <span class="hide-m">· seg a sex, 8h às 18h</span></span>
+    <a class="utel" href="tel:08000000000"><span class="hide-m">Central: </span><b style="white-space:nowrap">0800 000 0000</b><span class="hide-m"> (ligação gratuita)</span></a>
+    <div class="acc" role="group" aria-label="Acessibilidade">
+      <span class="hide-m">Tamanho do texto</span>
+      <button id="fsDown" aria-label="Diminuir texto">A−</button>
+      <button id="fsUp" aria-label="Aumentar texto">A+</button>
+      <button id="hc" aria-pressed="false">Contraste</button>
+    </div>
+  </div>
+</div>
+
+<header class="top" id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Capital Precatórios, início">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#0f1f3a"/><path d="M22 8 9 15v3h26v-3L22 8z" fill="#e3c37a"/><path d="M12 20h3v11h-3zM20.5 20h3v11h-3zM29 20h3v11h-3z" fill="#e3c37a"/><path d="M9 33h26v3H9z" fill="#e3c37a"/></svg>
+      <span><b>Capital</b><small>Precatórios</small></span>
+    </a>
+    <nav class="links" aria-label="Principal">
+      <a href="#como-funciona">Como funciona</a><a href="#o-que-e">O que é precatório</a><a href="#seguranca">Segurança</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a href="#simulador" class="btn n dsk">Simular agora</a>
+    <a href="tel:08000000000" class="btn g mcall" aria-label="Ligar grátis para 0800 000 0000"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Ligar</a>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero" style="padding:0">
+  <div class="bg"><img id="heroImg" src="" alt=""></div>
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyb">Antecipação de precatórios</span>
+      <h1 class="serif">Seu precatório pago <em>agora</em>, sem anos de fila.</h1>
+      <p class="lead">Compramos o seu precatório federal, estadual ou municipal e pagamos à vista, com escritura pública em cartório. Análise gratuita e sem compromisso.</p>
+      <ul class="checks">
+        <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Pagamento à vista, no ato da assinatura</li>
+        <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Nenhum custo antecipado para você</li>
+        <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Atendimento por telefone, sem aplicativos complicados</li>
+      </ul>
+      <div class="hcta">
+        <a href="#simulador" class="btn g">Simular meu precatório <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#como-funciona" class="btn o">Entender como funciona</a>
+      </div>
+      <div class="rating"><span class="st" aria-hidden="true">★★★★★</span><span><b>4,9 de 5</b> · mais de 1.200 avaliações de clientes</span></div>
+    </div>
+
+    <form class="sim rv" id="simulador" aria-labelledby="simT" novalidate onsubmit="return false">
+      <h2 class="serif" id="simT">Simule em 1 minuto</h2>
+      <p class="sub">Uma estimativa simples. Sem cadastro, sem compromisso.</p>
+      <label class="fld"><span>Valor do precatório</span>
+        <div class="money"><input id="sv" inputmode="numeric" autocomplete="off" value="150.000" aria-describedby="svh"></div>
+      </label>
+      <div class="chips" id="svh" aria-label="Valores rápidos"><button type="button" data-v="50000">R$ 50 mil</button><button type="button" data-v="150000">R$ 150 mil</button><button type="button" data-v="500000">R$ 500 mil</button><button type="button" data-v="1000000">R$ 1 milhão</button></div>
+      <div class="fld"><span id="stL">Quem deve pagar?</span>
+        <div class="seg" role="group" aria-labelledby="stL" id="seg">
+          <button type="button" data-t="fed" aria-pressed="true">Federal</button>
+          <button type="button" data-t="est" aria-pressed="false">Estadual</button>
+          <button type="button" data-t="mun" aria-pressed="false">Municipal</button>
+        </div>
+      </div>
+      <label class="fld"><span>Previsão de pagamento</span>
+          <select id="sy"><option value="1">2027</option><option value="2" selected>2028</option><option value="3">2029</option><option value="5">2030+</option><option value="6">Não sei</option></select>
+      </label>
+      <details class="more"><summary>Mais detalhes (opcional)</summary>
+        <label class="fld" style="margin-top:12px"><span>Natureza do crédito</span>
+          <select id="sn"><option value="com">Comum / não sei</option><option value="ali">Alimentar (salário, aposentadoria, pensão)</option></select>
+        </label>
+      </details>
+      <div class="res" aria-live="polite">
+        <small>Estimativa de proposta à vista</small>
+        <div class="big" id="sr">R$ 0</div>
+        <div class="bars">
+          <div class="b"><span>Valor de face</span><span class="t"><i id="bf" style="width:100%"></i></span></div>
+          <div class="b"><span>Você recebe</span><span class="t"><i class="gd" id="bg" style="width:0"></i></span></div>
+        </div>
+        <div class="wait"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="2.2" style="flex:none;margin-top:3px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="sw">Sem antecipar, a previsão é receber em 2028.</span></div>
+      </div>
+      <button type="button" class="btn g" id="simGo">Quero uma proposta com este valor</button>
+      <p class="disc"><b>Por que o valor é menor?</b> Você recebe já, e nós assumimos a espera e o risco da fila até o governo pagar. Essa diferença se chama deságio. Estimativa ilustrativa. O valor final depende da análise do processo, da ordem cronológica e da situação do ente devedor.</p>
+    </form>
+  </div>
+</section>
+
+<div class="nums">
+  <div class="wrap">
+    <div class="num rv"><b data-n="480" data-pre="R$ " data-suf=" mi">R$ 0 mi</b><span>pagos a credores</span></div>
+    <div class="num rv"><b data-n="3200" data-suf="+">0</b><span>famílias atendidas</span></div>
+    <div class="num rv"><b data-n="9" data-suf=" anos">0</b><span>de experiência</span></div>
+    <div class="num rv"><b data-n="72" data-suf=" h">0</b><span>em média, da documentação ao pagamento</span></div>
+  </div>
+</div>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="sh c rv"><span class="eyb">Como funciona</span><h2 class="serif">Três passos simples. A gente cuida da parte difícil.</h2><p>Você conversa com uma pessoa de verdade, do começo ao fim. Sem letras miúdas.</p></div>
+    <div class="steps">
+      <div class="step rv"><div class="n">1</div><h3 class="serif">Simulação e análise</h3><p>Você informa o número do processo. Nossa equipe jurídica analisa tudo sem custo e confirma o valor atualizado.</p><span class="tm">Em até 24 horas</span></div>
+      <div class="step rv"><div class="n">2</div><h3 class="serif">Proposta por escrito</h3><p>Enviamos a proposta com o valor exato que você recebe. Pode mostrar para a família ou para o seu advogado com calma.</p><span class="tm">Sem compromisso</span></div>
+      <div class="step rv"><div class="n">3</div><h3 class="serif">Cartório e pagamento</h3><p>A cessão é feita por escritura pública em cartório. O dinheiro cai na sua conta no mesmo dia da assinatura.</p><span class="tm">Pagamento à vista</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="what" id="o-que-e">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="sh" style="margin-bottom:0"><span class="eyb">O que é precatório</span><h2 class="serif">Um dinheiro que já é seu, mas que pode demorar anos para chegar.</h2>
+      <p>Precatório é a ordem de pagamento que a Justiça emite quando o governo perde um processo e precisa pagar alguém. O direito está garantido, mas o pagamento segue uma fila que pode levar muitos anos.</p></div>
+      <div class="types">
+        <div class="ty"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><div><b>Federal</b><span>Quando quem deve é a União, o INSS ou órgãos federais.</span></div></div>
+        <div class="ty"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></span><div><b>Estadual</b><span>Quando quem deve é o Estado: servidores, desapropriações, indenizações.</span></div></div>
+        <div class="ty"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V11h4v10M10 21V6h4v15M15 21v-8h4v8"/></svg></span><div><b>Municipal</b><span>Quando quem deve é a Prefeitura do seu município.</span></div></div>
+      </div>
+    </div>
+    <div class="ph rv"><img id="whatImg" src="" alt="Estante com livros antigos encadernados em couro" loading="lazy"><div class="cap"><b>8 a 15 anos</b><span>é o tempo de espera em muitas filas estaduais e municipais</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh c rv"><span class="eyb">Compare</span><h2 class="serif">Esperar ou antecipar?</h2><p>A decisão é sua. Mostramos as duas opções com clareza.</p></div>
+    <div class="cmp rv">
+      <div class="a"><h3 class="serif">Esperar na fila</h3><ul>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>Pode levar de 2 a 15 anos, sem data certa</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>Pagamentos podem ser parcelados ou adiados</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>Você recebe o valor integral, se tudo correr bem</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>O dinheiro não ajuda agora: saúde, família, dívidas</li>
+      </ul></div>
+      <div class="b"><h3 class="serif">Antecipar com a Capital</h3><ul>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Dinheiro na conta no dia da assinatura</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Valor fechado por escrito, à vista</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>O risco da espera passa a ser nosso</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Use hoje: reformar a casa, ajudar os filhos, viver tranquilo</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="seguranca">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyb">Segurança jurídica</span><h2 class="serif">Tudo registrado em cartório. Nada de promessas no ar.</h2><p>Sabemos que confiança se conquista. Por isso cada etapa é documentada e você pode conferir tudo com o seu advogado.</p></div>
+    <div class="sgrid">
+      <div class="sc rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><h3>Escritura pública</h3><p>A cessão do crédito é lavrada em cartório de notas, com fé pública.</p></div>
+      <div class="sc rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3>Pagamento no ato</h3><p>Você só assina quando o valor estiver garantido. Transferência na hora.</p></div>
+      <div class="sc rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Dados protegidos</h3><p>Seguimos a LGPD. Seus dados são usados só para analisar o seu caso.</p></div>
+      <div class="sc rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></div><h3>Equipe jurídica própria</h3><p>Advogados especializados em precatórios acompanham cada processo.</p></div>
+    </div>
+    <div class="seals rv">
+      <div class="seal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Conexão segura</b><span>Site criptografado</span></div></div>
+      <div class="seal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><div><b>Conforme a LGPD</b><span>Lei 13.709/2018</span></div></div>
+      <div class="seal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/></svg><div><b>Nota 4,9 de 5</b><span>Avaliação dos clientes</span></div></div>
+      <div class="seal"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="m9 14 2 2 4-4"/></svg><div><b>100% em cartório</b><span>Escritura com fé pública</span></div></div>
+    </div>
+    <div class="docrow">
+      <div class="ph rv"><img id="docImg" src="" alt="Formulários e caneta dourada sobre a mesa" loading="lazy"></div>
+      <div class="rv"><h3 class="serif">O que você precisa ter em mãos</h3><p>Não se preocupe se não tiver tudo. Nossa equipe ajuda a localizar o que faltar.</p>
+        <ol><li>Documento com foto (RG ou CNH) e CPF</li><li>Número do processo ou do precatório</li><li>Comprovante de endereço recente</li><li>Dados da conta bancária para o pagamento</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh c rv"><span class="eyb">Depoimentos</span><h2 class="serif">Quem antecipou, recomenda</h2></div>
+    <div class="tgrid">
+      <div class="tc rv"><span class="q" aria-hidden="true">“</span><p>Esperei 11 anos pelo precatório do Estado. Três dias depois de entregar os documentos, assinei no cartório e o dinheiro caiu na conta no mesmo dia. Me explicaram tudo com paciência, por telefone.</p><span class="val">Precatório estadual · R$ 212 mil</span><div class="who"><span class="av">MH</span><div><b>Maria Helena S., 68 anos</b><span>Aposentada · Campinas, SP</span></div></div></div>
+      <div class="tc rv"><span class="q" aria-hidden="true">“</span><p>Meu filho, que é advogado, leu a proposta com calma antes. Tudo foi feito no cartório perto de casa. Muito sério e transparente.</p><span class="val">Precatório federal · R$ 486 mil</span><div class="who"><span class="av">JC</span><div><b>José Carlos R., 74 anos</b><span>Ex-servidor · Curitiba, PR</span></div></div></div>
+      <div class="tc rv"><span class="q" aria-hidden="true">“</span><p>Usei o valor para reformar a casa e ajudar minha neta na faculdade. Não fazia sentido esperar mais tantos anos.</p><span class="val">Precatório municipal · R$ 94 mil</span><div class="who"><span class="av">AL</span><div><b>Ana Lúcia P., 61 anos</b><span>Professora · Recife, PE</span></div></div></div>
+    </div>
+    <p class="tnote">Depoimentos ilustrativos desta amostra de design.</p>
+  </div>
+</section>
+
+<section id="duvidas" style="background:var(--paper)">
+  <div class="wrap faqw">
+    <div class="side rv"><div class="sh" style="margin-bottom:0"><span class="eyb">Dúvidas frequentes</span><h2 class="serif">Perguntas que todo mundo faz</h2><p>Não encontrou a sua? Fale com a gente. Atendemos com calma, sem pressa para fechar.</p></div>
+      <div class="help"><b>Prefere falar por telefone?</b><a class="tel" href="tel:08000000000">0800 000 0000</a><span style="color:var(--mute)">Seg a sex, 8h às 18h · ligação gratuita</span><span style="color:var(--mute)">Desde 2017 · CNPJ 00.000.000/0001-00</span><a href="#contato" class="btn n" style="margin-top:6px">Pedir que liguem para mim</a></div>
+    </div>
+    <div class="faq rv">
+      <details open><summary>É seguro vender o meu precatório?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="a">Sim. A cessão de precatórios é prevista na Constituição Federal (art. 100, § 13). A operação é feita por escritura pública em cartório e comunicada ao tribunal. Você só assina com o pagamento garantido.</div></details>
+      <details><summary>Quanto eu vou receber?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="a">Depende do tipo de precatório, de quem deve e de quando ele deve ser pago. Use o simulador para ter uma ideia e receba a proposta exata, por escrito, após a análise gratuita.</div></details>
+      <details><summary>Tenho que pagar alguma coisa antes?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="a">Não. A análise é gratuita e as custas de cartório ficam por nossa conta. Desconfie de qualquer empresa que peça dinheiro adiantado.</div></details>
+      <details><summary>Meu advogado precisa participar?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="a">Recomendamos que ele acompanhe. Quando há honorários contratuais destacados, a parte do advogado é respeitada e tratada diretamente com ele.</div></details>
+      <details><summary>Quanto tempo leva para receber?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="a">Com a documentação completa, a assinatura em cartório acontece em média em 72 horas, e o pagamento é feito no mesmo dia da assinatura.</div></details>
+      <details><summary>Como sei que não é golpe?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="a">Confira nosso CNPJ (no rodapé) na Receita Federal, leia a proposta com seu advogado e lembre: a assinatura é sempre em cartório e <b>nunca pedimos nenhum pagamento antecipado</b>. Se alguém pedir dinheiro em nosso nome, não pague e ligue para o 0800 000 0000.</div></details>
+      <details><summary>Preciso pagar imposto de renda?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="a">A tributação segue as regras do precatório original e pode variar conforme o caso. Na proposta mostramos o valor líquido e orientamos sobre a declaração. Em caso de dúvida, consulte o seu contador.</div></details>
+      <details><summary>Posso desistir depois de pedir a proposta?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="a">Sim. Pedir a análise e receber a proposta não obriga a nada. Você só se compromete ao assinar a escritura no cartório, já com o pagamento garantido.</div></details>
+      <details><summary>Herdeiros também podem antecipar?<i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></i></summary><div class="a">Sim. Se o titular faleceu, os herdeiros habilitados no processo ou no inventário podem antecipar. Nossa equipe orienta sobre os documentos necessários.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="lead-s" id="contato">
+  <div class="wrap">
+    <div class="lbox rv">
+      <div class="l"><span class="eyb">Análise gratuita</span><h2 class="serif">Receba sua proposta sem sair de casa</h2><p>Deixe seu nome e telefone. Um especialista liga para você no horário que preferir.</p>
+        <ul>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Retorno em até 24 horas úteis</li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Sem custo e sem compromisso</li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3c37a" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>Seus dados não são compartilhados</li>
+        </ul>
+      </div>
+      <form id="lf" novalidate>
+        <div id="lfBody">
+        <h3 class="serif">Quero ser contatado</h3><p class="sub">Leva menos de 1 minuto.</p>
+        <label class="fld" data-f="nome"><span>Seu nome</span><input id="ln" autocomplete="name" placeholder="Ex.: Maria da Silva"><em>Digite seu nome e sobrenome</em></label>
+        <div class="g2">
+          <label class="fld" data-f="tel"><span>Telefone ou WhatsApp</span><input id="lt" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"><em>Telefone incompleto</em></label>
+          <label class="fld" data-f="hor"><span>Melhor horário</span><select id="lh"><option>Manhã (8h às 12h)</option><option>Tarde (12h às 18h)</option><option>Qualquer horário</option></select></label>
+        </div>
+        <div class="g2">
+          <label class="fld" data-f="tipo"><span>Tipo de precatório</span><select id="lp"><option value="">Selecione</option><option>Federal</option><option>Estadual</option><option>Municipal</option><option>Não sei</option></select><em>Escolha uma opção</em></label>
+          <label class="fld"><span>Valor aproximado</span><div class="money"><input id="lv" inputmode="numeric" placeholder="0"></div></label>
+        </div>
+        <label class="lgpd" id="lgW"><input type="checkbox" id="lg"><span>Autorizo o contato para receber a proposta, conforme a Política de Privacidade (LGPD).</span></label>
+        <button class="btn g" id="lGo">Quero minha análise gratuita</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="fcta">
+  <img id="ctaImg" src="" alt="" loading="lazy">
+  <div class="wrap rv">
+    <h2 class="serif">O seu dinheiro pode estar trabalhando por você ainda este mês.</h2>
+    <p>Faça a simulação agora. Se não fizer sentido para você, tudo bem: a análise continua gratuita.</p>
+    <a href="#simulador" class="btn g">Simular meu precatório</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a href="#" class="logo"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#16294b"/><path d="M22 8 9 15v3h26v-3L22 8z" fill="#e3c37a"/><path d="M12 20h3v11h-3zM20.5 20h3v11h-3zM29 20h3v11h-3z" fill="#e3c37a"/><path d="M9 33h26v3H9z" fill="#e3c37a"/></svg><span><b>Capital</b><small>Precatórios</small></span></a><p style="margin-top:14px;max-width:300px">Antecipação de precatórios com transparência, segurança jurídica e atendimento humano.</p></div>
+      <div><h4>Navegação</h4><ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#simulador">Simulador</a></li><li><a href="#seguranca">Segurança</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+      <div><h4>Precatórios</h4><ul><li>Federais</li><li>Estaduais</li><li>Municipais</li><li>Para herdeiros</li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="tel:08000000000">0800 000 0000</a></li><li>contato@capitalprecatorios.example</li><li>Seg a sex, 8h às 18h</li></ul></div>
+    </div>
+    <div class="legal">Capital Precatórios Ltda. · desde 2017 · CNPJ 00.000.000/0001-00 · Av. Exemplo, 1000, 12º andar · São Paulo, SP · Responsável jurídico: Dr. Ricardo A. Moreira, OAB/SP 000.000 · Amostra de design com marca, números e depoimentos fictícios. As simulações são ilustrativas e não constituem proposta. A Capital nunca pede pagamento antecipado.</div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a href="tel:08000000000" class="btn n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Ligar grátis</a><a href="#simulador" class="btn g">Simular</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const U=(id,w=1600)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+/* Fotos (IDs Unsplash) */
+const PH={hero:'1508107536691-b1449928187d',what:'1603058817990-2b9a9abbce86',doc:'1544377193-33dcf4d68fb5',cta:'1636301587190-88cbb412fea0'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#heroImg').src=U(PH.hero,1800);$('#whatImg').src=U(PH.what,1000);$('#docImg').src=U(PH.doc,1000);$('#ctaImg').src=U(PH.cta,1800);
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG')t.style.opacity=0},true);
+const brl=(v,d=0)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:d,maximumFractionDigits:d});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2800)};
+
+/* acessibilidade */
+const root=document.documentElement;let fs=0,hc=false;
+try{fs=+localStorage.getItem('cp.fs')||0;hc=localStorage.getItem('cp.hc')==='1'}catch(e){}
+const applyA=()=>{root.dataset.fs=fs;root.dataset.hc=hc?1:0;$('#hc').setAttribute('aria-pressed',hc);try{localStorage.setItem('cp.fs',fs);localStorage.setItem('cp.hc',hc?1:0)}catch(e){}};applyA();
+$('#fsUp').onclick=()=>{if(fs<2){fs++;applyA();toast('Texto ampliado')}else toast('Tamanho máximo')};
+$('#fsDown').onclick=()=>{if(fs>0){fs--;applyA();toast('Texto reduzido')}else toast('Tamanho padrão')};
+$('#hc').onclick=()=>{hc=!hc;applyA();toast(hc?'Alto contraste ativado':'Alto contraste desativado')};
+
+/* header */
+addEventListener('scroll',()=>{$('#hdr').classList.toggle('sc',scrollY>10);$('#mbar').classList.toggle('on',!($('#contato').getBoundingClientRect().top<innerHeight*.6&&$('#contato').getBoundingClientRect().bottom>0))},{passive:true});
+
+$('#mbar').classList.add('on');
+/* simulador */
+let tipo='fed',shown=0,raf;
+const parse=s=>+String(s).replace(/\D/g,'')||0;
+const fmt=v=>v?v.toLocaleString('pt-BR'):'';
+const sv=$('#sv');
+sv.addEventListener('input',()=>{const p=sv.selectionStart,l=sv.value.length;sv.value=fmt(Math.min(parse(sv.value),99999999));const n=sv.value.length;try{sv.setSelectionRange(p+n-l,p+n-l)}catch(e){}calc()});
+$$('[data-v]').forEach(b=>b.onclick=()=>{sv.value=fmt(+b.dataset.v);calc()});
+$$('[data-t]').forEach(b=>b.onclick=()=>{tipo=b.dataset.t;$$('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+$('#sy').onchange=calc;$('#sn').onchange=calc;
+function rate(){const y=+$('#sy').value;const base={fed:.86,est:.62,mun:.55}[tipo];const per={fed:.035,est:.045,mun:.05}[tipo];let r=base-per*(y-1)+($('#sn').value==='ali'?.03:0);return Math.max(.3,Math.min(.9,r))}
+function calc(){const v=parse(sv.value);const r=rate();const lo=Math.round(v*(r-.04)/100)*100,hi=Math.round(v*(r+.02)/100)*100;const y=$('#sy');
+animTo(v?lo:0,v?hi:0);$('#bg').style.width=(v?r*100:0)+'%';
+const yt=y.options[y.selectedIndex].text;$('#sw').textContent=v?(y.value==='6'?'Sem antecipar, não há data prevista para você receber.':`Sem antecipar, a previsão é receber em ${yt.replace('+',' ou mais tarde')}.`)+' Antecipando, você recebe no dia da assinatura em cartório.':'Digite o valor do seu precatório para ver a estimativa.'}
+function animTo(lo,hi){cancelAnimationFrame(raf);const s0=shown,t0=performance.now();const el=$('#sr');(function f(t){const k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);const cur=s0+(lo-s0)*e;el.textContent=lo?`${brl(cur)} a ${brl(hi*(cur/lo||1))}`:'R$ 0';if(k<1)raf=requestAnimationFrame(f);else{shown=lo;el.textContent=lo?`${brl(lo)} a ${brl(hi)}`:'R$ 0'}})(t0)}
+calc();
+$('#simGo').onclick=()=>{const v=parse(sv.value);if(!v){sv.focus();toast('Digite o valor do precatório');return}
+$('#lv').value=fmt(v);$('#lp').value={fed:'Federal',est:'Estadual',mun:'Municipal'}[tipo];$('#contato').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#ln').focus({preventScroll:true}),700);toast('Preenchemos o valor e o tipo para você')};
+
+/* números */
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const el=e.target,n=+el.dataset.n,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=pre+v.toLocaleString('pt-BR')+suf;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.5});
+$$('[data-n]').forEach(el=>nio.observe(el));
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.querySelectorAll(':scope>.rv').length>1?[...el.parentElement.children].indexOf(el)%4*90:0)+'ms';io.observe(el)});
+
+/* faq: um aberto por vez */
+$$('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('.faq details').forEach(o=>{if(o!==d)o.open=false})}));
+
+/* lead */
+const lt=$('#lt');lt.addEventListener('input',()=>{let v=lt.value.replace(/\D/g,'').slice(0,11);lt.value=v.length>6?`(${v.slice(0,2)}) ${v.slice(2,v.length>10?7:6)}-${v.slice(v.length>10?7:6)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v;lt.closest('.fld').classList.remove('err')});
+const lv=$('#lv');lv.addEventListener('input',()=>{lv.value=fmt(Math.min(parse(lv.value),99999999))});
+$('#ln').addEventListener('input',e=>e.target.closest('.fld').classList.remove('err'));
+$('#lp').addEventListener('change',e=>e.target.closest('.fld').classList.remove('err'));
+$('#lg').addEventListener('change',()=>$('#lgW').classList.remove('err'));
+$('#lf').addEventListener('submit',e=>{e.preventDefault();let ok=true,first=null;
+const bad=(k,c)=>{const f=$(`[data-f="${k}"]`);if(c){f.classList.add('err');ok=false;first=first||f.querySelector('input,select')}};
+bad('nome',$('#ln').value.trim().split(/\s+/).length<2);bad('tel',lt.value.replace(/\D/g,'').length<10);bad('tipo',!$('#lp').value);
+if(!$('#lg').checked){$('#lgW').classList.add('err');ok=false;first=first||$('#lg')}
+if(!ok){first.focus();return}
+const b=$('#lGo');b.disabled=true;b.textContent='Enviando…';
+setTimeout(()=>{const nm=$('#ln').value.trim().split(/\s+/)[0];const prot='CP-'+String(Date.now()).slice(-6);const h=$('#lh').value.split(' (')[0].toLowerCase();
+$('#lfBody').innerHTML=`<div class="okbox"><div class="ck"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3 class="serif">Obrigado, ${nm.replace(/[<>&"]/g,'')}!</h3><p style="color:var(--ink2)">Recebemos o seu pedido. Um especialista vai ligar para você ${h==='qualquer horário'?'em breve':''+({'manhã':'pela manhã','tarde':'à tarde'}[h]||'em breve')}.</p><span class="prot">Protocolo ${prot}</span>
+<ul class="next"><li><b>1</b><span>Separe o número do processo, se tiver.</span></li><li><b>2</b><span>Atenda a ligação do <a href="tel:08000000000" style="font-weight:700">0800 000 0000</a>.</span></li><li><b>3</b><span>Receba a proposta por escrito, sem compromisso.</span></li></ul></div>`;
+$('#lfBody').setAttribute('tabindex','-1');$('#lfBody').focus();},1100)});
+})();
+</script>
+</body>
+</html>
