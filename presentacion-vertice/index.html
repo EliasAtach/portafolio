@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vértice · Presentación de empresa 2027 (muestra de diseño)</title>
+<meta name="description" content="Muestra de diseño: presentación de empresa para un estudio de arquitectura e interiores ficticio.">
+<link href="fonts.css" rel="stylesheet">
+<style>
+:root{--g:#1C1D1F;--c:#9A9A94;--cu:#B4693F;--h:#F7F6F2;--h2:#ECEBE6;--ln:rgba(28,29,31,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0f1011}
+body{font-family:'Inter Tight',sans-serif;color:var(--g);-webkit-font-smoothing:antialiased}
+.syne{font-family:'Syne',sans-serif}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:rgba(15,16,17,.9);backdrop-filter:blur(10px);color:var(--h);font-size:13px;border-bottom:1px solid rgba(255,255,255,.07)}
+.bar b{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:.28em;font-size:13px}
+.bar .bt{display:flex;gap:10px}
+.bar button,.bar a{font:600 13px 'Inter Tight',sans-serif;color:var(--g);background:var(--h);border:0;text-decoration:none;padding:9px 16px;border-radius:99px;cursor:pointer}
+.bar button{background:var(--cu);color:#fff}
+.deck{display:flex;flex-direction:column;align-items:center;gap:28px;padding:36px 16px 90px}
+.fit{width:min(1280px,94vw);aspect-ratio:16/9;position:relative}
+.slide{width:1280px;height:720px;position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--s,1));overflow:hidden;background:var(--h);box-shadow:0 30px 80px rgba(0,0,0,.5);break-after:page;page-break-after:always}
+img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k{font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600}
+.num{position:absolute;bottom:34px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.55}
+.num i{font-style:normal;color:var(--cu);opacity:1;font-weight:700;font-size:12px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:30px;height:30px}
+.logo span{font:800 13px 'Syne',sans-serif;letter-spacing:.34em}
+h1,h2{font-family:'Syne',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.035em}
+.cu{color:var(--cu)}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.on .rv{opacity:1;transform:none}
+.on .rv.d1{transition-delay:.12s}.on .rv.d2{transition-delay:.24s}.on .rv.d3{transition-delay:.36s}.on .rv.d4{transition-delay:.48s}.on .rv.d5{transition-delay:.6s}
+.zoom img.bg{transform:scale(1.08);transition:transform 6s cubic-bezier(.2,.7,.2,1)}
+.on.zoom img.bg{transform:scale(1)}
+
+/* 1 portada */
+.s1{color:var(--h);background:var(--g)}
+.s1 .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,29,31,.94) 0%,rgba(28,29,31,.72) 38%,rgba(28,29,31,.05) 68%),linear-gradient(0deg,rgba(28,29,31,.5),transparent 40%)}
+.s1 .logo{position:absolute;top:52px;left:64px}
+.s1 .tr{position:absolute;top:56px;left:420px;text-shadow:0 1px 8px rgba(0,0,0,.6);font-size:11px;letter-spacing:.26em;text-transform:uppercase;opacity:.8}
+.s1 .t{position:absolute;left:64px;bottom:100px;width:600px}
+.s1 h1{font-size:66px;line-height:.92;margin:22px 0 26px}
+.s1 p{font-size:17px;line-height:1.55;opacity:.85;max-width:470px}
+.s1 .ln{position:absolute;left:64px;bottom:56px;display:flex;gap:28px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+
+/* 2 estudio */
+.s2 .ph{position:absolute;right:0;top:0;width:500px;height:100%}
+.s2 .ph img{width:100%;height:100%;object-fit:cover}
+.s2 .t{position:absolute;left:64px;top:76px;width:600px}
+.s2 h2{font-size:40px;line-height:.98;margin:20px 0 28px}
+.s2 p{font-size:16px;line-height:1.65;color:#3a3b3e;margin-bottom:14px;max-width:560px}
+.stats{position:absolute;left:64px;bottom:96px;display:grid;grid-template-columns:repeat(3,190px);border-top:2px solid var(--g)}
+.stats div{padding-top:18px}
+.stats b{display:block;font:800 52px/1 'Syne',sans-serif;letter-spacing:-.04em}
+.stats span{display:block;font-size:12.5px;line-height:1.4;color:#55565a;margin-top:8px}
+
+/* 3 servicios */
+.s3{background:var(--g);color:var(--h)}
+.s3 .hd{position:absolute;left:64px;right:64px;top:64px;display:flex;justify-content:space-between;align-items:flex-end}
+.s3 h2{font-size:40px;line-height:.98}
+.s3 .hd p{max-width:340px;font-size:14px;line-height:1.55;opacity:.7;text-align:right}
+.svc{position:absolute;left:64px;right:64px;bottom:92px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc>div{position:relative}
+.svc .im{height:250px;overflow:hidden;margin-bottom:18px}
+.svc .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.svc>div:hover .im img{transform:scale(1.06)}
+.svc em{font:700 12px 'Syne',sans-serif;font-style:normal;color:var(--cu);letter-spacing:.1em}
+.svc h3{font:700 20px/1.1 'Syne',sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:6px 0 8px}
+.svc p{font-size:13px;line-height:1.5;opacity:.68}
+
+/* 4 proyecto destacado */
+.s4 .big{position:absolute;left:0;top:0;width:760px;height:100%;overflow:hidden}
+.s4 .big img{width:100%;height:100%;object-fit:cover}
+.s4 .tag{position:absolute;left:40px;top:40px;background:var(--h);padding:10px 16px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+.s4 .r{position:absolute;left:800px;right:56px;top:60px}
+.s4 h2{font-size:34px;line-height:.98;margin:16px 0 18px}
+.s4 .r>p{font-size:14.5px;line-height:1.6;color:#3a3b3e}
+.facts{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;border-top:1px solid var(--ln)}
+.facts div{padding:12px 0;border-bottom:1px solid var(--ln);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#77787c}
+.facts b{display:block;font:700 18px 'Syne',sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--g);margin-top:4px}
+.s4 .thumbs{position:absolute;left:800px;right:56px;bottom:84px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s4 .thumbs img{width:100%;height:118px;object-fit:cover;display:block}
+
+/* 5 proceso */
+.s5{background:var(--h2)}
+.s5 .hd{position:absolute;left:64px;top:64px}
+.s5 .note{position:absolute;left:64px;right:64px;bottom:92px;display:flex;gap:28px;align-items:center;padding:22px 28px;background:var(--h);font-size:14px;line-height:1.5}
+.s5 .note b{font:800 34px/1 Syne,sans-serif;color:var(--cu);white-space:nowrap}
+.s5 h2{font-size:40px;line-height:.98;margin-top:16px}
+.tl{position:absolute;left:64px;right:64px;top:290px;display:grid;grid-template-columns:repeat(5,1fr)}
+.tl:before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:var(--g);transform-origin:0 0;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .2s}
+.on .tl:before{transform:scaleX(1)}
+.tl>div{position:relative;padding-right:26px}
+.tl .dot{width:46px;height:46px;border-radius:50%;background:var(--h2);border:2px solid var(--g);display:grid;place-items:center;font:800 14px 'Syne',sans-serif;position:relative}
+.tl>div:last-child .dot{background:var(--cu);border-color:var(--cu);color:#fff}
+.tl h3{font:700 19px/1.1 'Syne',sans-serif;text-transform:uppercase;margin:24px 0 8px;min-height:42px}
+.tl .w{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cu);font-weight:600;margin-bottom:10px}
+.tl p{font-size:13.5px;line-height:1.55;color:#44454a}
+
+/* 6 materiales */
+.s6{background:var(--g);color:var(--h)}
+.s6 .ph{position:absolute;right:0;top:0;width:620px;height:100%}
+.s6 .ph img{width:100%;height:100%;object-fit:cover}
+.s6 .t{position:absolute;left:64px;top:72px;width:520px}
+.s6 h2{font-size:36px;line-height:.98;margin:16px 0 20px}
+.s6 .t>p{font-size:15px;line-height:1.6;opacity:.75}
+.sw{position:absolute;left:64px;bottom:92px;display:grid;grid-template-columns:repeat(4,118px);gap:14px}
+.sw div{font-size:11.5px;line-height:1.35;opacity:.9}
+.sw i{display:block;height:118px;margin-bottom:10px;background-size:cover;background-position:center}
+.sw b{display:block;font-weight:600;font-size:12.5px}
+
+/* 7 portafolio */
+.s7 .hd{position:absolute;left:64px;right:64px;top:54px;display:flex;justify-content:space-between;align-items:flex-end}
+.s7 h2{font-size:34px;line-height:.98}
+.s7 .hd p{font-size:13px;color:#66676b;max-width:320px;text-align:right;line-height:1.5}
+.grid{position:absolute;left:64px;right:64px;top:170px;bottom:80px;display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.grid figure{position:relative;overflow:hidden}
+.grid figure:first-child{grid-row:span 2}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.grid figure:hover img{transform:scale(1.05)}
+.grid figcaption{position:absolute;left:0;bottom:0;right:0;padding:40px 16px 14px;background:linear-gradient(180deg,transparent,rgba(28,29,31,.8));color:var(--h);display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.grid figcaption b{font:700 15px 'Syne',sans-serif;letter-spacing:0;display:block;margin-bottom:3px}
+
+/* 8 corporativo */
+.s8{color:var(--h)}
+.s8 .sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,29,31,.97) 0%,rgba(28,29,31,.8) 38%,rgba(28,29,31,.25) 70%,rgba(28,29,31,.1) 100%)}
+.s8 .t{position:absolute;left:64px;right:64px;bottom:88px;display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:end}
+.s8 h2{font-size:44px;line-height:.96;margin-top:16px}
+.s8 .t p{font-size:15px;line-height:1.6;opacity:.85;margin-bottom:22px}
+.s8 .chips{display:flex;gap:10px;flex-wrap:wrap}
+.s8 .chips span{border:1px solid rgba(247,246,242,.4);padding:8px 14px;font-size:12px;border-radius:99px}
+
+/* 9 testimonio */
+.s9{background:var(--h)}
+.s9 .q{position:absolute;left:64px;top:96px;width:740px}
+.s9 .mk{font:800 130px/0.6 'Syne',sans-serif;color:var(--cu)}
+.s9 blockquote{font:500 38px/1.18 'Syne',sans-serif;letter-spacing:-.02em;margin:30px 0 30px}
+.s9 .who{display:flex;align-items:center;gap:14px;font-size:14px}
+.s9 .who b{display:block;font-weight:600}
+.s9 .who span{color:#6a6b70}
+.s9 .who i{width:44px;height:2px;background:var(--g)}
+.s9 .ph{position:absolute;right:64px;top:96px;width:340px;height:440px;overflow:hidden}
+.s9 .ph img{width:100%;height:100%;object-fit:cover}
+.s9 .ph{overflow:visible}.s9 .ph img{display:block}.s9 .ph:after{content:"";position:absolute;left:-18px;top:-18px;width:56px;height:56px;background:var(--cu);z-index:-1}
+.prem{position:absolute;left:64px;right:64px;bottom:86px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ln)}
+.prem div{padding:16px 20px 0 0;font-size:12px;line-height:1.45;color:#5a5b60}
+.prem b{display:block;font:700 15px 'Syne',sans-serif;color:var(--g);margin-bottom:4px}
+
+/* 10 honorarios */
+.s10{background:var(--h2)}
+.s10 .hd{position:absolute;left:64px;right:64px;top:58px;display:flex;justify-content:space-between;align-items:flex-end}
+.s10 h2{font-size:34px;line-height:.98}
+.s10 .hd p{font-size:13px;color:#66676b;max-width:330px;text-align:right;line-height:1.5}
+.plans{position:absolute;left:64px;right:64px;top:180px;bottom:84px;align-items:stretch;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plans>div{background:var(--h);padding:30px 28px;display:flex;flex-direction:column;position:relative}
+.plans>div.f{background:var(--g);color:var(--h)}
+.plans .bd{position:absolute;top:-1px;right:24px;background:var(--cu);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:7px 11px;font-weight:600}
+.plans h3{font:800 22px 'Syne',sans-serif;text-transform:uppercase}
+.plans .d{font-size:14px;line-height:1.5;opacity:.7;margin:10px 0 22px;min-height:42px}
+.plans .p{font:800 42px/1 'Syne',sans-serif;letter-spacing:-.03em}
+.plans .p small{font:500 12px 'Inter Tight',sans-serif;letter-spacing:0;opacity:.6;margin-left:4px}
+.plans ul{list-style:none;margin-top:20px;border-top:1px solid var(--ln)}
+.plans .f ul{border-color:rgba(247,246,242,.18)}
+.plans li{font-size:14px;padding:12px 0 12px 22px;border-bottom:1px solid var(--ln);position:relative}
+.plans .f li{border-color:rgba(247,246,242,.12)}
+.plans .go{margin-top:auto;padding-top:18px;font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.plans .go span{font:500 11px Inter Tight,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.plans .go b{color:var(--cu)}
+.plans li:before{content:"";position:absolute;left:2px;top:18px;width:7px;height:7px;background:var(--cu);transform:rotate(45deg)}
+
+/* 11 cierre */
+.s11{color:var(--h);background:var(--g)}
+.s11 .ph{position:absolute;right:0;top:0;width:560px;height:100%}
+.s11 .ph img{width:100%;height:100%;object-fit:cover}
+.s11 .t{position:absolute;left:64px;top:50%;transform:translateY(-50%);width:580px}
+.s11 svg.big{width:74px;height:74px;color:var(--h)}
+.s11 h2{font-size:50px;line-height:.96;margin:30px 0 24px}
+.s11 p{font-size:16px;line-height:1.6;opacity:.75;max-width:470px}
+.s11 .ct{margin-top:34px;display:grid;grid-template-columns:auto auto;gap:6px 40px;font-size:14px;width:max-content}
+.s11 .ct span{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.55}
+
+/* modo presentación */
+body.pres{overflow:hidden;background:#000}
+body.pres .bar{display:none}
+body.pres .deck{padding:0;gap:0;height:100vh;justify-content:center}
+body.pres .fit{display:none}
+body.pres .fit.cur{display:block;width:min(100vw,177.78vh);animation:sl .6s cubic-bezier(.2,.7,.2,1)}
+body.pres .fit.cur.back{animation-name:slb}
+@keyframes sl{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes slb{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--cu);width:0;z-index:31;transition:width .5s;display:none}
+.cnt{position:fixed;right:22px;bottom:18px;color:#fff;font:600 12px Inter Tight,sans-serif;letter-spacing:.14em;opacity:.7;z-index:31;display:none}
+.xbt{position:fixed;right:18px;top:14px;z-index:31;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:99px;width:36px;height:36px;font-size:18px;cursor:pointer;display:none}
+body.pres .prog,body.pres .cnt,body.pres .xbt{display:block}
+@media (prefers-reduced-motion:reduce){.rv,.tl:before,.zoom img.bg{transition:none!important;opacity:1!important;transform:none!important}body.pres .fit.cur{animation:none}}
+.hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;opacity:0;pointer-events:none;transition:opacity .4s;background:rgba(0,0,0,.6);padding:8px 14px;border-radius:99px;z-index:30}
+body.pres .hint.show{opacity:.85}
+
+html.nojs .rv{opacity:1;transform:none}html.nojs .tl:before{transform:none}
+@page{size:1280px 720px;margin:0}
+@media print{html,body{background:none}.bar,.hint{display:none}.deck{display:block;padding:0}.fit{width:1280px;height:720px;aspect-ratio:auto}.slide{position:relative;transform:none;box-shadow:none}.rv{opacity:1!important;transform:none!important;transition:none!important}.tl:before{transform:none!important}.zoom img.bg{transform:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="ver" viewBox="0 0 100 100">
+    <polygon points="0,0 27,0 50,60 50,100" fill="currentColor"/>
+    <polygon points="100,0 73,0 50,60 50,100" fill="currentColor" opacity=".52"/>
+    <rect x="45.5" y="9.5" width="9" height="9" transform="rotate(45 50 14)" fill="#b4693f"/>
+  </symbol>
+</defs></svg>
+
+<div class="bar"><span><b>VÉRTICE</b> &nbsp;·&nbsp; Presentación de empresa 2027 · Muestra de diseño (marca ficticia)</span><span class="bt"><button id="play">▶ Presentar</button><a href="vertice-presentacion-2027.pdf" download>Descargar PDF</a></span></div>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<div class="fit"><section class="slide s1 zoom">
+  <img class="bg" src="img/h1.jpg" alt="Residencia contemporánea iluminada al anochecer" style="object-position:65% 50%">
+  <div class="sh"></div>
+  <div class="logo rv"><svg><use href="#ver"/></svg><span>VÉRTICE</span></div>
+  <div class="tr rv">Presentación de empresa · 2027</div>
+  <div class="t">
+    <div class="k cu rv d1">Arquitectura e interiores · Monterrey</div>
+    <h1 class="rv d2">Espacios<br>que giran<br>hacia la <span class="cu">luz</span>.</h1>
+    <p class="rv d3">Diseñamos y construimos casas, interiores y oficinas en el norte de México, con un solo equipo de la idea a la entrega de llaves.</p>
+  </div>
+  <div class="ln rv d4"><span>Residencial</span><span>Interiorismo</span><span>Corporativo</span><span>Dirección de obra</span></div>
+</section></div>
+
+<!-- 2 -->
+<div class="fit"><section class="slide s2">
+  <div class="ph"><img src="img/p110.jpg" alt="Fachada de concreto y madera" style="object-position:50% 40%"></div>
+  <div class="t">
+    <div class="k cu rv">01 · El estudio</div>
+    <h2 class="rv d1">Precisión<br>de arquitecto,<br>calidez de casa.</h2>
+    <p class="rv d2">Somos un estudio de 18 personas en San Pedro Garza García. Arquitectos, interioristas y residentes de obra trabajamos en la misma mesa para que lo que dibujamos sea exactamente lo que se construye.</p>
+    <p class="rv d3">Nuestra firma es un detalle: el vértice de cobre. En cada proyecto buscamos ese punto que lo vuelve único.</p>
+  </div>
+  <div class="stats rv d4">
+    <div><b>14</b><span>años diseñando<br>en el norte del país</span></div>
+    <div><b>126</b><span>proyectos<br>entregados</span></div>
+    <div><b>92%</b><span>de clientes<br>nos recomiendan</span></div>
+  </div>
+  <div class="num" style="right:564px"><span>Vértice · Arquitectura e interiores</span><i>02</i></div>
+</section></div>
+
+<!-- 3 -->
+<div class="fit"><section class="slide s3">
+  <div class="hd">
+    <div><div class="k cu rv">02 · Servicios</div><h2 class="rv d1" style="margin-top:16px">Un solo equipo,<br>cuatro disciplinas.</h2></div>
+    <p class="rv d2">Puedes contratar un servicio o el proyecto completo. En ambos casos tienes un responsable único y un calendario por escrito.</p>
+  </div>
+  <div class="svc">
+    <div class="rv d2"><div class="im"><img src="img/a05.jpg" alt="Casa de concreto entre vegetación" style="object-position:50% 60%"></div><em>01</em><h3>Arquitectura residencial</h3><p>Casas nuevas y ampliaciones, del anteproyecto a los planos ejecutivos.</p></div>
+    <div class="rv d3"><div class="im"><img src="img/a13.jpg" alt="Sala en tonos claros"></div><em>02</em><h3>Interiorismo</h3><p>Distribución, mobiliario a medida, iluminación y selección de materiales.</p></div>
+    <div class="rv d4"><div class="im"><img src="img/p015.jpg" alt="Oficina contemporánea vacía"></div><em>03</em><h3>Espacios corporativos</h3><p>Oficinas, salas de juntas y recepciones que reflejan tu marca.</p></div>
+    <div class="rv d5"><div class="im"><img src="img/a03.jpg" alt="Patio interior de concreto aparente"></div><em>04</em><h3>Dirección de obra</h3><p>Supervisión diaria, control de costos y reporte semanal con fotos.</p></div>
+  </div>
+  <div class="num" style="color:var(--h)"><span>Vértice · Arquitectura e interiores</span><i>03</i></div>
+</section></div>
+
+<!-- 4 -->
+<div class="fit"><section class="slide s4 zoom">
+  <div class="big"><img class="bg" src="img/a12.jpg" alt="Estancia con ventanal de piso a techo hacia el bosque" style="object-position:50% 28%"></div>
+  <div class="tag rv">Proyecto destacado</div>
+  <div class="r">
+    <div class="k cu rv">03 · Casa Chipinque</div>
+    <h2 class="rv d1">Una casa<br>abierta al<br>bosque.</h2>
+    <p class="rv d2">Una familia de cinco quería vivir hacia el jardín sin perder privacidad. Abrimos la planta baja con ventanales de piso a techo y llevamos la madera del exterior al interior.</p>
+    <div class="facts rv d3">
+      <div>Superficie<b>420 m²</b></div><div>Entrega<b>2026</b></div>
+      <div>Ubicación<b>San Pedro, N.L.</b></div><div>Duración<b>14 meses</b></div>
+    </div>
+  </div>
+  <div class="thumbs rv d4"><img src="img/a15.jpg" alt="Escalera de piedra clara" style="object-position:50% 60%"><img src="img/p155.jpg" alt="Baño en madera y piedra"></div>
+  <div class="num" style="left:800px;right:56px"><span>Vértice</span><i>04</i></div>
+</section></div>
+
+<!-- 5 -->
+<div class="fit"><section class="slide s5">
+  <div class="hd"><div class="k cu rv">04 · Cómo trabajamos</div><h2 class="rv d1">De la primera visita<br>a la entrega de llaves.</h2></div>
+  <div class="tl">
+    <div class="rv d1"><div class="dot">01</div><h3>Visita y programa</h3><div class="w">Semana 1</div><p>Conocemos el terreno, tu forma de vivir y el presupuesto real.</p></div>
+    <div class="rv d2"><div class="dot">02</div><h3>Anteproyecto</h3><div class="w">Semanas 2–5</div><p>Plantas, volumetría y recorrido 3D para decidir juntos.</p></div>
+    <div class="rv d3"><div class="dot">03</div><h3>Proyecto ejecutivo</h3><div class="w">Semanas 6–12</div><p>Planos, ingenierías, catálogo de materiales y presupuesto cerrado.</p></div>
+    <div class="rv d4"><div class="dot">04</div><h3>Obra</h3><div class="w">Según proyecto</div><p>Residente de tiempo completo y reporte semanal con fotos y avance.</p></div>
+    <div class="rv d5"><div class="dot">05</div><h3>Entrega</h3><div class="w">Llave en mano</div><p>Revisión punto por punto, manual de la casa y garantía de 12 meses.</p></div>
+  </div>
+  <div class="note rv d5"><b>1 equipo</b><span>Un solo responsable de principio a fin, calendario por escrito desde el anteproyecto y reporte semanal con fotos durante toda la obra.</span></div>
+  <div class="num"><span>Vértice · Arquitectura e interiores</span><i>05</i></div>
+</section></div>
+
+<!-- 6 -->
+<div class="fit"><section class="slide s6 zoom">
+  <div class="ph"><img class="bg" src="img/p156.jpg" alt="Isla de cocina en mármol veteado" style="position:absolute"></div>
+  <div class="t">
+    <div class="k cu rv">05 · Materiales</div>
+    <h2 class="rv d1">Pocos materiales,<br>bien elegidos.</h2>
+    <p class="rv d2">Trabajamos con una paleta corta que envejece bien: piedra natural, maderas de la región, concreto aparente y estuco de cal. Así cada espacio se siente sereno y dura décadas.</p>
+  </div>
+  <div class="sw">
+    <div class="rv d2"><i style="background-image:url(img/x03.jpg)"></i><b>Mármol veteado</b>Cubiertas e islas</div>
+    <div class="rv d3"><i style="background-image:url(img/p155.jpg);background-size:900%;background-position:99% 55%"></i><b>Encino natural</b>Lambrines y closets</div>
+    <div class="rv d4"><i style="background-image:url(img/x02.jpg)"></i><b>Concreto aparente</b>Muros y fachadas</div>
+    <div class="rv d5"><i style="background-image:url(img/x01.jpg)"></i><b>Estuco de cal</b>Muros interiores</div>
+  </div>
+  <div class="num" style="color:var(--h);right:auto;width:560px"><span>Vértice</span><i>06</i></div>
+</section></div>
+
+<!-- 7 -->
+<div class="fit"><section class="slide s7">
+  <div class="hd"><div><div class="k cu rv">06 · Portafolio</div><h2 class="rv d1" style="margin-top:14px">Proyectos recientes</h2></div><p class="rv d2">Una selección de casas, departamentos y oficinas entregados entre 2024 y 2026.</p></div>
+  <div class="grid">
+    <figure class="rv d1"><img src="img/p135.jpg" alt="Sala en tonos grises"><figcaption><div><b>Departamento Valle</b>Interiorismo</div><span>180 m²</span></figcaption></figure>
+    <figure class="rv d2"><img src="img/i1.jpg" alt="Sala con sofá gris y mesa de madera"><figcaption><div><b>Departamento Cumbres</b>Interiorismo</div><span>95 m²</span></figcaption></figure>
+    <figure class="rv d3"><img src="img/p121.jpg" alt="Sala luminosa con espejos de fibra natural"><figcaption><div><b>Casa Olinalá</b>Interiorismo</div><span>140 m²</span></figcaption></figure>
+    <figure class="rv d4"><img src="img/a10.jpg" alt="Sala con muebles de madera" style="object-position:50% 60%"><figcaption><div><b>Loft Obispado</b>Interiorismo</div><span>120 m²</span></figcaption></figure>
+    <figure class="rv d5"><img src="img/a16.jpg" alt="Sala minimalista blanca"><figcaption><div><b>Penthouse Carrizalejo</b>Interiorismo</div><span>210 m²</span></figcaption></figure>
+  </div>
+  <div class="num" style="bottom:30px"><span>Vértice · Arquitectura e interiores</span><i>07</i></div>
+</section></div>
+
+<!-- 8 -->
+<div class="fit"><section class="slide s8 zoom">
+  <img class="bg" src="img/o1.jpg" alt="Oficina contemporánea con muros de cristal">
+  <div class="sh"></div>
+  <div class="t">
+    <div><div class="k rv" style="color:#E3A27C">07 · Corporativo</div><h2 class="rv d1">Oficinas donde<br>la gente quiere<br>estar.</h2></div>
+    <div class="rv d2"><p>Diseñamos espacios de trabajo pensando en cómo se usa cada metro: zonas de concentración, salas para colaborar y áreas comunes que hablan de tu marca. Entregamos por etapas para que tu equipo no deje de operar.</p>
+      <div class="chips"><span>Oficinas</span><span>Recepciones</span><span>Salas de juntas</span><span>Showrooms</span><span>Consultorios</span></div></div>
+  </div>
+  <div class="num" style="color:var(--h)"><span>Vértice · Arquitectura e interiores</span><i>08</i></div>
+</section></div>
+
+<!-- 9 -->
+<div class="fit"><section class="slide s9">
+  <div class="q">
+    <div class="mk rv">“</div>
+    <blockquote class="rv d1">Nos entregaron la casa en la fecha prometida y con el presupuesto que firmamos. Cada semana sabíamos exactamente cómo iba la obra.</blockquote>
+    <div class="who rv d2"><i></i><div><b>Familia Garza Treviño</b><span>Casa Chipinque · 2026</span></div></div>
+  </div>
+  <div class="ph rv d2"><img src="img/a02.jpg" alt="Casa de concreto con escalinata y jardín" style="object-position:50% 55%"></div>
+  <div class="prem">
+    <div class="rv d2"><b>Bienal de Interiorismo</b>Mención, categoría residencial 2025</div>
+    <div class="rv d3"><b>Premio Obras del Norte</b>Finalista, vivienda unifamiliar 2024</div>
+    <div class="rv d4"><b>Garantía por escrito</b>12 meses en acabados e instalaciones</div>
+    <div class="rv d5"><b>Precio cerrado</b>Presupuesto fijo antes de iniciar obra</div>
+  </div>
+  <div class="num" style="bottom:28px"><span>Vértice · Arquitectura e interiores</span><i>09</i></div>
+</section></div>
+
+<!-- 10 -->
+<div class="fit"><section class="slide s10">
+  <div class="hd"><div><div class="k cu rv">08 · Formas de trabajar</div><h2 class="rv d1" style="margin-top:14px">Elige cómo empezar</h2></div><p class="rv d2">Honorarios de referencia en pesos mexicanos, más IVA. La obra se cotiza aparte con presupuesto cerrado.</p></div>
+  <div class="plans">
+    <div class="rv d1"><h3>Consultoría</h3><p class="d">Para resolver un espacio puntual o validar una idea antes de invertir.</p><div class="p">$18,500<small>por espacio</small></div><ul><li>Visita y levantamiento</li><li>Propuesta de distribución</li><li>Paleta de materiales</li><li>Lista de compras</li></ul><div class="go"><span>Plazo</span><b>2 semanas →</b></div></div>
+    <div class="f rv d2"><span class="bd">Más elegido</span><h3>Interiorismo</h3><p class="d">Diseño completo de interiores con mobiliario a medida.</p><div class="p">$1,150<small>por m²</small></div><ul><li>Proyecto ejecutivo de interiores</li><li>Renders fotorrealistas</li><li>Mobiliario y carpintería a medida</li><li>Supervisión de instalación</li></ul><div class="go"><span>Plazo</span><b>8–12 semanas →</b></div></div>
+    <div class="rv d3"><h3>Llave en mano</h3><p class="d">Arquitectura, interiores y obra con un solo responsable.</p><div class="p">8–10%<small>del costo de obra</small></div><ul><li>Proyecto arquitectónico</li><li>Ingenierías y permisos</li><li>Dirección de obra</li><li>Garantía de 12 meses</li></ul><div class="go"><span>Plazo</span><b>Según proyecto →</b></div></div>
+  </div>
+  <div class="num" style="bottom:30px"><span>Vértice · Arquitectura e interiores</span><i>10</i></div>
+</section></div>
+
+<!-- 11 -->
+<div class="fit"><section class="slide s11 zoom">
+  <div class="ph"><img class="bg" src="img/h8.jpg" alt="Casa de una planta con alberca y jardín" style="position:absolute;object-position:40% 50%"></div>
+  <div class="t">
+    <svg class="big rv"><use href="#ver"/></svg>
+    <h2 class="rv d1">Hablemos de<br>tu <span class="cu">proyecto</span>.</h2>
+    <p class="rv d2">La primera visita es sin costo. Cuéntanos qué quieres construir y en una semana te enviamos alcance, calendario y honorarios.</p>
+    <div class="ct rv d3"><span>Correo</span><span>Sitio</span><div>hola@vertice.example</div><div>vertice.example</div></div>
+  </div>
+  <div class="num" style="color:var(--h);right:auto;width:580px"><span>Marca y datos ficticios · Muestra de diseño</span><i>11</i></div>
+</section></div>
+
+</main>
+<div class="hint" id="hint">← → o desliza para avanzar · Esc para salir</div><div class="prog" id="prog"></div><div class="cnt" id="cnt"></div><button class="xbt" id="xbt" aria-label="Salir">×</button>
+<script>
+document.documentElement.classList.remove('nojs');
+const fits=[...document.querySelectorAll('.fit')];
+function scale(){fits.forEach(f=>{f.firstElementChild.style.setProperty('--s',f.clientWidth/1280)})}
+addEventListener('resize',scale);scale();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.firstElementChild.classList.add('on')}),{threshold:.35});
+fits.forEach(f=>io.observe(f));
+let cur=0,ht;
+const prog=document.getElementById('prog'),cnt=document.getElementById('cnt'),hint=document.getElementById('hint');
+function show(i,dir){
+  if(i>=fits.length){exit();return}
+  cur=Math.max(0,i);
+  fits.forEach((f,j)=>{f.classList.toggle('cur',j===cur);f.classList.toggle('back',dir<0);f.firstElementChild.classList.remove('on')});
+  scale();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>fits[cur].firstElementChild.classList.add('on')));
+  prog.style.width=((cur+1)/fits.length*100)+'%';cnt.textContent=String(cur+1).padStart(2,'0')+' / '+fits.length;
+}
+function start(){document.body.classList.add('pres');show(0,1);hint.classList.add('show');clearTimeout(ht);ht=setTimeout(()=>hint.classList.remove('show'),3000);if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}
+function exit(){document.body.classList.remove('pres');fits.forEach(f=>{f.classList.remove('cur','back');f.firstElementChild.classList.add('on')});scale();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+document.getElementById('play').onclick=start;
+document.getElementById('xbt').onclick=exit;
+addEventListener('keydown',e=>{if(!document.body.classList.contains('pres'))return;if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(cur+1,1)}if(['ArrowLeft','PageUp'].includes(e.key))show(cur-1,-1);if(e.key==='Escape')exit()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('pres'))exit()});
+document.getElementById('deck').addEventListener('click',e=>{if(document.body.classList.contains('pres'))show(cur+(e.clientX>innerWidth/2?1:-1),e.clientX>innerWidth/2?1:-1)});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||!document.body.classList.contains('pres'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(cur+(d<0?1:-1),d<0?1:-1);tx=null});
+</script>
+</body>
+</html>
