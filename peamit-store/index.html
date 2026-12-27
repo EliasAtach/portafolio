@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peamit Store · Punto de venta para tus 2 sucursales</title>
+<meta name="description" content="Muestra del punto de venta de Peamit Store: cobro con código de barras, inventario de las 2 sucursales, avisos de stock y corte de caja.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f3d2e">
+<meta property="og:title" content="Peamit Store · Tu punto de venta para 2 sucursales">
+<meta property="og:description" content="Cobra con código de barras, ve el inventario de tus dos tiendas y cierra caja en un minuto.">
+<meta property="og:image" content="https://eliasatach.github.io/portafolio/peamit-store/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f3d2e'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' text-anchor='middle' fill='%23f5f1e8'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg" media="(min-width: 760px)">
+<link rel="preload" as="image" href="img/hero-movil.jpg" media="(max-width: 759px)">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<section id="intro" class="screen is-active" aria-label="Presentación">
+  <header class="intro-top">
+    <div class="wordmark"><span class="wm-dot">P</span>Peamit Store</div>
+    <span class="intro-tag">Muestra preparada para Peamit Store · datos de ejemplo</span>
+  </header>
+
+  <div class="hero">
+    <picture class="hero-bg">
+      <source media="(max-width: 759px)" srcset="img/hero-movil.jpg">
+      <img src="img/hero.jpg" alt="Vasos, contenedores kraft y cubiertos de madera">
+    </picture>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <p class="eyebrow reveal">Desechables y moldes · Naucalpan</p>
+      <h1 class="reveal d1">Tus 2 sucursales,<br><em>en una sola pantalla.</em></h1>
+      <p class="hero-sub reveal d2">Cobra con código de barras, ve el inventario de las dos tiendas al momento, recibe aviso cuando algo se esté acabando y cierra caja en un minuto.</p>
+      <div class="hero-cta reveal d3">
+        <button class="btn btn-light btn-lg" id="btnTour"><span class="play"></span>Ver recorrido de 40 segundos</button>
+        <button class="btn btn-ghost-light btn-lg" id="btnTry">Probarlo yo mismo →</button>
+      </div>
+    </div>
+
+    <!-- ticket vivo -->
+    <div class="live-ticket" aria-hidden="true">
+      <div class="lt-head"><span>TICKET</span><span class="mono" id="ltFolio">M-1042</span></div>
+      <div class="lt-items" id="ltItems"></div>
+      <div class="lt-total"><span>Total</span><span class="mono" id="ltTotal">$0.00</span></div>
+      <div class="lt-foot"><span class="pulse-dot"></span><span id="ltMsg">Escaneando…</span></div>
+    </div>
+  </div>
+
+  <div class="stat-strip">
+    <div><b class="mono" data-count="2">0</b><span>sucursales, un solo inventario</span></div>
+    <div><b class="mono">3 s</b><span>para cobrar con el lector</span></div>
+    <div><b class="mono" data-count="0">0</b><span>hojas de Excel</span></div>
+    <div><b class="mono">1 min</b><span>para el corte de caja</span></div>
+  </div>
+
+  <div class="features">
+    <article class="feat reveal-on-scroll">
+      <div class="feat-img"><img loading="lazy" src="img/vaso-termico.jpg" alt=""></div>
+      <div class="feat-txt">
+        <span class="feat-n">01</span>
+        <h3>Cobra en segundos</h3>
+        <p>Pasa el código de barras, el producto entra solo al ticket. Efectivo, tarjeta o transferencia, y el cambio ya calculado.</p>
+      </div>
+    </article>
+    <article class="feat reveal-on-scroll">
+      <div class="feat-img"><img loading="lazy" src="img/charola-media.jpg" alt=""></div>
+      <div class="feat-txt">
+        <span class="feat-n">02</span>
+        <h3>Las dos tiendas, al día</h3>
+        <p>Cada venta descuenta del inventario de su sucursal. Ves Matriz y Sucursal 2 lado a lado, sin llamar a nadie.</p>
+      </div>
+    </article>
+    <article class="feat reveal-on-scroll">
+      <div class="feat-img"><img loading="lazy" src="img/topper-3div.jpg" alt=""></div>
+      <div class="feat-txt">
+        <span class="feat-n">03</span>
+        <h3>Te avisa antes de que se acabe</h3>
+        <p>Pones el mínimo de cada producto y el sistema te avisa cuando un vaso, un topper o una charola está por terminarse.</p>
+      </div>
+    </article>
+    <article class="feat reveal-on-scroll">
+      <div class="feat-img"><img loading="lazy" src="img/bolsa-kraft.jpg" alt=""></div>
+      <div class="feat-txt">
+        <span class="feat-n">04</span>
+        <h3>Corte de caja sin pleitos</h3>
+        <p>Cada cajero entra con su PIN. Al cerrar, cuentas billetes y el sistema te dice si sobra o falta, y quién vendió qué.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="intro-end">
+    <h2>Entra y cobra tu primera venta.</h2>
+    <p>Todo funciona: escanea, cobra, revisa el inventario y haz el corte. Los precios y cantidades son de ejemplo.</p>
+    <button class="btn btn-primary btn-lg" id="btnTry2">Entrar al sistema →</button>
+  </div>
+  <footer class="intro-foot">Peamit Store · Punto de venta · Muestra con datos de ejemplo</footer>
+</section>
+
+<!-- ============ PIN ============ -->
+<section id="login" class="screen" aria-label="Entrar con PIN">
+  <div class="login-card">
+    <div class="wordmark dark"><span class="wm-dot">P</span>Peamit Store</div>
+    <h2>¿Quién va a cobrar?</h2>
+    <p class="muted">Cada cajero entra con su PIN y el sistema sabe quién vendió qué.</p>
+    <div class="cashiers" id="cashiers"></div>
+    <div class="pin-wrap" id="pinWrap" hidden>
+      <div class="pin-who" id="pinWho"></div>
+      <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+      <div class="pin-hint">PIN de prueba: <b class="mono" id="pinHint"></b></div>
+      <div class="keypad" id="keypad"></div>
+    </div>
+    <button class="link-btn" id="backIntro">← Volver a la presentación</button>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section id="app" class="screen" aria-label="Punto de venta">
+  <aside class="side">
+    <div class="wordmark dark side-brand"><span class="wm-dot">P</span>Peamit Store</div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot">
+      <button class="link-btn" id="resetDemo">Reiniciar muestra</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="suc-switch" id="sucSwitch" role="tablist" aria-label="Sucursal"></div>
+      <div class="top-right">
+        <div class="clock mono" id="clock"></div>
+        <button class="icon-btn bell" id="bellBtn" aria-label="Avisos"><svg viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16l-2-2Zm-8 4a2 2 0 0 0 4 0"/></svg><span class="badge" id="bellCount">0</span></button>
+        <button class="who" id="whoBtn"><span class="avatar" id="whoAv"></span><span class="who-txt"><b id="whoName"></b><small id="whoRole"></small></span></button>
+      </div>
+    </header>
+
+    <!-- VENDER -->
+    <div class="view" id="v-vender">
+      <div class="sell">
+        <div class="sell-left">
+          <div class="search-row">
+            <div class="search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="search" type="search" autocomplete="off" placeholder="Busca o pasa el código de barras">
+            </div>
+            <button class="btn btn-primary scan-btn" id="scanBtn"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg><span>Escanear</span></button>
+          </div>
+          <div class="cats" id="cats"></div>
+          <div class="grid" id="grid"></div>
+        </div>
+        <div class="cart" id="cart">
+          <div class="cart-head">
+            <div><h3>Venta actual</h3><small class="muted" id="cartSub"></small></div>
+            <button class="icon-btn close-sheet" id="closeCart" aria-label="Cerrar">✕</button>
+          </div>
+          <button class="client-pick" id="clientPick"><span class="cp-ic">👤</span><span id="clientName">Público en general</span><span class="cp-chev">▾</span></button>
+          <div class="cart-items" id="cartItems"></div>
+          <div class="cart-sum">
+            <div class="row"><span>Artículos</span><span class="mono" id="cartCount">0</span></div>
+            <div class="row total"><span>Total</span><span class="mono" id="cartTotal">$0.00</span></div>
+            <button class="btn btn-primary btn-block btn-lg" id="payBtn" disabled>Cobrar</button>
+          </div>
+        </div>
+      </div>
+      <button class="cart-bar" id="cartBar"><span class="cb-n" id="cbN">0</span><span>Ver venta</span><b class="mono" id="cbTotal">$0.00</b></button>
+    </div>
+
+    <!-- INVENTARIO -->
+    <div class="view" id="v-inventario">
+      <div class="view-head">
+        <div><h2>Inventario</h2><p class="muted">Las 2 sucursales en tiempo real. Toca un producto para registrar mercancía o cambiar su mínimo.</p></div>
+        <div class="seg" id="invFilter"><button class="on" data-f="all">Todos</button><button data-f="low">Por acabarse <span class="seg-n" id="lowN">0</span></button></div>
+      </div>
+      <div class="inv-summary" id="invSummary"></div>
+      <div class="search slim"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="invSearch" type="search" placeholder="Buscar producto o código"></div>
+      <div class="inv-table" id="invTable"></div>
+    </div>
+
+    <!-- CORTE -->
+    <div class="view" id="v-corte">
+      <div class="view-head"><div><h2>Corte de caja</h2><p class="muted" id="corteSub"></p></div></div>
+      <div class="corte">
+        <div class="card corte-left">
+          <h4>Resumen del turno</h4>
+          <div class="kv" id="corteKv"></div>
+          <div class="expected"><span>Debe haber en caja</span><b class="mono" id="corteExpected"></b></div>
+        </div>
+        <div class="card corte-right">
+          <div class="count-head"><h4>Cuenta el efectivo</h4><button class="link-btn" id="autoCount">Llenar con el ejemplo</button></div>
+          <div class="denoms" id="denoms"></div>
+          <div class="diff" id="diffBox"><div><small>Contado</small><b class="mono" id="counted">$0.00</b></div><div><small>Diferencia</small><b class="mono" id="diff">$0.00</b></div></div>
+          <button class="btn btn-primary btn-block btn-lg" id="closeCash">Cerrar caja</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTES -->
+    <div class="view" id="v-reportes">
+      <div class="view-head">
+        <div><h2>Reportes de ventas</h2><p class="muted">Cuánto vende cada sucursal, qué se vende más y quién lo vendió.</p></div>
+        <div class="rep-filters">
+          <div class="seg" id="repPeriod"><button class="on" data-p="hoy">Hoy</button><button data-p="semana">7 días</button><button data-p="mes">30 días</button></div>
+          <div class="seg" id="repSuc"><button class="on" data-s="ambas">Ambas</button><button data-s="matriz">Matriz</button><button data-s="suc2">Sucursal 2</button></div>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="rep-grid">
+        <div class="card span2"><div class="card-h"><h4 id="chartTitle">Ventas por hora</h4><div class="legend"><span class="lg m">Matriz</span><span class="lg s">Sucursal 2</span></div></div><div id="chart" class="chart"></div></div>
+        <div class="card"><div class="card-h"><h4>Matriz vs Sucursal 2</h4></div><div id="split"></div></div>
+        <div class="card"><div class="card-h"><h4>Lo más vendido</h4></div><div id="top"></div></div>
+        <div class="card"><div class="card-h"><h4>Por cajero</h4></div><div id="byCashier"></div></div>
+        <div class="card"><div class="card-h"><h4>Formas de pago</h4></div><div id="byMethod"></div></div>
+      </div>
+    </div>
+
+    <!-- CLIENTES -->
+    <div class="view" id="v-clientes">
+      <div class="view-head"><div><h2>Clientes</h2><p class="muted">El historial de compras de tus clientes frecuentes: qué compran, cada cuánto y en qué sucursal.</p></div></div>
+      <div class="clients" id="clients"></div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav"></nav>
+  </div>
+</section>
+
+<!-- ============ OVERLAYS ============ -->
+<div class="overlay" id="scanner" hidden>
+  <div class="scan-box">
+    <div class="scan-top"><b>Lector de código</b><button class="icon-btn light" data-close="scanner">✕</button></div>
+    <div class="viewfinder" id="viewfinder">
+      <img id="scanImg" alt="">
+      <div class="vf-corners"></div>
+      <div class="laser"></div>
+      <div class="barcode-float" id="scanCode"></div>
+    </div>
+    <div class="scan-result" id="scanResult">Apunta al código de barras…</div>
+    <div class="scan-actions"><button class="btn btn-light" id="scanAgain">Escanear otro</button><button class="btn btn-ghost-light" data-close="scanner">Listo</button></div>
+    <p class="scan-note">Aquí se simula el lector. En tu tienda funciona con cualquier lector USB o inalámbrico: pasas el producto y entra solo.</p>
+  </div>
+</div>
+
+<div class="overlay" id="payModal" hidden>
+  <div class="modal pay">
+    <div class="modal-h"><h3>Cobrar</h3><button class="icon-btn" data-close="payModal">✕</button></div>
+    <div class="pay-total"><small>Total a cobrar</small><b class="mono" id="payTotal"></b></div>
+    <div class="seg big" id="payMethod"><button class="on" data-m="efectivo">💵 Efectivo</button><button data-m="tarjeta">💳 Tarjeta</button><button data-m="transferencia">🏦 Transferencia</button></div>
+    <div id="cashArea">
+      <label class="lbl">Recibido</label>
+      <div class="recv"><span>$</span><input id="recv" inputmode="decimal" placeholder="0"></div>
+      <div class="bills" id="bills"></div>
+      <div class="change"><span>Cambio</span><b class="mono" id="change">$0.00</b></div>
+    </div>
+    <div id="otherArea" hidden><p class="muted pay-note" id="payNote"></p></div>
+    <button class="btn btn-primary btn-block btn-lg" id="confirmPay">Confirmar cobro</button>
+  </div>
+</div>
+
+<div class="overlay" id="ticketModal" hidden>
+  <div class="modal ticket-modal">
+    <div class="done-anim"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></div>
+    <h3>Venta registrada</h3>
+    <p class="muted" id="ticketMsg">Inventario actualizado.</p>
+    <div class="ticket" id="ticket"></div>
+    <div class="ticket-actions"><button class="btn btn-outline" id="printTicket">🖨 Imprimir ticket</button><button class="btn btn-primary" id="newSale">Nueva venta</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="drawer" hidden>
+  <div class="drawer" id="drawerBody"></div>
+</div>
+
+<div class="overlay" id="clientModal" hidden>
+  <div class="modal"><div class="modal-h"><h3>¿A quién le vendes?</h3><button class="icon-btn" data-close="clientModal">✕</button></div><div class="client-list" id="clientList"></div></div>
+</div>
+
+<div class="overlay" id="closeModal" hidden>
+  <div class="modal" id="closeBody"></div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div id="spot" class="spot" hidden></div>
+<div class="tour-bar" id="tourBar" hidden>
+  <div class="tb-prog"><i id="tbProg"></i></div>
+  <div class="tb-row"><span class="tb-step mono" id="tbStep">1/8</span><p id="tbText"></p><button class="link-btn light" id="tbSkip">Saltar</button></div>
+</div>
+<div class="overlay tour-end" id="tourEnd" hidden>
+  <div class="modal end-card">
+    <div class="wordmark dark"><span class="wm-dot">P</span>Peamit Store</div>
+    <h2>Así se vería tu punto de venta.</h2>
+    <div class="end-stats" id="endStats"></div>
+    <p class="muted">Con tus productos, tus precios y tus 2 sucursales. Ahora pruébalo tú: escanea, cobra y haz tu corte.</p>
+    <div class="end-actions"><button class="btn btn-primary btn-lg" id="endTry">Probarlo yo mismo</button><button class="btn btn-outline btn-lg" id="endAgain">Ver otra vez</button></div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
