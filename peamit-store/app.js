@@ -199,9 +199,9 @@ function go(v){
   $$('[data-view]').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
   closeCart();
   if(v==='vender') renderSell();
-  if(v==='inventario') renderInv();
+  if(v==='inventario'){ renderInv(); gMark('inv'); }
   if(v==='corte') renderCorte();
-  if(v==='reportes') renderReports();
+  if(v==='reportes'){ renderReports(); gMark('rep'); }
   if(v==='clientes') renderClients();
   window.scrollTo({top:0, behavior: touring?'auto':'smooth'});
 }
@@ -249,6 +249,7 @@ function updateBadges(){
   const ln=$('#lowN'); if(ln) ln.textContent=n;
 }
 function openAlerts(){
+  gMark('bell');
   const list = lowList();
   openDrawer(`
     <div class="modal-h"><h3>Avisos de inventario</h3><button class="icon-btn" data-close="drawer">✕</button></div>
@@ -301,7 +302,7 @@ function addToCart(id, qty=1, silent=false){
   if(cur+qty>avail){ toast({title:'Sin existencias suficientes', text:`En ${SUCS[S.suc].name} quedan ${avail} de ${p.name}.`, img:p.img, alert:true}); return false; }
   if(ex) ex.qty+=qty; else cart.push({id, qty});
   if(!silent) beep(1500,0.05,0.04);
-  renderCart(id); updateCard(id);
+  renderCart(id); updateCard(id); gMark('add');
   const card=$('#prod-'+id); if(card){ card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
   const bar=$('#cartBar'); bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump');
   return true;
@@ -414,7 +415,7 @@ function confirmPay(){
   sale.items.forEach(it=>{ S.stock[suc][it.id]-=it.qty; if(S.stock[suc][it.id]<=S.min[it.id]) alerts.push(it.id); });
   save();
   $('#payModal').hidden=true;
-  showTicket(sale);
+  showTicket(sale); gMark('pay');
   const touched=sale.items.map(i=>i.id); cart=[]; cartClient=null; renderCart(); touched.forEach(updateCard); updateBadges(); closeCart();
   if(alerts.length){
     setTimeout(()=>{
@@ -582,6 +583,7 @@ function closeCash(){
       <div>Lo más vendido del turno:</div>${t3.map(([id,q])=>`<div class="tl"><span>${esc(P[id].name.slice(0,26))}</span><span>${q}</span></div>`).join('')}
     </div>
     <div class="ticket-actions"><button class="btn btn-outline" id="printCorte">🖨 Imprimir corte</button><button class="btn btn-primary" id="newShift">Abrir caja nueva</button></div>`;
+  gMark('corte');
   $('#closeBody').innerHTML=html; $('#closeModal').hidden=false; bindClose($('#closeBody'));
   $('#printCorte').onclick=()=>printHTML($('#corteTicket').outerHTML);
   $('#newShift').onclick=()=>{ S.caja[S.suc].closings.push({ts:nowMs(), counted, diff}); S.caja[S.suc].openedAt=nowMs(); save(); $('#closeModal').hidden=true; renderCorte(); toast({title:'Caja nueva abierta', text:'Fondo de '+money(S.caja[S.suc].fondo)+' en '+SUCS[S.suc].name+'.'}); };
@@ -701,7 +703,8 @@ function pinKey(k){
 function enterApp(c){
   S.cashier=c.id; S.suc=c.home; save();
   show('app'); renderNav(); renderSuc(); renderWho(); go('vender');
-  if(!touring) setTimeout(()=>toast({title:'Hola, '+c.name, text:'Estás en '+SUCS[S.suc].name+'. Toca un producto o «Escanear» para tu primera venta.', ms:3500}), 500);
+  gMark('login');
+  if(!touring && GUIDE.filter(g=>gDone[g.id]).length<GUIDE.length) setTimeout(()=>toggleGuide(true), 450);
 }
 
 /* ================= PORTADA: ticket vivo ================= */
@@ -800,9 +803,44 @@ function syncSeg(){
   $$('#repSuc button').forEach(b=>b.classList.toggle('on', b.dataset.s===repSuc));
 }
 
+
+/* ================= GUÍA ESCRITA ================= */
+const GUIDE = [
+  { id:'login',  t:'Entra con tu PIN', d:'Elige a un cajero y escribe el PIN de prueba que sale en pantalla.' },
+  { id:'add',    t:'Agrega productos', d:'Toca «Escanear» (simula el lector) o toca cualquier producto.', go:'vender' },
+  { id:'pay',    t:'Cobra la venta', d:'Toca «Cobrar», elige el billete y confirma. Sale el ticket y el inventario se descuenta solo.', go:'vender' },
+  { id:'bell',   t:'Revisa los avisos', d:'Toca la campana 🔔: ahí ves qué se está acabando y en qué sucursal.' },
+  { id:'inv',    t:'Mira el inventario de las 2 tiendas', d:'Abre «Inventario»: Matriz y Sucursal 2 lado a lado, en tiempo real.', go:'inventario' },
+  { id:'corte',  t:'Haz el corte de caja', d:'En «Corte de caja» toca «Llenar con el ejemplo» y luego «Cerrar caja».', go:'corte' },
+  { id:'rep',    t:'Consulta tus reportes', d:'En «Reportes» cambia entre Hoy, 7 y 30 días, y entre sucursales.', go:'reportes' },
+];
+const GKEY='peamit-guia-v1';
+let gDone = (()=>{ try{ return JSON.parse(localStorage.getItem(GKEY))||{}; }catch(e){ return {}; } })();
+function renderGuideIntro(){
+  const el=$('#guideIntro'); if(!el) return;
+  el.innerHTML = GUIDE.map(g=>`<li><b>${g.t}.</b> ${g.d}</li>`).join('');
+}
+function renderGuide(){
+  const n = GUIDE.filter(g=>gDone[g.id]).length;
+  $('#guideCount').textContent = n+'/'+GUIDE.length;
+  $('#guideProg').style.width = (n/GUIDE.length*100)+'%';
+  const next = GUIDE.find(g=>!gDone[g.id]);
+  $('#guideSub').textContent = n===GUIDE.length ? '¡Listo! Ya viste todo el sistema.' : `Paso ${GUIDE.indexOf(next)+1} de ${GUIDE.length}`;
+  $('#guideList').innerHTML = GUIDE.map((g,i)=>`<li class="${gDone[g.id]?'done':''} ${next&&next.id===g.id?'next':''}" ${g.go?`data-go="${g.go}"`:''}>
+    <span class="gl-n">${gDone[g.id]?'✓':i+1}</span><div><b>${g.t}</b><small>${g.d}</small></div></li>`).join('');
+  $$('#guideList li[data-go]').forEach(li=>li.onclick=()=>{ go(li.dataset.go); if(isMobile()) $('#guide').hidden=true; });
+  $('#guideTip').innerHTML = !gDone.pay ? '💡 <b>Tip:</b> en Matriz vende 2 paquetes de «Vaso transparente 16 oz» y verás cómo te avisa que se está acabando.' : (n===GUIDE.length ? '¿Quieres empezar de cero? Toca «Reiniciar muestra» en el menú.' : '');
+  $('#guideBtn').classList.toggle('complete', n===GUIDE.length);
+}
+function gMark(id){
+  if(gDone[id]) return; gDone[id]=true; try{ localStorage.setItem(GKEY, JSON.stringify(gDone)); }catch(e){}
+  renderGuide();
+  const b=$('#guideBtn'); b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
+}
+function toggleGuide(force){ const g=$('#guide'); g.hidden = force===undefined ? !g.hidden : !force; if(!g.hidden) renderGuide(); }
+
 /* ================= EVENTOS ================= */
 function bind(){
-  $('#btnTour').onclick=startTour;
   const tryIt=()=>{ show('login'); renderLogin(); };
   $('#btnTry').onclick=tryIt; $('#btnTry2').onclick=tryIt;
   $('#backIntro').onclick=()=>show('intro');
@@ -819,17 +857,16 @@ function bind(){
   $('#newSale').onclick=()=>{ $('#ticketModal').hidden=true; $('#search').focus({preventScroll:true}); };
   $('#printTicket').onclick=()=>lastSale && printHTML(ticketHTML(lastSale));
   $('#bellBtn').onclick=openAlerts;
+  $('#guideBtn').onclick=()=>toggleGuide();
+  $('#guideClose').onclick=()=>toggleGuide(false);
   $('#whoBtn').onclick=()=>{ show('login'); renderLogin(); pinSel=null; $('#pinWrap').hidden=true; };
-  $('#resetDemo').onclick=()=>{ localStorage.removeItem(KEY); S=seedState(); cart=[]; S.cashier=S.cashier||'letty'; enterApp(CASHIERS.find(c=>c.id==='letty')); toast({title:'Muestra reiniciada', text:'Inventario y ventas de ejemplo como al inicio.'}); };
+  $('#resetDemo').onclick=()=>{ localStorage.removeItem(KEY); localStorage.removeItem(GKEY); gDone={}; S=seedState(); cart=[]; S.cashier=S.cashier||'letty'; enterApp(CASHIERS.find(c=>c.id==='letty')); toast({title:'Muestra reiniciada', text:'Inventario y ventas de ejemplo como al inicio.'}); };
   $$('#invFilter button').forEach(b=>b.onclick=()=>{ invFilter=b.dataset.f; $$('#invFilter button').forEach(x=>x.classList.toggle('on',x===b)); renderInv(); });
   $('#invSearch').addEventListener('input', renderInv);
   $('#autoCount').onclick=()=>autoCount(true);
   $('#closeCash').onclick=closeCash;
   $$('#repPeriod button').forEach(b=>b.onclick=()=>{ repPeriod=b.dataset.p; syncSeg(); renderReports(); });
   $$('#repSuc button').forEach(b=>b.onclick=()=>{ repSuc=b.dataset.s; syncSeg(); renderReports(); });
-  $('#tbSkip').onclick=()=>{ tourAbort=true; };
-  $('#endTry').onclick=()=>{ $('#tourEnd').hidden=true; localStorage.removeItem(KEY); S=seedState(); show('login'); renderLogin(); };
-  $('#endAgain').onclick=()=>{ $('#tourEnd').hidden=true; startTour(); };
   bindClose();
   $$('.overlay').forEach(o=>o.addEventListener('click', e=>{ if(e.target===o && !touring && o.id!=='tourEnd') o.hidden=true; }));
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !touring) $$('.overlay').forEach(o=>{ if(o.id!=='tourEnd') o.hidden=true; }); });
@@ -837,7 +874,6 @@ function bind(){
 }
 
 /* ================= INICIO ================= */
-bind(); countUp(); scrollReveal(); liveTicket(); tick(); setInterval(tick, 30000);
-if(location.hash==='#recorrido') setTimeout(startTour, 600);
+bind(); renderGuideIntro(); renderGuide(); countUp(); scrollReveal(); liveTicket(); tick(); setInterval(tick, 30000);
 if(location.hash==='#sistema'){ show('login'); renderLogin(); }
 })();

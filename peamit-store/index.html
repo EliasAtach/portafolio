@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.jpg" media="(min-width: 760px)">
 <link rel="preload" as="image" href="img/hero-movil.jpg" media="(max-width: 759px)">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
 
@@ -39,8 +39,7 @@
       <h1 class="reveal d1">Tus 2 sucursales,<br><em>en una sola pantalla.</em></h1>
       <p class="hero-sub reveal d2">Cobra con código de barras, ve el inventario de las dos tiendas al momento, recibe aviso cuando algo se esté acabando y cierra caja en un minuto.</p>
       <div class="hero-cta reveal d3">
-        <button class="btn btn-light btn-lg" id="btnTour"><span class="play"></span>Ver recorrido de 40 segundos</button>
-        <button class="btn btn-ghost-light btn-lg" id="btnTry">Probarlo yo mismo →</button>
+        <button class="btn btn-light btn-lg" id="btnTry">Entrar al sistema →</button>
       </div>
     </div>
 
@@ -96,9 +95,11 @@
   </div>
 
   <div class="intro-end">
-    <h2>Entra y cobra tu primera venta.</h2>
-    <p>Todo funciona: escanea, cobra, revisa el inventario y haz el corte. Los precios y cantidades son de ejemplo.</p>
+    <h2>Pruébalo en 2 minutos.</h2>
+    <p>Todo funciona de verdad. Sigue estos pasos; dentro del sistema la guía te acompaña y va palomeando lo que haces.</p>
+    <ol class="guide-intro" id="guideIntro"></ol>
     <button class="btn btn-primary btn-lg" id="btnTry2">Entrar al sistema →</button>
+    <p class="small-note">Los precios y cantidades son de ejemplo.</p>
   </div>
   <footer class="intro-foot">Peamit Store · Punto de venta · Muestra con datos de ejemplo</footer>
 </section>
@@ -134,6 +135,7 @@
     <header class="topbar">
       <div class="suc-switch" id="sucSwitch" role="tablist" aria-label="Sucursal"></div>
       <div class="top-right">
+        <button class="guide-btn" id="guideBtn" aria-label="Guía"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M8 7h7M8 11h5"/></svg><span class="gb-t">Guía</span><b class="mono" id="guideCount">0/7</b></button>
         <div class="clock mono" id="clock"></div>
         <button class="icon-btn bell" id="bellBtn" aria-label="Avisos"><svg viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16l-2-2Zm-8 4a2 2 0 0 0 4 0"/></svg><span class="badge" id="bellCount">0</span></button>
         <button class="who" id="whoBtn"><span class="avatar" id="whoAv"></span><span class="who-txt"><b id="whoName"></b><small id="whoRole"></small></span></button>
@@ -283,25 +285,18 @@
   <div class="modal" id="closeBody"></div>
 </div>
 
+<div class="guide" id="guide" hidden>
+  <div class="guide-h"><div><b>Guía para probarlo</b><small id="guideSub">7 pasos · 2 minutos</small></div><button class="icon-btn" id="guideClose" aria-label="Cerrar guía">✕</button></div>
+  <div class="guide-bar"><i id="guideProg"></i></div>
+  <ol class="guide-list" id="guideList"></ol>
+  <div class="guide-tip" id="guideTip"></div>
+</div>
+
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<div id="spot" class="spot" hidden></div>
-<div class="tour-bar" id="tourBar" hidden>
-  <div class="tb-prog"><i id="tbProg"></i></div>
-  <div class="tb-row"><span class="tb-step mono" id="tbStep">1/8</span><p id="tbText"></p><button class="link-btn light" id="tbSkip">Saltar</button></div>
-</div>
-<div class="overlay tour-end" id="tourEnd" hidden>
-  <div class="modal end-card">
-    <div class="wordmark dark"><span class="wm-dot">P</span>Peamit Store</div>
-    <h2>Así se vería tu punto de venta.</h2>
-    <div class="end-stats" id="endStats"></div>
-    <p class="muted">Con tus productos, tus precios y tus 2 sucursales. Ahora pruébalo tú: escanea, cobra y haz tu corte.</p>
-    <div class="end-actions"><button class="btn btn-primary btn-lg" id="endTry">Probarlo yo mismo</button><button class="btn btn-outline btn-lg" id="endAgain">Ver otra vez</button></div>
-  </div>
-</div>
 
 <div id="printArea"></div>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

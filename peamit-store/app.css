@@ -574,3 +574,39 @@ body.touring .cart{padding-bottom:96px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal,.reveal-on-scroll{opacity:1!important;transform:none!important}
 }
+
+/* ---------- guía escrita ---------- */
+.guide-intro{text-align:left;margin:0 auto 26px;max-width:520px;display:grid;gap:10px;counter-reset:g;list-style:none}
+.guide-intro li{counter-increment:g;position:relative;padding:12px 14px 12px 52px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:14.5px;color:var(--muted)}
+.guide-intro li b{color:var(--ink)}
+.guide-intro li::before{content:counter(g);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#f5f1e8;display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:600}
+.small-note{font-size:12.5px;margin-top:12px!important}
+.guide-btn{display:flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:99px;background:var(--mint);color:var(--green);font-weight:650;font-size:13.5px;margin-right:4px}
+.guide-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.guide-btn b{font-size:12.5px;background:var(--green);color:#f5f1e8;border-radius:99px;padding:1px 7px}
+.guide-btn.pulse{animation:cbump .5s}
+.guide-btn.complete b{background:var(--green3)}
+.guide{position:fixed;z-index:75;top:70px;right:clamp(12px,2.4vw,28px);width:min(380px,calc(100% - 24px));max-height:calc(100svh - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);padding:16px;animation:mup .35s cubic-bezier(.2,.8,.2,1)}
+.guide-h{display:flex;justify-content:space-between;align-items:flex-start}
+.guide-h b{font-size:16px;display:block}
+.guide-h small{color:var(--muted);font-size:12.5px}
+.guide-bar{height:5px;border-radius:3px;background:var(--paper2);margin:10px 0 8px;overflow:hidden}
+.guide-bar i{display:block;height:100%;width:0;background:var(--green3);border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.guide-list{list-style:none;display:grid;gap:4px}
+.guide-list li{display:flex;gap:12px;padding:9px 8px;border-radius:12px;transition:background .2s}
+.guide-list li[data-go]{cursor:pointer}
+.guide-list li[data-go]:hover{background:var(--paper)}
+.guide-list li.next{background:var(--mint)}
+.gl-n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--muted);transition:all .3s}
+.guide-list li.next .gl-n{border-color:var(--green);color:var(--green)}
+.guide-list li.done .gl-n{background:var(--green3);border-color:var(--green3);color:#fff;animation:pop .35s}
+.guide-list li b{display:block;font-size:14px;line-height:1.25}
+.guide-list li small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:2px}
+.guide-list li.done b{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.guide-tip{font-size:12.5px;color:var(--ink2);background:var(--kraft2);border-radius:12px;padding:10px 12px;margin-top:10px}
+.guide-tip:empty{display:none}
+@media (max-width:760px){
+  .gb-t{display:none}
+  .guide-btn{padding:0 10px}
+  .guide{top:auto;bottom:calc(76px + var(--safe-b));left:10px;right:10px;width:auto;max-height:62svh;border-radius:20px}
+}
