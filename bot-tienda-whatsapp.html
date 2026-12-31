@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asistente de WhatsApp para tiendas · Boutique Lía · Muestra</title>
+<meta name="description" content="Muestra interactiva: un asistente de WhatsApp que contesta a tus clientas de noche, aparta prendas y en la mañana te deja el resumen de quién escribió y qué pidió.">
+<meta property="og:title" content="Tu tienda contesta mientras duermes · Muestra interactiva">
+<meta property="og:description" content="Escríbele a las 12 de la noche como clienta. A las 7:30 a.m. ve el resumen que recibe la dueña.">
+<meta property="og:image" content="https://eliasatach.github.io/portafolio/bot-tienda-whatsapp/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E131C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%23B5573A%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Georgia%27 font-style=%27italic%27%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E1915;--ink2:#5C534C;--mut:#9A9089;--cream:#F6F1EA;--sand:#ECE3D7;--line:#E4D9CB;--paper:#fff;
+  --clay:#B5573A;--clay-d:#93432B;--gold:#E7B566;--night:#0E131C;--night2:#161D2A;
+  --serif:"Fraunces",Georgia,serif;--ease:cubic-bezier(.2,.7,.2,1);
+  --wa:#00a884;--tick:#53bdeb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.w{width:min(1240px,100% - 48px);margin:0 auto}
+.ojo{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--clay)}
+em{font-family:var(--serif);font-style:italic;font-weight:400}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.02em}
+.h2 em{color:var(--clay)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{background:var(--clay-d);transform:translateY(-2px)}
+.btn.lt{background:#fff;color:var(--ink);box-shadow:0 14px 34px -10px rgba(0,0,0,.55)}
+.btn.lt:hover{background:#FBE9DE}
+.btn.gh{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.5);color:#fff;backdrop-filter:blur(8px)}
+.btn.gh:hover{background:rgba(255,255,255,.2)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:18px;height:72px;padding:0 max(24px,calc((100% - 1240px)/2));transition:background .35s,box-shadow .35s,color .35s;color:#fff}
+.nav.sc{background:rgba(246,241,234,.86);backdrop-filter:blur(16px) saturate(1.3);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:23px;letter-spacing:-.01em}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-size:20px;font-style:italic}
+.nav .tag{font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;border:1px solid currentColor;opacity:.75}
+.nav .sp{flex:1}
+.nav nav{display:flex;gap:26px;font-size:14px;font-weight:500}
+.nav nav a{opacity:.85}.nav nav a:hover{opacity:1}
+.nav .cta{height:42px;padding:0 20px;font-size:14px;background:var(--clay)}
+.nav.sc .cta{background:var(--ink)}
+@media(max-width:860px){.nav nav,.nav .tag{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--night)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.9) hue-rotate(-6deg);transform:scale(1.08);animation:kb 22s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 78% 30%,rgba(231,181,102,.18),transparent 70%),linear-gradient(180deg,rgba(14,19,28,.55) 0%,rgba(14,19,28,.15) 40%,rgba(14,19,28,.92) 100%)}
+.hero .w{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end;padding:150px 0 86px}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;padding:8px 16px 8px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px)}
+.pill b{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7.4vw,104px);line-height:.98;letter-spacing:-.03em;margin:26px 0 24px}
+.hero h1 em{color:var(--gold)}
+.ln{display:block;overflow:hidden}.ln>span{display:inline-block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.ln:nth-child(2)>span{animation-delay:.12s}.ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero .sub{font-size:clamp(16px,1.5vw,19px);max-width:560px;color:rgba(255,255,255,.84);opacity:0;animation:fi 1s .5s forwards}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;opacity:0;animation:fi 1s .7s forwards}
+@keyframes fi{to{opacity:1}}
+.hph{justify-self:end;opacity:0;animation:fi 1.2s .9s forwards;transform:rotate(2deg);will-change:transform;backface-visibility:hidden}
+.hph .iph{box-shadow:0 0 0 1.5px #0b0b0c,inset 0 0 0 1.5px rgba(255,255,255,.18),0 60px 120px -30px rgba(0,0,0,.9),0 0 120px -20px rgba(231,181,102,.25)}
+.hph .lk{padding-top:calc(var(--pw)*.2)}
+.hph .nn{padding:8px 10px 9px}.hph .nn .tx{font-size:12px}.hph .nn .ic{width:30px;height:30px;font-size:11px}
+.hcap{text-align:center;margin-top:18px;font-size:14px;color:rgba(255,255,255,.7);transform:rotate(-2deg)}.hcap b{color:#fff;font-weight:600}
+@media(max-width:900px){.hph{justify-self:center;transform:none;margin-top:4px}.hcap{transform:none}.hph .nlock .lk .big{font-size:calc(var(--pw)*.15)}.hph .lk{padding-top:calc(var(--pw)*.15)}.hph .nnots{top:calc(var(--pw)*.42);bottom:auto}.hero .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero .ctas .btn{height:48px;padding:0 12px;justify-content:center;white-space:nowrap}.hero .w{min-width:0}.hero .w>div{min-width:0}}
+.clockcard{justify-self:end;width:min(330px,100%);padding:22px 24px;border-radius:24px;background:rgba(14,19,28,.5);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);opacity:0;animation:fi 1s 1s forwards}
+.clockcard .t{font-size:58px;font-weight:300;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.clockcard .t small{font-size:20px;font-weight:500;letter-spacing:0;margin-left:6px;opacity:.7}
+.clockcard p{font-size:14px;color:rgba(255,255,255,.72);margin-top:10px}
+.clockcard .mini{margin-top:16px;display:grid;gap:8px}
+.clockcard .mini div{display:flex;gap:10px;align-items:center;font-size:13px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);opacity:0;transform:translateY(8px);transition:.6s var(--ease)}
+.clockcard .mini div.on{opacity:1;transform:none}
+.clockcard .mini i{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;background:#25d366;color:#05351c}
+.clockcard .mini b{flex:none}.clockcard .mini span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clockcard .mini b{font-size:11px;font-weight:600;color:#86efac}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;padding:104px 0 48px;gap:26px}.hero h1{margin:16px 0 14px;font-size:clamp(42px,11vw,60px)}.hero .sub{font-size:15.5px}.hero .ctas{margin-top:22px}.hph{justify-self:end;opacity:0;animation:fi 1.2s .9s forwards;transform:rotate(2deg);will-change:transform;backface-visibility:hidden}
+.hph .iph{box-shadow:0 0 0 1.5px #0b0b0c,inset 0 0 0 1.5px rgba(255,255,255,.18),0 60px 120px -30px rgba(0,0,0,.9),0 0 120px -20px rgba(231,181,102,.25)}
+.hph .lk{padding-top:calc(var(--pw)*.2)}
+.hph .nn{padding:8px 10px 9px}.hph .nn .tx{font-size:12px}.hph .nn .ic{width:30px;height:30px;font-size:11px}
+.hcap{text-align:center;margin-top:18px;font-size:14px;color:rgba(255,255,255,.7);transform:rotate(-2deg)}.hcap b{color:#fff;font-weight:600}
+@media(max-width:900px){.hph{justify-self:center;transform:none;margin-top:4px}.hcap{transform:none}.hph .nlock .lk .big{font-size:calc(var(--pw)*.15)}.hph .lk{padding-top:calc(var(--pw)*.15)}.hph .nnots{top:calc(var(--pw)*.42);bottom:auto}.hero .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero .ctas .btn{height:48px;padding:0 12px;justify-content:center;white-space:nowrap}.hero .w{min-width:0}.hero .w>div{min-width:0}}
+.clockcard{justify-self:start}}
+
+/* QUOTE */
+.dread{background:var(--night);color:#fff;padding:120px 0 110px;position:relative;overflow:hidden}
+.dread .w{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.dread .q{font-family:var(--serif);font-size:clamp(30px,3.6vw,48px);line-height:1.12;letter-spacing:-.02em}
+.dread .q span{display:block;color:rgba(255,255,255,.35);transition:color .9s}
+.dread .q span.on{color:#fff}
+.dread .q span.calm{color:var(--gold);font-style:italic}
+.dread .tm{font-size:13px;letter-spacing:.2em;color:rgba(255,255,255,.5);margin-bottom:18px}
+.dread p{color:rgba(255,255,255,.7);font-size:17px;max-width:480px}
+.dread p b{color:#fff;font-weight:600}
+@media(max-width:860px){.dread .w{grid-template-columns:1fr;gap:30px}}
+
+/* STAGE */
+.stage{position:relative;padding:110px 0 120px;color:#fff;overflow:hidden;isolation:isolate}
+.stage .bgN,.stage .bgD{position:absolute;inset:0;z-index:-1;transition:opacity 2.4s var(--ease)}
+.stage .bgN{background:radial-gradient(ellipse 50% 40% at 20% 15%,rgba(90,110,170,.22),transparent 70%),linear-gradient(180deg,#0E131C,#121a28 60%,#0E131C)}
+.stage .stars{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(1px 1px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 28% 68%,#fff6,transparent),radial-gradient(1.5px 1.5px at 72% 18%,#fff9,transparent),radial-gradient(1px 1px at 86% 54%,#fff5,transparent),radial-gradient(1px 1px at 52% 84%,#fff5,transparent),radial-gradient(1.5px 1.5px at 6% 88%,#fff6,transparent),radial-gradient(1px 1px at 94% 90%,#fff6,transparent),radial-gradient(1px 1px at 40% 10%,#fff7,transparent);transition:opacity 2s}
+.stage .bgD{opacity:0;background:radial-gradient(ellipse 70% 60% at 50% 110%,rgba(255,196,120,.55),transparent 70%),linear-gradient(180deg,#F8EFE3 0%,#F6E6D3 55%,#F3D9BE 100%)}
+.stage .sun{position:absolute;left:50%;bottom:-260px;width:520px;height:520px;margin-left:-260px;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,210,140,.95),rgba(255,180,110,.35) 45%,transparent 70%);opacity:0;transform:translateY(160px);transition:transform 2.8s var(--ease),opacity 2.4s}
+.stage.day .bgD,.stage.day .sun{opacity:1}.stage.day .sun{transform:none}
+.stage.day .stars{opacity:0}
+.stage.day{color:var(--ink)}
+.shead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.shead h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1.04;letter-spacing:-.02em}
+.shead h2 em{color:var(--gold);transition:color 2s}
+.stage.day .shead h2 em{color:var(--clay)}
+.shead p{font-size:16.5px;opacity:.78;max-width:520px}
+.mb{display:none}@media(max-width:1020px){.dk{display:none}.mb{display:inline}}
+.stage .ojo{color:var(--gold);transition:color 2s}.stage.day .ojo{color:var(--clay)}
+.tswitch{display:inline-flex;padding:5px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);margin-top:22px;transition:background 2s,border-color 2s}
+.stage.day .tswitch{background:rgba(30,25,21,.06);border-color:rgba(30,25,21,.12)}
+.tswitch button{display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:.7;transition:.4s}
+.tswitch button.on{opacity:1;background:#fff;color:var(--ink);box-shadow:0 6px 18px -6px rgba(0,0,0,.4)}
+.tswitch button small{font-weight:500;opacity:.6;white-space:nowrap}
+@media(max-width:520px){.tswitch button small{display:none}}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ctrl button{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 16px;border-radius:99px;font-size:13.5px;font-weight:600;border:1px solid rgba(255,255,255,.22);transition:.3s}
+.ctrl button:hover{background:rgba(255,255,255,.1)}
+.stage.day .ctrl button{border-color:rgba(30,25,21,.18)}.stage.day .ctrl button:hover{background:rgba(30,25,21,.06)}
+.ctrl .play b{width:24px;height:24px;border-radius:50%;background:var(--clay);display:grid;place-items:center}
+.ctrl svg{width:16px;height:16px}
+@media(max-width:860px){.shead{grid-template-columns:1fr;gap:18px}}
+
+.grid{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:start}
+@media(max-width:1020px){.grid{grid-template-columns:1fr;gap:40px}}
+.pcol{position:sticky;top:96px;scroll-margin-top:90px}#prueba,#iph,#panel{scroll-margin-top:84px}
+@media(max-width:1020px){.pcol{position:relative;top:0}}
+
+/* ====== iPhone ====== */
+.iph{--pw:min(392px,88vw);width:var(--pw);aspect-ratio:392/812;margin:0 auto;position:relative;border-radius:calc(var(--pw)*.155);padding:calc(var(--pw)*.034);
+  background:linear-gradient(145deg,#5b5f66,#2a2c30 18%,#1b1c1f 50%,#3b3e44 82%,#6a6e76);
+  box-shadow:0 0 0 1.5px #0b0b0c,inset 0 0 0 1.5px rgba(255,255,255,.18),inset 0 0 6px 2px rgba(0,0,0,.7),0 60px 90px -40px rgba(0,0,0,.75),0 30px 60px -30px rgba(0,0,0,.5)}
+.iph:before{content:"";position:absolute;inset:calc(var(--pw)*.022);border-radius:calc(var(--pw)*.135);background:#050505}
+.iph .k{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#2a2c30,#6a6e76,#2a2c30)}
+.iph .k1{left:-3px;top:17%;height:4.5%}.iph .k2{left:-3px;top:25%;height:8%}.iph .k3{left:-3px;top:35%;height:8%}.iph .k4{right:-3px;top:28%;height:12%}
+.scr{position:relative;height:100%;border-radius:calc(var(--pw)*.12);overflow:hidden;background:#000;z-index:1;font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
+.isl{position:absolute;top:calc(var(--pw)*.028);left:50%;transform:translateX(-50%);width:31%;height:calc(var(--pw)*.088);background:#000;border-radius:40px;z-index:40}
+.isl:after{content:"";position:absolute;right:16%;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2c3446,#0a0d14 60%)}
+.sb{position:absolute;top:0;left:0;right:0;height:calc(var(--pw)*.13);display:flex;justify-content:space-between;align-items:center;padding:calc(var(--pw)*.02) 9% 0 12%;font-size:calc(var(--pw)*.042);font-weight:600;z-index:39;color:#fff;letter-spacing:-.01em;pointer-events:none;transition:color .4s}
+.sb.dk{color:#000}
+.sb .ics{display:flex;gap:5px;align-items:center}
+.sb svg{height:calc(var(--pw)*.03);width:auto}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s}
+.view.off{opacity:0;pointer-events:none}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:36%;height:5px;border-radius:3px;background:#fff;z-index:41;opacity:.85;transition:background .4s}
+.homebar.dk{background:#000}
+
+/* WhatsApp shared */
+.wah{display:flex;align-items:center;gap:9px;padding:calc(var(--pw)*.135) 12px 9px 6px;flex:none;position:relative;z-index:2}
+.wah .bk{display:flex;align-items:center;gap:0;font-size:16px}
+.wah .bk svg{width:26px;height:26px}
+.wah .bk span{font-size:15px;min-width:20px}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:21px;color:#fff;background:var(--clay);position:relative}
+.av.ai{background:conic-gradient(from 200deg,#B5573A,#E7B566,#B5573A)}
+.av.ai:after{content:"✦";position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;background:#25d366;color:#fff;font-size:9px;display:grid;place-items:center;font-style:normal;font-family:Inter;border:2px solid #fff}
+.wah .nm{flex:1;min-width:0;line-height:1.2}
+.wah .nm b{font-size:16.5px;font-weight:600;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
+.wah .nm b svg{width:15px;height:15px;flex:none}
+.wah .nm small{font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.wah .acts{display:flex;gap:20px}
+.wah .acts svg{width:23px;height:23px}
+.msgs{flex:1;overflow-y:auto;padding:10px 12px 8px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.msgs::-webkit-scrollbar{display:none}
+.chip{align-self:center;font-size:12px;font-weight:500;padding:5px 12px;border-radius:8px;margin:4px 0 10px;text-align:center}
+.note{align-self:center;font-size:12px;line-height:1.4;padding:7px 12px;border-radius:8px;margin:0 6px 12px;text-align:center;max-width:92%}
+.row{display:flex;margin-bottom:3px;animation:pop .32s var(--ease)}
+.row.me{justify-content:flex-end}
+.row.gap{margin-top:9px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.bub{max-width:82%;border-radius:9px;padding:6px 8px 7px 9px;font-size:15.2px;line-height:1.33;position:relative;white-space:pre-line;word-wrap:break-word;letter-spacing:-.003em}
+.row.gap .bub.in{border-top-left-radius:0}.row.gap .bub.out{border-top-right-radius:0}
+.row.gap .bub.in:before,.row.gap .bub.out:before{content:"";position:absolute;top:0;width:9px;height:13px}
+.row.gap .bub.in:before{left:-8px;clip-path:polygon(0 0,100% 0,100% 100%)}
+.row.gap .bub.out:before{right:-8px;clip-path:polygon(0 0,100% 0,0 100%)}
+.bub .tm{float:right;margin:7px 0 -6px 9px;font-size:11px;display:inline-flex;align-items:center;gap:3px;line-height:1}
+.bub .tm svg{width:16px;height:11px}
+.bub b{font-weight:600}
+.bub .lbl{display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:500;margin-bottom:2px}
+.bub .lbl svg{width:12px;height:12px}
+.prod{padding:3px 3px 7px;width:258px}
+.prod img{border-radius:7px;width:100%;height:220px;object-fit:cover}
+.prod .pi{padding:8px 7px 0}
+.prod .pi b{display:block;font-size:15px}
+.prod .pi .pr{font-size:14px;margin-top:1px}
+.prod .pi .sz{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.prod .pi .sz span{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px}
+.prod .pi .sz span.no{text-decoration:line-through;opacity:.45}
+.prod .pi .vw{display:block;text-align:center;font-size:14.5px;font-weight:500;padding:9px 0 2px;margin-top:9px;color:#00a884}
+.cat{padding:3px 3px 7px;width:258px}
+.cat .g{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:7px;overflow:hidden}
+.cat .g img{width:100%;height:118px;object-fit:cover}
+.cat .ci{padding:8px 7px 0}.cat .ci b{display:block;font-size:15px}.cat .ci small{font-size:13px}
+.bub.hasqr{min-width:248px;padding-bottom:0}
+.bub.hasqr>.tm{margin-bottom:2px}
+.qr{clear:both;display:grid;margin:8px -8px 0 -9px}
+.qr button{height:42px;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:7px;border-top:1px solid;transition:background .2s}
+.qr button svg{width:16px;height:16px}
+.qr.used button{opacity:.5;pointer-events:none}
+.wa-dk .qr button{border-color:#2a3942;color:#00a884}.wa-dk .qr button:hover{background:#26343d}
+.wa-lt .qr button{border-color:#e9edef;color:#027eb5}.wa-lt .qr button:hover{background:#f5f6f6}
+.qr button:last-child{border-bottom-left-radius:9px;border-bottom-right-radius:9px}
+.btns{display:grid;gap:3px;margin:3px 0 6px;max-width:82%;width:258px}
+.btns button{height:40px;border-radius:9px;font-size:15px;font-weight:500;color:#00a884;display:flex;align-items:center;justify-content:center;gap:7px;transition:filter .2s,transform .15s}
+.btns button:active{transform:scale(.98)}
+.btns button svg{width:16px;height:16px}
+.btns.used button{opacity:.55;pointer-events:none}
+.typing{display:inline-flex;gap:4px;padding:12px 13px}
+.typing i{width:7px;height:7px;border-radius:50%;animation:ty 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.comp{display:flex;gap:8px;align-items:center;padding:7px 8px calc(var(--pw)*.07);flex:none}
+.comp .pl{width:28px;height:28px;flex:none;display:grid;place-items:center}
+.comp .pl svg{width:24px;height:24px}
+.comp .inp{flex:1;display:flex;align-items:center;gap:8px;height:38px;border-radius:20px;padding:0 12px;min-width:0}
+.comp input{flex:1;border:0;background:none;font:inherit;font-size:16px;outline:none;min-width:0}
+.comp .inp svg{width:21px;height:21px;flex:none}
+.comp .send{width:38px;height:38px;border-radius:50%;background:#00a884;display:grid;place-items:center;flex:none;transition:transform .15s}
+.comp .send:active{transform:scale(.9)}
+.comp .send svg{width:19px;height:19px}
+
+/* dark (noche, celular de la clienta) */
+.wa-dk{background:#0b141a;color:#e9edef}
+.wa-dk .wah{background:#0b141a;border-bottom:1px solid #1f2c33;color:#e9edef}
+.wa-dk .wah .nm small{color:#8696a0}.wa-dk .wah .nm small.typ{color:#25d366}
+.wa-dk .wah .bk,.wa-dk .wah .acts{color:#e9edef}
+.wa-dk .msgs{background-color:#0b141a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 30h22l-3 18H23z M26 30c0-6 10-6 10 0'/%3E%3Cpath d='M112 22l4 9 9 4-9 4-4 9-4-9-9-4 9-4z'/%3E%3Cpath d='M70 96c0-7 10-7 10 0 0-7 10-7 10 0 0 9-10 13-10 13s-10-4-10-13z'/%3E%3Cpath d='M126 100l10-8 10 8v16h-20z'/%3E%3Cpath d='M18 128c8-9 20-9 28 0M24 138h16'/%3E%3Ccircle cx='150' cy='150' r='2'/%3E%3Ccircle cx='62' cy='36' r='2'/%3E%3Cpath d='M88 150a8 8 0 1 0 0-.1'/%3E%3C/g%3E%3C/svg%3E")}
+.wa-dk .chip{background:#182229;color:#8696a0}
+.wa-dk .note{background:#182229;color:#ffd279}
+.wa-dk .bub.in,.wa-dk .row.gap .bub.in:before{background:#202c33}
+.wa-dk .bub.out,.wa-dk .row.gap .bub.out:before{background:#005c4b}
+.wa-dk .bub .tm{color:rgba(233,237,239,.6)}
+.wa-dk .bub .lbl{color:#8696a0}
+.wa-dk .prod .pi .pr,.wa-dk .cat .ci small{color:#8696a0}
+.wa-dk .prod .pi .sz span{background:#2a3942;color:#e9edef}
+.wa-dk .prod .pi .vw{border-top:1px solid #2a3942;color:#00a884}
+.wa-dk .btns button{background:#202c33;color:#00a884}
+.wa-dk .btns button:hover{filter:brightness(1.15)}
+.wa-dk .typing{background:#202c33}.wa-dk .typing i{background:#8696a0}
+.wa-dk .comp{background:#0b141a}
+.wa-dk .comp .pl,.wa-dk .comp .inp svg{color:#8696a0}
+.wa-dk .comp .inp{background:#202c33}
+.wa-dk .comp input{color:#e9edef}.wa-dk .comp input::placeholder{color:#8696a0}
+
+/* light (mañana, celular de la dueña) */
+.wa-lt{background:#efeae2;color:#111b21}
+.wa-lt .wah{background:#fff;border-bottom:1px solid #e9edef}
+.wa-lt .wah .nm small{color:#667781}.wa-lt .wah .nm small.typ{color:#00a884}
+.wa-lt .wah .bk{color:#007aff}.wa-lt .wah .acts{color:#007aff}
+.wa-lt .msgs{background-color:#efeae2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%23c9bfae' stroke-opacity='.55' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 30h22l-3 18H23z M26 30c0-6 10-6 10 0'/%3E%3Cpath d='M112 22l4 9 9 4-9 4-4 9-4-9-9-4 9-4z'/%3E%3Cpath d='M70 96c0-7 10-7 10 0 0-7 10-7 10 0 0 9-10 13-10 13s-10-4-10-13z'/%3E%3Cpath d='M126 100l10-8 10 8v16h-20z'/%3E%3Cpath d='M18 128c8-9 20-9 28 0M24 138h16'/%3E%3Ccircle cx='150' cy='150' r='2'/%3E%3Ccircle cx='62' cy='36' r='2'/%3E%3Cpath d='M88 150a8 8 0 1 0 0-.1'/%3E%3C/g%3E%3C/svg%3E")}
+.wa-lt .chip{background:#fff;color:#54656f;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.wa-lt .note{background:#ffeecd;color:#54656f}
+.wa-lt .bub{box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.wa-lt .bub.in,.wa-lt .row.gap .bub.in:before{background:#fff}
+.wa-lt .bub.out,.wa-lt .row.gap .bub.out:before{background:#d9fdd3}
+.wa-lt .bub .tm{color:#667781}
+.wa-lt .bub .lbl{color:#667781}
+.wa-lt .btns button{background:#fff;box-shadow:0 1px .5px rgba(11,20,26,.13);color:#027eb5}
+.wa-lt .btns button:hover{background:#f7f9fa}
+.wa-lt .typing{background:#fff}.wa-lt .typing i{background:#8696a0}
+.wa-lt .comp{background:#f6f5f3}
+.wa-lt .comp .pl{color:#007aff}.wa-lt .comp .inp svg{color:#8696a0}
+.wa-lt .comp .inp{background:#fff;border:1px solid #e4e4e4}
+.wa-lt .sum b{font-weight:700}
+.sum .ln2{display:flex;gap:8px;align-items:flex-start;margin-top:5px}
+.sum .ln2 i{font-style:normal;flex:none;width:20px;text-align:center}
+.sum h5{font-size:14px;font-weight:700;margin:10px 0 3px}
+.sum h5:first-child{margin-top:0}
+.sum ol,.sum ul{margin:0 0 0 18px;font-size:14.4px}
+.sum li{margin:2px 0}
+.sum .mut{color:#667781;font-size:13px}
+
+/* lock screen */
+.lock{background:#000;color:#fff;overflow:hidden}
+.lock .wall{position:absolute;inset:0;background:url(bot-tienda-whatsapp/img/tienda.jpg) 58% center/cover;filter:brightness(.92) saturate(1.05)}
+.lock .wall:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,35,20,.45),rgba(255,190,130,.12) 40%,rgba(30,15,10,.5))}
+.lock .lk{position:relative;z-index:2;text-align:center;padding-top:calc(var(--pw)*.17)}
+.lock .lk .lkic{width:14px;height:18px;margin:0 auto 6px;opacity:.9}
+.lock .lk .dt{font-size:calc(var(--pw)*.047);font-weight:600;opacity:.92}
+.lock .lk .big{font-size:calc(var(--pw)*.235);font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:2px;font-family:-apple-system,"SF Pro Rounded","SF Pro Display",Inter,system-ui;text-shadow:0 2px 20px rgba(0,0,0,.15)}
+.lock .nots{position:absolute;left:3.5%;right:3.5%;bottom:calc(var(--pw)*.27);z-index:3;display:grid;gap:7px}
+.lnot{display:flex;gap:10px;padding:11px 13px 12px;border-radius:20px;background:rgba(245,240,236,.62);backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);color:#111;text-align:left;cursor:pointer;transform:translateY(40px) scale(.96);opacity:0;transition:transform .7s var(--ease),opacity .5s;width:100%}
+.lnot.on{transform:none;opacity:1}
+.lnot .ic{width:36px;height:36px;border-radius:9px;background:linear-gradient(180deg,#5ef08a,#1fbf55);display:grid;place-items:center;flex:none}
+.lnot .ic svg{width:24px;height:24px}
+.lnot .tx{flex:1;min-width:0;font-size:14.4px;line-height:1.28}
+.lnot .tx .hd{display:flex;justify-content:space-between;gap:8px}
+.lnot .tx .hd b{font-weight:600}
+.lnot .tx .hd small{font-size:12.5px;color:rgba(0,0,0,.5);flex:none}
+.lnot .tx p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lnot.sm{padding:9px 13px;transform:translateY(40px) scale(.92)}
+.lnot.sm.on{transform:scale(.95);opacity:.75}
+.lock .bot{position:absolute;bottom:calc(var(--pw)*.085);left:10%;right:10%;display:flex;justify-content:space-between;z-index:3}
+.lock .bot i{width:calc(var(--pw)*.12);height:calc(var(--pw)*.12);border-radius:50%;background:rgba(0,0,0,.28);backdrop-filter:blur(10px);display:grid;place-items:center}
+.lock .bot svg{width:42%;height:42%}
+.lock .hint{position:absolute;left:0;right:0;bottom:calc(var(--pw)*.215);text-align:center;font-size:12px;opacity:0;z-index:3;transition:opacity .6s}
+.lock .hint.on{opacity:.85}
+
+/* sleeping */
+.sleep{background:#000;align-items:center;justify-content:center;color:#fff}
+.sleep .sl-t{font-size:calc(var(--pw)*.2);font-weight:200;letter-spacing:-.04em;opacity:.18;font-variant-numeric:tabular-nums;font-family:-apple-system,"SF Pro Display",Inter}
+.sleep .sl-s{font-size:13px;opacity:.35;margin-top:4px;letter-spacing:.06em}
+.sleep .zz{display:flex;gap:6px;margin-top:22px}
+.sleep .zz span{font-size:11px;padding:6px 10px;border-radius:99px;background:rgba(37,211,102,.12);color:#6ee7a0;opacity:0;transform:translateY(6px);transition:.5s}
+.sleep .zz span.on{opacity:1;transform:none}
+
+.nlock{background:#000;color:#fff;overflow:hidden}
+.nwall{position:absolute;inset:0;background:url(bot-tienda-whatsapp/img/perchero.jpg) center 30%/cover;filter:brightness(.42) saturate(.5) sepia(.3) hue-rotate(180deg);transition:filter .5s}
+.nwall:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,35,80,.55),rgba(10,18,45,.6) 60%,rgba(5,8,20,.8)),radial-gradient(ellipse at 50% 35%,transparent 35%,rgba(0,0,10,.6))}
+.nwall.lit{filter:brightness(.7) saturate(.6) sepia(.3) hue-rotate(180deg)}
+.nlock .lk{position:relative;z-index:2;text-align:center;padding-top:calc(var(--pw)*.17);opacity:.75}
+.nlock .lk .lkic{width:14px;height:18px;margin:0 auto 6px}
+.nlock .lk .dt{font-size:calc(var(--pw)*.045);font-weight:600}
+.nlock .lk .big{font-size:calc(var(--pw)*.235);font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:2px;font-variant-numeric:tabular-nums;font-family:-apple-system,"SF Pro Rounded","SF Pro Display",Inter,system-ui}
+.nnots{position:absolute;left:3.5%;right:3.5%;bottom:calc(var(--pw)*.2);z-index:3;display:flex;flex-direction:column;gap:7px}
+.nn{display:flex;gap:10px;padding:10px 12px 11px;border-radius:18px;background:rgba(40,40,44,.62);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);transform:translateY(30px) scale(.96);opacity:0;transition:transform .6s var(--ease),opacity .45s,max-height .5s,padding .5s,margin .5s;max-height:120px;overflow:hidden}
+.nn.on{transform:none;opacity:1}
+.nn.out{max-height:0;padding-top:0;padding-bottom:0;opacity:0;margin-top:-7px}
+.nn .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;font:700 12.5px Inter;color:#fff}
+.nn .ic i{position:absolute;right:-6px;bottom:-5px;width:15px;height:15px;border-radius:4px;background:linear-gradient(180deg,#5ef08a,#1fbf55);display:grid;place-items:center;border:1.5px solid rgba(40,40,44,.9)}
+.nn .ic i svg{width:10px;height:10px}
+.nn .ic{letter-spacing:-.02em;padding-right:1px}
+.nn .tx{flex:1;min-width:0;font-size:13.6px;line-height:1.28}
+.nn .hd{display:flex;justify-content:space-between;gap:8px}.nn .hd b{font-weight:600}.nn .hd small{font-size:12px;opacity:.55;flex:none}
+.nn p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
+.nn .ok{display:flex;align-items:center;gap:5px;font-size:12px;color:#6ee7a0;margin-top:3px}
+.nlock .sl-s{position:absolute;left:0;right:0;bottom:calc(var(--pw)*.1);text-align:center;font-size:12px;opacity:.55;letter-spacing:.04em;z-index:3}
+.finger{position:absolute;z-index:60;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:left .7s var(--ease),top .7s var(--ease),opacity .3s,transform .15s;left:50%;top:80%}
+.finger.on{opacity:1}.finger.tap{transform:scale(.75);background:rgba(181,87,58,.5)}
+
+/* sugerencias bajo el celular */
+.sugs{margin-top:22px;text-align:center}
+.sugs small{display:block;font-size:12.5px;opacity:.6;margin-bottom:10px}
+.sugs .sl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.sugs button{font-size:13.5px;padding:9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);transition:.25s;color:inherit}
+.sugs button:hover{background:rgba(255,255,255,.15);transform:translateY(-1px)}
+.stage.day .sugs button{border-color:rgba(30,25,21,.16);background:rgba(255,255,255,.6)}
+.stage.day .sugs button:hover{background:#fff}
+
+/* PANEL */
+.panel{border-radius:28px;overflow:hidden;transition:background 2s,border-color 2s,box-shadow 2s;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+.stage.day .panel{background:#fff;border-color:var(--line);box-shadow:0 40px 80px -40px rgba(80,40,20,.35)}
+.pbar{display:flex;align-items:center;gap:7px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);font-size:12.5px;transition:border-color 2s}
+.stage.day .pbar{border-color:var(--line)}
+.pbar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.stage.day .pbar i{background:#e6ddd2}
+.pbar span{margin-left:10px;opacity:.65}
+.pbar .lv{white-space:nowrap;flex:none;margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.12em;padding:4px 9px;border-radius:99px;background:rgba(37,211,102,.14);color:#4ade80;display:flex;align-items:center;gap:6px}
+.pbar .lv:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:pu 2s infinite}
+.stage.day .pbar .lv{background:#e8f6ee;color:#15803d}
+.pin{padding:26px 28px 30px}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.ptop h3{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.01em;line-height:1.1}
+.ptop p{font-size:14px;opacity:.65;margin-top:6px}
+.ptop .clk{text-align:right;flex:none}
+.ptop .clk b{display:block;font-size:34px;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.ptop .clk small{font-size:12px;opacity:.6}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.kpi{padding:14px 14px 13px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);transition:background 2s,border-color 2s,transform .4s}
+.stage.day .kpi{background:var(--cream);border-color:var(--line)}
+.kpi span{font-size:11.5px;opacity:.65;display:block}
+.kpi b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi small{font-size:11.5px;opacity:.55}
+.kpi.bump{transform:translateY(-3px)}
+.kpi.warn b{color:var(--gold)}.stage.day .kpi.warn b{color:var(--clay)}
+@media(max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}.pin{padding:20px 16px 22px}.it{padding:10px 6px;gap:10px}.it .ib b{flex-wrap:wrap;gap:2px 8px}.it .ib b small{white-space:nowrap}.st{font-size:10.5px;padding:4px 8px}.ptop h3{font-size:25px}}
+.sugs .mgo{display:none;margin:16px auto 0;max-width:360px}
+@media(max-width:1020px){.sugs .mgo{display:flex}}
+.list h4{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin:0 0 10px;display:flex;justify-content:space-between}
+.it{display:flex;gap:12px;align-items:center;padding:12px 12px;border-radius:16px;transition:background .3s}
+.it.nw{animation:pop .5s var(--ease)}
+.it+.it{margin-top:4px}
+.it:hover{background:rgba(255,255,255,.05)}.stage.day .it:hover{background:var(--cream)}
+.it .ia{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff}
+.it .ib{flex:1;min-width:0}
+.it .ib b{font-size:14.5px;font-weight:600;display:flex;gap:8px;align-items:baseline}
+.it .ib b small{font-weight:500;font-size:12px;opacity:.5}
+.it .ib p{font-size:13.5px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:99px;flex:none;white-space:nowrap}
+.st.ok{background:rgba(74,222,128,.14);color:#4ade80}
+.st.ap{background:rgba(231,181,102,.16);color:var(--gold)}
+.st.wt{background:rgba(248,113,113,.15);color:#fca5a5}
+.st.lv{background:rgba(83,189,235,.15);color:#7dd3fc}
+.stage.day .st.ok{background:#e8f6ee;color:#15803d}
+.stage.day .st.ap{background:#fbeee2;color:var(--clay-d)}
+.stage.day .st.wt{background:#fde8e8;color:#b91c1c}
+.stage.day .st.lv{background:#e0f2fe;color:#0369a1}
+.empty{font-size:14px;opacity:.55;padding:18px 12px;border:1px dashed rgba(255,255,255,.16);border-radius:16px;text-align:center}
+.gomorning{margin-top:22px;width:100%;height:58px;border-radius:18px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink);background:linear-gradient(90deg,#F7D9A8,#F2B98B);box-shadow:0 18px 40px -16px rgba(242,185,139,.6);transition:transform .25s,box-shadow .25s}
+.gomorning:hover{transform:translateY(-2px);box-shadow:0 24px 50px -16px rgba(242,185,139,.8)}
+.gomorning:disabled{opacity:.5;pointer-events:none}
+.todo{margin-top:22px;border-radius:18px;padding:16px 18px;background:var(--cream);border:1px solid var(--line)}
+.todo h4{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin-bottom:8px}
+.todo label{display:flex;gap:10px;align-items:center;font-size:14.5px;padding:7px 0;cursor:pointer}
+.todo input{width:18px;height:18px;accent-color:var(--clay)}
+.todo input:checked+span{text-decoration:line-through;opacity:.5}
+.again{margin-top:14px;font-size:13.5px;font-weight:600;color:var(--clay);display:inline-flex;gap:6px;align-items:center}
+.pnote{font-size:12.5px;opacity:.5;margin-top:16px}
+
+/* HOW */
+.how{padding:130px 0 110px}
+.how .top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.how .top p{font-size:17px;color:var(--ink2);max-width:520px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.stp{border-radius:26px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s}
+.stp:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(80,40,20,.3)}
+.stp .ph{position:relative;height:300px;overflow:hidden}
+.stp .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.stp:hover .ph img{transform:scale(1.05)}
+.stp .ph b{position:absolute;left:18px;top:16px;font-family:var(--serif);font-size:40px;font-weight:400;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.stp .ph .tg{position:absolute;right:16px;bottom:16px;font-size:12px;font-weight:600;padding:7px 12px;border-radius:99px;background:rgba(14,19,28,.7);color:#fff;backdrop-filter:blur(8px)}
+.stp .bx{padding:22px 24px 26px}
+.stp h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.stp p{font-size:15px;color:var(--ink2);margin-top:6px}
+@media(max-width:900px){.how .top{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+
+/* FEATURES */
+.feat{padding:20px 0 120px}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:26px;overflow:hidden;margin-top:48px}
+.fg>div{background:var(--cream);padding:30px 28px 32px;transition:background .3s}
+.fg>div:hover{background:#fff}
+.fg svg{width:30px;height:30px;color:var(--clay)}
+.fg h4{font-size:17px;font-weight:600;margin:16px 0 6px}
+.fg p{font-size:14.5px;color:var(--ink2)}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fg{grid-template-columns:1fr}}
+
+.giros{position:relative;padding:130px 0;color:#fff;overflow:hidden;text-align:center}
+.giros img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.38)}
+.giros .w{position:relative}
+.giros blockquote{font-family:var(--serif);font-size:clamp(34px,5vw,66px);line-height:1.05;letter-spacing:-.02em;margin:16px auto 34px;max-width:900px}
+.giros blockquote em{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:860px;margin:0 auto}
+.chips span{font-size:14px;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+
+.end{padding:120px 0;text-align:center}
+.end p{font-size:17px;color:var(--ink2);max-width:560px;margin:16px auto 0}
+.end .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+[data-rv]{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+[data-rv].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-rv]{opacity:1;transform:none}.ln>span{transform:none}.hero .sub,.hero .ctas,.hph{justify-self:end;opacity:0;animation:fi 1.2s .9s forwards;transform:rotate(2deg);will-change:transform;backface-visibility:hidden}
+.hph .iph{box-shadow:0 0 0 1.5px #0b0b0c,inset 0 0 0 1.5px rgba(255,255,255,.18),0 60px 120px -30px rgba(0,0,0,.9),0 0 120px -20px rgba(231,181,102,.25)}
+.hph .lk{padding-top:calc(var(--pw)*.2)}
+.hph .nn{padding:8px 10px 9px}.hph .nn .tx{font-size:12px}.hph .nn .ic{width:30px;height:30px;font-size:11px}
+.hcap{text-align:center;margin-top:18px;font-size:14px;color:rgba(255,255,255,.7);transform:rotate(-2deg)}.hcap b{color:#fff;font-weight:600}
+@media(max-width:900px){.hph{justify-self:center;transform:none;margin-top:4px}.hcap{transform:none}.hph .nlock .lk .big{font-size:calc(var(--pw)*.15)}.hph .lk{padding-top:calc(var(--pw)*.15)}.hph .nnots{top:calc(var(--pw)*.42);bottom:auto}.hero .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero .ctas .btn{height:48px;padding:0 12px;justify-content:center;white-space:nowrap}.hero .w{min-width:0}.hero .w>div{min-width:0}}
+.clockcard{opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#" class="logo"><i>L</i>Boutique Lía</a>
+  <span class="tag">Asistente WhatsApp</span>
+  <span class="sp"></span>
+  <nav><a href="#prueba">Pruébalo</a><a href="#como">Cómo funciona</a><a href="#funciones">Funciones</a></nav>
+  <a class="btn cta" href="#prueba">Probar ahora</a>
+</header>
+
+<section class="hero">
+  <img src="bot-tienda-whatsapp/img/hero.jpg" alt="Boutique de ropa con percheros de prendas en tonos claros">
+  <div class="w">
+    <div>
+      <div class="pill"><b></b>Contesta a tus clientas a cualquier hora</div>
+      <h1><span class="ln"><span>Tu tienda</span></span><span class="ln"><span>contesta</span></span><span class="ln"><span><em>mientras duermes.</em></span></span></h1>
+      <p class="sub">A medianoche alguien pregunta por un vestido. El asistente le contesta al momento, le aparta la prenda y a las 7:30 de la mañana te deja el resumen: quién escribió, qué pidió y qué te toca a ti.</p>
+      <div class="ctas"><a class="btn lt" href="#prueba" id="writeme"><i class="dk" style="font-style:normal">Escríbele como clienta</i><i class="mb" style="font-style:normal">Escríbele</i> <span>→</span></a><a class="btn gh" href="#prueba" id="heroplay">▶ <i class="dk" style="font-style:normal">Ver la noche completa</i><i class="mb" style="font-style:normal">Ver la demo</i></a></div>
+    </div>
+    <div class="hph" aria-hidden="true">
+      <div class="iph" style="--pw:min(300px,72vw)"><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
+        <div class="scr"><div class="isl"></div>
+          <div class="view nlock"><div class="nwall" id="hwall"></div>
+            <div class="lk"><svg class="lkic" viewBox="0 0 14 18"><rect x="1" y="7.5" width="12" height="10" rx="2.2" fill="#fff"/><path d="M3.8 7.5V5.2a3.2 3.2 0 0 1 6.4 0v2.3" fill="none" stroke="#fff" stroke-width="1.8"/></svg><div class="big" id="hclock">12:09</div></div>
+            <div class="nnots" id="hmini"></div>
+          </div>
+          <div class="homebar"></div>
+        </div>
+      </div>
+      <p class="hcap">Tú estás dormida. <b>Tu WhatsApp, no.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="dread">
+  <div class="w">
+    <div>
+      <div class="tm">12:07 A.M.</div>
+      <div class="q" id="dq"><span>¿Y si ahorita me escribe una clienta…</span><span>…y no le contesto?</span><span>Se va a ir con otra tienda.</span><span class="calm">Ya no tienes que pensar en eso.</span></div>
+    </div>
+    <p>La mayoría de las ventas por WhatsApp se pierden en los minutos en que nadie contesta. Con el asistente, <b>cada mensaje recibe respuesta al momento</b>, a la hora que sea, y tú te enteras de todo con calma al día siguiente.</p>
+  </div>
+</section>
+
+<section class="stage" id="prueba">
+  <div class="bgN"></div><div class="stars"></div><div class="bgD"></div><div class="sun"></div>
+  <div class="w">
+    <div class="shead">
+      <div>
+        <div class="ojo">Muestra interactiva</div>
+        <h2 style="margin-top:12px" id="sh2">Son las 12:09 a.m. <em>Escríbele.</em></h2>
+        <div class="tswitch" id="tsw" role="tablist"><button class="on" data-t="n" type="button">🌙 Noche <small>12:09 a.m.</small></button><button data-t="d" type="button">☀️ Mañana <small>7:30 a.m.</small></button></div>
+      </div>
+      <div>
+        <p id="sp">En el celular está el WhatsApp de una clienta. Pregunta por tallas, precios o envíos, o aparta una prenda. <span class="dk">A la derecha</span><span class="mb">Abajo</span> ves lo que el asistente va anotando para la dueña.</p>
+        <div class="ctrl"><button class="play" id="play" type="button"><b><svg viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="#fff"/></svg></b>Ver demo automática</button><button id="snd" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path id="sndw" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="sndt">Sonido</span></button><button id="reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Reiniciar</button></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="pcol">
+        <div class="iph" id="iph">
+          <i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i>
+          <div class="scr" id="scr">
+            <div class="isl"></div>
+            <div class="sb" id="sb"><span id="clock">12:09</span><span class="ics"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4a6.7 6.7 0 0 0-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.6c-.4 0-.8.1-1.1.4L8 11l1.1-1.2c-.3-.3-.7-.4-1.1-.4z" fill="currentColor"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect id="batt" x="2" y="2" width="15" height="8" rx="1.6" fill="currentColor"/><path d="M24.5 4v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div>
+
+            <!-- NOCHE: WhatsApp de la clienta (modo oscuro) -->
+            <div class="view wa-dk" id="vN">
+              <div class="wah">
+                <span class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+                <div class="av">L</div>
+                <div class="nm"><b>Boutique Lía <svg viewBox="0 0 24 24"><path d="M12 1.5l2.6 2 3.2-.2 1 3.1 2.7 1.8-1 3.1 1 3.1-2.7 1.8-1 3.1-3.2-.2-2.6 2-2.6-2-3.2.2-1-3.1L1.5 14.4l1-3.1-1-3.1 2.7-1.8 1-3.1 3.2.2z" fill="#25d366"/><path d="M8 12.2l2.7 2.7L16.3 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small id="estN">Cuenta de empresa</small></div>
+                <div class="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 5.5 5.5l1.4-2.3 4.6 1.8V18a2.5 2.5 0 0 1-2.5 2.5A15.5 15.5 0 0 1 2.5 6 2.5 2.5 0 0 1 5 3.5z"/></svg></div>
+              </div>
+              <div class="msgs" id="mN" aria-live="polite"></div>
+              <form class="comp" id="compN" autocomplete="off">
+                <span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                <label class="inp"><input id="txtN" placeholder="Mensaje" aria-label="Escribe un mensaje como clienta" enterkeyhint="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/></svg></label>
+                <button class="send" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button>
+              </form>
+            </div>
+
+            <!-- Celular dormido -->
+            <div class="view nlock off" id="vS">
+              <div class="nwall" id="nwall"></div>
+              <div class="lk">
+                <svg class="lkic" viewBox="0 0 14 18"><rect x="1" y="7.5" width="12" height="10" rx="2.2" fill="#fff"/><path d="M3.8 7.5V5.2a3.2 3.2 0 0 1 6.4 0v2.3" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+                <div class="dt" id="ndt">jueves, 31 de diciembre</div>
+                <div class="big" id="slt">12:10</div>
+              </div>
+              <div class="nnots" id="zz"></div>
+              <div class="sl-s">Tú duermes · tu asistente contesta</div>
+            </div>
+
+            <!-- MAÑANA: pantalla de bloqueo de la dueña -->
+            <div class="view lock off" id="vL">
+              <div class="wall"></div>
+              <div class="lk">
+                <svg class="lkic" viewBox="0 0 14 18"><rect x="1" y="7.5" width="12" height="10" rx="2.2" fill="#fff"/><path d="M3.8 7.5V5.2a3.2 3.2 0 0 1 6.4 0v2.3" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+                <div class="dt" id="ldt">viernes, 1 de enero</div>
+                <div class="big">7:30</div>
+              </div>
+              <div class="nots" id="nots"></div>
+              <div class="hint" id="lhint">Toca la notificación para abrirla</div>
+              <div class="bot"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h8l-1.5 6v12a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 9.5 20.5v-12z"/><path d="M12 12v3"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="14" rx="3"/><circle cx="12" cy="13.5" r="3.8"/><path d="M8.5 6.5l1.5-2.5h4l1.5 2.5"/></svg></i></div>
+            </div>
+
+            <!-- MAÑANA: WhatsApp de la dueña (modo claro) -->
+            <div class="view wa-lt off" id="vD">
+              <div class="wah">
+                <span class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+                <div class="av ai">L</div>
+                <div class="nm"><b>Asistente Lía</b><small id="estD">Boutique Lía · tu resumen de la mañana</small></div>
+                <div class="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 5.5 5.5l1.4-2.3 4.6 1.8V18a2.5 2.5 0 0 1-2.5 2.5A15.5 15.5 0 0 1 2.5 6 2.5 2.5 0 0 1 5 3.5z"/></svg></div>
+              </div>
+              <div class="msgs" id="mD" aria-live="polite"></div>
+              <form class="comp" id="compD" autocomplete="off">
+                <span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                <label class="inp"><input id="txtD" placeholder="Mensaje" aria-label="Escribe un mensaje como dueña" enterkeyhint="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/></svg></label>
+                <button class="send" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button>
+              </form>
+            </div>
+
+            <div class="homebar" id="hb"></div>
+            <div class="finger" id="finger"></div>
+          </div>
+        </div>
+        <div class="sugs" id="sugs"></div>
+      </div>
+
+      <div class="panel" id="panel">
+        <div class="pbar"><i></i><i></i><i></i><span id="pbt">Boutique Lía · lo que anota el asistente</span><b class="lv">EN VIVO</b></div>
+        <div class="pin" id="pin"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="como">
+  <div class="w">
+    <div class="top" data-rv>
+      <div><div class="ojo">Cómo funciona</div><h2 class="h2" style="margin-top:12px">Tú descansas. <em>Nadie se queda</em> sin respuesta.</h2></div>
+      <p>Funciona en el WhatsApp de tu tienda. Tus clientas escriben como siempre; el asistente conoce tu catálogo, tus tallas y tus envíos, y te avisa solo de lo que de verdad necesita de ti.</p>
+    </div>
+    <div class="steps">
+      <article class="stp" data-rv><div class="ph"><img loading="lazy" src="bot-tienda-whatsapp/img/vestido-negro.jpg" alt="Vestido negro colgado en una pared con coronas secas"><b>01</b><span class="tg">12:09 a.m.</span></div><div class="bx"><h3>Contesta al momento</h3><p>«¿Tienen el vestido negro en M?». Le dice cuántas quedan, el precio, el envío y le manda la foto. En segundos, a la hora que sea.</p></div></article>
+      <article class="stp" data-rv style="transition-delay:.08s"><div class="ph"><img loading="lazy" src="bot-tienda-whatsapp/img/perchero.jpg" alt="Perchero con prendas en tonos neutros"><b>02</b><span class="tg">12:10 a.m.</span></div><div class="bx"><h3>Aparta la prenda</h3><p>Si la clienta dice «sí», la aparta a su nombre y descuenta la pieza del inventario para que nadie más la compre.</p></div></article>
+      <article class="stp" data-rv style="transition-delay:.16s"><div class="ph"><img loading="lazy" src="bot-tienda-whatsapp/img/tienda.jpg" alt="Boutique luminosa con perchero de madera"><b>03</b><span class="tg">7:30 a.m.</span></div><div class="bx"><h3>Te deja el resumen</h3><p>A la hora que tú elijas te llega por WhatsApp: quién escribió, qué apartó, cuánto suma y qué te toca contestar a ti.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="feat" id="funciones">
+  <div class="w">
+    <div data-rv><div class="ojo">Lo que hace por ti</div><h2 class="h2" style="margin-top:12px;max-width:800px">Como tener a alguien <em>atendiendo</em> toda la noche.</h2></div>
+    <div class="fg" data-rv>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg><h4>Contesta en segundos</h4><p>Tallas, precios, colores, envíos, horarios y formas de pago, con tus propias palabras y a cualquier hora.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8" r="1.5"/></svg><h4>Manda fotos del catálogo</h4><p>Enseña la prenda con foto, precio y tallas disponibles. Si no hay, ofrece algo parecido.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M9.5 13l2 2 3.5-3.5"/></svg><h4>Aparta y cuida el inventario</h4><p>Aparta a nombre de la clienta y descuenta la pieza. Nunca vende dos veces la misma talla.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><h4>Resumen de la mañana</h4><p>Un solo mensaje con todo lo de la noche: quién escribió, qué pidió, cuánto suma y qué falta.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 8l1.5 1.5L21.5 6"/></svg><h4>Te pasa lo delicado</h4><p>Cambios, quejas o pedidos especiales los deja marcados para ti, con todo el contexto.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><h4>Con tu propio número</h4><p>Funciona en el WhatsApp de tu negocio. Tú cambias precios, tallas y horarios cuando quieras.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="giros">
+  <img loading="lazy" src="bot-tienda-whatsapp/img/tienda.jpg" alt="">
+  <div class="w" data-rv>
+    <div class="ojo" style="color:#F2C9A0">Para cualquier tienda que vende por WhatsApp</div>
+    <blockquote>Mientras duermes, tu tienda <em>sigue vendiendo.</em></blockquote>
+    <div class="chips"><span>Ropa y boutiques</span><span>Zapaterías</span><span>Bolsas y accesorios</span><span>Joyería</span><span>Cosméticos</span><span>Regalos y detalles</span><span>Ropa infantil</span><span>Ropa deportiva</span><span>Decoración</span></div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="w" data-rv>
+    <div class="ojo">Fin de la muestra</div>
+    <h2 class="h2" style="margin-top:12px">¿Probamos <em>otra noche?</em></h2>
+    <p>Pregunta por otra prenda, pide un cambio de talla o di que quieres hablar con la dueña. Cada camino aparece distinto en el resumen.</p>
+    <div class="ctas"><a class="btn" href="#prueba" id="again">Volver a probar <span>↑</span></a><a class="btn o" href="./">Ver más proyectos</a></div>
+  </div>
+</section>
+<footer><div class="w"><span>Muestra interactiva · demostración simulada</span><span>No envía mensajes reales. Tienda, personas y precios de ejemplo.</span></div></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const IMG='bot-tienda-whatsapp/img/';
+const PROD={
+  noa:{g:'o',n:'Vestido Noa',d:'negro, midi',p:649,img:'vestido-negro.jpg',st:{S:3,M:2,L:1,XL:0}},
+  lina:{g:'o',n:'Vestido Lina',d:'terracota, manga globo',p:749,img:'vestido-terracota.jpg',st:{S:0,M:1,L:2,XL:1}},
+  flor:{g:'a',n:'Blusa Flor',d:'estampada, satinada',p:459,img:'blusa-flor.jpg',st:{S:2,M:4,L:3,XL:1}},
+  alba:{g:'o',n:'Suéter Alba',d:'tejido, beige',p:589,img:'sueter-alba.jpg',st:{S:2,M:3,L:2,XL:0}}
+};
+const money=n=>'$'+n.toLocaleString('es-MX');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const TICK='<svg viewBox="0 0 16 11"><path d="M11.1.6 4.6 7.9 1.9 5.3.8 6.5l3.9 3.7L12.3 1.8zM15.1.6 8.6 7.9l-.9-.9-1.1 1.2 2.1 2 7.6-8.4z" fill="#53bdeb"/></svg>';
+const BOT='<span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Respuesta automática</span>';
+
+/* ---------- estado ---------- */
+let S;
+function fresh(){
+  return {mode:'n',min:9,cur:'noa',size:null,apartados:[],asked:[],pending:null,said:0,auto:false,busy:false,run:0,ownerDone:false,greeted:false,log:[],shownCard:null,trans:false};
+}
+S=fresh();
+
+/* ---------- sonido ---------- */
+let AC=null,snd=true;
+function beep(kind){
+  if(!snd)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+  const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);
+  if(kind==='out'){o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(1320,t+.06);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.start(t);o.stop(t+.14);}
+  else if(kind==='in'){o.type='sine';o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(990,t+.08);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.27);}
+  else if(kind==='note'){[0,.13].forEach((d,i)=>{const o2=AC.createOscillator(),g2=AC.createGain();o2.type='triangle';o2.frequency.value=i?1318:988;o2.connect(g2);g2.connect(AC.destination);g2.gain.setValueAtTime(.0001,t+d);g2.gain.exponentialRampToValueAtTime(.07,t+d+.01);g2.gain.exponentialRampToValueAtTime(.0001,t+d+.5);o2.start(t+d);o2.stop(t+d+.55);});}
+  else if(kind==='tick'){o.type='square';o.frequency.value=2200;g.gain.setValueAtTime(.012,t);g.gain.exponentialRampToValueAtTime(.0001,t+.02);o.start(t);o.stop(t+.03);}
+}
+$('#snd').onclick=()=>{snd=!snd;$('#snd').setAttribute('aria-pressed',snd);$('#sndw').style.opacity=snd?1:.15;$('#sndt').textContent=snd?'Sonido':'Sin sonido';};
+
+/* ---------- reloj ---------- */
+function hm(min){const h=Math.floor(min/60)%24,m=min%60;const h12=h%12===0?12:h%12;return h12+':'+String(m).padStart(2,'0');}
+function ampm(min){return (Math.floor(min/60)%24)<12?'a.m.':'p.m.';}
+function setClock(min){S.min=min;$('#clock').textContent=hm(min);}
+
+/* ---------- burbujas ---------- */
+function msgEl(view){return view==='d'?$('#mD'):$('#mN');}
+function scrollDown(view){const m=msgEl(view);requestAnimationFrame(()=>m.scrollTop=m.scrollHeight);}
+function addRow(view,side,inner,cls='',raw=false){
+  const m=msgEl(view);const last=m.lastElementChild;
+  const gap=!(last&&last.classList.contains('row')&&last.dataset.side===side);
+  const r=document.createElement('div');r.className='row'+(side==='me'?' me':'')+(gap?' gap':'');r.dataset.side=side;
+  const b=document.createElement('div');b.className='bub '+(side==='me'?'out':'in')+(cls?' '+cls:'');
+  if(raw)b.innerHTML=inner;else b.textContent=inner;
+  r.appendChild(b);m.appendChild(r);scrollDown(view);return b;
+}
+function stamp(b,me){const s=document.createElement('span');s.className='tm';s.innerHTML=hm(S.min)+' '+ampm(S.min)+(me?' '+TICK:'');b.appendChild(s);}
+function addBtns(view,labels,onPick){
+  const m=msgEl(view);const bubs=m.querySelectorAll('.bub.in');const host=bubs[bubs.length-1];
+  const g=document.createElement('div');g.className='qr';
+  labels.forEach(l=>{const bt=document.createElement('button');bt.type='button';bt.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';bt.appendChild(document.createTextNode(l));bt.onclick=()=>{if(S.busy||S.auto&&!bt.dataset.auto)return;g.classList.add('used');onPick(l);};g.appendChild(bt);});
+  host.classList.add('hasqr');host.appendChild(g);scrollDown(view);return g;
+}
+async function typing(view,ms){
+  const est=view==='d'?$('#estD'):$('#estN');const old=est.textContent;est.textContent='escribiendo…';est.classList.add('typ');
+  const m=msgEl(view);const r=document.createElement('div');r.className='row gap';const t=document.createElement('div');t.className='typing bub in';t.style.borderRadius='9px';t.innerHTML='<i></i><i></i><i></i>';r.appendChild(t);m.appendChild(r);scrollDown(view);
+  await sleep(ms);r.remove();est.textContent=old;est.classList.remove('typ');
+}
+function userSay(view,text){
+  const b=addRow(view,'me',text);stamp(b,true);beep('out');
+}
+async function botSay(view,html,opts={}){
+  await typing(view,opts.t||900);
+  const b=addRow(view,'bot',(view==='n'?BOT:'')+html,opts.cls||'',true);stamp(b,false);beep('in');return b;
+}
+function prodCard(k){
+  const p=PROD[k];
+  const sz=Object.entries(p.st).map(([s,q])=>`<span class="${q?'':'no'}">${s}</span>`).join('');
+  return `<img src="${IMG+p.img}" alt="${esc(p.n)}"><div class="pi"><b>${esc(p.n)}</b><div class="pr">${money(p.p)} · ${esc(p.d)}</div><div class="sz">${sz}</div><span class="vw">Ver en el catálogo</span></div>`;
+}
+function catCard(){
+  return `<div class="g">${Object.values(PROD).map(p=>`<img src="${IMG+p.img}" alt="${esc(p.n)}">`).join('')}</div><div class="ci"><b>Nueva colección</b><small>Boutique Lía · 4 artículos</small></div>`;
+}
+
+/* ---------- cerebro de la noche ---------- */
+function detectProd(t){if(/negr|noa/.test(t))return'noa';if(/terracot|naranj|lina|rojo/.test(t))return'lina';if(/blus|flor|estampad/.test(t))return'flor';if(/sueter|sweater|alba|tejid|beige/.test(t))return'alba';if(/vestido/.test(t))return PROD[S.cur].n.startsWith('Vestido')?S.cur:'noa';return null;}
+function detectSize(t){
+  const m=t.match(/talla\s*(xl|xs|s|m|l|ch|chica|mediana|grande|extra ?grande)\b/)||t.match(/(?:^|\s)(xl|s|m|l)(?:\s|$|[?!.,])/)||t.match(/\ben (xl|s|m|l)\b/);
+  if(!m)return null;const v=m[1].replace(' ','');return {xs:'S',s:'S',ch:'S',chica:'S',m:'M',mediana:'M',l:'L',grande:'L',xl:'XL',extragrande:'XL'}[v]||null;
+}
+const CITIES=['guadalajara','monterrey','puebla','queretaro','merida','tijuana','leon','cancun','toluca','veracruz','oaxaca','morelia','chihuahua','san luis','aguascalientes','hermosillo','saltillo','culiacan'];
+function cap(w){return w.split(' ').map(x=>x[0].toUpperCase()+x.slice(1)).join(' ').replace('Queretaro','Querétaro').replace('Merida','Mérida').replace('Leon','León').replace('Cancun','Cancún').replace('San Luis','San Luis Potosí').replace('Culiacan','Culiacán');}
+function logAsk(text){S.log.push(text);if(S.log.length>6)S.log.shift();renderPanel();}
+function near(p,s){const o=['S','M','L','XL'];const i=o.indexOf(s);const c=o.filter(x=>p.st[x]).sort((a,b)=>Math.abs(o.indexOf(a)-i)-Math.abs(o.indexOf(b)-i));return c[0]||null;}
+function hi(){if(S.greeted)return '';S.greeted=true;return '¡Hola, Ana! ';}
+function lo(p){return p.g==='a'?'la':'lo';}
+function art(p){return p.g==='a'?'la':'el';}
+
+async function nightReply(raw){
+  const t=norm(raw);S.said++;
+  if(S.said>1&&S.said%2===1)setClock(Math.min(S.min+1,40));
+  const prev=S.cur;const pk=detectProd(t);if(pk)S.cur=pk;
+  const sz=detectSize(t);if(sz)S.size=sz;else if(pk&&pk!==prev)S.size=null;
+  const p=PROD[S.cur];
+  if(/cambi|devol|me queda|quedo chic|quedo grand|reembols|queja/.test(t)){
+    S.pending='Quiere un cambio de talla';logAsk('pidió un cambio de talla');
+    await botSay('n',hi()+'Claro, los cambios son dentro de 15 días con la etiqueta puesta 🙌\nYa le dejé tu mensaje a Lía y te contesta mañana a primera hora.');
+    return;
+  }
+  if(/human|persona|hablar con|duena|encargad|asesor|\blia\b/.test(t)){
+    S.pending='Pidió hablar con Lía';logAsk('pidió hablar con Lía');
+    await botSay('n',hi()+'Ya le avisé a Lía y te escribe mañana en cuanto abramos, a las 11 a.m. Mientras, aquí sigo por si quieres ver tallas o precios 💛');
+    return;
+  }
+  if(/catalog|colores|otros|otro modelo|que tienen|que mas|novedad|nuevo|coleccion|modelos/.test(t)){
+    logAsk('vio el catálogo');
+    await botSay('n',catCard(),{cls:'cat'});
+    await botSay('n',hi()+'Te dejo la colección nueva ✨ ¿Te gusta alguna? Dime cuál y en qué talla.',{t:700});
+    addBtns('n',['Vestido Lina terracota','Blusa Flor','Suéter Alba'],l=>pick(l));
+    return;
+  }
+  if(/apart|lo quiero|la quiero|me lo llevo|me la llevo|si porfa|si,? por favor|^si\b|^sii|dale|va que va|reserv/.test(t)){
+    const sizes=Object.keys(p.st).filter(s=>p.st[s]).slice(0,3).map(s=>'Talla '+s);
+    if(!S.size){await botSay('n',`¡Va! ¿En qué talla quieres ${art(p)} ${p.n}?`);addBtns('n',sizes,l=>pick(l));return;}
+    if(!p.st[S.size]){const nz=near(p,S.size);const was=S.size;S.size=nz;await botSay('n',`Uy, en talla ${was} ya no nos queda ${art(p)} ${p.n} 😔 ¿Te ${lo(p)} aparto en ${nz}, que es la más cercana?`);addBtns('n',['Sí, en '+nz,'Ver otros modelos'],l=>pick(l));return;}
+    if(S.apartados.find(a=>a.k===S.cur&&a.s===S.size)){await botSay('n',`Ya ${lo(p)} tienes apartad${p.g}, Ana 😊 Mañana temprano te confirmamos el envío.`);return;}
+    p.st[S.size]--;S.apartados.push({k:S.cur,s:S.size,min:S.min});setClock(S.min+1);S.log=S.log.filter(x=>!x.includes(p.n));S.log.push(`apartó ${art(p)} ${p.n} ${S.size}`);
+    await botSay('n',`¡Listo, Ana! Quedó apartad${p.g} a tu nombre:\n<b>${esc(p.n)} · talla ${S.size} · ${money(p.p)}</b>\nTe ${lo(p)} guardamos hasta mañana a las 8 p.m. y temprano te confirmamos el envío 💛`);
+    renderPanel(true);return;
+  }
+  if(/envi|mandan|domicilio|paqueter|llega|foraneo|cdmx/.test(t)||CITIES.some(c=>t.includes(c))){
+    const c=CITIES.find(c=>t.includes(c));if(c)S.city=cap(c);
+    logAsk(c?'envío a '+cap(c):'preguntó por el envío');
+    const na=S.apartados.length;if(c)await botSay('n',hi()+(na?`¡Claro! Te mando ${na===1?'tu apartado':'tus '+na+' apartados'} a ${cap(c)} por <b>$149</b>, llega en 2 a 4 días hábiles 📦 ¿Te parece?`:`¡Sí! A ${cap(c)} el envío cuesta <b>$149</b> y llega en 2 a 4 días hábiles 📦 ¿Te aparto algo para enviártelo?`));
+    else await botSay('n',hi()+'Enviamos a todo México 📦\n<b>CDMX:</b> gratis, llega en 24 h.\n<b>Resto del país:</b> $149, de 2 a 4 días hábiles.\nTambién puedes recogerlo en la tienda (Col. Roma).');
+    return;
+  }
+  if(/total|todo junto|cuanto seria|cuanto le debo|cuanto te debo|cuanto es todo|cuanto pago|en total/.test(t)&&S.apartados.length){
+    const L=S.apartados.map(a=>`${esc(PROD[a.k].n)} ${a.s} · ${money(PROD[a.k].p)}`).join('\n');const tot=S.apartados.reduce((x,a)=>x+PROD[a.k].p,0)+(S.city?149:0);
+    logAsk('preguntó el total');
+    await botSay('n',`Llevas apartado:\n${L}\n${S.city?'Envío a '+esc(S.city)+' · $149\n':''}<b>Total: ${money(tot)}</b>${S.city?'':' (envío en CDMX gratis)'} 🛍️\n¿Te mando el link de pago o prefieres pagar al recoger?`);
+    addBtns('n',['Mándame el link','Pago al recoger'],l=>pick(l));return;
+  }
+  if(/link|al recoger|pago al/.test(t)&&S.apartados.length){
+    logAsk(/recoger/.test(t)?'pagará al recoger':'pidió link de pago');
+    await botSay('n',/recoger/.test(t)?'¡Perfecto! Te esperamos en la Col. Roma de 11 a 8. Tu apartado queda a tu nombre 💛':'Listo 🙌 Lía te manda el link de pago seguro mañana a primera hora y en cuanto pagues sale tu envío.');return;
+  }
+  if(/pago|pagar|tarjeta|transfer|efectivo|deposit|oxxo/.test(t)){
+    logAsk('preguntó cómo pagar');
+    await botSay('n',hi()+'Puedes pagar con tarjeta (te mando un link seguro), por transferencia o en efectivo al recoger en tienda. ¿Cuál te acomoda?');
+    return;
+  }
+  if(/horario|abren|cierran|donde|ubicac|direcc|recoger|tienda fisica|sucursal/.test(t)){
+    logAsk('preguntó el horario');
+    await botSay('n',hi()+'Estamos en la Col. Roma, CDMX 📍\nLunes a sábado de 11 a 8 y domingo de 12 a 6. Si quieres, te aparto la prenda para que la recojas.');
+    return;
+  }
+  if(/gracias|grax|^ok|perfecto|genial|super/.test(t)&&S.said>1){
+    await botSay('n','¡A ti, Ana! Aquí estoy a la hora que sea 💛',{t:600});return;
+  }
+  if(pk||sz||/talla|tienen|hay|disponib|queda|precio|cuesta|cuanto|costo/.test(t)){
+    const s=S.size;logAsk('preguntó por '+art(p)+' '+p.n+(s?' '+s:''));
+    if(pk&&(pk!==S.shownCard)){S.shownCard=pk;await botSay('n',prodCard(S.cur),{cls:'prod',t:800});}
+    if(s){
+      const q=p.st[s];
+      if(q){await botSay('n',hi()+`Sí 😊 Nos ${q===1?'queda 1':'quedan '+q} en talla ${s}. Cuesta <b>${money(p.p)}</b> y el envío en CDMX es gratis. ¿Te ${lo(p)} aparto?`,{t:700});addBtns('n',['Sí, apártal'+(p.g==='a'?'a':'o'),'¿Cuánto es el envío?','Ver otros modelos'],l=>pick(l));}
+      else{const alt=Object.keys(p.st).filter(x=>p.st[x]);const nz=near(p,s);S.size=nz;await botSay('n',hi()+`En talla ${s} se nos acabó ${art(p)} ${p.n} 😔 Me quedan ${alt.join(', ')}. ¿Te ${lo(p)} aparto en ${nz}, que es la más cercana?`,{t:700});addBtns('n',['Sí, en '+nz,'Ver otros modelos'],l=>pick(l));}
+    }else{
+      await botSay('n',hi()+`${art(p)==='la'?'La':'El'} ${p.n} cuesta <b>${money(p.p)}</b>. ¿Qué talla buscas?`,{t:700});
+      addBtns('n',Object.keys(p.st).filter(x=>p.st[x]).slice(0,3).map(x=>'Talla '+x),l=>pick(l));
+    }
+    return;
+  }
+  if(/^(hola|buenas|buen dia|buenas noches|que tal|hey)/.test(t)){
+    S.greeted=true;
+    await botSay('n','¡Hola, Ana! Bienvenida a Boutique Lía 💛 Te ayudo con tallas, precios, envíos o a apartar una prenda. ¿Qué buscas?');
+    addBtns('n',['Ver la colección nueva','Vestido negro talla M','¿Hacen envíos?'],l=>pick(l));
+    return;
+  }
+  await botSay('n',hi()+'Te ayudo con tallas, precios, envíos y apartados 😊 ¿Qué te gustaría ver?');
+  addBtns('n',['Ver la colección nueva','Vestido negro talla M','Hablar con Lía'],l=>pick(l));
+}
+async function pick(l){
+  const map={'Mándame el link':'Mándame el link porfa','Pago al recoger':'Mejor pago al recoger','Sí, apártalo':'Sí, apártalo porfa 🙌','Sí, apártala':'Sí, apártala porfa 🙌','Ver otros modelos':'¿Qué otros modelos tienen?','Vestido negro talla M':'¿Tienen el vestido negro en talla M?','Ver la colección nueva':'¿Qué tienen de nuevo?','Hablar con Lía':'Quiero hablar con Lía','Vestido Lina terracota':'¿Tienen el vestido terracota?','Blusa Flor':'¿Tienen la blusa Flor?','Suéter Alba':'¿Tienen el suéter Alba?'};
+  if(/^Sí, en /.test(l)){await sendN('Sí, en '+l.slice(7)+' porfa','apart');return;}
+  if(/^Talla /.test(l)){const wantsAp=/talla quieres|otra talla|en otra\?/.test(norm(lastBot()));await sendN(l,wantsAp?'apart':null);return;}
+  await sendN(map[l]||l);
+}
+function lastBot(){const b=[...$('#mN').querySelectorAll('.bub.in')].pop();return b?b.textContent:'';}
+async function sendN(text,force){
+  if(S.busy||S.mode!=='n')return;S.busy=true;
+  userSay('n',text);
+  await sleep(350);
+  try{ if(force==='apart'){const sz=detectSize(norm(text));if(sz)S.size=sz;await nightReply('apartalo');} else await nightReply(text);}finally{S.busy=false;}
+  renderSugs();
+}
+$('#compN').onsubmit=e=>{e.preventDefault();const v=$('#txtN').value.trim();if(!v||S.auto)return;$('#txtN').value='';sendN(v.slice(0,220));};
+
+/* ---------- otras clientas de la noche (simuladas) ---------- */
+const OTHERS=[
+  {min:31,n:'Sofía M.',c:'#6d7fd1',q:'¿Hacen envíos a Guadalajara?',r:'Sí: $149, llega en 2 a 4 días',st:'ok'},
+  {min:58,n:'Daniela P.',c:'#c0763f',q:'¿El vestido terracota en L?',r:'Apartado · Vestido Lina L · $749',st:'ap',ap:{k:'lina',s:'L'}},
+  {min:82,n:'Mariana G.',c:'#a35d9b',q:'Me quedó chica la M del vestido negro, ¿la cambio por L?',r:'Le pasé el caso a Lía',st:'wt'},
+  {min:125,n:'Karla V.',c:'#3f8c7a',q:'¿Qué horario tienen el sábado?',r:'De 11 a 8, en la Col. Roma',st:'ok'},
+  {min:408,n:'Paola R.',c:'#8a7a5c',q:'¿Tienen suéter en beige?',r:'Sí, le mandé el Suéter Alba y el catálogo',st:'ok'}
+];
+let shown=0;
+
+/* ---------- panel ---------- */
+function liveRow(){
+  if(!S.said)return '';
+  const last=S.apartados.length?S.apartados[S.apartados.length-1]:null;
+  const apx=S.apartados.length?['apartó '+S.apartados.map(x=>PROD[x.k].n+' '+x.s).join(' y ')]:[];const parts=[...apx,...S.log.filter(x=>!x.startsWith('apartó')).slice(apx.length?-2:-3)];const what=parts.length?parts.join(' · ').replace(/^./,c=>c.toUpperCase()):'Escribiendo…';
+  const st=S.pending?'<span class="st wt">Te espera</span>':last?'<span class="st ap">Apartado</span>':'<span class="st lv">Contestado</span>';
+  const nw=liveSeen?'':' nw';liveSeen=true;
+  return `<div class="it${nw}" id="live"><div class="ia" style="background:#B5573A">AR</div><div class="ib"><b>Ana R. <small>12:09 a.m.${S.mode==='n'?' · en vivo':''}</small></b><p>${esc(what)}</p></div>${st}</div>`;
+}
+let rendered=0,liveSeen=false;
+function othersRows(n){
+  const h=OTHERS.slice(0,n).map((o,i)=>{const done=o.st==='wt'&&S.ownerDone;const st=done?'ok':o.st;const lab=done?'Resuelto':o.st==='ok'?'Contestado':o.st==='ap'?'Apartado':'Te espera';
+    return `<div class="it${i>=rendered?' nw':''}"><div class="ia" style="background:${o.c}">${o.n.split(' ').map(x=>x[0]).join('').replace('.','')}</div><div class="ib"><b>${esc(o.n)} <small>${hm(o.min)} a.m.</small></b><p>«${esc(o.q)}» → ${esc(done?'Lía dijo que sí; ya le avisé':o.r)}</p></div><span class="st ${st}">${lab}</span></div>`;}).join('');
+  rendered=n;return h;
+}
+function totals(){
+  const ap=[...S.apartados.map(a=>PROD[a.k].p),...OTHERS.slice(0,shown).filter(o=>o.ap).map(o=>PROD[o.ap.k].p)];
+  const waits=OTHERS.slice(0,shown).filter(o=>o.st==='wt').length+(S.pending?1:0);
+  const people=shown+(S.said?1:0);
+  return {people,apN:ap.length,apSum:ap.reduce((a,b)=>a+b,0),waits,answered:people};
+}
+function renderPanel(bump){
+  if(S.mode==='n'){
+    const T=totals();
+    $('#pbt').textContent='Boutique Lía · lo que anota el asistente';
+    $('#pin').innerHTML=`
+      <div class="ptop"><div><h3>Anoche en tu WhatsApp</h3><p>Tú duermes. El asistente contesta y anota todo para mañana.</p></div><div class="clk"><b id="pclk">${hm(S.min)}</b><small>${ampm(S.min)}</small></div></div>
+      <div class="kpis"><div class="kpi" id="k1"><span>Te escribieron</span><b>${T.people}</b><small>clientas</small></div><div class="kpi"><span>Contestadas</span><b>${T.answered}</b><small>al momento</small></div><div class="kpi" id="k3"><span>Apartados</span><b>${T.apN}</b><small>${money(T.apSum)}</small></div><div class="kpi warn"><span>Te esperan</span><b>${T.waits}</b><small>para mañana</small></div></div>
+      <div class="list"><h4><span>Conversaciones</span><span>${T.people||''}</span></h4>${liveRow()}${othersRows(shown)}${!S.said&&!shown?'<div class="empty">Todavía nadie escribe. Mándale un mensaje a Boutique Lía desde el celular 👈</div>':''}</div>
+      ${S.trans?'':'<button class="gomorning" id="gom" type="button">☀️ Pasar a las 7:30 a.m. y ver el resumen</button>'}
+      <p class="pnote">Las demás conversaciones de la noche son de ejemplo; la tuya aparece aquí en vivo.</p>`;
+    $('#gom')&&($('#gom').onclick=()=>{if(!S.auto)goMorning();});
+    if(bump){const k=$('#k3');k&&k.classList.add('bump');}
+  }else{
+    const T=totals();
+    $('#pbt').textContent='Boutique Lía · resumen de la mañana';
+    const apL=[...S.apartados.map(a=>({n:'Ana R.',t:hm(a.min),txt:PROD[a.k].n+' '+a.s,p:PROD[a.k].p})),...OTHERS.filter(o=>o.ap).map(o=>({n:o.n,t:hm(o.min),txt:PROD[o.ap.k].n+' '+o.ap.s,p:PROD[o.ap.k].p}))];
+    $('#pin').innerHTML=`
+      <div class="ptop"><div><h3>Buenos días, Lía ☀️</h3><p>Esto pasó entre las 12:00 y las 7:30 a.m. mientras dormías.</p></div><div class="clk"><b>7:30</b><small>a.m.</small></div></div>
+      <div class="kpis"><div class="kpi"><span>Te escribieron</span><b>${T.people}</b><small>clientas</small></div><div class="kpi"><span>Contestadas</span><b>${T.answered}</b><small>sin que despertaras</small></div><div class="kpi"><span>Apartados</span><b>${T.apN}</b><small>${money(T.apSum)}</small></div><div class="kpi warn"><span>Te esperan</span><b id="kw">${S.ownerDone?Math.max(0,T.waits-1):T.waits}</b><small>para hoy</small></div></div>
+      <div class="list"><h4><span>Toda la noche</span><span>${T.people}</span></h4>${liveRow()}${othersRows(OTHERS.length)}</div>
+      <div class="todo"><h4>Tu lista de hoy</h4>${apL.map(a=>`<label><input type="checkbox"><span>Empacar ${esc(a.txt)} de ${esc(a.n)} · ${money(a.p)}</span></label>`).join('')}<label><input type="checkbox" id="tdM" ${S.ownerDone?'checked':''}><span>${S.ownerDone?'Mariana viene hoy a cambiar su vestido Noa por talla L (ya apartada)':'Contestar a Mariana: cambio de M a L (queda '+PROD.noa.st.L+' en L)'}</span></label>${S.pending?`<label><input type="checkbox"><span>Contestar a Ana R.: ${esc(S.pending.toLowerCase())}</span></label>`:''}</div>
+      <button class="again" id="again2" type="button">↺ Volver a la noche y probar otra cosa</button>`;
+    $('#again2').onclick=()=>resetAll(true);
+  }
+}
+
+/* ---------- sugerencias ---------- */
+function renderSugs(){
+  const box=$('#sugs');
+  if(S.mode==='n'){
+    let l;
+    if(!S.said)l=['¿Tienen el vestido negro en talla M?','¿Qué tienen de nuevo?','¿Hacen envíos a Monterrey?'];
+    else if(!S.apartados.length)l=['Sí, apártalo porfa 🙌','¿Cómo puedo pagar?','Me quedó chica una talla, ¿la cambio?'];
+    else l=['¿A qué hora abren?','Quiero hablar con Lía','Gracias!'];
+    box.innerHTML='<small>Toca una pregunta o escribe la tuya en el celular</small><div class="sl"></div>';
+    l.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{if(!S.auto)sendN(x);};box.querySelector('.sl').appendChild(b);});
+    if(S.said){const g=document.createElement('button');g.type='button';g.className='gomorning mgo';g.textContent='☀️ Pasar a las 7:30 a.m.';g.onclick=()=>{if(!S.auto)goMorning();};box.appendChild(g);}
+  }else if(S.mode==='d'&&$('#vD').classList.contains('off')){
+    box.innerHTML='<small>Toca la notificación del celular para abrir el resumen</small>';
+  }else{
+    box.innerHTML='<small>Ahora eres Lía, la dueña. Contesta al asistente</small><div class="sl"></div>';
+    ['Dile a Mariana que sí, que pase hoy','¿Cuánto vendimos en total?'].forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{if(!S.auto)sendD(x);};box.querySelector('.sl').appendChild(b);});
+  }
+}
+
+/* ---------- vistas ---------- */
+function show(id){['#vN','#vS','#vL','#vD'].forEach(v=>$(v).classList.toggle('off',v!==id));const dk=id==='#vD';$('#sb').classList.toggle('dk',dk);$('#hb').classList.toggle('dk',dk);}
+
+const WAIC='<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm5.6 13.7c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.7-.6 13 13 0 0 1-5-4.4c-.4-.5-1-1.5-1-2.8 0-1.3.7-2 1-2.3.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2l2.1 1c.3.1.5.2.6.3 0 .2 0 .9-.3 1.6z"/></svg>';
+const COL={'Ana R.':'#B5573A','Sofía M.':'#6d7fd1','Daniela P.':'#c0763f','Mariana G.':'#a35d9b','Karla V.':'#3f8c7a','Paola R.':'#8a7a5c'};
+function nnote(o){const d=document.createElement('div');d.className='nn';const ini=o.n.split(' ').map(x=>x[0]).join('').replace('.','');d.innerHTML=`<span class="ic" style="background:${COL[o.n]||'#777'}">${ini}<i>${WAIC}</i></span><span class="tx"><span class="hd"><b></b><small></small></span><p></p><span class="ok">✓ ${o.st==='wt'?'Te lo pasó a ti':o.st==='ap'?'Tu asistente lo apartó':'Contestó tu asistente'}</span></span>`;d.querySelector('b').textContent=o.n;d.querySelector('small').textContent=hm(o.min);d.querySelector('p').textContent=o.q;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));return d;}
+/* ---------- pasar a la mañana ---------- */
+async function goMorning(){
+  if(S.mode!=='n'||S.busy)return;S.busy=true;S.trans=true;const run=S.run;
+  renderPanel();$('#sugs').innerHTML='<small>La noche pasa… el asistente sigue contestando</small>';
+  $$('#tsw button').forEach(b=>b.classList.toggle('on',b.dataset.t==='d'));
+  // el celular se bloquea y se queda en el buró
+  show('#vS');if(innerWidth<=1020)$('#iph').scrollIntoView({behavior:'smooth',block:'center'});const zz=$('#zz');zz.innerHTML='';
+  $('#sh2').innerHTML='La noche pasa… <em>tú duermes.</em>';
+  let m=Math.max(S.min+1,10);const end=450;
+  const steps=70;
+  for(let i=0;i<=steps;i++){
+    if(run!==S.run)return;
+    const cur=Math.round(m+(end-m)*(1-Math.pow(1-i/steps,2.2)));
+    $('#slt').textContent=hm(cur);setClock(cur);const pc=$('#pclk');if(pc)pc.textContent=hm(cur);
+    while(shown<OTHERS.length&&OTHERS[shown].min<=cur){
+      const o=OTHERS[shown];shown++;
+      if(o.ap){const p=PROD[o.ap.k];if(p.st[o.ap.s])p.st[o.ap.s]--;}
+      renderPanel();$('#pclk')&&($('#pclk').textContent=hm(cur));
+      zz.appendChild(nnote(o));const nw=$('#nwall');nw.classList.add('lit');setTimeout(()=>nw.classList.remove('lit'),700);
+      const live=[...zz.children].filter(x=>!x.classList.contains('out'));if(live.length>3){live[0].classList.add('out');setTimeout(()=>live[0].remove(),600);}
+      beep('tick');
+    }
+    await sleep(70);
+  }
+  if(run!==S.run)return;
+  await sleep(400);
+  // amanece
+  S.mode='d';S.trans=false;$('#prueba').classList.add('day');$('#sh2').innerHTML='7:30 a.m. <em>Buenos días, Lía.</em>';
+  $('#sp').textContent='Ahora eres la dueña. En tu celular llegó el resumen de la noche: quién escribió, qué pidió y qué te toca a ti. Ábrelo.';
+  setClock(450);renderPanel();
+  await sleep(900);if(run!==S.run)return;
+  show('#vL');
+  const T=totals();
+  const nots=$('#nots');nots.innerHTML='';
+  const n1=document.createElement('button');n1.type='button';n1.className='lnot';
+  n1.innerHTML=`<span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm5.6 13.7c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.7-.6 13 13 0 0 1-5-4.4c-.4-.5-1-1.5-1-2.8 0-1.3.7-2 1-2.3.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2l2.1 1c.3.1.5.2.6.3 0 .2 0 .9-.3 1.6z"/></svg></span><span class="tx"><span class="hd"><b>Asistente Lía</b><small>ahora</small></span><p>☀️ Buenos días, Lía. Anoche te escribieron ${T.people} clientas y a todas les contesté. ${T.apN} apartad${T.apN===1?'o':'os'} por ${money(T.apSum)} y ${T.waits} te ${T.waits===1?'espera':'esperan'}.</p></span>`;
+  const n2=document.createElement('div');n2.className='lnot sm';n2.innerHTML=`<span class="tx"><span class="hd"><b>WhatsApp</b><small>7:29</small></span><p>${T.people} chats nuevos</p></span>`;
+  nots.appendChild(n2);nots.appendChild(n1);
+  await sleep(500);beep('note');n1.classList.add('on');await sleep(180);n2.classList.add('on');
+  await sleep(700);$('#lhint').classList.add('on');
+  n1.onclick=()=>openSummary();
+  S.busy=false;renderSugs();
+  if(S.auto){await sleep(1600);if(run!==S.run)return;await tapEl(n1);openSummary();}
+}
+let opened=false;
+async function openSummary(){
+  if(opened||S.mode!=='d')return;opened=true;const run=S.run;
+  show('#vD');renderSugs();
+  const m=$('#mD');m.innerHTML='';
+  const c=document.createElement('div');c.className='chip';c.textContent='HOY';m.appendChild(c);
+  const T=totals();
+  await sleep(500);if(run!==S.run)return;
+  const ana=S.said?(S.apartados.length?null:(S.pending?null:`<li>Ana R. · ${esc(S.log.length?S.log.slice(-2).join(', '):'te saludó')}</li>`)):'';
+  let b=addRow('d','bot',`<div class="sum"><b>☀️ Buenos días, Lía.</b> Esto pasó anoche mientras dormías:<div class="ln2"><i>💬</i><span><b>${T.people} clientas</b> te escribieron y a todas les contesté.</span></div><div class="ln2"><i>🛍️</i><span><b>${T.apN} apartad${T.apN===1?'o':'os'}</b> · ${money(T.apSum)}</span></div><div class="ln2"><i>⏳</i><span><b>${T.waits} te ${T.waits===1?'espera':'esperan'}:</b> ${S.pending?'Mariana y Ana R.':'Mariana quiere cambiar una talla.'}</span></div></div>`,'',true);stamp(b,false);beep('in');
+  await sleep(1100);if(run!==S.run)return;
+  const apL=[...S.apartados.map(a=>`<li>Ana R. · ${esc(PROD[a.k].n)} ${a.s} · ${money(PROD[a.k].p)}</li>`),...OTHERS.filter(o=>o.ap).map(o=>`<li>${esc(o.n)} · ${esc(PROD[o.ap.k].n)} ${o.ap.s} · ${money(PROD[o.ap.k].p)}</li>`)].join('');
+  b=addRow('d','bot',`<div class="sum"><h5>Apartados</h5><ol>${apL}</ol><h5>Ya contestadas</h5><ul>${ana||''}<li>Sofía M. · envío a Guadalajara</li><li>Karla V. · horario del sábado</li><li>Paola R. · suéter beige (le mandé catálogo)</li></ul><h5>Te toca a ti</h5><ul><li>Mariana G.: le quedó chica la M del vestido Noa y quiere L. Queda ${PROD.noa.st.L} en L.</li>${S.pending?`<li>Ana R.: ${esc(S.pending.toLowerCase())}.</li>`:''}</ul></div>`,'',true);stamp(b,false);beep('in');
+  await sleep(600);if(run!==S.run)return;
+  const g=addBtns('d',['Contestar a Mariana','Ver todos los pedidos'],l=>{if(l==='Contestar a Mariana')sendD('Dile a Mariana que sí, que pase hoy');else sendD('¿Cuánto vendimos en total?');});
+  if(S.auto){await sleep(2200);if(run!==S.run)return;const bt=g.querySelector('button');bt.dataset.auto=1;await tapEl(bt);g.classList.add('used');await sendD('Dile a Mariana que sí, que pase hoy',true);S.auto=false;setPlay(false);}
+}
+async function sendD(text,fromAuto){
+  if(S.busy||(S.auto&&!fromAuto))return;S.busy=true;
+  userSay('d',text);await sleep(400);const t=norm(text);
+  try{
+    if(/mariana|cambio|que pase|si,/.test(t)&&!S.ownerDone){
+      S.ownerDone=true;
+      if(PROD.noa.st.L>0)PROD.noa.st.L--;
+      await botSay('d','Listo ✅ Ya le escribí a Mariana: puede pasar hoy de 11 a 8 a cambiar su vestido Noa por talla L. Se la dejé apartada.',{t:1100});
+      renderPanel();
+    }else if(/total|vendi|cuanto|pedidos/.test(t)){
+      const T=totals();
+      await botSay('d',`Anoche quedaron <b>${T.apN} apartados por ${money(T.apSum)}</b>. Si se confirman todos, hoy empacas ${T.apN} ${T.apN===1?'paquete':'paquetes'} 📦`,{t:900});
+    }else if(/gracias|ok|perfecto|genial/.test(t)){
+      await botSay('d','¡Con gusto! Que tengas buen día, Lía ☀️',{t:700});
+    }else{
+      await botSay('d','Anotado 👍 Lo que necesites de las clientas de anoche, aquí lo tengo.',{t:800});
+    }
+  }finally{S.busy=false;}
+}
+$('#compD').onsubmit=e=>{e.preventDefault();const v=$('#txtD').value.trim();if(!v||S.auto)return;$('#txtD').value='';sendD(v.slice(0,220));};
+
+/* ---------- dedo de la demo automática ---------- */
+async function tapEl(el){
+  const f=$('#finger'),sc=$('#scr').getBoundingClientRect(),r=el.getBoundingClientRect();
+  f.style.left=(r.left-sc.left+r.width/2)+'px';f.style.top=(r.top-sc.top+r.height/2)+'px';f.classList.add('on');
+  await sleep(750);f.classList.add('tap');beep('tick');await sleep(170);f.classList.remove('tap');await sleep(250);f.classList.remove('on');
+}
+async function typeInto(input,text,run){
+  input.value='';for(const ch of text){if(run!==S.run)return false;input.value+=ch;if(Math.random()<.5)beep('tick');await sleep(45+Math.random()*45);}return true;
+}
+async function autoDemo(){
+  resetAll(false);S.auto=true;setPlay(true);const run=S.run;
+  document.getElementById('prueba').scrollIntoView({behavior:'smooth',block:'start'});
+  await sleep(1200);if(run!==S.run)return;
+  const inp=$('#txtN');
+  await tapEl(inp);if(run!==S.run)return;
+  if(!await typeInto(inp,'Hola! ¿Tienen el vestido negro en talla M? 😍',run))return;
+  await tapEl($('#compN .send'));inp.value='';
+  S.auto=false;await sendN('Hola! ¿Tienen el vestido negro en talla M? 😍');S.auto=true;if(run!==S.run)return;
+  await sleep(1500);if(run!==S.run)return;
+  const btn=[...$('#mN').querySelectorAll('.btns button')].find(b=>/apartalo/i.test(norm(b.textContent)));
+  if(btn){btn.dataset.auto=1;await tapEl(btn);btn.parentElement.classList.add('used');S.auto=false;await sendN('Sí, apártalo porfa 🙌');S.auto=true;}
+  if(run!==S.run)return;
+  await sleep(2400);if(run!==S.run)return;
+  S.auto=false;const p=goMorning();S.auto=true;await p;
+}
+function setPlay(on){$('#play').innerHTML=on?'<b><svg viewBox="0 0 12 14"><path d="M2 1h3v12H2zM7 1h3v12H7z" fill="#fff"/></svg></b>Detener demo':'<b><svg viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="#fff"/></svg></b>Ver demo automática';}
+$('#play').onclick=()=>{if(S.auto){S.auto=false;S.run++;S.busy=false;setPlay(false);renderSugs();}else autoDemo();};
+$('#heroplay').onclick=e=>{e.preventDefault();autoDemo();};
+$('#writeme').onclick=e=>{e.preventDefault();$('#prueba').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#txtN').focus({preventScroll:true}),900);};
+
+/* ---------- reinicio ---------- */
+const STOCK0=JSON.stringify(Object.fromEntries(Object.entries(PROD).map(([k,v])=>[k,v.st])));
+function resetAll(scroll){
+  const run=S.run+1;S=fresh();S.run=run;shown=0;opened=false;rendered=0;liveSeen=false;
+  const st0=JSON.parse(STOCK0);Object.keys(PROD).forEach(k=>PROD[k].st={...st0[k]});
+  $('#prueba').classList.remove('day');
+  $$('#tsw button').forEach(b=>b.classList.toggle('on',b.dataset.t==='n'));
+  $('#sh2').innerHTML='Son las 12:09 a.m. <em>Escríbele.</em>';
+  $('#sp').innerHTML='En el celular está el WhatsApp de una clienta. Pregunta por tallas, precios o envíos, o aparta una prenda. <span class="dk">A la derecha</span><span class="mb">Abajo</span> ves lo que el asistente va anotando para la dueña.';
+  const m=$('#mN');m.innerHTML='<div class="chip">HOY</div><div class="note">🔒 Esta empresa responde con un asistente automático. Puedes pedir hablar con una persona en cualquier momento.</div>';
+  $('#mD').innerHTML='';$('#nots').innerHTML='';$('#lhint').classList.remove('on');
+  setClock(9);show('#vN');setPlay(false);renderPanel();renderSugs();
+  const d0=new Date();$('#ndt').textContent=d0.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});const d=new Date();d.setDate(d.getDate()+1);
+  $('#ldt').textContent=d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+  if(scroll)$('#prueba').scrollIntoView({behavior:'smooth'});
+}
+$('#reset').onclick=()=>resetAll(false);
+$('#again').onclick=e=>{e.preventDefault();resetAll(true);};
+$$('#tsw button').forEach(b=>b.onclick=()=>{if(S.auto)return;if(b.dataset.t==='d'&&S.mode==='n')goMorning();else if(b.dataset.t==='n'&&S.mode==='d')resetAll(false);});
+
+/* ---------- héroe: celular con notificaciones ---------- */
+(async()=>{
+  const items=[{min:9,n:'Ana R.',q:'¡Hola! ¿Tienen el vestido negro en talla M? 😍',st:'ap'},{min:31,n:'Sofía M.',q:'¿Hacen envíos a Guadalajara?',st:'ok'},{min:58,n:'Daniela P.',q:'¿El vestido terracota en L?',st:'ap'},{min:82,n:'Mariana G.',q:'Me quedó chica la M, ¿la cambio por L?',st:'wt'}];
+  const box=$('#hmini'),w=$('#hwall');await sleep(1700);
+  for(let k=0;k<99;k++){
+    for(const it of items){
+      $('#hclock').textContent=hm(it.min);box.appendChild(nnote(it));w.classList.add('lit');setTimeout(()=>w.classList.remove('lit'),700);
+      const live=[...box.children].filter(x=>!x.classList.contains('out'));if(live.length>3){live[0].classList.add('out');setTimeout(()=>live[0].remove(),600);}
+      await sleep(2300);
+    }
+  }
+})();
+
+/* ---------- frases de la noche ---------- */
+const dq=$$('#dq span');
+const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){dq.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),i*900));io2.disconnect();}})},{threshold:.5});
+io2.observe($('#dq'));
+
+/* ---------- nav y revelado ---------- */
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+$$('[data-rv]').forEach(el=>io.observe(el));
+
+resetAll(false);
+})();
+</script>
+</body>
+</html>
