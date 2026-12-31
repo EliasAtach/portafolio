@@ -357,6 +357,69 @@ a{color:inherit;text-decoration:none}
 footer{border-top:1px solid var(--line);padding:26px 0;font-size:12.5px;color:var(--mut);background:var(--cream)}
 footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-rv]{opacity:1;transform:none}.hero h1 .ln span{transform:none}.hero .sub,.hero .ctas{opacity:1}}
+
+/* ---- resumen de la mañana ---- */
+.mor{border-color:rgba(242,185,150,.55)}
+.stage .dawn{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 2.4s var(--ease);background:radial-gradient(900px 520px at 50% 115%,rgba(255,196,130,.75),transparent 70%),linear-gradient(180deg,#5a3a46 0%,#a2604f 55%,#d9925f 100%)}
+.stage .dusk{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s var(--ease);background:linear-gradient(180deg,#0b0e18,#141a2b)}
+.stage.mnight .dusk{opacity:1}.stage.mday .dawn{opacity:1}
+@media(max-width:640px){.stage.mnight .phone,.stage.mday .phone{padding:7px;background:#111;border-radius:44px;box-shadow:0 0 0 2px #3a3a3c,0 40px 80px -30px rgba(0,0,0,.7);width:calc(100% - 20px);margin:0 auto}.stage.mnight .scr,.stage.mday .scr{border-radius:37px}.stage.mnight .isl,.stage.mday .isl{display:block;top:17px;width:96px;height:28px}.stage.mnight .msbw,.stage.mday .msbw,.stage.mday .msb{padding:6px 22px 0 28px;font-size:14px}.stage.mnight .msbw svg,.stage.mday .msbw svg,.stage.mday .msb svg{transform:scale(.88);transform-origin:right center}}
+.stage>.w{position:relative;z-index:1}
+.mo{position:absolute;inset:0;z-index:8;pointer-events:none;font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
+.mo.on{pointer-events:auto}
+.mv{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.mv.on{opacity:1;pointer-events:auto}
+.mwall{position:absolute;inset:0}
+.mwall.n{background:url(bot-citas-whatsapp/img/salon-2.jpg) center/cover;filter:brightness(.4) saturate(.5)}
+.mwall.n:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,70,.6),rgba(8,12,30,.78)),radial-gradient(ellipse at 50% 35%,transparent 35%,rgba(0,0,10,.6))}
+.mwall.n.lit{filter:brightness(.7) saturate(.6)}
+.mwall.d{background:url(bot-citas-whatsapp/img/hero.jpg) center/cover;filter:brightness(.95) saturate(1.05)}
+.mwall.d:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,35,20,.4),rgba(255,190,130,.12) 40%,rgba(30,15,10,.5))}
+.mlk{position:relative;z-index:2;text-align:center;color:#fff;padding-top:58px}
+.mlock{width:13px;height:17px;display:block;margin:0 auto 6px}
+.msbw{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:8px 32px 0;font-size:15px;font-weight:600;color:#fff;z-index:3}
+.msbw .ics,.msb .ics{display:flex;gap:6px;align-items:center}
+.mbot{position:absolute;bottom:26px;left:34px;right:34px;display:flex;justify-content:space-between;z-index:3}
+.mbot i{width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.3);backdrop-filter:blur(10px);display:grid;place-items:center}
+.mbot svg{width:20px;height:20px}
+.mhb{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:36%;height:5px;border-radius:3px;background:#fff;opacity:.85;z-index:3}
+.mdt{font-size:16px;font-weight:600;opacity:.92}
+.mbig{font-size:84px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;font-family:-apple-system,"SF Pro Rounded","SF Pro Display",Inter,system-ui}
+.mn .mlk{opacity:.78}
+.mnots{position:absolute;left:12px;right:12px;bottom:116px;z-index:3;display:flex;flex-direction:column;gap:7px}
+.mcap{position:absolute;left:0;right:0;bottom:88px;text-align:center;color:#fff;font-size:12px;opacity:.65;z-index:3}
+.mnn{display:flex;gap:10px;padding:10px 12px 11px;border-radius:18px;color:#fff;background:rgba(40,40,44,.62);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);transform:translateY(30px) scale(.96);opacity:0;transition:transform .6s var(--ease),opacity .45s,max-height .5s,padding .5s,margin .5s;max-height:120px;overflow:hidden;text-align:left;width:100%}
+.mnn.on{transform:none;opacity:1}
+.mnn.out{max-height:0;padding-top:0;padding-bottom:0;opacity:0;margin-top:-7px}
+.mnn.lt{background:rgba(245,240,236,.66);color:#111;cursor:pointer}
+.mnn .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;font:700 12.5px Inter;color:#fff}
+.mnn .ic i{position:absolute;right:-6px;bottom:-5px;width:15px;height:15px;border-radius:4px;background:linear-gradient(180deg,#5ef08a,#1fbf55);display:grid;place-items:center;border:1.5px solid rgba(40,40,44,.9)}
+.mnn .ic i svg{width:10px;height:10px}
+.mnn .ic.ap{border-radius:9px;background:linear-gradient(180deg,#5ef08a,#1fbf55)}.mnn .ic.ap svg{width:23px;height:23px}
+.mnn .tx{flex:1;min-width:0;font-size:13.6px;line-height:1.28}
+.mnn .hd{display:flex;justify-content:space-between;gap:8px}.mnn .hd b{font-weight:600}.mnn .hd small{font-size:12px;opacity:.55;flex:none}
+.mnn p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
+.mnn.lt p{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.mnn .ok{display:flex;align-items:center;gap:5px;font-size:12px;color:#6ee7a0;margin-top:3px}
+.md{background:#efeae2;color:#111b21}
+.msb{height:50px;display:flex;justify-content:space-between;align-items:center;padding:8px 32px 0;font-size:15px;font-weight:600;background:#fff;flex:none}
+.mwah{display:flex;align-items:center;gap:10px;padding:6px 12px 10px 4px;background:#fff;border-bottom:1px solid #e9edef;flex:none}
+.mbk{color:#007aff;display:grid;place-items:center;width:32px;height:32px}.mbk svg{width:24px;height:24px}
+.mav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-style:italic;font-size:20px;background:conic-gradient(from 200deg,#C9744F,#F2B996,#C9744F);flex:none}
+.mwah b{font-size:16px;font-weight:600;display:block}.mwah small{font-size:12.5px;color:#667781}
+.mmsgs{flex:1;overflow-y:auto;padding:12px 12px 26px;scrollbar-width:none}
+.mmsgs::-webkit-scrollbar{display:none}
+.mmsgs .mchip{display:table;margin:2px auto 10px;font-size:12px;font-weight:500;padding:5px 12px;border-radius:8px;background:#fff;color:#54656f;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.mb{margin-bottom:9px!important;max-width:88%;background:#fff;border-radius:9px;border-top-left-radius:0;padding:7px 9px 8px;font-size:14.4px;line-height:1.36;box-shadow:0 1px .5px rgba(11,20,26,.13);margin-bottom:6px;position:relative;animation:pop .35s var(--ease)}
+.mb b{font-weight:700}
+.mb .tm{float:right;margin:8px 0 -5px 10px;font-size:11px;color:#667781}
+.mb .l2{display:flex;gap:8px;margin-top:5px}.mb .l2 i{font-style:normal;width:20px;text-align:center;flex:none}
+.mb h5{font-size:14px;font-weight:700;margin:9px 0 3px}.mb h5:first-child{margin-top:0}
+.mb ul{margin:0 0 0 18px}.mb li{margin:2px 0}
+.mqr{display:grid;margin:8px -9px -8px}
+.mqr button{height:42px;border-top:1px solid #e9edef;color:#027eb5;font-size:15px;font-weight:500}
+.mqr button:hover{background:#f5f6f6}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -384,7 +447,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <div class="strip" aria-hidden="true"><div class="tr" id="strip"></div></div>
 
-<section class="stage" id="prueba">
+<section class="stage" id="prueba"><div class="dusk"></div><div class="dawn"></div>
   <div class="w">
     <div class="shead">
       <div>
@@ -393,7 +456,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div>
         <p><span class="dk">A la izquierda, el WhatsApp de tu clienta. A la derecha, tu panel:</span><span class="mb">Aquí abajo cambias entre el chat de tu clienta y tu panel:</span> cada cita que agenda el asistente aparece ahí en tiempo real.</p>
-        <div class="ctrl"><button class="play" id="play" type="button"><b><svg viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="#fff"/></svg></b>Ver demo automática</button><button class="snd" id="snd" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Sonido</span></button></div><div class="tries" id="tries"></div>
+        <div class="ctrl"><button class="play" id="play" type="button"><b><svg viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="#fff"/></svg></b>Ver demo automática</button><button class="snd" id="snd" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Sonido</span></button><button class="snd mor" id="morning" type="button">☀️ Resumen de la mañana</button></div><div class="tries" id="tries"></div>
       </div>
     </div>
     <div class="seg" id="seg"><button class="on" data-v="chat">Chat de la clienta</button><button data-v="panel">Panel del negocio<span class="dot" id="segdot"></span></button></div>
@@ -416,6 +479,11 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
               <label class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg><input id="txt" placeholder="Mensaje" aria-label="Escribe un mensaje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5 12.6 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg></label>
               <button class="send" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button>
             </form>
+            <div class="mo" id="mo" aria-live="polite">
+              <div class="mv mn" id="moN"><div class="mwall n"></div><div class="msbw"><span id="mnsb">11:40</span><span class="ics"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 10.6 8.6a3.7 3.7 0 0 0-5.2 0zM3.9 7.1a5.8 5.8 0 0 1 8.2 0l1.5-1.6a8 8 0 0 0-11.2 0zM.8 4a10.2 10.2 0 0 1 14.4 0L16 3.1A11.5 11.5 0 0 0 0 3.1z" fill="#fff"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.6" fill="#fff"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".4"/></svg></span></div><div class="mlk"><svg class="mlock" viewBox="0 0 14 18"><rect x="1" y="7.5" width="12" height="10" rx="2.2" fill="#fff"/><path d="M3.8 7.5V5.2a3.2 3.2 0 0 1 6.4 0v2.3" fill="none" stroke="#fff" stroke-width="1.8"/></svg><div class="mdt" id="mndt"></div><div class="mbig" id="mnt">11:40</div></div><div class="mnots" id="mnots"></div><div class="mcap">La estética está cerrada · tu asistente contesta</div><div class="mbot"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h8l-1.5 6v12a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 9.5 20.5v-12z"/><path d="M12 12v3"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="14" rx="3"/><circle cx="12" cy="13.5" r="3.8"/><path d="M8.5 6.5l1.5-2.5h4l1.5 2.5"/></svg></i></div><div class="mhb"></div></div>
+              <div class="mv ml" id="moL"><div class="mwall d"></div><div class="msbw"><span>7:30</span><span class="ics"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 10.6 8.6a3.7 3.7 0 0 0-5.2 0zM3.9 7.1a5.8 5.8 0 0 1 8.2 0l1.5-1.6a8 8 0 0 0-11.2 0zM.8 4a10.2 10.2 0 0 1 14.4 0L16 3.1A11.5 11.5 0 0 0 0 3.1z" fill="#fff"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.6" fill="#fff"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".4"/></svg></span></div><div class="mlk"><svg class="mlock" viewBox="0 0 14 18"><rect x="1" y="7.5" width="12" height="10" rx="2.2" fill="#fff"/><path d="M3.8 7.5V5.2a3.2 3.2 0 0 1 6.4 0v2.3" fill="none" stroke="#fff" stroke-width="1.8"/></svg><div class="mdt" id="mldt"></div><div class="mbig">7:30</div></div><div class="mnots" id="mlnots"></div><div class="mcap" id="mlh">Toca la notificación para abrirla</div><div class="mbot"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h8l-1.5 6v12a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 9.5 20.5v-12z"/><path d="M12 12v3"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="14" rx="3"/><circle cx="12" cy="13.5" r="3.8"/><path d="M8.5 6.5l1.5-2.5h4l1.5 2.5"/></svg></i></div><div class="mhb"></div></div>
+              <div class="mv md" id="moD"><div class="msb"><span>7:30</span><span class="ics"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#111"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 10.6 8.6a3.7 3.7 0 0 0-5.2 0zM3.9 7.1a5.8 5.8 0 0 1 8.2 0l1.5-1.6a8 8 0 0 0-11.2 0zM.8 4a10.2 10.2 0 0 1 14.4 0L16 3.1A11.5 11.5 0 0 0 0 3.1z" fill="#111"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.6" fill="#111"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" fill="#111" opacity=".4"/></svg></span></div><div class="mwah"><button type="button" class="mbk" id="mbk" aria-label="Volver al chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="mav">Á</div><div><b>Asistente Ámbar</b><small>tu resumen de la mañana</small></div></div><div class="mmsgs" id="mmsgs"></div></div>
+            </div>
             <div class="finger" id="finger"></div><div class="autobar" id="autobar"><i></i>Demo automática<button type="button" id="stopauto">Tomar el control</button></div>
             <div class="shade" id="shade"></div>
             <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="hd"><button id="shx" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span id="sht"></span></div><div class="bd" id="shb"></div></div>
@@ -473,7 +541,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><h4>Recordatorio un día antes</h4><p>Con botones para confirmar, cambiar o cancelar. Menos faltas y huecos vacíos en la agenda.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><h4>Reagenda y cancela solo</h4><p>Si la clienta no puede, le ofrece otro horario y libera el anterior para alguien más.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14a6.5 6.5 0 0 1 3 6"/></svg><h4>Pasa a una persona</h4><p>Si la pregunta es especial, avisa a recepción y deja la conversación marcada en el panel.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg><h4>Panel en tiempo real</h4><p>Citas por día y estilista, ingresos agendados, recordatorios y todo lo que hizo el asistente.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg><h4>Resumen de la mañana</h4><p>Lo que pasó de noche te llega por WhatsApp a primera hora: citas nuevas, cambios y quién te espera. Y todo en tu panel en tiempo real.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><h4>Con tu propio número</h4><p>Funciona con el WhatsApp del negocio. Precios, servicios y horarios se cambian desde el panel.</p></div>
     </div>
   </div>
@@ -537,7 +605,9 @@ function buildDays(){
   const today=new Date(d);
   // hoy solo si queda tiempo y no es domingo
   if(d.getDay()!==0 && nowM()<CIERRA-120) DAYS.push(new Date(d));
-  while(DAYS.length<10){d.setDate(d.getDate()+1);if(d.getDay()!==0)DAYS.push(new Date(d))}
+  const fer=x=>(x.getMonth()===0&&x.getDate()===1)||(x.getMonth()===11&&x.getDate()===25);
+  if(DAYS.length&&fer(DAYS[0]))DAYS.pop();
+  while(DAYS.length<10){d.setDate(d.getDate()+1);if(d.getDay()!==0&&!fer(d))DAYS.push(new Date(d))}
   DAYS=DAYS.map(x=>({d:x,k:key(x),hoy:key(x)===key(today)}));
 }
 const NAMES=['Sofía H.','Laura M.','Regina T.','María L.','Daniela R.','Carmen V.','Valeria G.','Patricia R.','Ana O.','Fernanda S.','Lucía P.','Mónica R.','Paola G.','Andrea S.','Ximena L.'];
@@ -1306,6 +1376,7 @@ function endChip(){
 
 /* ---------- inicio / reinicio ---------- */
 function restart(){
+  if(typeof closeMorning==='function')closeMorning(true);
   turn++;busy=Promise.resolve();fakeClock=null;SIM=null;S={};newIds=new Set();stats={bot:0,rec:0};
   buildDays();seed();curDay=DAYS[0].k;
   const wa=citas.filter(c=>c.wa).slice(0,2);
@@ -1418,6 +1489,82 @@ $('#strip').innerHTML=[...ST,...ST].map(s=>`<span>${s}</span>`).join('');
 const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>innerHeight*.75),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('[data-rv]').forEach(el=>io.observe(el));
+
+
+/* ---------- RESUMEN DE LA MAÑANA ---------- */
+const MWA='<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm5.6 13.7c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.7-.6 13 13 0 0 1-5-4.4c-.4-.5-1-1.5-1-2.8 0-1.3.7-2 1-2.3.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2l2.1 1c.3.1.5.2.6.3 0 .2 0 .9-.3 1.6z"/></svg>';
+const MCOL={'Renata C.':'#6d7fd1','Mariel A.':'#c0763f','Laura M.':'#3f8c7a','Itzel B.':'#a35d9b','Jimena G.':'#8a7a5c'};
+let MRUN=0,mState=null,MPLAN=null;
+function mNote(o,light){const d=document.createElement(light?'button':'div');if(light)d.type='button';d.className='mnn'+(light?' lt':'');
+  const ini=o.n.split(' ').map(x=>x[0]).join('').replace('.','');
+  d.innerHTML=light?`<span class="ic ap">${MWA}</span><span class="tx"><span class="hd"><b></b><small>ahora</small></span><p></p></span>`:`<span class="ic" style="background:${MCOL[o.n]||'#3f8c7a'}">${ini}<i>${MWA}</i></span><span class="tx"><span class="hd"><b></b><small></small></span><p></p><span class="ok"></span></span>`;
+  d.querySelector('b').textContent=o.n;d.querySelector('p').textContent=o.q;
+  if(!light){d.querySelector('small').textContent=o.t;d.querySelector('.ok').textContent='✓ '+o.r;}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));return d}
+function nearSlot(f,est,serv,target){const l=libres(f,est,sv(serv).min);if(!l.length)return null;return l.sort((a,b)=>Math.abs(a-target)-Math.abs(b-target))[0]}
+function nightPlan(){
+  const D0=DAYS[0],D1=DAYS[1]||DAYS[0],D2=DAYS[2]||D1;const out=[];
+  const t1=nearSlot(D0.k,'fer','corte',660);if(t1!=null)out.push({n:'Renata C.',t:'11:42 p.\u00a0m.',q:'Hola, ¿tienen lugar para corte?',cita:{f:D0.k,ini:t1,est:'fer',serv:'corte'}});
+  const t2=nearSlot(D1.k,'ana','tinte',600);if(t2!=null)out.push({n:'Mariel A.',t:'12:15 a.\u00a0m.',q:'Quiero retoque de raíz, ¿qué días tienen?',cita:{f:D1.k,ini:t2,est:'ana',serv:'tinte'}});
+  const mv=citas.find(c=>c.f===D1.k&&c.st==='ok'&&/^s/.test(c.id)&&c.est==='majo');
+  if(mv){const t3=nearSlot(D2.k,'majo',mv.serv,1020);if(t3!=null)out.push({n:mv.cli,t:'1:03 a.\u00a0m.',q:'No voy a poder llegar a mi cita, ¿la cambio?',move:{c:mv,f:D2.k,ini:t3}})}
+  out.push({n:'Itzel B.',t:'5:52 a.\u00a0m.',q:'¿Cuánto cuesta la keratina?',r:'Contestó tu asistente: $2,800'});
+  out.push({n:'Jimena G.',t:'6:40 a.\u00a0m.',q:'Quiero hablar con alguien sobre mi tinte',r:'Te lo pasó a ti',rec:1});
+  out.forEach(o=>{if(o.cita){const D=DAYS.find(x=>x.k===o.cita.f);o.r=`Agendó ${sv(o.cita.serv).sh.toLowerCase()} · ${D===DAYS[0]?'mañana':DIA[D.d.getDay()]} ${h12(o.cita.ini)}`}
+    if(o.move){const D=DAYS.find(x=>x.k===o.move.f);o.r=`Reagendó al ${DIA[D.d.getDay()]} ${h12(o.move.ini)}`}});
+  return out}
+const dl=D=>D===DAYS[0]?'hoy':DIA[D.d.getDay()];
+function mShow(id){['#moN','#moL','#moD'].forEach(v=>$(v).classList.toggle('on',v===id))}
+async function morning(){
+  if(mState)return;stopAuto();closeSheet&&closeSheet();const run=++MRUN;mState='night';
+  view('chat');toGrid();
+  const st=$('#prueba');st.classList.add('mnight');$('#mo').classList.add('on');
+  const d1=new Date(DAYS[0].d);const d0=new Date(d1);d0.setDate(d0.getDate()-1);$('#mndt').textContent=DIA[d0.getDay()]+', '+d0.getDate()+' de '+MES[d0.getMonth()];
+  $('#mldt').textContent=DIA[d1.getDay()]+', '+d1.getDate()+' de '+MES[d1.getMonth()];
+  $('#mnt').textContent='11:40';$('#mnsb').textContent='11:40';mShow('#moN');const box=$('#mnots');box.innerHTML='';$('#mlnots').innerHTML='';$('#mmsgs').innerHTML='';
+  const fresh=!MPLAN;const plan=MPLAN||(MPLAN=nightPlan());mState={plan};
+  const times=[702,735,783,1072,1120];const wall=$('#moN .mwall');
+  await sleep(900);
+  for(let k=0;k<plan.length;k++){if(run!==MRUN)return;const o=plan[k];
+    $('#mnt').textContent=hh((times[k]||700)%720||12*60).replace(/^0:/,'12:');$('#mnsb').textContent=$('#mnt').textContent;if(times[k]>=720)$('#mndt').textContent=$('#mldt').textContent;
+    box.appendChild(mNote(o));wall.classList.add('lit');setTimeout(()=>wall.classList.remove('lit'),700);SFX.chime&&SFX.chime();
+    const live=[...box.children].filter(x=>!x.classList.contains('out'));if(live.length>3){live[0].classList.add('out');setTimeout(()=>live[0].remove(),600)}
+    if(fresh&&o.cita){const id='n'+k+Date.now();citas.push({id,...o.cita,cli:o.n,st:'ok',wa:true});newIds.add(id);log('✅','g',`<b>Nueva cita por WhatsApp</b> · ${esc(o.n)}, ${esc(sv(o.cita.serv).n)} ${alas(o.cita.ini)}`,'Anoche, '+o.t)}
+    if(fresh&&o.move){const c=o.move.c;c.cli=o.n;c.f=o.move.f;c.ini=o.move.ini;newIds.add(c.id);log('🔁','m',`<b>${esc(o.n)} reagendó</b> su cita ${alas(o.move.ini)}`,'Anoche, '+o.t)}
+    if(fresh&&o.rec){stats.rec=(stats.rec||0);log('☎️','r',`<b>${esc(o.n)}</b> pidió hablar con recepción.`,'Hoy, '+o.t)}
+    if(fresh&&!o.cita&&!o.move&&!o.rec)log('💬','m',`<b>${esc(o.n)}</b> preguntó el precio de la keratina; ya le contesté.`,'Hoy, '+o.t);
+    renderPanel(true);
+    await sleep(1500)}
+  if(run!==MRUN)return;await sleep(700);
+  st.classList.remove('mnight');st.classList.add('mday');mShow('#moL');mState.phase='lock';
+  const nw=plan.filter(o=>o.cita).length,mvN=plan.filter(o=>o.move).length,tot=plan.filter(o=>o.cita).reduce((a,o)=>a+sv(o.cita.serv).p,0);
+  mState.sum={n:plan.length,nw,mvN,tot};
+  await sleep(1100);if(run!==MRUN)return;
+  const pl=(n,a,b)=>n===1?a:b;const mineN=citas.filter(c=>/^w/.test(c.id)&&c.st==='ok').length,cN=plan.length+mineN,nN=nw+mineN;const ln=mNote({n:'Asistente Ámbar',q:`☀️ Buenos días. Desde que cerró la estética te escribieron ${cN} clientas y a todas les contesté: ${nN} ${pl(nN,'cita nueva','citas nuevas')}${mvN?`, ${mvN} ${pl(mvN,'reagendada','reagendadas')}`:''} y 1 te espera.`},true);
+  $('#mlnots').appendChild(ln);SFX.chime&&SFX.chime();ln.onclick=()=>openMorning();
+  if($('#autobar').classList.contains('on')||mAuto){await sleep(1800);if(run===MRUN)openMorning()}
+}
+let mAuto=false;
+async function openMorning(){
+  if(!mState||mState.phase!=='lock')return;mState.phase='chat';const run=MRUN;mShow('#moD');
+  const m=$('#mmsgs');m.innerHTML='<div class="mchip">HOY</div>';const S2=mState.sum,plan=mState.plan;
+  const mine=citas.filter(c=>/^w/.test(c.id)&&c.st==='ok');
+  const add=(h)=>{const d=document.createElement('div');d.className='mb';d.innerHTML=h+'<span class="tm">7:30</span>';m.appendChild(d);m.scrollTop=m.scrollHeight;SFX.chime&&SFX.chime();return d};
+  await sleep(500);if(run!==MRUN)return;
+  add(`<b>☀️ Buenos días.</b> Esto pasó desde que cerró la estética:<div class="l2"><i>💬</i><span><b>${S2.n+mine.length} clientas</b> escribieron y a todas les contesté.</span></div><div class="l2"><i>📅</i><span><b>${S2.nw+mine.length} ${S2.nw+mine.length===1?'cita nueva':'citas nuevas'}</b> · ${money(S2.tot+mine.reduce((a,c)=>a+sv(c.serv).p,0))}</span></div>${S2.mvN?`<div class="l2"><i>🔁</i><span><b>${S2.mvN} ${S2.mvN===1?'reagendada':'reagendadas'}</b>, ${S2.mvN===1?'ya acomodada':'ya acomodadas'} en la agenda.</span></div>`:''}<div class="l2"><i>☎️</i><span><b>1 te espera:</b> Jimena quiere hablar sobre un tinte.</span></div>`);
+  await sleep(1200);if(run!==MRUN)return;
+  const li=plan.filter(o=>o.cita).map(o=>{const D=DAYS.find(x=>x.k===o.cita.f);return `<li>${esc(o.n)} · ${esc(sv(o.cita.serv).n)} · ${dl(D)} ${h12(o.cita.ini)} con ${EST[o.cita.est].c}</li>`});
+  mine.forEach(c=>{const D=DAYS.find(x=>x.k===c.f);if(D)li.push(`<li>${esc(c.cli)} <i style="font-style:normal;color:#667781">(tu prueba)</i> · ${esc(sv(c.serv).n)} · ${dl(D)} ${h12(c.ini)} con ${EST[c.est].c}</li>`)});
+  const mv=plan.find(o=>o.move);const D0=DAYS[0];const day0=citas.filter(c=>c.f===D0.k&&c.st==='ok').sort((a,b)=>a.ini-b.ini);
+  const f=day0[0];
+  const b=add(`<h5>Citas nuevas</h5><ul>${li.join('')}</ul>${mv?`<h5>Reagendada</h5><ul><li>${esc(mv.n)} · pasó al ${esc(mv.r.replace('Reagendó al ',''))}</li></ul>`:''}<h5>Ya contestadas</h5><ul><li>Itzel B. · precio de keratina ($2,800)</li></ul><h5>Te toca a ti</h5><ul><li>Jimena G. quiere hablar sobre un tinte. La marqué para recepción.</li></ul><h5>Tu día de hoy</h5><ul><li>${day0.length} citas en la agenda${f?`; la primera ${alas(f.ini)} con ${esc(f.cli)} (${esc(sv(f.serv).sh.toLowerCase()||'')})`:''}.</li></ul>`);
+  const q=document.createElement('div');q.className='mqr';q.innerHTML='<button type="button" data-a="ag">Ver la agenda</button><button type="button" data-a="ch">Volver al chat de la clienta</button>';b.appendChild(q);m.scrollTop=m.scrollHeight;
+  q.onclick=e=>{const a=e.target.closest('button');if(!a)return;if(a.dataset.a==='ag'){closeMorning();view('panel');setTimeout(toGrid,420)}else closeMorning()};
+  if(mAuto){mAuto=false}
+}
+function closeMorning(hard){if(hard)MPLAN=null;MRUN++;mState=null;$('#mo').classList.remove('on');['#moN','#moL','#moD'].forEach(v=>$(v).classList.remove('on'));const st=$('#prueba');st.classList.remove('mnight','mday')}
+$('#morning').onclick=()=>morning();
+$('#mbk').onclick=()=>closeMorning();
 
 restart();
 let greeted=false;const gio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!greeted&&!msgs.querySelector('.row')){greeted=true;const my=turn;busy=busy.then(async()=>{await sleep(700);if(my!==turn||msgs.querySelector('.row'))return;try{await greet()}catch(e){}})}},{threshold:.4});gio.observe($('#scr'));
