@@ -281,6 +281,28 @@ h1 em,h2 em{font-style:italic;color:var(--sage)}
 .pcard.feat.sel{box-shadow:0 0 0 2px var(--champ),0 30px 60px -30px rgba(15,22,20,.6)}
 .pcard.feat.sel .pick span{background:#fff;color:var(--ink);border-color:#fff}
 .rec{position:absolute;top:-12px;left:24px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--champ);color:#2a2115;border-radius:999px;padding:5px 11px}
+.plabel{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 14px}
+.sgrid + .extra,.pgrid + .plabel{margin-top:34px}
+@media (min-width:920px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:919px){.pcard.feat{order:-1;margin-top:10px}}
+.inst{font-size:13.5px;color:var(--muted);margin-top:2px}
+.inst s{color:var(--faint);margin-right:6px}
+.inst b{color:var(--sage);font-weight:600}
+.pcard.feat .inst{color:#a9b5b0}.pcard.feat .inst s{color:#7f8d88}.pcard.feat .inst b{color:#9fd8c5}
+.sgrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:920px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.scard{display:flex;justify-content:space-between;gap:14px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.scard:hover{border-color:var(--line2);box-shadow:var(--shadow)}
+.scard.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink),var(--shadow)}
+.scard h4{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1}
+.scard p{font-size:13.5px;color:var(--muted);margin-top:4px}
+.scard .sp{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.scard .sp b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.scard .sp span{font-size:12.5px;color:var(--muted)}
+.scard .sp i{margin-top:auto;padding-top:10px;font-style:normal;font-size:13px;font-weight:600;color:var(--ink)}
+.scard .sp i{border:0}
+.scard .sp i{display:inline-block;margin-top:auto;border:1px solid var(--line2);border-radius:999px;padding:5px 12px}
+.scard.sel .sp i{background:var(--ink);border-color:var(--ink);color:#fff}
 .solo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px;font-size:14.5px;color:var(--muted)}
 .solo .sb{display:inline-flex;gap:16px}
 .solo button{font-size:14px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line2);padding:6px 0;min-height:36px}
@@ -452,20 +474,15 @@ footer{padding:40px 0 60px;font-size:13px;color:var(--faint);max-width:760px}
       </div>
       <div class="toggle" id="segPay" role="group" aria-label="Forma de pago"><button type="button" data-v="anual" class="on" aria-pressed="true">Plan anual <small>instalación gratis</small></button><button type="button" data-v="mes" aria-pressed="false">Mes a mes</button></div>
     </div>
+    <p class="plabel">Paquetes</p>
     <div class="pgrid" id="plans">
-      <div class="pcard" data-plan="agenda" role="button" tabindex="0" aria-pressed="false">
-        <h3>Agenda</h3>
-        <p class="pdesc">El orden de su consultorio en un solo lugar.</p>
-        <div class="price"><b data-price="agenda"></b><span>/mes</span></div>
-        <ul><li>Agenda en línea para recepción y doctores</li><li>Desde la computadora o el celular</li><li>Citas de todos los canales juntas</li></ul>
-        <div class="pick"><span>Elegir</span></div>
-      </div>
       <div class="pcard" data-plan="dos" role="button" tabindex="0" aria-pressed="false">
         <h3>Agenda + asistente</h3>
         <p class="pdesc">La agenda, más Sofía por teléfono o por WhatsApp.</p>
         <div class="price"><b data-price="dos"></b><span>/mes</span></div>
+        <p class="inst" data-inst="dos"></p>
         <div class="mini" id="miniDos" role="group" aria-label="Asistente"><button type="button" data-v="whatsapp" class="on" aria-pressed="true">WhatsApp<small>300 conversaciones</small></button><button type="button" data-v="voz" aria-pressed="false">Voz<small>150 minutos</small></button></div>
-        <ul><li>Todo lo de Agenda</li><li>Sofía contesta, agenda y confirma</li><li>Recordatorios un día antes</li></ul>
+        <ul><li>Agenda en línea para recepción y doctores</li><li>Sofía contesta, agenda y confirma</li><li>Recordatorios un día antes</li></ul>
         <div class="pick"><span>Elegir</span></div>
       </div>
       <div class="pcard feat sel" data-plan="completo" role="button" tabindex="0" aria-pressed="true">
@@ -473,12 +490,27 @@ footer{padding:40px 0 60px;font-size:13px;color:var(--faint);max-width:760px}
         <h3>Completo</h3>
         <p class="pdesc">Voz, WhatsApp y agenda trabajando juntos.</p>
         <div class="price"><b data-price="completo"></b><span>/mes</span></div>
+        <p class="inst" data-inst="completo"></p>
         <div class="mini" id="miniUso" role="group" aria-label="Uso al mes"><button type="button" data-v="base" class="on" aria-pressed="true">300 conversaciones<small>150 minutos</small></button><button type="button" data-v="alto" aria-pressed="false">500 conversaciones<small>300 minutos</small></button></div>
         <ul><li>Recepcionista de voz a toda hora</li><li>Asistente de WhatsApp</li><li>Agenda con todas las citas</li></ul>
         <div class="pick"><span>Elegido</span></div>
       </div>
     </div>
-    <div class="solo" id="solo"><span>¿Solo un asistente, sin agenda? <strong data-price="solo"></strong> al mes.</span><span class="sb"><button type="button" data-v="voz">Solo voz</button><button type="button" data-v="whatsapp">Solo WhatsApp</button></span></div>
+    <p class="plabel">O una pieza por separado</p>
+    <div class="sgrid" id="solo">
+      <div class="scard" data-plan="agenda" role="button" tabindex="0" aria-pressed="false">
+        <div><h4>Agenda</h4><p>Citas de todos los canales, desde la computadora o el celular.</p><p class="inst" data-inst="agenda"></p></div>
+        <div class="sp"><b data-price="agenda"></b><span>/mes</span><i aria-hidden="true">Elegir</i></div>
+      </div>
+      <div class="scard" data-plan="solo" data-solo="whatsapp" role="button" tabindex="0" aria-pressed="false">
+        <div><h4>Asistente de WhatsApp</h4><p>Contesta, agenda y confirma por escrito. 300 conversaciones al mes.</p><p class="inst" data-inst="solo"></p></div>
+        <div class="sp"><b data-price="solo"></b><span>/mes</span><i aria-hidden="true">Elegir</i></div>
+      </div>
+      <div class="scard" data-plan="solo" data-solo="voz" role="button" tabindex="0" aria-pressed="false">
+        <div><h4>Recepcionista de voz</h4><p>Contesta las llamadas a toda hora y agenda. 150 minutos al mes.</p><p class="inst" data-inst="solo"></p></div>
+        <div class="sp"><b data-price="solo"></b><span>/mes</span><i aria-hidden="true">Elegir</i></div>
+      </div>
+    </div>
     <p class="extra"><span>Sin costos ocultos. Si un mes pasa del límite: <b>$5 por minuto extra</b> y <b>$250 por cada 100 conversaciones extra</b>, más IVA. Le avisamos antes de llegar.</span></p>
     <div class="order" id="order" aria-live="polite">
       <div>
@@ -1093,28 +1125,28 @@ function planLines(){
 }
 const planName = () => plan === "agenda" ? "Agenda" : plan === "dos" ? "Agenda + " + (dosWhich === "voz" ? "voz" : "WhatsApp") : plan === "completo" ? "Completo" : "Solo " + (soloWhich === "voz" ? "voz" : "WhatsApp");
 function pressGroup(el, v){ el.querySelectorAll("button").forEach(b => { const on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
-document.querySelectorAll(".pcard").forEach(card => {
-  const pick = () => { plan = card.dataset.plan; calc(); };
+document.querySelectorAll(".pcard,.scard").forEach(card => {
+  const pick = () => { plan = card.dataset.plan; if (card.dataset.solo) soloWhich = card.dataset.solo; calc(); };
   card.addEventListener("click", pick);
   card.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === card) { e.preventDefault(); pick(); } });
 });
 $("miniDos").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { dosWhich = b.dataset.v; }));
 $("miniUso").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { uso = b.dataset.v; }));
-$("solo").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { plan = "solo"; soloWhich = b.dataset.v; calc(); }));
 $("segPay").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { pay = b.dataset.v; calc(); }));
 function calc(){
   pressGroup($("miniDos"), dosWhich); pressGroup($("miniUso"), uso); pressGroup($("segPay"), pay);
-  $("solo").querySelectorAll("button").forEach(b => { const on = plan === "solo" && b.dataset.v === soloWhich; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   document.querySelectorAll(".pcard").forEach(c => { const on = c.dataset.plan === plan; c.classList.toggle("sel", on); c.setAttribute("aria-pressed", on); c.querySelector(".pick span").textContent = on ? "Elegido" : "Elegir"; });
+  document.querySelectorAll(".scard").forEach(c => { const on = c.dataset.plan === plan && (!c.dataset.solo || c.dataset.solo === soloWhich); c.classList.toggle("sel", on); c.setAttribute("aria-pressed", on); c.querySelector(".sp i").textContent = on ? "Elegido" : "Elegir"; });
   document.querySelectorAll("[data-price]").forEach(el => { const k = el.dataset.price; el.textContent = money(k === "solo" ? PRICES.voz : planPrice(k)); });
-  const m = planPrice(plan), ins = pay === "mes" ? planInstall(plan) : 0;
+  document.querySelectorAll("[data-inst]").forEach(el => { const v = money(planInstall(el.dataset.inst)); el.innerHTML = pay === "anual" ? "Instalación <s>" + v + "</s><b>gratis</b> con plan anual" : "+ " + v + " de instalación única"; });
+  const m = planPrice(plan), full = planInstall(plan), ins = pay === "mes" ? full : 0;
   $("tot").innerHTML = money(m) + " <small>/mes + IVA · " + esc(planName()) + "</small>";
   $("sumList").textContent = planLines().join(" · ");
-  $("ins").textContent = (pay === "anual" ? "Plan anual (12 meses): instalación gratis." : "Mes a mes, más instalación única de " + money(ins) + " + IVA.") +
+  $("ins").innerHTML = (pay === "anual" ? "Plan anual (12 meses): instalación <s>" + money(full) + "</s> gratis." : "Mes a mes, más instalación única de " + money(ins) + " + IVA.") +
     (plan === "solo" ? " Por " + money(PRICES.dos_con_citas - m) + " más al mes, «Agenda + asistente» ya incluye la agenda." : "");
   $("askBtn").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hola, vi la muestra de " + BIZ + " y tengo una duda.");
   const txt = "Hola, probé la demostración en línea y quiero contratar para " + BIZ + ":\n" + planLines().map(x => "• " + x).join("\n") +
-    "\nTotal: " + money(m) + " al mes + IVA, " + (pay === "anual" ? "plan anual con instalación gratis." : "mes a mes con instalación de " + money(ins) + " + IVA.") +
+    "\nTotal: " + money(m) + " al mes + IVA, " + (pay === "anual" ? "plan anual con instalación gratis (normal " + money(full) + ")." : "mes a mes con instalación de " + money(ins) + " + IVA.") +
     "\n¿Me ayudan con los siguientes pasos?";
   $("waBtn").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(txt);
   $("mbTot").textContent = money(m) + " /mes"; $("mbName").textContent = planName() + " · más IVA";
