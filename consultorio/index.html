@@ -86,17 +86,8 @@ h1 em{color:var(--teal);font-style:italic}
 .vhead div{min-width:0}
 .vhead b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;line-height:1.25}
 .vhead span{display:block;font-size:13px;color:var(--muted)}
-.orbwrap{position:relative;width:min(200px,44vw);aspect-ratio:1;margin:18px auto 8px}
-.orb{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fe3cf 0%,#2bb596 28%,#0f6e5f 62%,#083f37 100%);box-shadow:0 20px 50px rgba(15,110,95,.35),inset 0 -10px 30px rgba(0,0,0,.18);transition:transform .08s linear;animation:breathe 4s ease-in-out infinite}
-.orb::before,.orb::after{content:"";position:absolute;inset:8%;border-radius:45% 55% 52% 48%;background:radial-gradient(circle at 60% 40%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%);animation:swirl 7s linear infinite;mix-blend-mode:soft-light}
-.orb::after{inset:18%;animation-duration:11s;animation-direction:reverse;background:radial-gradient(circle at 30% 70%,rgba(176,255,230,.6),rgba(176,255,230,0) 60%)}
-.halo{position:absolute;inset:6%;border-radius:50%;border:2px solid rgba(15,110,95,.25);opacity:0}
-.live .halo{animation:halo 2.2s ease-out infinite}
-.live .halo.h2{animation-delay:1.1s}
-@keyframes breathe{0%,100%{scale:1}50%{scale:1.03}}
-@keyframes swirl{to{transform:rotate(360deg)}}
-@keyframes halo{0%{opacity:.7;transform:scale(.9)}100%{opacity:0;transform:scale(1.25)}}
-.busy .orb{animation:breathe 1.2s ease-in-out infinite}
+.orbwrap{position:relative;width:min(230px,56vw);aspect-ratio:1;margin:10px auto 4px}
+.orbcv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vstatus{font-weight:600;color:var(--teal);font-variant-numeric:tabular-nums;min-height:24px}
 .vsub{font-size:14px;color:var(--muted);min-height:21px}
 .btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:18px;border-radius:999px;padding:15px 26px;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;min-height:56px;transition:transform .12s,background .2s,opacity .2s}
@@ -278,7 +269,7 @@ footer{padding:28px 0 40px;font-size:13.5px;color:var(--muted);line-height:1.55}
   <div class="grid2">
     <div class="card voice" id="vcard">
       <div class="vhead"><img src="img/doctora.jpg" alt="" width="120" height="120"><div><b class="biz"></b><span>Le contesta Sofía · asistente virtual (IA)</span></div></div>
-      <div class="orbwrap" aria-hidden="true"><span class="halo"></span><span class="halo h2"></span><div class="orb" id="orb"></div></div>
+      <div class="orbwrap" aria-hidden="true"><canvas class="orbcv" id="orb"></canvas></div>
       <div class="vstatus" id="vstatus" aria-live="polite">Lista para contestar</div>
       <div class="vsub" id="vsub">&nbsp;</div>
       <div class="vactions">
@@ -748,8 +739,119 @@ function voiceCitaToWhatsApp(a, moved){
 }
 greet();
 
+/* ================= ESFERA DE VOZ (canvas) ================= */
+const ORB_STYLE = "aurora"; // "aurora" | "ondas" | "particulas"
+/* Orbe de voz: 3 estilos en canvas. makeOrb(canvas, estilo) -> {state(s), level(v), stop()} */
+function makeOrb(cv, style){
+  const ctx = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, D = 1, st = "idle", lvl = 0, sm = 0, t = 0, last = 0, raf = 0, vis = true, energy = 0;
+  const C = { idle:[0.35,1], connecting:[0.7,1.8], listening:[0.6,1.2], speaking:[1,1.5] };
+  function size(){ D = Math.min((navigator.hardwareConcurrency || 4) <= 4 ? 1.5 : 2, devicePixelRatio || 1); W = cv.clientWidth; cv.width = cv.height = Math.round(W*D); }
+  new ResizeObserver(size).observe(cv); size();
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) kick(); }).observe(cv);
+  // partículas
+  const N = 380, P = []; for (let i = 0; i < N; i++){ const y = 1 - (i/(N-1))*2, r = Math.sqrt(1-y*y), th = i*2.39996; P.push([Math.cos(th)*r, y, Math.sin(th)*r, Math.random()*6.28]); }
+  const spr = document.createElement("canvas"); spr.width = spr.height = 32; { const x = spr.getContext("2d"), gl = x.createRadialGradient(16,16,0,16,16,16); gl.addColorStop(0,"rgba(60,200,170,1)"); gl.addColorStop(.35,"rgba(60,200,170,.55)"); gl.addColorStop(1,"rgba(60,200,170,0)"); x.fillStyle = gl; x.fillRect(0,0,32,32); }
+  const dust = Array.from({length:28}, () => [Math.random()*6.28, .52+Math.random()*.1, .2+Math.random()*.5, .6+Math.random()*1.2]);
+  function frame(now){
+    raf = 0; if (!vis || document.hidden) return;
+    const dt = Math.min(.05, (now - (last || now))/1000); last = now;
+    sm += (lvl - sm) * (st === "speaking" || st === "listening" ? .22 : .08);
+    const target = st === "idle" ? 0 : st === "connecting" ? .35 : .15 + sm*.85; energy += (target - energy)*.06;
+    if (!reduce) t += dt * C[st][1] * (0.6 + energy);
+    const s = W*D, c = s/2; ctx.clearRect(0,0,s,s); ctx.save(); ctx.translate(c,c);
+    draw[style](ctx, c, t, energy, sm);
+    ctx.restore();
+    if (!reduce || st !== "idle") raf = requestAnimationFrame(frame);
+  }
+  function kick(){ if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  const warm = () => st === "speaking" ? 1 : 0;
+  const draw = {
+    /* A · Aurora de cristal */
+    aurora(g, c, t, e, v){
+      const R = c*.74*(1 + v*.06), br = .5 + .5*Math.sin(t*1.1);
+      g.save(); g.translate(0, R*1.08); g.scale(1,.22); const sh = g.createRadialGradient(0,0,0,0,0,R*.9); sh.addColorStop(0,"rgba(10,60,50,.24)"); sh.addColorStop(1,"rgba(10,60,50,0)"); g.fillStyle = sh; g.beginPath(); g.arc(0,0,R*.9,0,7); g.fill(); g.restore();
+      // halo suave exterior
+      const ha = g.createRadialGradient(0,0,R*.9,0,0,R*1.25); ha.addColorStop(0,`rgba(46,196,160,${.10+e*.18+br*.05})`); ha.addColorStop(1,"rgba(46,196,160,0)"); g.fillStyle = ha; g.beginPath(); g.arc(0,0,R*1.25,0,7); g.fill();
+      g.save(); g.beginPath(); g.arc(0,0,R,0,7); g.clip();
+      const base = g.createRadialGradient(-R*.25,-R*.35,R*.1,0,0,R); base.addColorStop(0,"#1a5a4f"); base.addColorStop(.55,"#134b42"); base.addColorStop(1,"#0a2b26"); g.fillStyle = base; g.fillRect(-R,-R,2*R,2*R);
+      g.globalCompositeOperation = "lighter";
+      // núcleo turquesa que respira
+      const core = g.createRadialGradient(0,R*.08,0,0,R*.08,R*(.55+br*.08+e*.2)); core.addColorStop(0,`rgba(90,235,205,${.22+br*.10+e*.25})`); core.addColorStop(1,"rgba(90,235,205,0)"); g.fillStyle = core; g.fillRect(-R,-R,2*R,2*R);
+      const blobs = [["46,196,160",.75,.31,.0],["140,240,215",.55,.23,1.7],["30,170,190",.55,.27,3.1],["20,140,120",.7,.37,4.4]];
+      blobs.forEach(([col,a,sp,ph],k) => {
+        const x = Math.sin(t*sp*2+ph)*R*.42, y = Math.cos(t*sp*1.6+ph*1.3)*R*.38, r = R*(.55+.1*Math.sin(t*.9+k) + e*.25);
+        const gr = g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,`rgba(${col},${a*(.35+e*.6)})`); gr.addColorStop(1,`rgba(${col},0)`); g.fillStyle = gr; g.fillRect(-R,-R,2*R,2*R);
+      });
+      g.lineWidth = Math.max(1, c*.006);
+      for (let k = 0; k < 3; k++){ g.beginPath(); for (let i = 0; i <= 64; i++){ const a = i/64*6.283, rr = R*(.35+k*.16)*(1 + (.035+v*.18)*Math.sin(a*(3+k)+t*(2+k))); const X = Math.cos(a)*rr, Y = Math.sin(a)*rr; i ? g.lineTo(X,Y) : g.moveTo(X,Y); } g.strokeStyle = `rgba(200,255,240,${.07+e*.18})`; g.stroke(); }
+      g.globalCompositeOperation = "source-over";
+      // sombra interna del borde
+      const rim = g.createRadialGradient(0,0,R*.8,0,0,R); rim.addColorStop(0,"rgba(0,20,16,0)"); rim.addColorStop(1,"rgba(0,20,16,.32)"); g.fillStyle = rim; g.fillRect(-R,-R,2*R,2*R);
+      // reflejo chico y definido
+      g.save(); g.translate(-R*.36,-R*.5); g.rotate(-.5); const hl = g.createRadialGradient(0,0,0,0,0,R*.26); hl.addColorStop(0,"rgba(255,255,255,.55)"); hl.addColorStop(.6,"rgba(255,255,255,.12)"); hl.addColorStop(1,"rgba(255,255,255,0)"); g.fillStyle = hl; g.beginPath(); g.ellipse(0,0,R*.26,R*.13,0,0,7); g.fill(); g.restore();
+      g.restore();
+      // filo de luz champaña en el borde (abajo a la derecha)
+      g.lineCap = "round";
+      g.beginPath(); g.arc(0,0,R-c*.006, .15 + Math.sin(t*.4)*.2, 1.5 + Math.sin(t*.4)*.2); g.strokeStyle = `rgba(245,225,185,${.12+warm()*.13+e*.05})`; g.lineWidth = c*.014; g.stroke();
+      g.beginPath(); g.arc(0,0,R,0,7); g.strokeStyle = "rgba(255,255,255,.45)"; g.lineWidth = Math.max(1,c*.006); g.stroke();
+      // partículas con brillo suave (10 en espera, 28 en llamada)
+      const n = st === "idle" ? 10 : dust.length;
+      for (let i = 0; i < n; i++){ const d = dust[i], a = d[0] + t*d[2]*.5, rr = c*(d[1]+.34+ e*.05*Math.sin(t*3+d[0])), X = Math.cos(a)*rr, Y = Math.sin(a)*rr*.92, s = c*.006*d[3];
+        g.globalAlpha = .6 + e*.35; g.drawImage(spr, X - s*3, Y - s*3, s*6, s*6); }
+      g.globalAlpha = 1;
+      if (st === "connecting"){ g.beginPath(); g.arc(0,0,R*1.12, t*2, t*2+1.4); g.strokeStyle = "rgba(15,110,95,.55)"; g.lineWidth = c*.012; g.stroke(); }
+    },
+    /* B · Ondas de voz */
+    ondas(g, c, t, e, v){
+      const R = c*.74;
+      const bg = g.createRadialGradient(-R*.3,-R*.35,R*.05,0,0,R); bg.addColorStop(0,"#15463e"); bg.addColorStop(1,"#081f1b");
+      g.beginPath(); g.arc(0,0,R,0,7); g.fillStyle = bg; g.shadowColor = "rgba(8,40,34,.35)"; g.shadowBlur = c*.12; g.shadowOffsetY = c*.06; g.fill(); g.shadowColor = "transparent";
+      g.save(); g.beginPath(); g.arc(0,0,R-1,0,7); g.clip(); g.globalCompositeOperation = "lighter";
+      const cols = warm() ? ["230,190,110","120,230,200","46,196,160","255,230,180","80,200,180"] : ["120,230,200","46,196,160","160,245,225","80,200,180","201,160,84"];
+      for (let k = 0; k < 5; k++){
+        g.beginPath();
+        for (let i = 0; i <= 120; i++){
+          const a = i/120*6.283;
+          const amp = (.035 + e*.16 + v*.12) * (1 - k*.12);
+          const rr = R*(.5 + k*.035) * (1 + amp*(Math.sin(a*3 + t*(1.3+k*.4) + k) * .6 + Math.sin(a*5 - t*(1.9+k*.3) + k*2) * .4));
+          const X = Math.cos(a)*rr, Y = Math.sin(a)*rr; i ? g.lineTo(X,Y) : g.moveTo(X,Y);
+        }
+        g.closePath(); g.strokeStyle = `rgba(${cols[k]},${.55 - k*.07})`; g.lineWidth = Math.max(1.2, c*(.012 - k*.0015)); g.stroke();
+      }
+      const core = g.createRadialGradient(0,0,0,0,0,R*.55); core.addColorStop(0,`rgba(120,230,200,${.18+e*.25})`); core.addColorStop(1,"rgba(120,230,200,0)"); g.fillStyle = core; g.fillRect(-R,-R,2*R,2*R);
+      g.globalCompositeOperation = "source-over";
+      const hl = g.createLinearGradient(0,-R,0,0); hl.addColorStop(0,"rgba(255,255,255,.16)"); hl.addColorStop(1,"rgba(255,255,255,0)"); g.beginPath(); g.ellipse(0,-R*.45,R*.72,R*.42,0,0,7); g.fillStyle = hl; g.fill();
+      g.restore();
+      g.beginPath(); g.arc(0,0,R,0,7); g.strokeStyle = "rgba(255,255,255,.22)"; g.lineWidth = Math.max(1,c*.006); g.stroke();
+      if (st === "connecting"){ g.beginPath(); g.arc(0,0,R*1.1, t*2.2, t*2.2+1.2); g.strokeStyle = "rgba(15,110,95,.6)"; g.lineWidth = c*.012; g.lineCap = "round"; g.stroke(); }
+    },
+    /* C · Esfera de partículas */
+    particulas(g, c, t, e, v){
+      const R = c*.66, ry = t*.35, rx = .35 + Math.sin(t*.2)*.15, cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+      const glow = g.createRadialGradient(0,0,0,0,0,c*.95); glow.addColorStop(0,`rgba(46,196,160,${.16+e*.2})`); glow.addColorStop(1,"rgba(46,196,160,0)"); g.fillStyle = glow; g.fillRect(-c,-c,2*c,2*c);
+      const w = warm();
+      for (let i = 0; i < N; i++){
+        const p = P[i];
+        const disp = 1 + (.03 + e*.12) * Math.sin(p[3] + t*3) + v*.18*Math.sin(p[1]*6 + t*5);
+        let x = p[0]*disp, y = p[1]*disp, z = p[2]*disp;
+        let X = x*cy + z*sy, Z = -x*sy + z*cy; let Y = y*cx - Z*sx; Z = y*sx + Z*cx;
+        const depth = (Z + 1.2)/2.4, sc = .75 + depth*.45;
+        const k = (i % 9 === 0) && w ? "201,160,84" : depth > .55 ? "15,110,95" : "46,160,140";
+        g.beginPath(); g.arc(X*R*sc, Y*R*sc, c*(.004 + depth*.009), 0, 7); g.fillStyle = `rgba(${k},${.18 + depth*.75})`; g.fill();
+      }
+      if (st === "connecting"){ g.beginPath(); g.arc(0,0,R*1.25, t*2.2, t*2.2+1.2); g.strokeStyle = "rgba(15,110,95,.55)"; g.lineWidth = c*.012; g.lineCap = "round"; g.stroke(); }
+    }
+  };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+  kick();
+  return { state(s){ st = s; kick(); }, level(x){ lvl = Math.max(0, Math.min(1, x || 0)); if (reduce) kick(); }, stop(){ cancelAnimationFrame(raf); raf = 0; } };
+}
+
 /* ================= VOZ ================= */
 const vcard = $("vcard"), vstatus = $("vstatus"), vsub = $("vsub"), alertBox = $("alert"), orb = $("orb");
+const orbCtl = makeOrb(orb, ORB_STYLE);
 const callBtn = $("callBtn"), hangBtn = $("hangBtn"), trbox = $("trbox");
 let Conversation = null, conv = null, busy = false, userEnded = false, attempt = 0;
 let t0 = 0, timer = null, raf = null, connectTimer = null, gotCita = false;
@@ -788,15 +890,15 @@ let smooth = 0;
 function loop(){
   let lvl = 0;
   try { if (conv) lvl = vcard.classList.contains("speaking") ? conv.getOutputVolume() : conv.getInputVolume() * .8; } catch (e) {}
-  smooth += (Math.min(1, lvl) - smooth) * .25;
-  orb.style.transform = "scale(" + (1 + smooth * .32).toFixed(3) + ")";
+  smooth += (Math.min(1, lvl * 1.6) - smooth) * .3;
+  orbCtl.level(smooth);
   raf = requestAnimationFrame(loop);
 }
 function setIdle(label){
   busy = false; ringStop();
   vcard.classList.remove("busy", "live", "speaking");
   callBtn.disabled = false; $("callTxt").textContent = label || "Llamar de nuevo";
-  clearInterval(timer); clearTimeout(connectTimer); cancelAnimationFrame(raf); orb.style.transform = ""; vsub.innerHTML = "&nbsp;";
+  clearInterval(timer); clearTimeout(connectTimer); cancelAnimationFrame(raf); smooth = 0; orbCtl.level(0); orbCtl.state("idle"); vsub.innerHTML = "&nbsp;";
 }
 function micHelp(){
   if (inApp) return "Este navegador no deja usar el micrófono. Abra la página en Chrome o Safari (menú ⋯ → «Abrir en el navegador»).";
@@ -831,7 +933,7 @@ async function start(){
   busy = true; userEnded = false; gotCita = false; t0 = 0;
   audio(); callBtn.disabled = true; hideAlert();
   trbox.innerHTML = ""; $("vdone").classList.remove("show");
-  vcard.classList.add("busy"); $("hangTxt").textContent = "Cancelar"; vstatus.textContent = "Llamando…"; vsub.textContent = "Conectando con la recepcionista";
+  vcard.classList.add("busy"); orbCtl.state("connecting"); $("hangTxt").textContent = "Cancelar"; vstatus.textContent = "Llamando…"; vsub.textContent = "Conectando con la recepcionista";
   try { const s = await navigator.mediaDevices.getUserMedia({ audio: true }); s.getTracks().forEach(t => t.stop()); }
   catch (e) { if (stale()) return; setIdle("Llamar ahora"); vstatus.textContent = "Sin micrófono"; showAlert(micHelp()); return; }
   if (stale()) return;
@@ -856,7 +958,7 @@ async function start(){
           if (stale()) return; const s = Math.floor((Date.now() - t0) / 1000); vstatus.textContent = fmt(s);
           if (s >= MAX_SECONDS) { userEnded = true; showAlert("La demostración dura máximo 3 minutos. Puede volver a llamar cuando quiera."); if (conv) conv.endSession(); }
         }, 1000);
-        cancelAnimationFrame(raf); loop();
+        orbCtl.state("listening"); cancelAnimationFrame(raf); loop();
       },
       onDisconnect: (d) => {
         if (stale()) return;
@@ -867,7 +969,7 @@ async function start(){
         else vstatus.textContent = "Terminó · " + fmt(dur);
       },
       onError: m => console.error(m),
-      onModeChange: ({ mode }) => { if (stale()) return; vcard.classList.toggle("speaking", mode === "speaking"); if (vcard.classList.contains("live")) vsub.textContent = mode === "speaking" ? "Sofía está hablando…" : "La escucho…"; },
+      onModeChange: ({ mode }) => { if (stale()) return; vcard.classList.toggle("speaking", mode === "speaking"); orbCtl.state(mode === "speaking" ? "speaking" : "listening"); if (vcard.classList.contains("live")) vsub.textContent = mode === "speaking" ? "Sofía está hablando…" : "La escucho…"; },
       onMessage: ({ message, source, role }) => { if (stale() || !message) return; bubble(message, (role || source) === "user" ? "user" : "ai"); }
     });
   } catch (e) { console.error(e); if (stale()) return; clearTimeout(connectTimer); setIdle("Intentar de nuevo"); vstatus.textContent = "Sin conexión"; showAlert("No se pudo conectar la llamada. Vuelva a intentar en un momento."); return; }
